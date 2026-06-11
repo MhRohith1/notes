@@ -1,0 +1,440 @@
+\documentclass[frame]{scrartcl}
+\usepackage{needspace}
+\usepackage{graphicx}
+% \usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{musicography}
+\usepackage{../RM}
+
+\title{An Introduction to Smooth Manifolds}
+\author{Notes: Rohith Muthukumar}
+\date{2026}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+\section{Topological and Smooth Manifolds}
+\subsection{Topological Manifolds}
+\subsubsection{Introduction}
+\begin{definition*}[Manifolds]
+    \label{def:manifold}
+    Following with what we know from basic topology, a topological manifold is a structure that satisfying the following conditions. Let $M$ a topological space. Then $M$ is a topological manifold of dimension $n$ iff
+    \begin{enumerate}
+        \item $M$ is Hausdorff ($T_{2}$)
+        \item $M$ has a countable basis (called the second countable condition)
+        \item $M$ is locally Euclidean: for every point $p \in M$, there exists a neighborhood of $p$, denoted $U$ with $p \in U$ such that $U$ is homeomorphic to some open subset of $\mathbb{R}^{n}$.
+    \end{enumerate}
+\end{definition*}
+\begin{theorem*}[Topological invariance of dimension]
+    Two (non-empty) manifolds of dimension $m$ and dimension $n$ cannot be homeomorphic to each other unless $m = n$.
+\end{theorem*}
+The conditions defined above allow us to extend intution from the Euclidean plane into these more abstract spaces. Specifically, the secound-countable conditions implies the existence of \textit{partitions of unity}, which will play an important role later.
+\subsubsection{Coordinate Charts}
+\begin{definition*}[Charts]
+    Let $M$ an $n$-dimensional topological manifold. A coordinate chart is a pair $(U, \varphi)$ such that $U \subset M$ open and 
+    $$
+        \varphi: U \rightarrow \tilde{U}
+    $$
+    is a homeomorphism from $U$ to a an open subset $\tilde{U} \subset \mathbb{R}^{n}$. Since a manifold is locally euclidean, every point $p \in M$ on the manifold has a chart centered at $p$, namely a chart satisfying $\varphi(p) = \boldsymbol{0}$.
+    \begin{definition*}
+        The neighborhood $U$ is called a coordinate neighborhood. The map $\varphi$ is called a coodinate map. Since $\varphi: U \rightarrow \tilde{U} \subset \mathbb{R}^{n}$, we can break $\varphi$ into separate component maps:
+        $$
+            \varphi(p) = (x^{1}(p), x^{2}(p), \ldots, x^{n}(p)).
+        $$
+        Each of these $x^{i}$'s are defined as coordinate functions on $U$. This, in the vein of Einstein notation, is somtimes written as $(U, (x^{i}))$
+    \end{definition*}
+\end{definition*}
+\subsubsection{Topological Properties of Manifolds}
+\begin{lemma*}
+    Let $X$ a second countable space. Then for every open cover of $X$, there exists a countable subcover.
+\end{lemma*}
+\begin{proof}
+    Let $X$ a space and let $\mathcal{B}$ be a countable basis on the space. Also let $\{U_{i}\}_{i \in I}$ be an open cover of the space:
+    $$
+        X = \bigcup_{i \in I} {U_{i}}.
+    $$
+    Select $x_{1} \in X$. Then there exists $U_{i}$ such that $x_{1} \in U_{i}$. Since $U_{i}$ open, there exists a basis element $B_{1} \subset U_{i}$ such that $x_{1} \in B_{1} \subset U_{i}$. Call this $U_{i}$ as $U_{1}$. Now, select $x_{2} \in X, \, x_{1} \not= x_{2}$. Repeat this process: there exists $U_{j}$ such that $x_{2} \in U_{j}$, and since $U_{j}$ open, there exists a basis element $B_{2} \in \mathcal{B}$ such that $x \in B_{2} \subset U_{j}$. If $B_{1} = B_{2}$, then we omit this $x_{2}$ and $U_{j}$ since $x_{2} \in B_{1} \subset U_{1}$. Otherwise, we will denote $U_{j}$ as $U_{2}$. This way, we associate each element of the open cover to one and exactly one basis element. This constitutes a countable subcover of $\{U_{i}\}_{i \in I}$. Also by construction, this countable subcover is a cover of $X$.
+\end{proof}
+You might be saying: hey, this has nothing to do with manifolds at all, and is a general topological proof! You'd be right. We use the above lemma to prove the following theorem about manifolds:
+\begin{theorem*}
+    Every manifold has a countable basis of precompact coordinate balls.
+\end{theorem*}
+\begin{proof}
+    A precompact set is simply a set whose closure is compact. So let $M$ be an $n$-dimensional manifold. Since $M$ is locally Euclidean, there exists a family of coordinate charts $(U, \varphi)$ on $M$. Suppose there is only one such coordinate chart, denoted $(M, \varphi)$. So the map 
+    $$
+        \varphi: M \rightarrow \mathbb{R}^{n}
+    $$
+    is a ``global" homeomorphism of $M$ to an open subset of $\mathbb{R}^{n}$, which I will denote $\hat{U}$. Since $\hat{U}$ is an open subset of $\mathbb{R}^{n}$, it is homeomorphic to $\mathbb{R}^{n}$, so that $M \cong \mathbb{R}^{n}$. $\mathbb{R}^{n}$ has countable basis of rational balls. Denote these rational balls as $B_{r}(\boldsymbol{x})$, where $\boldsymbol{x} \in \mathbb{R}^{n}$ has rational coordinates and $r \in \mathbb{Q}$. The closure of each rational ball is compact by Heine-Borel Theorem. The preimage $\varphi^{-1}(B_{r}(\boldsymbol{x}))$ forms a countable basis on $M$, whose closures are also compact since $\varphi$ a homeomorphism, so that $M$ has a countable basis of precompact coordinate balls.
+
+    For the more general case, consider a family of charts $\{(U_{i}, \varphi_{i})\}_{i \in I}$ on $M$. So the open neighborhoods $U_{i}$ form a cover of $M$. Now, $M$ is a manifold, so that it is second countable. By the lemma above, there exists a countable subcover of these $U$'s on the space $M$. So $\{(U_{i}, \varphi_{i})\}_{i \in \mathbb{N}}$ is a countable collection of charts. Through the function $\varphi_{i}$, each coordinate neighborhood $U_{i}$ is homeomorphic to $\mathbb{\mathbb{R}}^{n}$, so that each $U_{i}$ has precompact countable basis composed of coordinate balls. The union of all these countable balls over the countably many coordinate charts constitutes a basis on the topology of $M$. Also, the closure of each rational coordiante ball is compact in $U_{i}$, and since $M$ is Hausdorff, the closure is also closed in $M$.
+\end{proof}
+{\Huge Go back to add connectivity, compactness properties about manifolds}
+\subsection{Smooth Structures on Topological Manifolds}
+It does not make sense to define differetiation and other ``infinitesimal" operations on topological manifolds: derivatives and integrals are not preserved under homeomorphisms and they need not be a topological property. So we introduce a \textit{smooth} structure on the manifold. 
+\begin{definition*}[Smooth Maps]
+    Let $U \subset \mathbb{R}^{n}$ and $V \subset \mathbb{R}^{m}$ be two subsets of the respective Euclidean spaces. Then the map
+    $$
+        f: U \rightarrow V
+    $$
+    is said to be \textit{smooth} if it is infinitely differentiable. (This is also denoted as $C^{\infty}$). If $f$ has an inverse and the inverse is also smooth, then we say $f$ is a \textit{{diffeomorphism}}.
+\end{definition*}
+Now, we define the smooth structure on the manifold $M$ using something called \textit{transition maps}.
+\begin{definition*}[Transition Maps]
+    Let $M$ a manifold, and let $(U, \varphi), \, (V, \psi)$ be two charts such that $U \cap V \not= \emptyset$. We define the \textit{transition map} from $\varphi$ to $\psi$ as the map $\psi \circ \varphi^{-1}: \varphi(U \cap V) \rightarrow \psi(U \cap V)$. The two charts $\varphi$ and $\psi$ are said to be \textit{smoothly compatible} if the transition map between them is a diffeomorphism (or if $U \cap V = \emptyset$).
+\end{definition*}
+To define a global smooth structure on a manifold, we extend the charts onto the entire manifold as follows:
+\begin{definition*}[Atlases and Smooth Atlases]
+    An \textit{atlas} $\mathcal{A}$ is a collection of charts such that the sets in the collection of charts cover the manifold $M$. The atlas $\mathcal{A}$ is said to be a \textit{smooth atlas} if each pair of charts of $\mathcal{A}$ satisfy the smoothly compatible condition. A smooth structure on a manifold is a \textit{maximally} smooth atlas. Such an atlas has the property that there are no other smooth atlases (properly) containing it.
+\end{definition*}
+This is a lot of definitions. However, what is important at the end of the day is that a smooth manifold is a pair $(M, \mathcal{A})$ where $M$ is a manifold and $\mathcal{A}$ is a maximal smooth atlas (if you like, you can also expand $M$ into a pair $(X, \tau)$ where $X$ is a set of elements and $\tau$ is the topology on $X$ satisying \hyperref[def:manifold]{the manifold properties}). These are the requirements for a topological manifold to become a smooth manifold.
+
+In elementary topology, we never fully specified the entire topology $\tau$ for a set $X$. Instead, we simply specified basis elements, which allowed us to more easily work with the topology. Similarly, the following propositions are useful for understanding smooth atlases and the structure they induce.
+\begin{proposition*}[Unique Smooth Atlases]
+    Let $M$ be a topological manifold.
+    \begin{enumerate}[label=\alph*)]
+        \item Every smooth atlas $\mathcal{A}$ is contained in a \textbf{unique} smooth atlas. This smooth atlas is called the \textit{smooth structure determined by} $\mathcal{A}$
+        \item Two smooth atlases determine the same smooth structure if and only if their union is itself a smooth atlas.
+    \end{enumerate}
+\end{proposition*}
+\begin{proof}
+    \begin{enumerate}[label=\alph*)]
+        \item Let $\mathcal{A}$ be a smooth atlas, and let $\bar{\mathcal{A}}$ be an atlas such that each chart of $\mathcal{\bar{A}}$ is smoothly compatible with each chart of $\mathcal{A}$. We show first that $\mathcal{\bar{A}}$ is a smooth atlas. Let $(V_{1}, \psi_{1}), \, (V_{2}, \psi_{2}) \in \mathcal{\bar{A}}$ such that $V_{1} \cap V_{2} \not= \emptyset$. Select $p \in V_{1} \cap V_{2}$. Since $p \in M$, there exists some chart on $p$ from the collection $\mathcal{A}$. Denote this chart as $(U, \varphi) \in \mathcal{A}$. So
+        \begin{align*}
+            \psi_{1} \circ \varphi^{-1}&: \varphi(U \cap V_{1}) \rightarrow \psi_{1}(U \cap V_{1}) \\
+            \psi_{2} \circ \varphi^{-1} &: \varphi(U \cap V_{2}) \rightarrow \psi_{2}(U \cap V_{2})
+        \end{align*}
+        are smoothly compatible i.e. $\psi_{i} \circ \varphi$ is a diffeomorphism for $i  \in \{1, 2\}$. This implies that 
+        $$
+            \psi_{2} \circ \psi_{1}^{-1} = \psi_{1} \circ \varphi^{-1} \circ (\psi_{2} \circ \varphi_{2})^{-1}: \psi_{1}(U \cap V_{1}) \rightarrow \psi_{2}(U \cap V_{2})
+        $$
+        is a diffeomorphism. So there exists a neighborhood of $p \in M$ (namely the neighborhood $U \cap V_{1} \cap V_{2}$) such that $\psi_{2} \circ \psi_{1}^{-1}$ serves as a smoothly compatible map, so that $\mathcal{\bar{A}}$ is a smooth atlas. $\bar{\mathcal{A}}$ is indeed maximal because if $\bar{\mathcal{A}} \subset \mathcal{B}$ for some other smooth atlas $\mathcal{B}$, then each chart of $\mathcal{B}$ is smoothly compatible with each chart of $\mathcal{\bar{A}}$. Since $\mathcal{A} \subset \mathcal{\bar{A}} \subset \mathcal{B}$, this implies that each chart of $\mathcal{B}$ is smoothly compatible with every chart in $\mathcal{A}$, so that $\mathcal{B} \subset \mathcal{\bar{A}}$. If $\mathcal{C}$ is another maximal atlas that satisfies the property of being smoothly compatible with $\mathcal{A}$, then $\mathcal{C} \subset \mathcal{\bar{A}}$. By maximality of $\mathcal{C}$, $\mathcal{C} = \mathcal{ \bar{A}}$.
+        \item 
+        \begin{enumerate}[leftmargin=2em]
+            \item[($\Leftarrow$)] Suppose we have two smooth atlases $\mathcal{A}$ and $\mathcal{B}$, and that their union $\mathcal{C}$ is itself a smooth atlas. From above, all of $\mathcal{A}$, $\mathcal{B}$ and $\mathcal{C}$ each determine a unique maximal smooth atlas. Since $\mathcal{C} = \mathcal{A} \cup \mathcal{B}$ and $\mathcal{C}$ is a smooth atlas, all the charts of $\mathcal{C}$ are smoothly compatible with the charts of $\mathcal{A}$ and $\mathcal{B}$. Call $\mathcal{\bar{C}}$ the maximal smooth atlas determined by $\mathcal{C}$. So all charts of $\mathcal{\bar{C}}$ must be smoothly compatible with all charts of $\mathcal{C}$ i.e. it must be smoothly compatible with all charts of $\mathcal{A}$ and $\mathcal{B}$. Since $\mathcal{\bar{C}}$ is maximal and there is a unique maximal chart that is smoothly compatible with $\mathcal{A}$ and $\mathcal{B}$ respectively, we must have that $\mathcal{\bar{C}} = \mathcal{\bar{A}} = \mathcal{\bar{B}}$ i.e. the maximal smooth atlas (smooth structure) is unique.
+            \item[$(\Rightarrow)$] Suppose we have two smooth atlases $\mathcal{A}$ and $\mathcal{B}$ and that they determine the same unique maximal smooth atlas. Call this smooth structure $\mathcal{X}$. This means that the charts in the smooth structure $\mathcal{X}$ are smoothly compatible with charts in $\mathcal{A}$ and charts in $\mathcal{B}$. Take $(U, \varphi), \, (V, \psi) \in \mathcal{A} \cup \mathcal{B}$. Then either both charts are in $\mathcal{A}$, both are in $\mathcal{B}$ or one of them is in $\mathcal{A}$ while the other in $\mathcal{B}$. We are interested in the case that one of them is in $\mathcal{A}$ while the other is in $\mathcal{B}$. So suppose WLOG that $(U, \varphi) \in \mathcal{A}$ while $(V, \psi) \in \mathcal{B}$. Then both $(U, \varphi) \in \mathcal{X}$ and $(V, \psi) \in \mathcal{X}$. Since $\mathcal{X}$ a smooth structure, $(U, \varphi), \, (V, \psi)$ are smoothly compatible and $\mathcal{A} \cup \mathcal{B}$ is itself a smooth atlas.
+        \end{enumerate}
+    \end{enumerate}
+\end{proof}
+The smooth structures on manifolds allows us to think of \textit{smooth coordinate representations} on the manifold. Similar to how we defined coordiante maps and coordinate balls on a manifold, we define a \textit{smooth} coordinate map as simply a chart $(U, \varphi)$ that exists in a smooth structure (maximal smooth atlas). Such a chart allows us to ``place'' a coordinate grid on the neighborhood $U \subset M$ via the diffeomorphism $\varphi: U \rightarrow \hat{U} \subset \mathbb{R}^{n}$. 
+\subsection{Manifolds with Boundaries}
+In many cases of integration and differentiation, we require that the manifold have a boundary. In such manifolds, there will be neighborhoods homeomorphic to neighborhoods of $\mathbb{R}^{n}$ for some fixed $n$. However, near the boundary, they will no longer be homeomorphic to neighborhoods of $\mathbb{R}^{n}$. Instead, we treat them to be homeomorphic to neighborhoods of the half plane
+$$
+    \mathbb{H}^{n} = \{(x^{1}, x^{2}, x^{3}, \ldots, x^{n}): x^{n} \geq 0\} \subseteq \mathbb{R}^{n}
+$$
+with $\text{Int} \, \mathbb{H}^{n} = \{(x^{1}, x^{2}, x^{3},\ldots, x^{n}): x^{n} > 0\}$ and $\partial H = \{(x^{1}, x^{2}, x^{3}, \ldots x^{n} ): x^{n} = 0\}$. Along with a normal chart that exhibits the homeomorphism to $\mathbb{R}^{n}$, we also define a \textit{boundary chart} as the map that exhibits a homeomorphism from a neighborhood to a neighborhood in $\mathbb{H}^{n}$ such that
+$$
+    (U, \varphi) \rightarrow \varphi(U) \cap \partial H^{n} \not= \emptyset.
+$$
+\begin{theorem*}[Topological Invariance of Boundary]
+    Every point of $M$ a manifold is either an interior point or a boundary point, but not both.
+\end{theorem*}
+Even though we use manifold with boundary casually, it is actually \textit{not} the case that a manifold with boundary is a manifold. Typically, a manifold with boundary is \textit{not} a general manifold, because the points on the boundary are not homeomorphic to $\mathbb{R}^{n}$.
+\begin{proposition*}
+    \begin{enumerate}[label=\alph*)]
+        \item $\text{Int} \, M$ is an open subset of $M$ and a topological $n$-manifold without boundary
+        \item $\partial M$ is a closed subset of $M$ and a topological $(n-1)$ manifold without boundary
+        \item $M$ is a topological manifold if and only if $\partial M = \emptyset$
+        \item If $n=0$ then $\partial M = \emptyset$ and $M$ is a zero-dimensional manifold. 
+    \end{enumerate}
+\end{proposition*}
+\begin{proof}
+    \begin{enumerate}[label=\alph*)]
+        \item Let $p \in \text{Int} \, M$. Then by topological invariance of boundary, $p \not \in \partial M$. Since $p \in M$ and $M$ an $n$-dimensional manifold, there exists a chart $(U, \varphi)$ such that $p \in U$ and $U \cong \mathbb{R}^{n}$ via $\varphi$. Since $p \in \text{Int} \, M$, $\varphi(U) \cap \partial \mathbb{H}^{n} = \emptyset$, so that $U \subset \text{Int} \, M$ and $\text{Int} \, M$ is open. Therefore, $\text{Int} \, M$ is a topological $n$-manifold. Also, since $\varphi(U) \cap \partial \mathbb{H}^{n} = \emptyset$ for all $U \subset \text{Int} \, M$,  $\text{Int} \, M$ does not have a boundary.
+        \item Since $\partial M = M - \text{Int} \, M$ and $\text{Int} \, M$ is open, we have that $\partial M$ is closed. Since $\partial M \subset M$, $\partial M$ is Hausdorff and second-countable with basis elements $\mathcal{B}_{\partial M} = \{U \cap \partial M: U \in \mathcal{B}\}$ where $\mathcal{B}$ is the basis for the manifold $M$. Select $p \in \partial M$. By definition of $p \in \partial M$, $p$ is in the domain of some coordinate chart $(U, \varphi)$ such that $\varphi(p) \in \partial \mathbb{H}^{n}$. Now, we know that $\varphi(U) \cap \partial H \not = \emptyset$. Consider the restriction of the chart $U\mid_{\partial M} := U \cap \partial M$. Now, $\varphi(U\mid_{\partial M}) \subset \partial \mathbb{H}^{n}$. Moreover, $\varphi$ is a homeomorphism, so that $\varphi(U\mid_{\partial M}) \cong \tilde{U} \subset \partial \mathbb{H}$. Since we have one less degree of freedom in $\partial \mathbb{H}^{n}$, we know that $\partial \mathbb{H}^{n} \cong \mathbb{R}^{n-1}$, and $\partial M$ is a topological $(n-1)$ manifold.
+        \item We have established that points on $\partial M$ are homeomorphic to closed neighborhoods of $\mathbb{R}^{n}$, which violates the locally Euclidean condition. So a manifold with a boundary is not a traditional manifold unless the boundary is empty.
+    \end{enumerate}
+\end{proof}
+\subsubsection{Smooth Structures on Manifolds with Boundaries}
+\label{def:smooth-boundaries}
+To build smooth structures on manifolds, we need to understand how to construct diffeomorphisms on \textit{arbitrary} subsets of $\mathbb{R}^{n}$
+\begin{definition*}[Smoothness on Arbitrary Sets]
+    A function $f: A \rightarrow \mathbb{R}^{m}$ where $A \subset \mathbb{R}^{n}$ is smooth if for all $x \in A$, there exists a neighborhood of $x$, denoted $U_{x}$, such that $\tilde{f}: U_{x} \rightarrow \mathbb{R}^{m}$ is smooth and $\tilde{f}(U_{x} \cap A) \, = f(A)$.
+\end{definition*}
+This definition of smoothness on arbitrary sets allows us to set up an analog of smoothly compatible charts for general manifolds for manifolds with boundaries. Since not every set of $\mathbb{H}^{n}$ is open in $\mathbb{R}^{n}$, we might have failed to meet the `inverse is diffeomorphic' condition, which would've prevented our map from being smooth. With this more relaxed definition, we can define smooth maps on manifolds with boundaries.
+\begin{definition*}[Smooth Structures on Manifolds with Boundaries]
+    Let $M$ a topological manifold with a boundary. Then a smooth structure on $M$ is a maximal smooth atlas on $M$. Any pair of charts is smoothly compatible in the sense of \textit{\hyperref[def:smooth-boundaries]{smoothness on arbitrary sets}} (see above).
+\end{definition*}
+It is important to note that products of manifolds with boundaries \textit{need not} be a manifold with boundary. Instead, it is typically a \textit{manifold with a corner}. However, we do have the result that
+\begin{proposition*}
+    Suppose $M_{1}, \, M_{2}, \, \ldots, \, M_{k}$ are smooth manifolds and $N$ is a smooth manifold with boundary. Then $M_{1} \times M_{2} \times \ldots \times M_{k} \times N$ is a smooth manifold with boundary with $\text{Int} \, (M_{1} \times M_{2} \ldots \times M_{k} \times N) = M_{1} \times M_{2} \times M_{3} \times \ldots M_{k} \times \text{Int} \, N$ and $\partial (M_{1} \times M_{2} \times \ldots \times M_{k} \times N) = M_{1} \times M_{2} \times \ldots M_{k} \times \partial M$
+\end{proposition*}
+\newpage
+\section{Smooth Maps}
+\subsection{Smooth functions and maps}
+Now that we have defined a notion of smoothness on manifolds, we would like to create smooth functions that map to and from smooth manifolds (either to and from Euclidean space or to and from other smooth manifolds). We begin by defining smooth functions from manifolds to Euclidean space.
+\subsubsection{Smooth functions to Euclidean Space}
+\begin{definition*}[Smooth functions to Euclidean Space]
+    Suppose $M$ is a smooth, $n$-dimensional manifold ($n$ not necessarily equal to $k$). Then a function $f: M \rightarrow \mathbb{R}^{k}$ is smooth if for every $p \in M$, there exists a chart $(U, \varphi)$ satisfying $p \in U$ and $f \circ \varphi^{-1}: \mathbb{R}^{n} \rightarrow \mathbb{R}^{k}$ is a smooth map. The function $\widehat{f}:= f \circ \varphi^{-1}$ is called a \textit{coordiante representation} of $f$.
+
+    If $M$ is a smooth manifold with boundary, then we use the relaxed definition of smoothness for $f$ as \hyperref[def:smooth-boundaries]{we defined earlier}.
+\end{definition*}
+\textit{About Coordinate representations:} The chart $\varphi$ can be thought of as a map that assigns coordinates to the neighborhood $U \subset M$. Therefore, $f \circ \varphi^{-1}$ can be thought of as a transformation from $\mathbb{R}^{n}$ to $\mathbb{R}^{k}$, and hence it is dubbed a ``coordinate representation''. A map $f$ is smooth if and only if $\widehat{f}$ is smooth. Every smooth function has a smooth coordinate representation in every smooth chart.
+\subsubsection{Smooth Maps between Manifolds}
+\begin{definition*}[Smooth Maps between Manifolds]
+    Let $M$ a smooth $m$-manifold, and let $N$ be a smooth $n$-manifold. Then a map $F: M \rightarrow N$ is smooth if for every $p \in M$ and $F(p) \in N$, there exist charts on $M$ and $N$, denoted $(U, \varphi) \in \mathcal{A}_M$ and $(V, \psi) \in \mathcal{A}_N$ with the property $p \in U$, $F(p) \in V$, and $\hc{F(U) \subseteq V}$ such that the map $\psi \circ F \circ \varphi^{-1}: \mathbb{R}^{m} \rightarrow \mathbb{R}^{n}$ is smooth.
+
+    This can also be generalized to manifolds with boundary. 
+\end{definition*}
+The condition highlighted in blue is one of the definitions of continuity. Namely, if $p \in M$ and $f(p) \in N$ for two topological spaces $M$ and $N$, a function $f: M \rightarrow N$ is continuous if for all $V \subseteq N$ open neighborhoods of $f(x)$, there exists an open neighborhood $U$ of $x$ such that $f(U) \subseteq V$. There are other ways to characterize smoothness as well.
+\begin{proposition*}[Characterizations of Smoothness]
+    Suppose $M$ and $N$ are smooth manifolds with or without boundary, and $F: M \rightarrow N$ is a map. Then $F$ is smooth if and only if either of the following conditions are satisfied:
+    \begin{enumerate}[label=\alph*)]
+        \item For every $p \in M$, there exist smooth charts $(U, \varphi)$ containing $p$ and $(V, \psi)$ containing $F(p)$ such that $U \cap F^{-1}(V)$ is open in $M$ and the composite map $\psi \circ F \circ \varphi^{-1}$ is smooth from $\varphi(U \cap F^{-1}(V))$ to $\psi(V)$.
+        
+        This proposition is effectively saying ``instead of requiring $F(U) \subseteq V$, we can simply require that the intersection of $U$ with the preimage $F^{-1}(V)$ is open. That way, $(U \cap F^{-1}(V), \varphi\mid_{U \cap F^{-1}(V)})$ is still a chart, and $\psi \circ F \circ \varphi^{-1}$ is guranteed to satisfy $F(U') \subseteq V$" (where $U' := U \cap F^{-1}(V)$).
+        \item $F$ is continuous and there exist smooth atlases $\mathcal{A}_M := \{(U_{\alpha}, \varphi_{\alpha})\}$ and $\mathcal{A}_N:=\{(V_{\beta}, \psi_{\beta})\}$ of $M$ and $N$ respectively, such that for each $\alpha$ and $\beta$, $\psi_{\beta} \circ F \circ \varphi^{-1}_\alpha$ is a smooth map from $\varphi_{\alpha}(U_{\alpha} \cap F^{-1}(V_{\beta}))$ to $\psi_{\beta}(V_{\beta})$.
+    \end{enumerate}
+\end{proposition*}
+\begin{proof}
+    \begin{enumerate}[label=\alph*)]
+        \item We begin with part (a).
+        \begin{enumerate}[leftmargin=2.5em]
+            \item[($\Rightarrow$)] Suppose $F$ is a smooth function from two smooth manifolds $M$ and $N$. Denote their dimension $m$ and $n$ respectively. Select a point $p \in M$, and denote it's image $q := F(p) \in N$. Since $F$ is a smooth map, there exist charts $(U, \varphi) \in \mathcal{A}_M$ and $(V, \psi) \in \mathcal{A}_N$ such that $p \in U$, $q \in V$ and $F(U) \subseteq V$. Since $F(U) \subseteq V$, it is evident that $U \cap F^{-1}(V) = U$. Since $U$ is open, $U \cap F^{-1}(V)$ is also open. Since $F$ is smooth, the map $\psi \circ F \circ \varphi^{-1}$ is also smooth. The domain of this map is $\varphi(U) = \varphi(U \cap F^{-1}(V))$. So $\psi \circ F \circ \varphi^{-1}$ is indeed smooth from $\varphi(U \cap F^{-1}(V))$ to $\psi(V)$.
+            \item[($\Leftarrow$)] Suppose that for every $p \in M$, there exist smooth charts $(U, \varphi)$ and $(V, \psi)$ such that $p \in U$ and $q \in V$. Also suppose that $U \cap F^{-1}(V)$ is open and the composite map $\psi \circ F \circ \varphi^{-1}$ is a smooth map from $\varphi(U \cap F^{-1}(V))$ to $\psi(V)$. We know $F(U) \cap V \subseteq V$. Also, the tuple $(U \cap F^{-1}(V), \varphi\mid_{U \cap F^{-1}(V)})$ is a chart on $M$. Denote this chart as $(U', \varphi')$. This chart has the property that $p \in U'$, $q \in F(U')$ and $F(U') \subseteq V$. We already know that $\psi \circ F \circ \varphi^{-1}$ is smooth, so that $F$ is smooth in the traditional sense.
+        \end{enumerate}
+        \item Part (b) is done as follows.
+        \begin{enumerate}[leftmargin=2.5em]
+            \item[($\Rightarrow$)] This direction is trivial (I think).
+            \item[($\Leftarrow$)] Since $F$ is continuous, the set $F^{-1}(V_{\beta})$ is open, so that $U_{\alpha} \cap F^{-1}(V_{\beta})$ is open. The map $\varphi\mid_{U_{\alpha} \cap F^{-1}(V_{\beta})}$ is a bijection from the set $U_{\alpha} \cap F^{-1}(V_{\beta})$ to its image. It is also a homeomorphism since $\varphi$ is a homeomorphism. So we can define a chart $(U', \varphi) \in \mathcal{A}_M$. This chart has the property that $F(U') \subseteq V$ since $U_{\alpha} \cap F^{-1}(V) \subseteq F^{-1}(V)$. Also, $\psi_{\beta} \circ F \circ \varphi^{-1}_{\alpha}$ is smooth, and since $F(U') \subseteq V$, $F$ is also smooth in the sense of the definition.
+        \end{enumerate}
+    \end{enumerate}
+\end{proof}
+\begin{proposition*}[The Gluing Lemma for continuous maps]
+    Let $X$ and $Y$ be topological spaces. Suppose one of the following holds:
+    \begin{enumerate}[label=\alph*)]
+        \item $B_{1}, B_{2}, \ldots, B_{n}$ are finitely many closed subsets of $X$ whose union is $X$
+        \item $\{B_{i}\}_{i \in A}$ is a collection of open sets whose union is $X$.
+    \end{enumerate}
+    Suppose for all $i$ we are given continuous maps $F_{i}: B_{i} \rightarrow Y$ that agree on overlaps: $F_{i}\mid_{B_{i} \cap B_{j}} = F_{j}\mid_{B_{i} \cap B_{j}}$. Then there exists a \textit{unique} continuous map $F: X \rightarrow Y$ whose restriction to $B_{i}$ equals $F_{i}$.
+\end{proposition*}
+Although this above proposition is the gluing lemma on general topologies, this can be extended to smooth manifolds as well. Instead of the maps $F_{i}$ being continuous, they would have to be smooth. However, the gluiing lemme guarantees the existence of a unique smooth map from the domain to the target smooth manifolds.
+\newpage
+\section{Tangent Vectors}
+Tangent vectors and linear approximations of manifolds will be the first steps towards doing calculus on manifolds. 
+\subsection{Ordinary tangent vectors in Euclidean Space}
+Lee's text is (I feel) very pedantic. He introduces a notion of a Euclidean space attached to each and every point on a curve, and describes tangent vectors as vectors in these detached copies of Euclidean spaces. The picture is clear from any multivariable or vector calculus class. 
+
+We would like to generalize the notion of tangent vectors on real valued functions to tangent vectors on arbitrary manifolds.
+
+Suppose $f: \mathbb{R}^{n} \rightarrow \mathbb{R}$ is a real valued, smooth function, so that $f \in C^{\infty}(\mathbb{R}^{n})$. We have a notion of a directional derivative at a point $a \in \mathbb{R}^{n}$ as
+$$
+    D_{v}\mid_{a} f = D_{v} f(a) = \frac{d}{dt} f(a + tv)\mid_{t=0}
+$$
+where $v \in \mathbb{R}^{n}$ is a vector along which we are taking the derivative. This directional derivative is a linear operation and it satisfies the product rule. Explicitly, this means that if $f, \, g \in C^{\infty}(\mathbb{R}^{n})$ and $\alpha, \beta \in \mathbb{R}$, then
+\begin{align*}
+    D_{v}\mid_{a}(\alpha f + \beta g) &= \alpha (D_{v}\mid_{\alpha}f) + \beta (D_{v}\mid_{a}g) \\
+    D_{v}\mid_{a}(fg) &= g(a)D_{v}\mid_{a} f + f(a)D_{v}\mid_{a}g.
+\end{align*}
+We use this as our motivation to develop the \textit{derivation}:
+\begin{definition*}[Derivation]
+    A derivation is an element $w$ such that acting $w$ on two smooth function $f, \, g \in C^{\infty}(\mathbb{R}^{n})$ is linear, with scalar field $\mathbb{R}$, and $w$ satisfies the product rule. Such an element lives in a space denoted $T_{a}\mathbb{R}^{n}$ so that $w \in T_{a}\mathbb{R}^{n}$.
+\end{definition*}
+The space of derivations $T_{a}\mathbb{R}^{n}$ forms a vector space over $\mathbb{R}$. Moreover, it is finite dimensional and is isomorphic to what we would call a tangent space from multivariable calculus. 
+
+It is important to note that the tangent plane does not collapse a dimension down. One might think of the standard example as $\mathbb{S}^{2} \subset \mathbb{R}^{3}$, but this is a two-dimensional manifold living in an ambient three dimensional space. Therefore, a function $f: \mathbb{S}^{2} \rightarrow \mathbb{R}$ is going to be approximated by a two dimensional tangent plane. However, if we had a function $g: \mathbb{R}^{3} \rightarrow \mathbb{R}$, then the tangent plane of this function is simply $\mathbb{R}^{3}$ as well, and there is no `collapsing' of the tangent plane down a dimension.
+
+There are some important propositions about the derivation map.
+\begin{proposition*}
+    Suppose $a \in \mathbb{R}^{n}, \, w \in T_{a}\mathbb{R}^{n}$ and $f, \, g \in C^{\infty}(\mathbb{R}^{n})$.
+    \begin{enumerate}[label=\alph*)]
+        \item If $f$ is a constant function, then $wf = 0$
+        \item If $f(a)=g(a)=0$, then $w(fg)=0$
+        \item For each geometric tangent vector $v_{a} \in \mathbb{R}^{n}$, the map $v_{a} \mapsto D_{v}\mid_{a}$ is an isomorphism from $\mathbb{R}^{n}$ to $D_{v}\mid_{a}$
+    \end{enumerate}
+\end{proposition*}
+\subsection{Tangent Vectors on Manifolds}
+\begin{definition*}[Derivation on Manifolds]
+    Let $M$ be a smooth manifold with or without boundary. Let $p \in M$ be a point on the manifold. A linear map $v: C^{\infty}(M) \rightarrow \mathbb{R}$ is a \textit{derivation} at $p$ if
+    $$
+        v(fg) = f(p)v(g) + g(p)v(g), \quad v(\alpha f + \beta g) = \alpha v(f) + \beta v(g)
+    $$
+    for real numbers $\alpha, \, \beta$ and for smooth functions $f, \, g \in C^{\infty}(M)$.
+
+    The set of all derivations at $p$ is denoted $T_{p}M$, and forms a vector space over $\mathbb{R}$.
+\end{definition*}
+How should one think about this abstract space $T_{p}M$ for some smooth manifold $M$? Suppose we had a function $\gamma: (-\varepsilon, \varepsilon) \rightarrow M$ such that $\gamma(0) = p$. Such a function can serve as a curve that passes through the point $p$. For such a point $p$, there exists a chart $(U, \varphi)$ such that $p \in U$ and $\varphi$ exhibits a diffeomorphism from $U$ to an open subset of $\mathbb{R}^{m}$. So we can assign coordiantes to this chart. The curve $\gamma$ on $M$ exists on this chart, and there is a notion on which we can take its ``tangent vector'' as $\frac{d}{dt}\varphi(\gamma(t))\mid_{t=0}$. Since $\varphi(\gamma(t))$ is an element of $\mathbb{R}^{m}$, the tangent space will also have $m$ basis vectors and will be of dimension $m$. The charts enable us to think about an abstract tangent space as a plane of vectors around a given point $p \in M$.
+\subsection{Differentials of Smooth Maps}
+Now that we can work with maps out of smooth manifolds into the real line, we turn our attention to smooth maps to and from different manifolds. 
+\begin{definition*}[Differentials of Smooth Maps]
+    Let $M, \, N$ be two smooth manifolds and suppose $F: M \rightarrow N$ a smooth function. Let $p \in M, \, q:=F(p) \in N$. Also suppose that $f: N \rightarrow \mathbb{R}$ is a smooth function $f \in C^{\infty}(N)$. The \textit{differential} of $F$ at $p$ is a map
+    $$
+        dF_{p}: T_{p}M \rightarrow T_{q}N
+    $$
+    with $dF_{p}(v) = w \in T_{q}N$. $w$ is defined so that $w(f) = v(f \circ F)$.
+\end{definition*}
+We note that $w$ is both linear and satisfies the product rule: suppose $f, \, g \in C^{\infty}(N)$. Then
+    \begin{align*}
+        w(\alpha f + \beta g) &= v((\alpha f + \beta g) \circ F) \\
+        &= v(\alpha f \circ F + \beta g \circ F).
+    \end{align*}
+    Since $v$ is linear, we have that
+    \begin{align*}
+        w(\alpha f + \beta g) &= \alpha v(f \circ F) + \beta v(g \circ F) \\
+        &= \alpha w(f) + \beta w(g)
+    \end{align*}
+    which shows the linearity of $w$. As for the product rule:
+    \begin{align*}
+        w(fg) &= v((fg) \circ F) \\ 
+        &= v(f \circ F \cdot g \circ F)
+    \end{align*}
+    (since $((fg) \circ F)(p) = fg(F(p))$ and $fg(q) = f(q)g(q)$ for some $q \in N$). We know that $v$ is a derivation so that it satisfies the product rule:
+    \begin{align*}
+        w(fg) &= (f \circ F) \, v(g \circ F) + (g \circ F) \, v(f \circ F) \\
+        &= (f \circ F) \, w(f) + (g \circ F) \, w(g)
+    \end{align*}
+    Since $w$ is an operation at $q$, we find that we indeed have a derivation:
+    \begin{align*}
+        w(fg)(q) = f(q) w(g) + g(q)w(f).
+    \end{align*}
+We have the following for differentials of smooth functions between manifolds:
+\begin{proposition*}
+    Let $M, \, N, \, P$ be smooth manifolds and let $F: M \rightarrow N$, $G: N \rightarrow P$ be smooth maps and let $p \in M$.
+    \begin{enumerate}[label=\alph*)]
+        \item $dF_{p}: T_{p}M \rightarrow T_{F(q)}N$ is linear
+        \item $d(G \circ F)_{p} = dG_{F(p)} \circ dF_{p}: T_{p}M \rightarrow T_{G(F(p))}P$
+        \item $d(\text{Id}_{M})_{p} = \text{Id}_{T_{p}M}: T_{p}M \rightarrow T_{p}M$
+        \item If $F$ is a diffeomorphism, then $dF_{p}: T_{p}M \rightarrow T_{F(p)}N$ is an isomorphism and $(dF_{p})^{-1} = d(F^{-1})_{F(p)}$
+    \end{enumerate}
+\end{proposition*}
+\begin{proof}
+    \begin{enumerate}[label=\alph*)]
+        \item Let $u, v \in T_{p}M$, and let $f \in C^{\infty}(N)$. Then $dF_{p}(\alpha u + \beta v)$ for two real numbers $\alpha, \, \beta \in \mathbb{R}$ is
+        \begin{align*}
+            dF_{p}(\alpha u + \beta v)(f) &= (\alpha u + \beta v)(f \circ F) \\
+            &= \alpha u (f \circ F) + \beta v (f \circ F) \\
+            &= \alpha  \, dF_{p} (u) (f) + \beta \, dF_{p}(v)(f)
+        \end{align*}
+        so that $dF_{p}$ is linear (the second equality uses the vector space strucutre on $T_{p}M$ so that the distributive property holds).
+        \item Consider $p \in M$ and a derivation $v \in T_{p}M$ so that $v: C^{\infty}(M) \rightarrow \mathbb{R}$. Call the map $G \circ F$ as $C: M \rightarrow P$. Also let $g \in C^{\infty}(P)$. Then $dC_{p}: T_{p}M \rightarrow T_{C(p)}P$, defined as 
+        \begin{align*}
+            dC_{p}(v)(g) &= v (g \circ C) \\
+            &= v(g \circ (G \circ F)) \\
+            &= v((g \circ G) \circ F)
+        \end{align*}
+        where the last equality follows from the associative property of the composition operator. Observe that $g \circ G$ is a map $N \rightarrow \mathbb{R}$. So we can treat $g \circ G$ as an input to the differential of $dF_{p}$:
+        \begin{align*}
+            dC_{p}(v)(g) &= v((g \circ G) \circ F) \\
+            &= dF_{p}(v)(g \circ G)
+        \end{align*}
+        Now, $dF_{p}(v)$ is an element of $T_{F(p)}N$. So it is convenient for us to write the above as 
+        $$
+            dC_{p}(v)(g) = w(g \circ G)
+        $$
+        for some $w \in T_{F(p)}N$. However, recognize that $dG_{F(p)}: T_{F(p)}N \rightarrow T_{G(F(p))}P$ acts, for some $g \in C^{\infty}(P)$, as 
+        $$
+            dG_{F(p)}(w)(g) = w(g \circ G). 
+        $$
+        So for some output of the function $dF_{p}$, we pass that output to the function $dG_{F(p)}$ to obtain the map $dC_{p}$. Therefore, 
+        $$
+            dC_{p} = dG_{F(p)} \circ dF_{p}.
+        $$
+        \item Consider $f \in C^{\infty}(M)$ a smooth function on the manifold. Let $p \in M$. For this $p$, the identity map will transport $p$ to $p$. The differential of the identity map at $p$ is
+        $$
+            d(\text{Id}_{M})_{p}: T_{p}M \rightarrow T_{p}M.
+        $$
+        Suppose we have some element of the tangent space $v \in T_{p}M$. Then $d(\text{Id}_{M})_{p}(v) = w \in T_{p}M$. $w$ acts on $f$ as $w(f) = v(f \circ \text{Id}_{M}) = v(f)$. Therefore $w(f) = v(f)$ i.e $w = v$ and $d(\text{Id}_{M})_{p} = \text{Id}_{T_{p}M}$.  
+        \item We have already shown that $dF_{p}$ is a linear map regardless of $F$ being diffeomorphic, so that $dF_{p}$ is a homomorphism. Now let $v \in T_{p}M$ such that $dF_{p}(v) = 0$, meaning that for \textit{any} $f \in C^{\infty}(N)$, $dF_{p}(v)(f) = 0$. This means $v(f \circ F) = 0$. The map $\chi: C^{\infty}(N) \rightarrow C^{\infty}(M)$ defined as $\chi(f) = f \circ F$ serves as a pullback transform of smooth maps on $N$ to smooth maps on $M$. Since a pull back is only bijective if $F$ is bijective (which it is, since $F$ is a diffeomorphism), we must have that $v(f \circ F) = 0 \Rightarrow v = 0$, and that for $w \in T_{F(p)}N$, there exists $v \in T_{p}M$ with $dF_{p}(v) = w$, so that $dF_{p}$ is indeed an isomorphism.
+    \end{enumerate}        
+\end{proof}
+I now introduce some definitions that are useful in understanding tangent spaces. 
+\begin{definition*}[Smooth Bump Functions]
+    A smooth bump function is a function $H \in C^{\infty}(M)$ for some specified set $A \subset M$ such that $H \equiv 1$ and $H \equiv 0$ outside a specific neighborhood of the set $A$.
+\end{definition*}
+\begin{definition*}[Support of a function]
+    The support of $f: M \rightarrow \mathbb{R}^{n}$ for some $n \geq 1$ is defined as 
+    $$
+        \text{supp} \, f = \overline{\{p \in M: f(p) \not = 0\}}
+    $$
+    i.e. it is the closure of the set where $f$ is non-zero. A function is \textit{compactly supported} if $\text{supp} \, f$ is compact.
+\end{definition*}
+\begin{proposition*}
+    \label{prop:3.8}
+    Let $M$ be a smooth manifold with or without boundary. Let $p \in M$ and $v \in T_{p}M$. If $f, \, g \in C^{\infty}(M)$ agree on some open neighborhood of $p$, then $vf = vg$.
+\end{proposition*}
+\begin{proof}
+    Define $h = f-g$. This means $h$ is a smooth function that vanishes in some open neighborhood of $p$. Let $\psi$ be a smooth bump function: a function that is identically $1$ on its support and that is supported on $M \backslash \{p\}$ (the existence of such functions was covered in a section on partitions of unity, which I skipped). This means $\psi h = h$ whenever $\psi = 1$ since they both have the same support. Also, $h(p) = \psi(p) = 0$. This means that $v(\psi h) = 0$ for $v \in T_{p}M$. However, $\psi h = h$, so that $v(h) = v(\psi h) = 0$. So $v(h) = 0$ i.e. 
+    $v(f-g)=0$ and $v(f) = v(g)$ as desired.
+\end{proof}
+We use this proposition to show that the tangent space to an open submanifold is isomorphic to the tangent space of the original manifold centered at that open submanifold.
+\begin{proposition*}
+    Let $M$ be a smooth manifold with or without boundary. Let $U \subseteq M$ be an open subset and let $\iota: U \hookrightarrow M$ be the inclusion map. For every $p \in U$ the differential map $d \iota_{p}: T_{p}U \rightarrow T_{p}M$ is an isomorphism.
+\end{proposition*}
+\begin{proof}
+    We first prove injectivity. Suppose $v \in \ker d\iota_{p}$ i.e. $d\iota_{p}(v) = 0$. This means that for \textit{any} $f \in C^{\infty}(U)$, $v(f) = 0$. For such an $f$, that's defined only on $U$, the extension lemma guarantees the existence of a function $\tilde{f} \in C^{\infty}(M)$ such that $\tilde{f} \equiv f$ on $U$. Then, since $f$ and $\tilde{f}$ agree on $U$, the \hyperref[prop:3.8]{above proposition} implies that $vf = v\tilde{f}$. However, $vf = v(\tilde{f}\mid_{U}) = v(\tilde{f} \circ \iota) = d\iota_{p}(v)(f) = 0$. This implies $vf = 0$ for all $f$ so that $v = 0$ and the kernel is trivial so that $d\iota_{p}$ is injective.
+
+    Now we show surjectivity. 
+\end{proof}
+\subsection{Tangent spaces in coordinates}
+So far, we have dealt with tangent spaces abstractly. If we want to perform computations similar to the computations in Euclidean spaces, we need to place coordinates on the tangent space. 
+
+\begin{definition*}[Coordinates on the Tangent space]
+    Let $M$ a smooth manifold and let $(U, \varphi)$ be a chart. Then $\varphi$ exhibits the diffeomorphism from $U$ to $\widehat{U} \subseteq \mathbb{R}^{n}$. We also know that $T_{\varphi(p)}\widehat{U} \cong T_{\varphi(p)}\mathbb{R}^{n}$ for some $p \in U$. We also know $T_{p}U \cong T_{p}M$ and $T_{p}U \cong T_{\varphi(p)}\widehat U$ by the preceding propositions. Therefore, $T_{p}M \cong T_{\varphi(p)}\mathbb{R}^{n}$. 
+\end{definition*}
+The tangent space to any point in $\mathbb{R}^{n}$ is formed by all possible directional derivatives through that point. These directional derivatives are represented as vectors and form a vector space with basis elements $\partial / \partial x^{1} \mid_{\varphi(p)}, \, \partial / \partial x^{2}\mid_{\varphi(p)} , \ldots , \partial / \partial x^{n}\mid_{\varphi(p)}$. If $d\varphi_{p}$ is the map exhibiting the diffeomorphism from $T_{p}M$ to $T_{\varphi(p)}\mathbb{R}^{n}$, then the pullback of these basis elements with $d\varphi_{p} ^{-1}$ will form a basis on $T_{p}M$. We write these bases elements as
+$$
+    \left. \frac{\partial }{\partial x^{i}}\right|_{p} = (d \varphi_{p})^{-1}(\left. \frac{\partial}{\partial x^{i}} \right|_{\varphi(p)}).
+$$
+For a function $f \in C^{\infty}(U)$, the tangent space behaves as 
+$$
+    \left.\frac{\partial}{\partial x^{i}}\right|_{p} f = \left.\frac{\partial}{\partial x^{i}}\right|_{\varphi(p)} (f \circ \varphi^{-1}) = \frac{\partial \widehat{f}}{\partial x^{i}}(\widehat{p}). 
+$$
+where $\widehat{f}$ is the coordinate representation of $f$, and $\widehat{p}$ is the coordinate representation of $p \in U$ i.e. $\hat{p} = \varphi(p)$. If $p \in \partial M$ i.e. $p$ is a point on the boundary of the manifold, the above discussion applies, except the derivative is understood to be taken from one side of $\mathbb{H}^{n}$. 
+
+This discussion implies that if we a vector $v \in T_{p}M$, then we can write this $v$ using the linear combination 
+$$
+    v = v^{i} \frac{\partial }{\partial x^{i}}.
+$$
+\subsubsection{The differential map in coordinates}
+Now that we have placed a basis on the tangent space, we look to understand the differential map using these bases. To start, suppose we have a smooth map $F: U \rightarrow V$ where $U \subseteq \mathbb{R}^{n}$ and $V \subseteq \mathbb{R}^{m}$. Also suppose $f \in C^{\infty}(V)$. We already have an idea of what the differential map $dF_{p}$ should be for some point $p \in U$ (it should just be the Jacobian matrix). We look to ensure the same:
+$$
+    dF_{p}(\left.\frac{\partial}{\partial x^{i}}\right|_{p})f = \frac{\partial}{\partial x^{i}}(f \circ F). 
+$$
+By the chain rule, we have
+\begin{align*}    
+    \frac{\partial}{\partial x^{i}} (f \circ F) &= \nabla f(F(p)) \left.\frac{\partial F}{\partial x^{i}}\right|_{p} \\
+    &= \begin{bmatrix}
+        \left.\frac{\partial f}{\partial y^{1}}\right|_{F(p)} & 
+        \left.\frac{\partial f}{\partial y^{2}}\right|_{F(p)} & 
+        \ldots &
+        \left.\frac{\partial f}{\partial y^{m}}\right|_{F(p)} & 
+    \end{bmatrix}
+    \begin{bmatrix}
+        \frac{\partial F^{1}}{\partial x^{i}}(p) \\ 
+        \frac{\partial F^{2}}{\partial x^{i}}(p) \\ 
+        \vdots \\
+        \frac{\partial F^{m}}{\partial x^{i}}(p) \\ 
+    \end{bmatrix}.
+\end{align*}
+(the column vectors is a result from vector calculus: since $F$ is a map from $\mathbb{R}^{n}$ to $\mathbb{R}^{m}$, taking the $i$-th derivative simply corresponds to asking how much to the $m$ image coordiantes change if I change the $i$-th input slightly). In index notation, this is 
+$$
+    \frac{\partial}{\partial x^{i}}(f \circ F) = \left.\frac{\partial f}{\partial y^{j}}\right|_{F(p)} \frac{\partial F^{j}}{\partial x^{i}}(p).
+$$
+So the general pushforward is given as 
+$$
+    dF_{p}(\left.\frac{\partial}{\partial x^{i}}\right|_{p}) = (\left.\frac{\partial F^{j}}{\partial x^{i}}\right|_{p} \left.\frac{\partial}{\partial y^{j}}\right|_{F(p)})
+$$ 
+
+We now move to the general case. Let $F: M\rightarrow N$ be a smooth function. Let $p \in M$ and let $q := F(p) \in N$. Let $(U, \varphi) \in \mathcal{A}_M$ such that $p \in U$, and let $(V, \psi) \in \mathcal{A}_N$ such that $q \in V$. We can define the coordinate representation of $F$ as $\widehat{F} = \psi \circ F \circ \varphi^{-1}$. This is a coordinate map $\widehat{F}: \varphi(U \cap F^{-1}(V)) \rightarrow \psi(V)$ between two Euclidean spaces. So $d \widehat{F}_{\hat{p}}$ can be represented using the Jacobian matrix (where $\hat{p} = \varphi(p)$). Composing on the left with $\psi^{-1}$, we see $\psi^{-1} \circ \widehat{F} = F \circ \varphi^{-1}$. The domain of this map is $\varphi(U \cap F^{-1}(V)) \subseteq \mathbb{R}^{m}$, and the image is $\psi^{-1}(V) \subseteq N$. So the differentials of these maps have domain $T_{\varphi(p)}(\mathbb{R}^{m})$ and has image $T_{F(p)}N$. So for $\partial / \partial x^{i}$, we have
+$$
+    dF_{p}(d \varphi^{-1}_{\widehat{p}}(\left.\frac{\partial}{\partial x^{i}}\right|_{\widehat{p}})) = d(\psi^{-1})_{\widehat{F}(\widehat{p})}(d \widehat{F}_{\widehat{p}}(\left. \frac{\partial}{\partial x^{i}} \right|_{\widehat{p}})).
+$$ 
+Recognizing the expression within the parantheses on the right as what we derived as the ``Jacobian'', and also recognizing that $d\varphi^{-1}_{\widehat{p}}(\partial / \partial x^{i}\mid_{\widehat{p}}) = \partial / \partial x^{i}\mid_{p}$, we have
+\begin{align*}
+    dF_{p}(\left.\frac{\partial}{\partial x^{i}}\right|_{p}) &= d(\psi^{-1})_{\widehat{F}(\widehat{p})}(\left.\frac{\partial \widehat{F}^{j}}{\partial x^{i}}\right|_{\widehat{p}} \left.\frac{\partial}{\partial y^{j}}\right|_{\widehat{F}(\widehat{p})}) \\
+    &= \left.\frac{\partial \widehat{F}^{j}}{\partial x^{i}}\right|_{\widehat{p}} \left.\frac{\partial}{\partial y^{j}}\right|_{F(p)}
+\end{align*}
+so that the pushforward can be represented using the Jacobian matrix in a certain coordinate system specified by the chart(s). 
+
+{\Huge Add some stuff about visualizing what is happening and some intuition. Also go back and add change of coordinates. This is important for LORENTZ TRANSFORMATIONS. }
+
+\subsection{The Tangent Bundle}
+\begin{definition*}
+    The tangent bundle on a manifold, denoted $TM$, is the disjoint union of all tangent spaces on the manifold. By disjoint union, it is meant that there is some way to distinguish any two tangent spaces (which is, of course, by their `seed' point).
+    $$
+        TM = \{(p, v): p \in M, \, v \in T_{p}M\}.
+    $$
+\end{definition*}
+This definition of the tangent bundle lends itself to identifying a smooth structure on this space, make it itself a smooth manifold!
+\end{document}

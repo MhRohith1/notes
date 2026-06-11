@@ -1,0 +1,165 @@
+\documentclass[frame]{scrartcl}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{../../RM}
+
+\title{Review Sheet}
+\author{Roto Moto}
+\date{April 29, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{problem}
+    Recall the concept of a one-point compactification from the lectures. In the lectures we
+    required that our initial space be locally compact and Hausdorff.
+    \begin{enumerate}[label=\alph*)]
+        \item Let $X$ be an arbitrary space. Prove that there exists a one-point compactification (even without assuming $X$ is Hausdorff, locally compact). Additionally show that your one-point compacification is Hausdorff if and only if $X$ is Hausdorff and locally compact.
+        \item Let $X^{*}$ denote the one-point compactification of $X$. Show that $\mathbb{Q}^{*}$ satisfies property (c-c), i.e. has the property that every subset is closed if and only if it is compact. Use part (a) to deduce that $\mathbb{Q}^{*}$ is not Hausdorff.
+        \item Show that there exists a space which is compact, $T_{1}$ but does not satisfy property (c-c).
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Consider the space $X^{*}:=X \cup \{ \infty \}$ with the topology 
+        $$
+            \tau^{*} = \tau \cup \{ X^{*} - C: C = X^{*} \text{ or }C \subset X \text{ compact AND closed}\}.
+        $$
+        We need to show that $\tau^{*}$ is a topology, and that $X^{*}$ with this topology is compact. We first show that $\tau^{*}$ is a topology:
+        \begin{enumerate}[leftmargin=3.0em, label=\roman*)]
+            \item $\emptyset \in \tau^{*}$ because $\emptyset \in \tau$ and setting $C = X^{*}$ gives $\tau^{*} = \emptyset \cup \emptyset = \emptyset$. 
+            
+            On the other hand, $\emptyset \subset X$ is compact, and $\emptyset \in \tau$, so that $X^{*} \in \tau^{*}$.
+            \item Suppose $\{U_{j}\}_{j \in J}$ is an arbitrary collection of open sets. If $U_{j} \in \tau$ for each $j \in J$, then the union
+            $$
+                \bigcup_{j \in J}^{} U_{j} \in \tau \subset \tau^{*}
+            $$
+            since $\tau$ the topology on $X$. So we just need to show that the arbitrary union of sets not in $\tau$ but in $\tau^{*}$ are still elements of $\tau^{*}$. Suppose each $U_{j}$ is of the form $X^{*} - C_{j}$ for some compact set $C_{j}$ associated to the index $j \in J$ i.e $U_{j} = (C_{j})^{c}$. Then the arbitrary union of these sets is 
+            \begin{align*}
+                \bigcup_{j \in J}^{}U_{j} &= \bigcup_{j \in J} {(C_{j})^{c}} \\
+                &= (\bigcap_{j \in J} {C_{j}})^{c}
+            \end{align*}
+            by De Morgan's Laws. Rewritten, this is
+            $$
+                \bigcup_{j \in J}^{} U_{j} = X^{*} - \bigcap_{j \in J}^{} C_{j}.
+            $$
+            Since $C_{j}$ closed in $\tau$ and $\tau$ already satisfies the definition of being a topology, we have that arbitrary intersections of closed sets are closed, so that $\bigcap_{j \in J}^{} C_{j}$ is closed. Define $C := \bigcap_{j \in J}^{}C_{j}$, so that $X^{*}-C$ is open. Let $\{ V_{i}\}_{i \in I}$ be an open cover of $C$. So we have that
+            \begin{align*}
+                C_{j} \subset (X^{*} - C) \cup \bigcup_{i \in I}^{} V_{i}
+            \end{align*}
+            (this follows since $(X^{*} - C) \cup \bigcup_{i \in I}^{} V_{i} = X$ and $C_{j} \subset X$). So this is an open cover of $C_{j}$. We also note that $C \subset C_{j}$ for any $j \in J$. Since $C_{j}$ compact, construct a finite subcover
+            \begin{align*}
+                C \subset C_{j} \subset (X^{*} - C) \cup \bigcup_{i = 1}^{n} V_{i}
+            \end{align*}
+            $X^{*} - C$ does not help in covering $C$, since no element of $C$ is contained in $X^{*} - C$. Therefore, we must have that 
+            $$
+                C \subset \bigcup_{i=1}^{n} V_{i} 
+            $$
+            and $C$ compact. Therefore, $X^{*} - C \in \tau^{*}$.
+            \item Suppose we have two open sets $U_{1}, \, U_{2}$ of the form 
+            $$
+                U_{1} = X^{*} - C_{1}, \quad U_{2} = X^{*} - C_{2}.
+            $$
+            Then their intersection is
+            $$
+                U_{1} \cap U_{2} = (X^{*} - C_{1}) \cap (X^{*} - C_{2}),
+            $$
+            which, by De-Morgan, is 
+            $$
+                U_{1} \cap U_{2} = X^{*} - (C_{1} \cup C_{2}).
+            $$
+            We know that the finite union of closed sets is closed, so that $C_{1} \cup C_{2}$ is closed. Moreover, if $\{V_{i}\}_{i \in I}$ is an open cover of $C_{1} \cup C_{2}$, then 
+            \begin{align*}
+                C_{1} \cup C_{2} &\subset \bigcup_{i \in I}^{}V_{i} \\
+                C_{1} \subset \bigcup_{i \in I}^{}V_{i}&, \quad C_{2} \subset \bigcup_{i \in I}{V_{i}}
+            \end{align*}
+            Since $C_{1}$ and $C_{2}$ are compact, there exist finite subcovers:
+            \begin{align*}
+                C_{1} \subset \bigcup_{i = 1}^{n_{1}}V_{i}, \quad C_{2} \subset \bigcup_{i=1}^{n_{2}} V_{i}
+            \end{align*}
+            Taking the union of these two finite subcovers yields another finite subcover, and that subcover covers $C_{1} \cup C_{2}$ so that $C_{1} \cup C_{2}$ is compact, and $X^{*} - (C_{1} \cup C_{2})$ is open. This can be extended inductively to show that finite intersections of open sets are indeed open.
+        \end{enumerate} 
+        Therefore, $\tau^{*}$ is indeed a topology. 
+
+        Now, we show that $X$ is a subspace by showing that $U \in \tau \Leftrightarrow \exists V \in \tau^{*}$ such that $U = V \cap X$.
+        \begin{enumerate}
+            \item[($\Rightarrow$)] If $U \in \tau$, then $U \in \tau^{*}$, so that $U = U \cap X$.
+            \item[($\Leftarrow$)] Suppose $U = V \cap X$ for some open set $V \in \tau^{*}$. We need to show $U \in \tau$. Since $V \in \tau^{*}$, $V \in \tau$ OR $V \in \{ X^{*} - C: C \text{ closed and compact}\}. $ 
+            
+            If $V \in \tau$, then $V \cap X \in \tau$ and we are done. 
+            
+            If $V \in \{ X^{*} - C: C \text{ closed and compact} \}$, then $V = X^{*} - C$, and $X \cap (X^{*} - C) = X - C$ which is open in $X$ because $C$ closed, so that $V \cap (X^{*} - C) \in \tau^{*}$. 
+        \end{enumerate}
+        
+        Now, we show that under this topology, $X^{*}$ is compact. 
+
+        Let $\{U_{j}\}_{j \in J}$ be an open covering of $X^{*}$. So there exists atleast one $U_{j_{0}} \in \{U_{j}\}_{j \in J}$ such that 
+        $$
+            U_{j_{0}} = X^{*} - C
+        $$
+        for some closed, compact set $C \subset X$. Since $\{U_{j}\} _{j \in J}$ forms a cover of $X^{*}$, the remaining elements of $\{U_{j}\}_{j \in J}$ apart from $U_{j_{0}}$ form a cover of $C$. $C$ is compact in the subspace topology of $X$, and since $X$ is a subspace of $X^{*}$, we have that $C$ is compact in $X^{*}$. This allows is to build a finite subcover of $C$, so that $X^{*}$ is compact ($X^{*}$ can be written as a union of this finite subcover and $U_{j_{0}}$).
+
+        Lastly, we show that the one-point compacification is Hausdorff if and only if $X$ is Hausdorff and locally compact.
+        \begin{enumerate}[leftmargin=3em]
+            \item[($\Rightarrow$)] Suppose the one-point compactification is Hausdorff. Select two points $x_{1}, \, x_{2} \in X^{*}$. So there exist two open sets $U_{1}, \, U_{2}$ such that $x_{1} \in U_{1}, \, x_{2} \in U_{2}$ and $U_{1} \cap U_{2} = \emptyset$. If both $x_{1}, \, x_{2} \in X$, then 
+            $$
+                (X \cap U_{1}) \cap (X \cap U_{2}) = X \cap (U_{1} \cap U_{2}) = \emptyset
+            $$
+            and $x_{1} \in X \cap U_{1}, \, x_{2} \in X \cap U_{2}$, so that the sets $X \cap U_{1}, \, X \cap U_{2}$ serve to separate the two points in $X$ (note these sets are open in the subspace topology of $X$), so that $X$ is Hausdorff. 
+
+            Now, we show that $X$ is locally compact. Select $x \in X$. We have shown that $X$ is Hausdorff. So let $x' \in X, \, x \not = x'$. By the Hausdorff property, there exists a neighborhood of $x'$, denoted $U'$, such that $x \not \in U'$. The set $X-U'$ is closed in $X$, and $x \in X - U'$. Since $X-U'$ is closed in $X$, it is also closed in $X^{*}$. Since $X^{*}$ is compact, the set $X-U'$ is also compact. So generate an open cover of $X-U'$, and construct a finite subcover with that open cover. Since $x \in X - U'$, there exists atleast one element of the finite cover, denoted $U$, such that $x \in U$. So this $U$ exhibits the local compactness of $X$, so that $X$ is locally compact.
+            \item[($\Leftarrow$)] Now suppose that $X$ is Hausdorff AND locally compact. We show that $X^{*}$ is Hausdorff. Select two points $x_{1}, \, x_{2} \in X^{*}$. If both $x_{1}, \, x_{2} \in X$, then there exist open sets $U_{1}, \, U_{2} \in \tau$ such that $x_{1} \in U_{1}, \, x_{2} \in U_{2}$ and $U_{1} \cap U_{2} = \emptyset$. Since both $U_{1}, \, U_{2} \in \tau, \, U_{1}, \, U_{2} \in \tau^{*}$ as well. 
+            
+            Now, what if one of $x_{1}, \, x_{2} \in X^{*}$? WLOG let $x_{2} = \infty \in X^{*}$. Since $x_{1} \in X$ and $X$ locally compact, there exists an open set $U_{1} \in \tau$ such that there is a compact set $C$ satisfying $x \in U_{1} \subset C$ by the local compactness of $X$. Since $C \subset X$ and $X$ Hausdorff, $C$ is closed. Also, $x_{1} \not \in X^{*} - C$ and $x_{2} \in X^{*} -C$, so that 
+            $$
+                U_{1} \cap (X^{*} - C) = \emptyset
+            $$
+            serves to separate the two points $x_{1}$ and $x_{2}$ and $X^{*}$ is Hausdorff.
+        \end{enumerate}
+        \item Suppose that $\mathbb{Q}^{*}$ is the one point-compactification of $\mathbb{Q}$.
+        \begin{enumerate}[leftmargin=3em]
+            \item[($\Rightarrow$)] Let $U \subset \mathbb{Q}^{*}$ be a closed set. Since $\mathbb{Q}^{*}$ is compact and $U$ closed, $U$ is compact, so that every closed set of $Q^{*}$ is compact.
+            \item[($\Leftarrow$)] Let $U \subset \mathbb{Q}^{*}$ be a compact set in $\mathbb{Q}^{*}$.  We show that $U$ is closed. If $\infty \not \in U$, then $U \subset \mathbb{Q}$ is a compact set of $\mathbb{Q}$. However, $\mathbb{Q}$ is not locally compact. So the compact sets of $\mathbb{Q}$ are finite, which are closed (finite union of singletons, and singletons are closed because $\mathbb{Q}$ is Hausdorff).
+            
+            If $U \subset \mathbb{Q}^{*}$ is such that $\infty \in U$ and $U$ compact, then we generate an open cover. Since $\infty \in U$, let one element of our cover be of the form $U_{j_{0}}:=\mathbb{Q}^{*} - C$ for some closed and compact set $C \subset Q$. Now, we cover $U$ as 
+            $$
+                U \subset U_{j_{0}} \cup \bigcup_{x \in U\backslash \{ \infty\}}^{} B_{1}(x)
+            $$
+            where $B_{1}(x)$ is a ball of radius 1 centered at $x$. Since $U$ compact, there is a finite subcover:
+            $$
+                U \subset U_{j_{0}} \cup \bigcup_{i =1}^{n}B_{1}(x_{n})
+            $$
+        \end{enumerate}
+    \end{enumerate}
+\end{solution}
+
+
+\begin{problem}
+    We, rather amusingly, say that a space is $T_{3\frac{1}{2}}$ if for every closed set $A$ and point $x$ not in $A$ there exists an Urysohn function for the pair $A, \{x\}$. We say that a space which is both $T_{1}$ and $T_{3 \frac{1}{2}}$ is completely regular.
+    \begin{enumerate}[label=\alph*)]
+        \item Prove that a $T_{3 \frac{1}{2}}$ space is a $T_{3}$ space and hence a completely regular space is a regular space. Also deduce that a $T_{3 \frac{1}{2}}$ and $T_{0}$ space is completely regular.
+        \item Prove that normal spaces are completely regular
+        \item Prove that a $T_{4}$ and $T_{3}$ space is $T_{3 \frac{1}{2}}$.
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Let $X$ a $T_{3 \frac{1}{2}}$ space. Let $x \in X$ and let $A \subset X$ a closed set such that $x \not \in A$. By $X$ a $T_{3 \frac{1}{2}}$ space, there exists an Urysohn function $f: X \rightarrow [0,1]$ such that 
+        $$
+            f^{-1}(0) = \{x\}, \quad \, f^{-1}(1) = A
+        $$
+        and $f$ is continuous. Then the preimage $C := f^{-1}([0, \frac{1}{4}))$ is open in $X$ since $[0, \frac{1}{4})$ is open in $[0,1]$, while $D:=f^{-1}((\frac{1}{2}, 1])$ is open in $X$ since $(\frac{1}{2}, 1]$ is open in $[0,1]$. Since the two open sets are disjoint in $[0,1]$, their preimages in $X$ are also disjoint. 
+        Moreover, $x \in C$ and $A \subset D, \, C \cap D = \emptyset$. Both $x, \, A$ were arbitrary, and they can be separated by open sets via the Urysohn function, so that $X$ is $T_{3}$. This also implies that $T_{3 \frac{1}{2}} + T_{1} \Rightarrow T_{3} + T_{1}$, so that completely regular spaces are regular.
+        \item Let $X$ a normal ($T_{4} + T_{1}$) space. The Urysohn Lemma says that if a space is normal, then for any two disjoint closed sets $A, \, B \subset X$, there exists an Urysohn function separating the two. So let $a \in X$ a point and $B \subset X$ be a closed subset of $X, \, a \not \in B$. Since $X$ is $T_{1}$, the set $\{a\} \subset X$ is a singleton and is thus closed. Now apply the Urysohn function to these two closed sets: there exists a function $f: X \rightarrow [0,1]$ such that 
+        $$
+            f^{-1}(0) = \{a\}, \, \quad f^{-1}(1) = B
+        $$
+        and $f$ continuous. Since $\{a\}$ and $B$ can be separated by a continuous function, we must have that $X$ is $T_{3 \frac{1}{2}}$. Since $X$ is $T_{1}$, it is completely regular.
+        \item Suppose that $X$ is a $T_{4}$ and $T_{3}$ space. A $T_{4}$ space satisfies the Urysohn Lemma: for any two closed sets $A, \, B \subset X$, there exists an Urysohn function separating the two. Now, $X$ is also $T_{3}$, so that for a point $x \in X$ and neighborhood $U$ of $x$, there exists a more refined neighborhood $V$ of $x$ satisfying $x \in V \subset \bar{V} \subset U$. So select a point $x \in X$ and a closed set $B \subset X$ such that $x \not \in B$. Apply the $T_{3}$ property of $X$ to say that there exists a neighborhood $U$ of $x$ and neighborhood $\tilde{U}$ of $B$ such that $x \in U, \, B \subset \tilde{U}$ and $U \cap \tilde{U} = \emptyset$. Apply the $T_{3}$ propety of $X$ to find a more refined neighborhood of $U$, denoted $V$, such that $x \in V \subset \overline{V} \subset U$. Since $U \cap \tilde{U} = \emptyset$, $\overline{V} \cap B = \emptyset$ as well. Now apply the $T_{4}$ property of $X$: there exists a continuous Urysohn function $f: X \rightarrow [0,1]$ such that 
+        $$
+            f^{-1}(0) = (\overline{V}), \, \quad f^{-1}(B) = 1.
+        $$
+        This function separates $x \in X$ and $B \subset X$, so that $X$ is $T_{3 \frac{1}{2}}$.
+    \end{enumerate}
+\end{solution}
+\end{document}

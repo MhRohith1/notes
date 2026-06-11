@@ -1,0 +1,66 @@
+\documentclass[frame]{scrartcl}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{enumitem}
+\usepackage{../../RM}
+\title{M367K HW8}
+\author{Rohith Muthukumar}
+\date{April 3, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{problem}
+    Provide and prove a formulation of a $T_4$ lemma, similar to the one we did in class of the $T_3$ lemma.
+\end{problem}
+\begin{solution}
+    We formulate the $T_4$ lemma as follows: A space $X$ is $T_4$ if and only if for all closed subsets $A \subset X$ and $U \subset X$ open such that $A \subset U$, there exists another open set $V \subset X$ such that $A \subset V \subset \overline{V} \subset U$. 
+    \begin{proof}
+        \begin{enumerate}
+            \item[($\Rightarrow$)] Let $A \subset X$ a closed set. Construct an open set $U \supset A$, so that the set $B:=X-U$ is closed in $X$. By construction, we have that $A \cap B= \emptyset$. Now, apply the $T_4$ separation axioms to get that there exist open sets $V, D$ such that $A \subset V$, $B \subset D$ and $V \cap D = \emptyset$. We claim that $V \subset \overline V \subset U$. If $x \in V$, then $x \not \in D \Rightarrow x \not \in X-U$ and $x \in U$. If $x \in \overline V$, then $x \in V \cup V'$. We already dealt with $x \in V$. If $x \in V'$, then for all neighborhoods $x \in H$, we have that $H \backslash\{x\} \cap V \ne \emptyset$. However, we have that $V \cap D=\emptyset$, so $x \not \in D \Rightarrow x \not \in X-U$ and $x \in U$. So $A \subset \overline V \subset U$.
+            \item[($\Leftarrow$)] Let $A$ a closed set and $U \supset A$ an open set containing $A$. Then there exists $V \supset A$ such that $A \subset V \subset \overline V \subset U$. So the set $X-\overline V$ is open since it's the complement of a closed set, while the set $X-U$ is closed (complement of an open set). We know that $A \cap (X- U)=\emptyset$, for if $x \in A \cap (X-U)$, then $x \in A$ and $x \in X-U \Rightarrow x \not \in U$. So $x \in A \subset U$ and $x \not \in U$. No such $x$ exists and $A \cap (X-U)=\emptyset$ and $A, X-U$ are two disjoint closed sets. 
+            
+            If $x \in X-U$, then $x \not \in U \Rightarrow x \not \in \overline V$ so that $x \in X-\overline{V}$, and $X-U \subset X-\overline V$. So $V$ is an open set containing $A$, and $X-\overline V$ is an open set containing the closed set $X-U$. So we have found two closed sets that are contained in disjoint open sets $A \subset V$, $X-\overline V \subset X-U$ and $V \cap (X-\overline V) = \emptyset$, implying $X$ is $T_4$.
+            
+            {\footnotesize If $x \in V \cap (X-\overline V)$, then $x \in V,\, x \not \in \overline V$ implying $x \in V, \, x \not \in V \cup V'$, and no such $x$ exists.}
+        \end{enumerate}
+    \end{proof}
+\end{solution}
+
+\begin{problem}
+    Regular Spaces
+    \begin{enumerate}[label=(\roman*)]
+        \item Prove that subspaces of regular spaces are regular
+        \item Prove that products of regular space are regular
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    Let $X, Y$ be two regular ($T_1$ and $T_3$) spaces. 
+    \begin{enumerate}[label=(\roman*)]
+        \item Let $A \subset X$ be a subset of $X$. Endow $A$ with the subspace topology of $X$. We now show that $A$ is also regular. Let $a_1, a_2 \in A \subset X$. Since $X$ is $T_1$, there exists neighborhoods of $a_1\in \tilde U_1, a_2 \in \tilde U_2$ in $X$ such that $a_1 \not \in \tilde U_2, a_2 \not \in \tilde U_1$. Let $U_1:=\tilde U_1 \cap A, U_2 :=\tilde U_2 \cap A$. Both $U_1, U_2$ are open in $A$, and we have that $a_1 \not \in U_2$, $a_2 \not \in U_1$ so that $A$ is $T_1$.
+        
+        Let $a \in A$ be a point, and $V \subset A$ a closed set contained in $A$, and $a \not \in V$. Since $V$ closed, there exists a closed set $\tilde V \subset X$ such that $V = \tilde V \cap A$. Since $X$ is $T_3$, there exist a neighborhood $a \in \tilde U$ and an open set $\tilde U_V \supset \tilde V$ such that $\tilde U \cap \tilde V=\emptyset$. Therefore, we must have that Consider the expression $(\tilde U \cap A) \cap (A \cap \tilde V)$. From set theory, we know that $(A \cap B) \cap (B \cap C)= A \cap B \cap C=A \cap C \cap B$. So $(\tilde U \cap A) \cap (A \cap \tilde V)=\tilde U \cap \tilde V \cap A=\emptyset$. However, $\tilde U \cap A$ is an open neighborhood of $a$ contained in $A$, and $V = \tilde V \cap A$. So $U \cap V=\emptyset$ and $A$ is $T_3$. 
+
+        Therefore, $A$ is regular.
+        \item 
+        Let $x_1 \times y_1, x_2 \times y_2 \in X \times Y$ such that $x_1 \times y_1 \ne x_2 \times y_2$. Then $x_1 \ne x_2 \in X$, $y_1 \ne y_2\in Y$. Since $X$ regular, there exists $U_1, U_2 \subset X$ open sets such that $x_1 \in U_1, \, x_1 \not \in U_2$ and $x_2 \in U_2, \, x \not \in U_1$. Similarly, $Y$ is also $T_1$, so there exist neighborhoods $V_1, V_2$ such that $y_1\in V_1, \, y_1 \not \in V_2$ and $y_2 \in V_2, \, y_2 \not \in V_1$. This means $x_1 \times y_1 \in U_1 \times V_1, \, x_2 \times y_2\in U_2 \times V_2$ and $x_1 \times y_1 \not \in U_2 \times V_2, \, x_2 \times y_2 \not \in U_1 \times V_1$ so that $X \times Y$ is $T_1$.
+        
+        We show that the product of two regular spaces is regular. For this, we use the proposition from class that a space is $T_3$ if and only if for all $x \in X$ and $x \in U$ where $U$ a neighborhood of $X$, there exists another neighborhood $x \in V$ such that $V \subset \overline V \subset U$. 
+        
+        Let $x \times y \in X \times Y$ and let $W \subset X \times Y$ an open set such that $x \times y \in W$. Since $W$ open, there exist basis elements a basis element $B \in \mathcal B_{X \times Y}, \, B= \tilde U \times \tilde V$ for some open sets $\tilde U \subset X$, $\tilde V \subset Y$ such that $x \times y \in \tilde U \times \tilde V$. So $x \in \tilde U$, $y \in \tilde V$. We apply that fact that $X$ is regular to construct a neighborhood $U$ such that $x \in U \subset \overline U \subset \tilde U$. Similarly, apply the regularity of $Y$ to construct an open set $V$ such that $y \in V \subset \overline V \subset \tilde V$. Mapping back to the product space, we have that $x \times y \in U \times V \subset \overline{U} \times \overline{V} \subset  \tilde U \times \tilde V$. 
+        
+        Now, we show that $\overline{U \times V} = \overline{U} \times \overline{V}$. Let $x\times y \in \overline{U \times V}$. Let $x \in G$ where $G$ is an open neighborhood of $x$. Then the set $G \times Y$ is an open set of $X \times Y$ and $x \times y \in G \times Y$, so that $G \times Y \cap U \times Y \ne \emptyset$. So $G \cap U \ne \emptyset$. Since $G$ was an arbitrary neighborhood, we have that $x \in \overline U$. Similarly, if $H$ is a neighborhood of $y$, then $x \times y \in X \times H$ so that $X \times H \cap U \times V \ne \emptyset$, so that $H \cap V \ne \emptyset$ and $y \in \overline{V}$. So $x \times y \in \overline{U} \times \overline{V}$.
+
+        Now, if $x \times y \in \overline{U} \times \overline{V}$, then $x \in \overline U$ and $y \in \overline{V}$. Let $N$ be an open set such that $x \times y \in N$. Since $N$ open, we have that there exists a basis element $x \times y \in A \times B \subset N$. So $x \in A$, $y \in B$. Since $x \in \overline{U}$, we have that $A \cap U \ne \emptyset$. Similarly, $y \in \overline V, \, B \cap V \ne \emptyset$. Therefore, $A \times B \cap U \times V \ne \emptyset \Rightarrow N \cap U \times V \ne \emptyset$, and $x\times y \in \overline{U \times V}$.
+
+        So $x\times y \in U \times V \subset \overline{U \times V} \subset \tilde U \times \tilde V$, implying that $X \times Y$ is $T_3$.
+        % Apply the $T_3$ condition of $X$ to obtain two open sets $K, L \subset X$ such that $a \in K$, $E \subset L$ and $K \cap L = \emptyset$. Similarly, apply the $T_3$ condition on $Y$ to obtain two open sets $M, N \subset Y$ such that $b \in M$, $H \subset N$ and $M \cap N = \emptyset$. Since $E \subset L$, we have that $E \times Y \subset L \times Y$. Similarly, we have that $X \times H \subset X \times N$, so that 
+        % $$W \subset L \times Y \cup X \times N.$$
+        % Both $L \times Y$ and $X \times N$ are open, because $L$ is open in $X$ and $N$ is open in $Y$ and the product $L \times Y$ is a basis element (since $Y$ is open) and so is $X \times N$.
+        % Also, $a \times b \in K \times M$, and $K \times M \cap ((L \times Y) \cup (X \times N)) = \emptyset$, so that $X \times Y$ is $T_3$.
+
+        % So $X\times Y$ is regular.
+    \end{enumerate}
+\end{solution}
+
+\end{document}

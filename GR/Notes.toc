@@ -1,0 +1,28 @@
+\contentsline {section}{\numberline {1}Tensor Analysis in Special Relativity}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Recap and the Metric Tensor}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Definition of Tensors}{2}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}One-Forms and Dual Vectors}{3}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Treating the Gradient as a One-Form}{4}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Bilinear Forms and the (0,2) Tensors}{7}{subsection.1.5}%
+\contentsline {subsection}{\numberline {1.6}Metric as a mapping from Vectors to One-forms}{8}{subsection.1.6}%
+\contentsline {subsection}{\numberline {1.7}Rank $(m, n)$ tensors}{11}{subsection.1.7}%
+\contentsline {subsection}{\numberline {1.8}Index Raising and Lowering}{11}{subsection.1.8}%
+\contentsline {subsection}{\numberline {1.9}Differentiation of Tensors}{12}{subsection.1.9}%
+\contentsline {subsection}{\numberline {1.10}Problems \& Exercises}{13}{subsection.1.10}%
+\contentsline {section}{\numberline {2}Preface to Curvature}{31}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Limitations of SR}{31}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}The Weak and Strong Equivalence Principles}{31}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.2}Tidal Forces}{31}{subsubsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.2}Tensor Algebra in Non-cartesian Coordinates}{32}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Tensor Calculus in Polar Coordinates}{34}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Christoffel Symbols and the Metric}{38}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.1}Covariant Derivative of the Metric}{39}{subsubsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {2.4.2}Calculating Christoffel Symbols from the Metric}{39}{subsubsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.5}Problems and Exercises}{41}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Curved Manifolds}{51}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Riemannian Manifolds}{51}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Lengths and Volumes}{52}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}On the relation between Flatness and Curvature}{54}{subsubsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.2}Covariant differentiation}{55}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Divergence, Gauss' Law}{55}{subsubsection.3.2.1}%
+\providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

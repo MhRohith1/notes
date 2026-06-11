@@ -1,0 +1,112 @@
+\documentclass[frame]{scrartcl}
+\usepackage{amsmath,amssymb,amsthm,mathtools, needspace}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{RM}
+
+\title{Homework 10}
+\author{Rohith Muthukumar}
+\date{April 21, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{problem}
+    Consider two non-interacting particles of mass m in a harmonic oscillator potential  $V=\frac{1}{2}m\omega^2$ . For the case that the particles are
+    \begin{enumerate}[label=\alph*)]
+        \item distibguishable
+        \item bosons
+        \item fermions
+    \end{enumerate}
+    list the three lowest possible values of the total energy for the system, and the associated wavefunctions. When an energy value is degenerate, enumerate all the \textit{distinct} wavefunctions with that energy. Express your answers for the wavefunction in terms of sums and products of $\psi_{n}(x)$, the one-particle energy eigenstates, without using the explicit form of $\psi_{n}(x)$ .
+\end{problem}
+\begin{solution}
+    The energy for a one particle QHO is given as 
+    $$
+        E_{n} = (n+\frac{1}{2})\hbar\omega
+    $$
+    where $n$ denotes the $n$-th energy value.
+    \begin{enumerate}[label=\alph*)]
+        \item In the distinguishable case, we have that the particles can occupy both energies at the same time. So the wave function is written as 
+        $$
+        \psi = \psi_{n_{1}}(x_{1}) \psi_{n_{2}}(x_{2})
+        $$
+        so that the total energy of the system will just be 
+        $$
+        E_{tot} = E_{n_{1}} + E_{n_{2}}.
+        $$
+        In this case, the lowest possible energy level is 
+        $$
+        E_{0} = \hbar \omega.
+        $$
+        The next energy level has two degenaracies: $(0, 1)$ and $(1,0)$ for the values of $(n_{1}, n_{2})$ both have the same energy:
+        $$
+        E_{1} = 2 \hbar \omega.
+        $$   
+        Similarly, the case of $(2,0)$ and $(0,2)$ all have the same energy as well:
+        $$
+        E_{2} = 3 \hbar \omega.
+        $$
+        Also observe that the energy for the $(1,1)$ case is
+        $$
+        E_{2}' = (\frac{3}{2} + \frac{3}{2}) \hbar \omega = 3 \hbar \omega
+        $$ 
+        \Needspace{8\baselineskip} 
+        as well. So the third energy level has 3 degeneracies: $(2,0), (0,2)$ and $(1,1)$.
+        \item Two bosons can occupy the same state. Its state is given as 
+        $$
+            \Psi_{B, n_{1}, n_{2}} = \frac{1}{\sqrt{2}}(\Psi_{n_{1}}(x_{1})\Psi_{n_{2}}(x_{2}) + \Psi_{n_{1}}(x_{2})\Psi_{n_{2}}(x_{1}))
+        $$
+        If $(n_{1}, n_{2})=(0,0)$, then the energy of the sytem is given as
+        $$
+            E_{0}= \hbar \omega.
+        $$  
+        If the system resembles $(1,0)$, then we cannot tell which particle has energy corresponding to state $n_{1}$ and which particle has energy corresponding to state $n_{2}$. This means that the energy of the system is given as 
+        $$
+            E_{1}=2 \hbar \omega
+        $$   
+        and there is still only one degeneracy, because it is impossible to distinguish $(1,0)$ and $(0,1)$.
+        Likewise, it is impossible to distinguish $(2,0)$ and $(0,2)$. However, these states have the same energy as $(1,1)$. Therefore, 
+        $$
+            E_{3}= 3 \hbar \omega
+        $$     
+        with degeneracies $(1,1)$ and $(2,0) \equiv (0,2)$.
+        \item Two fermions cannot occupy the same state. So the energies following $(0,0)$, $(1,1)$ that we have considered so far are not possible. Therefore, the lowest energy of the fermion must really be $(1,0) \equiv (0,1)$, which has energy 
+        $$
+            E_{0}= \hbar \omega.
+        $$     
+        The next lowest energy cannot be $(1,1)$ and must be $(2,0) \equiv (0,2)$ which has energy 
+        $$
+            E_{1} = 3 \hbar \omega.
+        $$
+        This energy level also has only one degeneracy. The next energy level is $(2,1)$ with energy 
+        $$
+            E_{3}=4 \hbar \omega.
+        $$ 
+        Also observe that $(3,0)$ has the same energy as $(2,1)$, so that this energy has two degeneracies.  
+    \end{enumerate}  
+\end{solution}
+\begin{problem}
+    Consider a system of two non-interacting particles of mass $m$  in an infinite square well of length $L$, with total energy $5E_{1}$ , where $E_{1}$  is the ground state energy for a single particle in this potential. Calculate the average separation-squared of the particles $\left\langle {(x_{1}-x_{2})^{2}} \right\rangle$ when ...
+    \begin{enumerate}[label=\alph*)]
+        \item The particles are distinguishable and have definite energy
+        \item The particles are bosons
+        \item The particles are fermions
+    \end{enumerate}
+\end{problem}
+\needspace{8\baselineskip}
+\begin{solution}
+    In this case, we can write the system as two particles have energies $E_{1}$ and $4E_{1}$. 
+    \needspace{8\baselineskip}
+    \begin{enumerate}[label=\alph*)]
+        \item There are two cases to deal with here. One is $\Psi(x_{1}) = \psi_{n_{1}}$ and $\Psi(x_{2}) = \psi_{n_{2}}$, OR $\Psi(x_{1}) = \psi_{n_{2}}$ and $\Psi(x_{2}) = \psi_{n_{2}}$, where the lower case $\psi$ denotes the eigenfunction of the infinite square well potential, and the subscript denotes the energy level. 
+        Suppose $\Psi(x_{1})=\psi_{n_{1}}$ and $\Psi(x_{2}) = \psi_{n_{2}}$. Now, we find the average value $\left\langle {(x_{1}-x_{2})^{2}} \right\rangle$:
+        \needspace{8\baselineskip}
+        \begin{align*}
+            \left\langle {(x_{1}-x_{2})^{2}} \right\rangle &= \left\langle {x^{2}} \right\rangle_{1} + \left\langle {x^{2}} \right\rangle_{2} -2 \left\langle {x} \right\rangle_{1} \left\langle {x} \right\rangle_{2} \\
+            &= \int \psi_{n_{1}}^* \, x^{2} \, \psi_{n_{1}} \, dx + \int \psi_{n_{2}}^* \, x^{2} \, \psi_{n_{2}} \, dx - 2 
+        \end{align*}  
+    \end{enumerate}  
+\end{solution}
+\end{document}

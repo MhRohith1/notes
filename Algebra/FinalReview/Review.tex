@@ -1,0 +1,88 @@
+\documentclass[frame]{scrartcl}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{../../RM}
+
+\title{M373K Final Review}
+\author{Rohith Muthukumar}
+\date{May 1, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{problem}
+    Prove the fixed point theorem: Let $G$ be a $p$-group, and let $S$ be a finite set on which $G$ operates. If the order of $S$ is not divisible by $p$, there is a fixed point for the operation of $G$ on $S$: an element $s$ whose stabilizer is the whole group. 
+\end{problem}
+\begin{solution}
+    Suppose FToC that there is no fixed point on $S$. The orbit stabilizer theorem tells us that
+    $$
+        \left | G \right | = p^{e} = |Z(g)| \left | \mathcal{O}_{g} \right |.
+    $$
+    Also, the orbits $\mathcal{O}_{s}$ partition the set $S$, so that
+    $$
+        \left | S \right | = \sum_{i}^{} \left | \mathcal{O}_{g} \right |  .
+    $$
+    Since there is no fixed point, the stabilizer of every element $g \in G$ has order $p^{\ell}$, where $1 \leq \ell < e$. Therefore, $\left | \mathcal{O}_{g} \right |$ also has order $\left | \mathcal{O}_{g} \right | = p^{k}$, where $1 \leq k < e$. Therefore, 
+    $$
+        \sum_{i}^{} \left | \mathcal{O}_{g} \right | \equiv 0 \mod p.
+    $$
+    Since $\left | S \right | \not \mid p$, we have that
+    $$
+        \left | S \right | \not \equiv 0 \mod p,  \quad  \left | S \right |  \equiv \sum_{i}^{} \left | \mathcal{O}_{g} \right | \equiv 0 \mod p,
+    $$
+    a contradiction. So there must be a fixed point $s \in S$.
+\end{solution}
+\begin{problem}
+    Let $Z$ be the center of a group $G$. Prove that if $\frac{G}{Z}$ is a cyclic group, then $G$ is abelian, and therefore $G = Z$.
+\end{problem}
+\begin{solution}
+    Let $G$ be a group such that quotienting by the center is a cyclic group $G / Z$, i.e. $G / Z = \left\langle {A} \right\rangle $ for some generator $A$. Since the center is normal, it makes sense to take a product of this generator. Also, these products correspond to cosets. Write the generator $A = gZ$ for some element $g \in G$. Now, 
+    $$
+        A^{n} = (gZ)^{n} = g^{n}Z.
+    $$
+    Also, there exists some integer $n' \in \mathbb{N}$ such that 
+    $$
+        A^{n'} = g^{n'}Z = Z.
+    $$
+    Now, select two elements $g_{1}, \, g_{2} \in G$. We show that $g_{1} \cdot g_{2} = g_{2} \cdot g_{1}$. If $g_{1}, \, g_{2} \in gZ$ for the same $g$, then we can write 
+    $$
+        g_{1} = g \cdot z_{1}, \quad g_{2} = g \cdot z_{2}.
+    $$
+    Then
+    \begin{align*}
+        g_{1} \cdot g_{2} &= g\cdot z_{1} \cdot g \cdot z_{2} \\
+        &= g \cdot z_{2} \cdot g \cdot z_{1} \\
+        &= g_{2} \cdot g_{1}
+    \end{align*}
+    since $z_{1}, \, z_{2}$ are elements of the center. Now suppose $g_{1} \in g^{\ell}Z$ and $g_{2} \in g^{k}Z$, where $g^{\ell} \not = g^{k}$. Write
+    \begin{align*}
+        g_{1} = g^{\ell} z_{1}, &\quad g_{2} = g^{k} z_{2} \\
+        g_{1} \cdot g_{2} &= g^{\ell} \cdot z_{1}  \cdot g^{k} \cdot z_{2} \\
+        &= g^{\ell} \cdot g^{k} \cdot z_{1} \cdot z_{2} \\
+        &= g^{\ell + k} z_{1} \cdot z_{2} \\
+        &= g^{k + \ell} z_{1} \cdot z_{2} \\
+        &= g^{k} \cdot g^{\ell} \cdot z_{1} \cdot z_{2} \\
+        &= g^{k} \cdot z_{2} \cdot g^{\ell} \cdot z_{1} \\
+        &= g_{2} \cdot g_1
+    \end{align*}
+    and $G$ is indeed abelian.
+\end{solution}
+\begin{problem}
+    Let $G_{1} \subset G_{2}$ be groups whose orders are divisible by $p$, and let $H_{1}$ be a Sylow $p$-subgroup of $G_{1}$. Prove that there is a Sylow $p$-subgroup $H_{2}$ of $G_{2}$ such that $H_{1} = H_{2} \cap G_{1}$
+\end{problem}
+\begin{solution}
+    Suppose $G_{1} = p^{e_{1}}m$ and $G_{2} = p^{e_{2}}m_{2}$, where $G_{1} \leq G_{2}$. By Lagrange, this means $p^{e_{1}} m_{1} \mid p^{e_{2}}m_{2}$. So $e_{1} \leq e_{2}$ and $m_{1} \mid m_{2}$. Construct a Sylow-$p$ subgroup of $G_{1}$, denoted $H_{1}$, so that
+    $$
+        H_{1} \leq G_{1}, \quad \left | H_{1} \right | = p^{e_{1}}.
+    $$
+    Likewise, we construct a Sylow-$p$ subgroup $H_{2}$ of $G_{2}$ such that 
+    $$
+        H_{2} \leq G_{2}, \quad \left | H_{2} \right | = p^{e_{2}}.
+    $$
+    Since $H_{1} \leq G_{1}$, $H_{1} \leq G_{2}$ as well. So $H_1$ is a $p$-subgroup of $G_{2}$. This means that there is a Sylow $p$-subgroup of $G_{2}$, which without loss of generality (by Sylow's 2nd theorem) we can denote as $H_{2}$, such that
+    $$
+        H_{1} \leq H_{2}.
+    $$
+    Since $H_{1} \leq G_{1}$ and $H_{1} \leq H_{2}$, $H_{1} \subset H_{2} \cap G_{1}$. Let $x \in H_{2} \cap G_{1}$. 
+\end{solution}
+\end{document}

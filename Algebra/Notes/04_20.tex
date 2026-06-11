@@ -1,0 +1,84 @@
+\documentclass[frame]{scrartcl}
+\usepackage{amsmath,amssymb,amsthm,mathtools, needspace}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{RM}
+
+\title{Lecture Notes}
+\author{Rohith Muthukumar}
+\date{April 20, 2026}
+
+\begin{document}
+
+\maketitle
+
+Consider the two rings given as 
+$$
+    A = \frac{\mathbb{Z}[x]}{(x^2+1, 5)} \quad B = \frac{\mathbb{Z}[x]}{(5, x^2+2)}. 
+$$
+Since quotienting by 5 reduces the integers to integers mod 5, all the quotients become mod 5 as well, so that the rings above are equivalent to
+$$
+    A = \frac{\mathbb{F}_{5}}{(x^{2}+1)} \quad B = \frac{\mathbb{F}_{5}}{x^{2}+2}.
+$$ 
+
+We look to the simple quotient of integers in the standard case. If $p, q in \mathbb{Z}$ are prime numbers, then 
+$$
+    \frac{\mathbb{Z}}{(p, q)}
+$$ 
+is not a field as $(p, q)$ are both 0 divisors. On the other hand, the simple quotient
+$$
+    \frac{\mathbb{Z}}{p}
+$$ 
+is a field and there are no zero-divisors. Since we are working in $\mathbb{F}_{5}$ in the case of $A, B$, we write $(x^{2}+1)=(x+2)(x+3)$. So
+$$
+    A = \frac{\mathbb{F}_{5}}{((x+2)(x+3))}.
+$$   
+So we might think that 
+$$
+    A \cong \frac{\mathbb{F}_{5}}{((x+2)^{2})},
+$$
+which is not actually the case. In terms of sets, there does exist a bijection, but we can see that $(x+2)^{2}$ is a nilpotent element, but there are no nilpotent elements in $A$.
+
+Likewise, we look for a decomposition of $x^{2}+2$ where the coefficients are in $\mathbb{F}_{5}$. This is the same as looking for a solution of the equation 
+$$
+    \alpha^2+2=0. 
+$$  
+However, no such solution exists for $\alpha \in \mathbb{F}_{5}$. So the polynomial $x^{2}+2$ is "prime", and $A \not \cong B$.
+
+In fact, we can show that $B$ is a field. 
+
+{\Large THERE ARE A LOT OF THEOREMS ABOUT QUOTIENTING BY CERTAIN IDEALS SOMETIMES GENERATING DOMAINS AND SOMETIMES GENERATING FIELDS. LEARN THEM.}
+
+Consider the map from $B \rightarrow \mathbb{F}_{5} \times \mathbb{F}_{5}$, defined so that 
+$$
+    x^{2n} \mapsto ((-2)^{n}, 0) \quad \quad x^{2n-1} \mapsto (0, (-2)^{n})
+$$ 
+and the element $(a, b) \in \mathbb{F}_{5} \times \mathbb{F}_{5}$ is mapped to
+\Needspace{8\baselineskip}
+$$
+    (a,b) \mapsto a + bx
+$$
+We can show that this is indeed a bijection and a ring homomorphism. Now, we need to show that $\mathbb{F}_{5} \times \mathbb{F}_5$ is indeed a field. This means that for $(a, b) \in \mathbb{F}_5 \times \mathbb{F}_{5}$, we look for its multiplicative inverse. 
+This is
+\begin{align*}
+    (a, b) * (c, d) = (ac-2bd, ad +bc)= (1,0) \\
+    ac-2bd &= 1 \\
+    ad + bc &= 0 
+\end{align*}
+Writing this in matrix form, we have 
+$$
+    \begin{pmatrix}
+        a & -2b \\
+        b & a
+    \end{pmatrix} \begin{pmatrix}
+        c \\ d
+    \end{pmatrix} = \begin{pmatrix}
+         1 \\ 0
+    \end{pmatrix}
+$$
+which has solutions because the determinant is invertible. If the determinant were 0, then 
+$$
+    a^{2} + 2b^{2} = 0 
+$$
+this gives $(\frac{a}{b})^{2} = $, which has no solutions in $\mathbb{F}_5$.  
+\end{document}

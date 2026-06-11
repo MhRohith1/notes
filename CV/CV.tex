@@ -1,0 +1,177 @@
+%-------------------------
+% Resume in Latex
+% Author : Rohith Muthukumar
+% Template from: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[pdftex]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.375in}
+\addtolength{\evensidemargin}{-0.375in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \small#3 & \textit{\small #4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeSubheadingSimple}[1]{\vspace{1pt}
+    \item{\extracolsep{\fill}}
+      \textbf{#1}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemii}{$\circ$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING-----------------
+% \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+%   \textbf{\href{https://mhrohith1.github.io}{\Large Rohith Muthukumar}} & Email : \href{mailto:rm.phy@utexas.edu}{rm.phy@utexas.edu}\\
+%   \href{https://www.linkedin.com/in/rohith-mk/}{https://www.linkedin.com/in/rohith-mk/} & Mobile : +1(669)246-0506 
+% \end{tabular*}
+\begin{center}
+    {\huge \textbf{Rohith Muthukumar}}
+    
+    \textcolor{blue}{\href{https://linkedin.com/in/rohith-mk}{linkedin.com/in/rohith-mk}} \,
+    \href{https://mhrohith1.github.io}{\textit{Personal Website}} \,
+    \href{mailto:rm64786@eid.utexas.edu}{rm64786@eid.utexas.edu}
+\end{center}
+
+
+%-----------EDUCATION-----------------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading{The University of Texas at Austin}{Austin, TX, USA}{B.S. Physics with Honors \& B.S. Mathematics}{Expected: May 2028, GPA 3.94/4.00}
+  \resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------------
+\section{Research}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Center for Gravitational Physics}{Austin, TX, USA}
+      {Advisor: Deirdre Shoemaker}{09/2024 - present}
+      \resumeItemListStart
+        \resumeItem{The MAYA Catalog of Binary Black Hole collisions is a catalog of gravitational waves developed by the Center for Gravitational Physics at The University of Texas. \textbf{I have combed through the catalog of gravitational waveforms, finding and documenting errors, and providing codes to detect noise in waveforms. }}
+        \resumeItem{With the advent of space-based gravitational wave detectors, more accurate waveforms are required to ensure events are correctly separated from noise. There are many methods to extrapolate simulated data out to infinity to generate accurate waveforms. \textbf{My role in this project has been to use and compare polynomial extrapolation in $1/r$ with perturbative extrpolation methods to extrapolate the MAYA catalog of waveforms.}}
+        \resumeItem{Cauchy Characteristic Extraction is a way of extrapolating waveforms (like polynomial extrapolation) to infinity. With the advent of the CCE\_Export thorn in ETK and SpecTRE CCE, there exists a direct way to compare ETK and SXS evolution codes. \textbf{My role in this project has been to generate waveforms using ETK, extrapolate them to infinity and run comparisons with SXS waveforms.}}
+        \resumeItem{\textbf{Skills}: HPC, Python, Pandas, NumPy, Matplotlib}
+      \resumeItemListEnd
+    \resumeSubheading
+        {National Ignition Facility}{Austin, TX, USA}
+        {Advisor: Bryce Hobbs \& Mike Montgomery}{01/2025 - 05/2025}
+        \resumeItemListStart
+            \resumeItem{Understanding the structure of the Sun is a cornerstone problem of helioseismology. Recent updates to solar element abundances have created a discrepancy between simulated and theoretical location of the Convection Zone Boundary. \textbf{My role was to use data captured at the National Ignition Facility Dante spectrometer in order to refine our understanding of the radiation source used in opacity measurements}.}
+            \resumeItem {\textbf{Skills}: Python, Matplotlib}
+        \resumeItemListEnd
+    \resumeSubHeadingListEnd
+    \section{Academic Involvement}
+    \resumeSubHeadingListStart
+        \resumeSubheading{Directed Reading Program: Physics}{Austin, TX, USA}
+        {Mentors: Inhwan Kim, Hector Iglesias}{09/2024 - 05/2025}
+            \resumeItemListStart
+                \resumeItem{\textbf{Quantum Mechanics}: An intuitive approach to Quantum Mechanics using the Theoretical Minimum lecture series. Hilbert spaces, Basic operator theory, Dirac Notation.}
+                \resumeItem{\textbf{General \& Numerical Relativity}: The basics of Special \& General Relativity. Tensors, multilinear forms, Lorentz transforms, Waveform extrapolation and Cauchy Characteristic Evolution.}
+            \resumeItemListEnd
+        \resumeSubheading
+        {Directed Reading Program: Mathematics}{Austin, TX, USA}
+        {Mentor: Elise Brod}{06/2025 - 08/2025}
+            \resumeItemListStart
+                \resumeItem{\textbf{Differential Topology}: Introduction to point-set topology and smooth manifold topology. Smooth Manifolds, Diffeomorphisms, Transversality and Whitney's Embedding Theorem.}
+            \resumeItemListEnd
+        \resumeSubheadingSimple{Dean's Scholars Honors Program}
+            \resumeItemListStart
+                \resumeItem{\textbf{Student mentor}: Mentoring freshman students in courses and research. Responsible for creating a safe and welcome environment for freshman students.}
+                \resumeItem{\textbf{Undergraduate teaching assistant}: Responsible for guiding rising sophomores on their journey to writing a research thesis. Aid students in planning their coursework and goals.}
+            \resumeItemListEnd
+    \resumeSubHeadingListEnd
+    \section{Presentations \& Talks}
+    \resumeSubHeadingListStart
+        \resumeSubheadingSimple{\href{https://mhrohith1.github.io/assets/presentations/DRP_Presentation_Fall_24.pdf}{Developing the Pauli Matrices}}
+            \resumeItemListStart
+                \resumeItem{Developed a first-principles approach to develop and understand the Pauli Matrices. Presented to undergraduate and graduate students}
+            \resumeItemListEnd
+        \resumeSubheadingSimple{\href{https://mhrohith1.github.io/assets/presentations/DRP_Presentation_Spring_25.pdf}{Extrapolating Simualated Gravitational Wave Data to
+Infinity for the LIGO project}}
+            \resumeItemListStart
+                \resumeItem{Developed a presentation to introduce the different methods that are used to extrapolate Gravitational wave data to infinity such as perturbative extrapolation, $1/r$ polynomial fitting, and Cauchy-Characteristic Evolution. Presented to undergradute and graduate students.}
+            \resumeItemListEnd
+        \resumeSubheadingSimple{\href{https://mhrohith1.github.io/assets/presentations/DRP_Presentation_Summer_25.pdf}{Smooth Manifolds and Whitney's Embedding Theorem}}
+            \resumeItemListStart
+                \resumeItem{Introduced smooth manifolds and their characteristics. Developed concepts such as diffeomorphisms, tangent spaces, and immersions. Gave an intuitive explanation for the Weak Whitney Embedding Theorem.}
+            \resumeItemListEnd
+        \resumeSubHeadingListEnd
+    \section{Relevant Coursework}
+        \resumeSubHeadingListStart
+            \resumeSubheadingSimple{Physics:}{Classical Dynamics, Quantum Mechanics I, Classical Electrodynamics, Modern Physics, Wave Motion and Optics}
+            \resumeSubheadingSimple{Mathematics:}{Real Analysis I, Topology I, Algebraic Structures I, Vector Calculus: Honors, Partial Differential Equations, Linear Algebra: Honors}
+        \resumeSubHeadingListEnd
+    \section{Skills}
+        \resumeSubHeadingListStart
+            \resumeSubheadingSimple{Programming Languages:}{Java, Python, C\#}
+            \resumeSubheadingSimple{Technologies:}{TensorFlow, PyTorch, Numpy, Matplotlib}
+        \resumeSubHeadingListEnd
+    \section{References}
+        \resumeSubHeadingListStart
+            \resumeSubheadingSimple{Can Kilic}{\newline Email: \href{mailto:kilic@physics.utexas.edu}{kilic@physics.utexas.edu}}
+            \resumeSubheadingSimple{Joshua Burby}{\newline Email: \href{mailto:joshua.burby@austin.utexas.edu}{joshua.burby@austin.utexas.edu}}
+            
+        \resumeSubHeadingListEnd
+
+%-------------------------------------------
+\end{document}

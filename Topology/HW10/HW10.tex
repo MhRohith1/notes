@@ -1,0 +1,194 @@
+\documentclass[frame]{scrartcl}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{../../RM}
+
+\title{M367K HW10}
+\author{Rohith Muthukumar}
+\date{April 17, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{problem}
+    This problem is about a certain space which is not a manifold. Let $\mathscr{L}$  denote the long line, defined in the lectures.
+    \begin{enumerate}[label=\alph*)]
+        \item Prove that $\mathscr{L}$ is Locally Euclidean and Hausdorff
+        \item Prove that $\mathscr{L}$ is not second countable and deduce that it cannot be embedded in $\mathbb{R}^{N}$   
+        \item Show that $\mathscr{L}$ is path connected. 
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item The Long Line $\mathscr L$ is endowed with the dictionary topology 
+        $$\mathscr L= (S_\Omega \times [0,1)) \backslash (\{s\} \times \{0\}).$$
+        We also note that there is an order on $S_\Omega$. We show that $\scr{black}{L}$ is Locally Euclidean first. 
+        
+        If $\xi \in \scr{black}{L}$, then we can write $\xi = \alpha \times y$ if $\alpha \ne s$ for some $y \in (0,1)$ (we deal with $y=0$ later). Since $\scr{black}{L}$ is endowed with the dictionary topology, we let $\varepsilon= \min(|y-0|,|y-1|)$ and we take the neighborhood of $\xi$ as $U_\xi=\alpha \times (y-\varepsilon, y + \varepsilon)$. Define the projection map
+        $$p_Y: \scr{black}{L} \rightarrow (0,1), \quad p_Y(\alpha \times y) = y.$$
+        For the neighborhood $U_\xi$, I claim that the projection map serves as a homeomorphism from $U_\xi$ to $\RR$. Clearly $p_Y$ is bijective since it is injective and surjective (if $n \in (0,1)$, then the point $\alpha \times n \in U_\xi$ has that $p_Y(\alpha \times y)=y$, and each $\alpha \times y$ is mapped to $y$ and only $y$, so that $p_Y$ is bijective). Also, $p_Y$ is continuous. If we have the open neighborhood $(a, b) \subset (0,1)$, then $p_Y^{-1}(a,b) = \alpha \times (a, b)$ which is open in $U_\xi$, and the open set $\alpha \times (a,b) \subset U_\xi$ has it's image $p_Y(\alpha \times (a,b)) = (a,b)$ so that $p_Y$ is an open map and a homeomorphism. We also know that $(0,1) \cong \RR$. This means that $U_\xi \cong (0,1) \cong \RR$ and $\xi$ is Locally Euclidean.
+        \newline
+        \\
+        Now suppose $y=0$ and we have the point $\xi=\alpha \times 0$ for some $\alpha \in S_\Omega$. The section of $\alpha$ defined as 
+        $$\sec \alpha = \{\beta \in S_\Omega : \beta < \alpha \}$$
+        is countable. Select some $\beta \in \sec \alpha$. Construct an open set of $\scr{black}{L}$ as 
+        $$U=(\beta \times (0,1), \alpha \times (0, \varepsilon))$$
+        for some $\varepsilon > 0$. This effectively constitutes ``gluing" together the interval (0,1) a countable number of times, and then adding the set $(n, n+\varepsilon)$ after $n$ gluings ($n$ might be infinite). Since the number of elements between $\beta$ and $\alpha$ is countable, there exists a bijection between the elements between $\beta$ and $\alpha$ and the natural numbers $\NN$. This allows us to index the elements of $S_\Omega$ ``between" $\beta$ and $\alpha$. Choose $\beta=\gamma_1$, and build an indexing $\gamma_1 < \gamma_2 < \gamma_3 \ldots$ by using the bijection to $\NN$. So for some $\delta \in S_\Omega,\, \beta <\delta < \alpha$, there exists some $N \in \NN$ such that for all $n > N, \, \gamma_n > \delta$. Consider the function $f: U \rightarrow (1, \infty)$ defined as 
+        $$f(\gamma_n \times y)=n+y.$$
+        Note that if we choose $\gamma_n=\beta$, then $y \in (0,1)$ so that $n+y > 1$ (in particular $n+y \ne 1$). If $f(\gamma_{n_1} \times y_1)=f(\gamma_{n_2} \times y_2)$, then $n_1 + y_1=n_2 + y_2$. We note $n_i \in \NN$ and $y_i \in [0,1)$ for $i=1, \, 2$. So $n_1-n_2=y_2-y_1$. The only way this can be possible is if $n_1-n_2=y_2-y_1=0$, so that $\gamma_{n_1} \times y_1 = \gamma_{n_2} \times y_2$ and $f$ is injective. Now suppose there is some real number $r \in \RR$, $r > 1$. We write $r = n + y$ for some $n \in \NN$. Then the element $\gamma_n \times y \in U$ is such that $f(\gamma_n \times y)=n+y$ so that $f$ is surjective and thus bijective. 
+
+        Now, let there be some open set $V \in (1,\infty)$. Since $(1,\infty)$ (endowed with the subspace topology) has basis elements, we need only consider the preimages of basis elements. Suppose $(a, b) \subset V \subset (1, \infty)$ is a basis element. If there exists a natural number $p \in \NN$ such that $p < a < b < p+1$, then the preimage of $(a,b)$ is $f^{-1}(a,b) = \gamma_p \times (a-p, b-p)$ which is open in $\scr{black}{L}$. On the other hand, if $p < a < p+1 < b$, let $n = \floor{a}, \, m=\floor{b}$. Then  the open set in $U$ given as 
+        $$W:=(\gamma_n \times (a-n, 1), \gamma_m \times (0, b-m)) \subset U$$
+        has the property that $f^{-1}(a, b) = W$ so that $f$ is continuous. 
+        
+        On the other hand, let there be an open set $W \subset U$. These open sets have the form 
+        $$W=\gamma_p \times (a,b) \quad \text{OR} \quad  W=(\gamma_n \times (a, 1) , \gamma_m \times (0, b)) $$ 
+        {\footnotesize $\gamma_p \times [0,b)$ is not open in this topology because there are neighborhoods of the point $\gamma_p \times 0$ that are not fully contained in $\gamma_p \times [0,b)$).} 
+        
+        If $W$ has the form $\gamma_p \times (a, b)$, then $f(W)=(p + a, p+b)$ which is open in $(1, \infty)$. If $W$ is of the form $((\gamma_n \times (a, 1) , \gamma_m \times (0, b)))$, then $f(W)=(n+a, b+m)$ which is also open in $(1, \infty)$. So $f$ is an open map and thus $U \cong (1,\infty)$. We also know that $(1, \infty) \cong \RR$, so $U \cong \RR$ and $\xi$ is Locally Euclidean. 
+        
+        Since for both cases, the points in $\scr{black}{L}$ were locally euclidean and homeomorphic to $\RR$, we have that $\scr{black}{L}$ is locally euclidean to $\RR$.
+
+        \vspace{4mm}
+
+        Next, we show $\scr{black}{L}$ is Hausdorff. Pick $\xi_1 ,\, \xi_2 \in \scr{black}{L}, \, \xi_1 \ne \xi_2$. Then $\xi_1= \alpha_1 \times x_1$, $\xi_2 = \alpha_2 \times x_2$. . Suppose $\alpha_1 = \alpha_2$ and $x_1 \ne 0$. WLOG let $x_1 < x_2$. Then we can separate the points as 
+        $$\xi_1 \in \alpha \times (0, x_1) \quad \xi_2 \in \alpha \times (x_2, 1).$$
+        These neighborhoods are disjoint since $x_1 < x_2$ and $(0, x_1) \cap (x_2, 1) = \emptyset$. 
+        
+        If $x_1=0$, then $\alpha \ne s$ so that $\sec \alpha \ne \emptyset$. Let $\varepsilon=x_2/2$. Let $\beta \in \sec \alpha$. The neighborhoods defined as 
+        $$\xi_1 \in (\beta \times (0,1), \alpha \times (0, \varepsilon)) \quad \xi_2 \in \alpha \times (\varepsilon, 1)$$
+        are disjoint since $\beta \ne \alpha$ and $(0, \varepsilon) \cap (\varepsilon, 1) = \emptyset$.
+
+        If $\alpha_1 \ne \alpha_2$, then the neighborhoods
+        $$\xi_1 \in \alpha_1 \times (0,1) \quad \xi_2 \in \alpha_2 \times (0,1)$$
+        are disjoint. Therefore $\scr{black}{L}$ is Hausdorff.
+        \vspace{4mm}
+        \item Suppose that $\scr{black}{L}$ has a countable basis denoted $\mathcal{B}=\{B_1, B_2, \ldots \}$. Define $\beta_n^*$ as the supremum value of the $S_\Omega$ ``component" of $B_n$:
+        $$\beta_n^*=\underset{\gamma \in S_\Omega}{\sup}(B_n).$$
+        This forms a countable set
+        $$\beta^*=\{\beta_1^*, \beta_2^*, \beta_3^*, \ldots \}.$$
+        Since each $B_n$ is open,  we take the supremum value of this set:
+        $$\beta=\underset{\beta^*}{\sup \beta_n^*}.$$
+        It is important to note that $\beta \ne \omega_1$. This is because if there is a basis element $B_n \in \mathcal B$ such that $B_n = \scr{black}{L}$, then any neighborhood of a point $\alpha \times x \in U$ that is not the whole line $\scr{black}{L}$, we would have that this basis element $x \in B_n \not \subseteq U$. This would mean $B_n$ is not a basis element. Take $\alpha > \beta^*$ so that $\alpha \not \in \sec \beta^*$ but $\beta^* \in \sec \alpha$. Then the neighborhood 
+        $$U=\alpha \times (0,1)$$
+        has the property that there are no basis elements such that  
+        $$B_n \in \mathcal B, \quad B_n \subseteq U.$$
+        We have constructed an open set that does not have a basis element contained in that open set, so that $\mathcal B$ is not a basis. So it must be the case that the basis $\mathcal B$ of $\scr{black}{L}$ is uncountable. 
+        \vspace{4mm}
+        
+        
+        Now we show that $\scr{black}{L}$ cannot be embedded in $\RR^N$. Suppose FToC that $\scr{black}{L}$ can be embedded in $\RR^N$. Let $f: \scr{black}{L} \hookrightarrow \RR^N$ be an embedding. Since $\RR^N$ is a finite product space of $\RR$, $\RR^N$ has countable basis since $\RR$ has a countable basis. So the space $f(\scr{black}{L}) \subset \RR^N$ can be treated with the subspace topology of $\RR^N$. Since $\RR^N$ has a countable basis, then $f(\scr{black}{L}) \cap \RR^N = f(\scr{black}{L})$ also has countable basis. $f$ is a bijection between $\scr{black}{L}$ and $f(\scr{black}{L})$ and both $f, \, f^{-1}$ are continuous (the inverse map can be defined as $g=f^{-1}(\boldsymbol{x})$ when $\boldsymbol{x} \in f(\scr{black}{L})$ and $g(\bf{x})=\emptyset$ when $\bf x \not \in f(\scr{black}{L})$), so that $\scr{black}{L} \cong f(\scr{black}{L})$. However, $\scr{black}{L}$ does not have a countable basis, while $f(\scr{black}{L})$ does, a contradiction of their homeomorphism. Thus, no such embedding of $\scr{black}{L}$ to $\RR^N$ exists.
+        \item We show that $\mathscr{L}$ is path connected. Select two points $\alpha_{1} \times x_{1}$ and $\alpha_{2} \times x_{2} \in \mathscr{L}$. Suppose $\alpha_{1}= \alpha_{2}$. WLOG let $x_{1} < x_{2}$. The neighborhood $[x_{1}, x_{2}]$ is path connected, so the function 
+        $$
+            \gamma: [0,1] \rightarrow \mathscr{L}
+        $$
+        defined so that $\gamma(0) = \alpha \times x_{1}$ and $\gamma(1) = \alpha \times x_{2}$ is continuous and a path from $\alpha \times x_{1}$ to $\alpha \times x_{2}$. Now suppose $\alpha_{1} \not= \alpha_{2}$. WLOG suppose that 
+        $$
+            \alpha_{1} \in \sec \alpha_{2}
+        $$
+        (if this is not the case, we can just relabel). Since the section of $\alpha_{2}$ is countable, there exist a countable number of elements satisfying
+        $$
+            \alpha_{1} < \gamma_{1} < \gamma_{2} < \ldots < \alpha_{2}.
+        $$
+        We relabel all elements so that $\alpha_{1} = \gamma_{1}, \alpha_{2} = \gamma_{n}$ and 
+        $$
+            \gamma_{1} < \gamma_{2} < \gamma_{3} \ldots < \gamma_{n}
+        $$
+        is countable. So there are $n$ elements in $\sec \alpha_{2} \backslash \sec \alpha_{1}$. Define the function $\delta_{1}:[0,\frac{1}{n}) \rightarrow \mathscr{L}$ as follows:
+        $$
+            \delta_{1}(s) = \gamma_{1} \times (n(1-x_{1})s + x_{1}).
+        $$
+        so that $\delta_{1}(0) = \gamma_{1} \times x_{1}$ and $\delta_{1} \rightarrow \gamma_{1} \times 1$ as $s \rightarrow \frac{1}{n}$. Next, define $\delta_{2}: [\frac{1}{n}, \frac{2}{n}) \rightarrow \mathscr{L}$ as
+        $$
+            \delta_{2}(s) = \gamma_{2} \times (n(s-\frac{1}{n}))
+        $$ 
+        such that $\delta_{2}(\frac{1}{n}) = \gamma_{2} \times 0$ and $\delta_{2}  \rightarrow \gamma_{2} \times 1$ as $s \rightarrow \frac{2}{n}$ (where $s$ is the function parameter). So for $2 \leq k \leq n-1$, we define $\delta_{k}:[\frac{k-1}{n}, \frac{k}{n}) \rightarrow \mathscr{L}$ as 
+        $$
+            \delta_{k}(s) = \gamma_{k} \times (n(s-\frac{k-1}{n})).
+        $$                  
+        For $k=n$, we define $\delta_{n}: [\frac{n-1}{n}, 1] \rightarrow \mathscr{L}$ as
+        $$
+            \delta_{n}(s) = \gamma_{n} \times ((s-\frac{n-1}{n})n \, x_{2}).
+        $$  
+        Finally, define the function $\delta: [0,1] \rightarrow \mathscr{L}$ as 
+        $$
+            \delta(s) = \begin{cases}
+                \delta_{1}(s) \quad 0 \leq s < \frac{1}{n} \\
+                \delta_{2}(s) \quad \frac{1}{n} \leq s < \frac{2}{n} \\
+                \delta_{3}(s) \quad \frac{2}{n} \leq s < \frac{3}{n} \\
+                \vdots \\
+                \delta_{n}(s) \quad \frac{n-1}{n} \leq s \leq 1
+            \end{cases}.
+        $$ 
+        We show that $\delta$ is indeed continuous. Take $U$ and open set of $\mathscr{L}$. Let $\beta_{1} \times y_{1} = \min U$ and let $\beta_{2} \times y_{2} = \max U$. If $\beta_{1}=\beta_{2} = \gamma_{k}$ and (suppose WLOG that $x_{1} < x_{2}$)   for some $1 \leq k \leq n$, then the preimage of $U$ is $\delta^{-1}(U) = \delta^{-1}_{k}(U)$. We also note that sets of the form $[\gamma_{k} \times 0, \gamma_{k} \times n)$ are not open in $\mathscr{L}$. So $\delta^{-1}_{k}(U)$ is 
+        $$
+            \delta_{k}^{-1}(U) = (\frac{y_{1}+(k-1)}{n}, \frac{y_{2}+(k-1)}{n})
+        $$
+        which is open in $[0,1]$. On the other hand, if $\beta_{1}\not= \beta_{2}$, we know that there exists some $\gamma_{k}$ such that $\beta_{1}=\gamma_{k}$. Similarly, there exists $\gamma_{k}'$ such that $\beta_{2} = \gamma_{\ell}$, with $\gamma_{k} < \gamma_{\ell}$. Enumerate the elements of $S_{\Omega}$ between $\gamma_{k}$ and $\gamma_{\ell}$ as 
+        $$
+            \gamma_{k} < \gamma_{k+1} < \gamma_{k+2} < \ldots < \gamma_{\ell}.
+        $$     
+        Define $V_{1} := (\gamma_{k} \times y_{1}, \gamma_{k} \times 1)$. We note that 
+        $$\delta^{-1}(V_{1}) = (\frac{y_{1} + (k-1)}{n}, \frac{1}{k})$$ 
+        an open set.
+        Also define $V_{2} := [\gamma_{\ell} \times 0, \gamma_{\ell} \times y_{2})$, so that 
+        $$
+        \delta^{-1}(V_{2}) = [\frac{1}{\ell-1}, \frac{y_{2} + (\ell - 1)}{n}).
+        $$ 
+        The preimage of the set $V_{3} := [\gamma_{k+1} \times 0, \gamma_{\ell} \times 0)$ is the set
+        $$
+            \delta^{-1}(V_{3}) =[\frac{1}{k}, \frac{1}{\ell-1}). 
+        $$
+        We note that $U = V_{1} \cup V_{2} \cup V_{3}$. So
+        \begin{align*}
+            \delta^{-1}(U) &= (\frac{y_{1} + (k-1)}{n}, \frac{1}{k}) \cup [\frac{1}{k}, \frac{1}{\ell-1}) \cup [\frac{1}{\ell-1}, \frac{y_{2} + (\ell - 1)}{n}) \\
+            &= (\frac{y_{1}+k-1}{n}, \frac{y_{2}+\ell-1}{n})
+        \end{align*}
+        which is open in $[0,1]$, so that $\delta$ is continuous and $\mathscr{L}$ is path connected.   
+    \end{enumerate}
+\end{solution}
+\begin{problem}
+    This question concerns properties of manifolds.
+    \begin{enumerate}[label=\alph*)]
+        \item Prove that every manifold is locally compact
+        \item Prove that every connected manifold is path connected
+        \item Prove that every manifold is regular. Is every manifold metrisable?
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Let $x \in M$ a point in manifold. Suppose the manifold has dimension $N$. Since $M$ a manifold, there exists a neighborhood $U$ of $x$ such that $U \cong \RR^N$. Let $\psi: U \rightarrow \psi(U) \subset \RR^N$ be the function exhibiting the homeomorphism. Let there be an open set $x \in V \subset U$ and consider the open $\psi(V) \subset \RR^N$ (this is open because $\psi$ is an open map because it is a homeomorphism). Since $\psi(V)$ open, there exists an open ball $B$ such that $B \subset \psi(V)$. The preimage $\psi^{-1}(B)$ is open because $\psi$ is continuous. The closure $B \subset \overline B$ is closed and bounded, so that it is compact. The preimage $\psi^{-1}(\overline B)$ is thus also compact since $\psi^{-1}$ continuous, and $\psi^{-1}(B) \subset \psi^{-1}(\overline B)$ because $\psi$ a bijection. Therefore, the neighborhood $x \in \psi^{-1}(B)$ is contained in a compact set $\psi^{-1}(\overline B)$, so that $M$ is locally compact.
+        \item I claim that every space that is locally path connected and globally connected is also globally path connected. 
+        
+        Let $M$ be a connected manifold, $d$-dimensional manifold, and let $x \in M$ be a point. Since $M$ a manifold, there exists a neighorhood of $x$ denoted $U$ that is homeomorphic to $\mathbb{R}^{d}$. Let $\psi$ be the function that exhibits the homeomorphism. Mathematically:
+        $$
+            x \in U \cong \mathbb{R}^{d}.
+        $$
+        $\mathbb{R}^{d}$ is path connected, so that the neighborhood $U$ is also path connected. If there is some other neighborhood of $x$, denoted $V$ in $M$, then it falls in one of two cases:
+        \begin{enumerate}[leftmargin=3.6em]
+            \item[Case 1:] $U \subseteq U \cap V$. In this case, the neighorhood $V$ exhibits the local path connectedness of the manifold as it contains a path connected neighorhood of $x \in V$, namely it contains $U$.
+            \item[Case 2:] $U \cap V \subseteq U$. In this case, we restrict $\psi$ to 
+            $$
+                \psi\mid_{U \cap V}: U \cap V \rightarrow \mathbb{R}^{d}.
+            $$ 
+            Since $\psi$ a homeomorphism and $U \cap V$ is open, $\psi(U \cap V)$ is also open in $\mathbb{R}^{d}$. If $V$ is connected, then $\psi(U \cap V)$ is path connected so that $U \cap V$ is also path connected. If $V$ is not connected, then we take one of its connected components (denote this as $V_{i}$). Then $U \cap V_{i} \subseteq U \cap V$, and $U \cap V_{i}$ is connected. $\psi(U \cap V_{i})$ is a connected open subset of $\mathbb{R}^{d}$ so that it is path connected, implying $U \cap V_{i}$ is also path connected.  
+        \end{enumerate}
+        So for any neighborhood $V$ of $x$, there exists an open set that is path connected, which implies the manifold $M$ is locally path connected. Since the manifold $M$ is connected and locally path-connected, it is globally path connected. Modulo the proof of the claim, we are done.
+        
+        \textit{Proof of claim:} Let $X$ a locally path-connected, globally connected space. Select two points $x, \,y \in X$. Let $x \in U_{x}$ where $U_{x}$ is an open neighborhood of $x$. By local path-connectedness, there exists an open set $V_{x}$ such that $x \in V_{x}$ and $V_{x}$ is path connected. If $y \in V_{x}$, we are done. If not, select a connected neighborhood of $y$, denoted $U_{y}$. For this $U_{y}$, find a path-connected neighborhood, denoted $V_{y}$, such that $V_{x} \cap V_{y} \not = \emptyset$ (select $U_{y}$ such that this condition is met). We can choose a connected neighborhood of $y$ freely because the whole space $X$ is itself connected, so we can find open subsets of $X$ that are themselves connected. Now, $V_{x} \cap V_{y} \not = \emptyset$. Let $w \in V_{x} \cap V_{y}$. Let $\gamma_{1}: [0,1] \rightarrow X$ be the function exhibiting the path connection from $x$ to $w$, and let $\gamma_{2}: [0,1] \rightarrow X$ be the path exhibiting the connection from $w$ to $y$. We build a path
+        $$
+            \gamma: [0,1] \rightarrow X, \quad \gamma(s) = \begin{cases}
+                \gamma_{1}(2s) & 0 \leq s \leq \frac{1}{2}, \\
+                \gamma_{2}(2(s-\frac{1}{2})) & \frac{1}{2} \leq s \leq 1
+            \end{cases}.
+        $$ 
+        This function is continuous and exhibits the path from $x$ to $y$, so that $X$ is path connected.
+        \item Every manifold is Hausdorff so it is $T_{1}$. We show that it is $T_{3}$. 
+        Let $M$ be an $N$-dimensional manifold. Let $x \in M$ a point and let $U \subset M$ be a subset of $M$ such that $x \in U$. Since $M$ a manifold, $U \cong U'$ where $U'$ is an open subset of $\mathbb{R}^{N}$. Also, $\psi(x) \in U'$ where $\psi$ is the function exhibiting the homeomorphism. Select an open ball of $\psi(U)$, denoted $V$, such that $\psi(x) \in V \subset \bar{V} \subset \psi(U)$. Pull back $V, \bar{V}$ via $\psi$. This gives us 
+        $$
+            x \in \psi^{-1}(V) \subset \psi^{-1}(\bar{V}) \subset U.
+        $$                   
+        Since $\psi$ continuous, $\psi^{-1}(V)$ is open and $\psi^{-1}(\bar{V})$ is closed. So we have found an open set whose closure is a subset of the open set $U$. This means that $M$ is $T_{3}$ so that $M$ is regular. Since $M$ is regular with countable basis, it is normal. Since $M$ is normal with countable basis, the Urysohn Theorem holds to show that $M$ is indeed metrisable.          
+    \end{enumerate}
+\end{solution}
+\end{document}
