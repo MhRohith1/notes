@@ -1,0 +1,38 @@
+\documentclass[frame]{scrartcl}
+\usepackage{needspace}
+\usepackage{graphicx}
+% \usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{musicography}
+\usepackage{../../RM}
+\usepackage{derivative}
+\usepackage{cleveref}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{subfiles}
+
+\graphicspath{{../figs/}}
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+\DeclareSIUnit\atm{atm}
+
+\title{PHY369: HW}
+\author{Rohith Muthukumar}
+\date{\today}
+
+\begin{document}
+\maketitle
+    \tableofcontents
+
+    \newpage
+    \subfile{weekly/HW1.tex}
+    \subfile{weekly/HW2.tex}
+    \subfile{weekly/HW3.tex}
+    \subfile{weekly/HW4.tex}
+    \subfile{weekly/HW5.tex}
+    \subfile{weekly/HW6.tex}
+    \subfile{weekly/HW7.tex}
+    \subfile{weekly/HW8.tex}
+    \subfile{weekly/HW9.tex}
+    \subfile{weekly/HW10.tex}
+    \subfile{weekly/HW11.tex}
+\end{document}

@@ -1,0 +1,102 @@
+\documentclass[../HW]{subfiles}
+\begin{document}
+    \section{HW10}
+    \begin{problem}[6.5]
+        Imagine a particle that can be in only three states, with energies 
+        $\qty{-0.05}{\electronvolt}, \, 0$ and $\qty{0.05}{\electronvolt}$. 
+        This particle is in equilibrium with a reservoir at 300 K.
+        \begin{enumerate}[label=\alph*)]
+            \item Calculate the partition function for this particle.
+            \item Calculate the probability for this particle to be in each 
+            of the three states.
+            \item Because the zero point for measuring energies is arbitrary, 
+            we could just as well say that the energies of the three states are
+            $0, \, \qty{0.05}{\electronvolt}$ and $\qty{0.10}{\electronvolt}$, 
+            respectively. Repeat parts (a) and (b) using these numbers. Explain
+            what changes and what doesn't.
+        \end{enumerate}
+    \end{problem}
+    \begin{solution}
+        \begin{enumerate}[label=\alph*)]
+            \item The partition function is 
+            $$
+                Z = \sum e^{-E(s) / k_{B}T}.
+            $$
+            At $T = \qty{300}{\kelvin}$, we have that 
+            $$
+                Z = e^{0 / k_{B} \cdot 300} + e^{-0.05 / k_{B} \cdot 300} 
+                    + e^{-(-0.05) / k_{B} \cdot 300} = 8.063.
+            $$
+            \item $$\begin{array}{ccc}
+                \mathcal{P}(s_{1}) = \frac{e^{0.05 / k_{B}T}}{Z} \approx 0.86, & 
+                \mathcal{P}(s_{2}) = \frac{1}{Z} \approx 0.12, & 
+                \mathcal{P}(s_{3}) = \frac{e^{-0.05 / k_{B}T}}{Z} \approx 0.018.
+            \end{array}$$
+            \item We repeat the computations:
+            $$
+                Z = e^{0 / k_{B} \cdot 300} + e^{-0.05 / k_{B} \cdot 300} 
+                    + e^{-0.10 / k_{B} \cdot 300} = 1.165,
+            $$
+            and 
+            $$\begin{array}{ccc}
+                \mathcal{P}(s_{1}) = \frac{1}{Z} \approx 0.86, & 
+                \mathcal{P}(s_{2}) = \frac{e^{-0.05 / k_{B}T}}{Z} \approx 0.12, & 
+                \mathcal{P}(s_{3}) = \frac{e^{-0.1 / k_{B}T}}{Z} \approx 0.018.
+            \end{array}$$
+        \end{enumerate}
+    \end{solution}
+    \begin{problem}[6.12]
+        Cold interstellar molecular clouds often contain the molecule 
+        cyanogen (CN), whose first rotational excited states have an energy 
+        $\qty{4.7e-4}{\electronvolt}$ (above the ground state). There are actually three 
+        such excited states, all with the same energy. In 1941, 
+        studies of the absorption spectrum of starlight that passes 
+        these molecular clouds showed that for every ten CN molecules that are 
+        in the ground state, approximately three others are in the three first 
+        excited states (that is, an average of one in each of these states). 
+        To account for this data, astronomers suggested that the molecules might be in 
+        thermal equilibrium with some ``reservoir" with a well-defined temperature. 
+        What is that temperature? 
+    \end{problem}
+    \begin{solution}
+        We are told that the difference between the ground state and the first excited
+        state is $\qty{4.7e-4}{\electronvolt}$. For any one of the three first excited
+        states, there is one CN molecule in that state for every 10 in the ground state.
+        Therefore, $\mathcal{P}(s_{2}) / \mathcal{P}(s_{1}) = 0.01$. So we have 
+        \begin{align*}
+            e^{-(\qty{4.7e-4}{\electronvolt}) / k_{B}T} = \frac{1}{10}.
+        \end{align*}
+        Using $k_{B} = \qty{8.617}{\electronvolt \per \kelvin}$, we have that 
+        $$
+            T = (k_{B}\ln (\frac{1}{10}) \cdot -\frac{1}{\qty{4.74e-4}{\electronvolt}})^{-1} 
+            = \qty{1.19}{\kelvin}.
+        $$
+    \end{solution}
+    \begin{problem}[6.15]
+        Suppose you have 10 atoms of weberium; 4 with energy 0 eV, 3
+        with energy 1 eV, 2 with energy 4 eV, and 1 with energy 6 eV.
+        \begin{enumerate}[label=\alph*)]
+            \item Compute the average energy of all your atoms, by adding up all their 
+            energies and dividing by 10.
+            \item Compute the probability that one of your atoms chosen at random would 
+            have energy $E$, for each of the four values of $E$ that occur.
+            \item Compute the average energy again, using the formula 
+            $\overline{E} = \sum_{s} E(s) \mathcal{P}(s)$.
+        \end{enumerate}
+    \end{problem}
+    \begin{solution}
+        \begin{enumerate}[label=\alph*)]
+            \item $$
+                \overline{E} = \frac{4 \cdot 0 + 3 \cdot 1 + 2 \cdot 4 + 1 \cdot 6}{10} 
+                    = 1.7 \mathrm{eV}.
+            $$
+            \item If $E = 0$, then $\mathcal{P}(E) = 0.4$. If $E = 1$ eV, then 
+            $\mathcal{P}(E) = 0.3$. If $E = 4$ eV, then $\mathcal{P}(E) = 0.2$, and if 
+            $E = 6$, then $\mathcal{P}(E) = 0.1$.
+            \item Using the formula, we have
+            $$
+                \overline{E} = 0 \cdot 0.4 + 1 \cdot 0.3 + 4 \cdot 0.2 + 6 \cdot 0.1 = 1.7 \mathrm{eV}.
+            $$
+        \end{enumerate}
+    \end{solution}
+\end{document}

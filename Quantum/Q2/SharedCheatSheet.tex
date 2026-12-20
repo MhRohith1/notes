@@ -1,0 +1,1343 @@
+\documentclass[8pt,letterpaper,landscape]{extarticle}
+
+\usepackage[margin=0.3in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{microtype}
+\usepackage{siunitx}
+\usepackage{cleveref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.15in}
+\setlength{\multicolsep}{3pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\renewcommand{\arraystretch}{0.95}
+
+\newcommand{\ket}[1]{\left| #1 \right>}
+\newcommand{\bra}[1]{\left< #1 \right|}
+\newcommand{\bk}[2]{\left< #1 \right|\left. #2 \right>}
+
+\tcbset{
+  colback=white,
+  colframe=black,
+  colbacktitle=black,
+  coltitle=white,
+  fonttitle=\bfseries,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=4pt,
+  right=4pt,
+  top=3pt,
+  bottom=3pt,
+  toptitle=2pt,
+  bottomtitle=2pt,
+  before skip=4pt,
+  after skip=4pt
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries PHY 362 MIDTERM 1 CHEAT SHEET PART 1}
+\end{center}
+\vspace{-8pt}
+
+\begin{multicols*}{3}
+
+% \begin{tcolorbox}[title=Two Particle System]
+% \[
+% i\hbar\frac{\partial\Psi}{\partial t}=\hat H\Psi,
+% \qquad
+% \hat H=
+% -\frac{\hbar^2}{2m_1}\nabla_1^2
+% -\frac{\hbar^2}{2m_2}\nabla_2^2+V(\mathbf{r_1}, \mathbf{r_2}, t).
+% \]
+% For time-independent potentials, stationary states satisfy
+% \[
+% \Psi(\mathbf r_1,\mathbf r_2,t)
+% =\psi(\mathbf r_1,\mathbf r_2)e^{-iEt/\hbar},
+% \qquad
+% \hat H\psi=E\psi.
+% \]
+
+% \textbf{Noninteracting particles:}
+% If $V=V_1(\mathbf r_1)+V_2(\mathbf r_2)$, product eigenstates are
+% \[
+% \psi=\psi_a(\mathbf r_1)\psi_b(\mathbf r_2),
+% \qquad E=E_a+E_b,
+% \]
+% where
+% \[
+% \begin{aligned}
+% \left[-\frac{\hbar^2}{2m_1}\nabla_1^2+V_1\right]\psi_a
+% &=E_a\psi_a,\\
+% \left[-\frac{\hbar^2}{2m_2}\nabla_2^2+V_2\right]\psi_b
+% &=E_b\psi_b.
+% \end{aligned}
+% \]
+% Thus $\Psi=\Psi_a(\mathbf r_1,t)\Psi_b(\mathbf r_2,t)$.
+% General states may be superpositions of products.
+
+% \textbf{Center-of-mass coordinates:}
+% For $V=V(\mathbf r_1-\mathbf r_2)$, let
+% \[
+% \begin{gathered}
+% M=m_1+m_2,
+% \qquad \mu=\frac{m_1m_2}{M},\\
+% \mathbf R=\frac{m_1\mathbf r_1+m_2\mathbf r_2}{M},
+% \qquad \mathbf r=\mathbf r_1-\mathbf r_2.
+% \end{gathered}
+% \]
+% The chain rule gives
+% \[
+% \nabla_1=\frac{m_1}{M}\nabla_R+\nabla_r,
+% \qquad
+% \nabla_2=\frac{m_2}{M}\nabla_R-\nabla_r.
+% \]
+% Hence
+% \[
+% \boxed{
+% \hat H=-\frac{\hbar^2}{2M}\nabla_R^2
+%        -\frac{\hbar^2}{2\mu}\nabla_r^2+V(\mathbf r)
+% }.
+% \]
+% In one dimension, replace the Laplacians by
+% $\partial_R^2$ and $\partial_r^2$.
+% \end{tcolorbox}
+
+% \begin{tcolorbox}[title=Identical Particles]
+% For normalized one-particle states,
+% \[
+% \begin{aligned}
+% \psi_\pm(\mathbf r_1,\mathbf r_2)
+% =A_\pm\big[&
+% \psi_a(\mathbf r_1)\psi_b(\mathbf r_2)\\
+% &\pm\psi_b(\mathbf r_1)\psi_a(\mathbf r_2)\big].
+% \end{aligned}
+% \]
+% Bosons (integer spin): symmetric \textbf{total} state $(+)$.
+% Fermions (half-integer spin): antisymmetric
+% \textbf{total} state $(-)$, including spin.
+% For orthonormal states:
+% \[
+% \begin{array}{c|c}
+% a\ne b & A_+=A_-=1/\sqrt{2}\\
+% a=b & A_+=1/2;\quad \psi_-=0
+% \end{array}
+% \]
+% \textbf{Pauli exclusion:}
+% Two identical fermions cannot occupy the same
+% complete one-particle state.
+% \end{tcolorbox}
+
+% \columnbreak
+
+% \begin{tcolorbox}[title=Quantum Force]
+% a) Distinguishable
+% \[
+% \begin{aligned}
+% \langle (x_a-x_b)^2\rangle_{\text{dist}}
+% &=\langle x^2\rangle_a+\langle x^2\rangle_b-2\langle x\rangle_a\langle x\rangle_b
+% \end{aligned}
+% \]
+
+% b) Bosons (for distinct orthonormal states; if
+% $\psi_a=\psi_b$, it is just the distinguishable case)
+% \[
+% \begin{aligned}
+% \langle (x_a-x_b)^2\rangle_{\text{boson}}
+% &=\langle (x_a-x_b)^2\rangle_{\text{dist}} -2|z_{ab}|^2
+% \end{aligned}
+% \]
+
+% c) Fermions
+% \[
+% \begin{aligned}
+% \langle (x_a-x_b)^2\rangle_{\text{fermions}}
+% &=\langle (x_a-x_b)^2\rangle_{\text{dist}}+2|z_{ab}|^2
+% \end{aligned}
+% \]
+% where $z_{ab}=\int\psi_a(x)\,x\,\psi_b^*(x)\,dx$.
+
+% \end{tcolorbox}
+
+% \begin{tcolorbox}[title=Particle in a Box]
+% For $V=0$ on $0<x<L$ and $V=\infty$ outside,
+% \[
+% -\frac{\hbar^2}{2m}\psi''=E\psi
+% \quad\Longrightarrow\quad
+% \psi''=-\frac{2mE}{\hbar^2}\psi.
+% \]
+% Using $\psi(0)=\psi(L)=0$:
+% \[
+% \begin{gathered}
+% \psi_n(x)=\sqrt{\frac{2}{L}}
+%           \sin\left(\frac{n\pi x}{L}\right),
+% \qquad n=1,2,\ldots,\\
+% k_n=\frac{n\pi}{L},
+% \qquad
+% E_n=\frac{\hbar^2k_n^2}{2m}
+% =\frac{\hbar^2\pi^2n^2}{2mL^2}.
+% \end{gathered}
+% \]
+% \end{tcolorbox}
+
+% \begin{tcolorbox}[title=Helium Atom]
+% With a fixed nucleus and electron mass $m$,
+% \[
+% \begin{aligned}
+% \hat{H} &= \bigg\{-\frac{\hbar^2}{2m}\nabla_1^2- \frac{1}{4\pi \epsilon_0} \frac{2e^2}{r_1}\bigg\} + \bigg\{-\frac{\hbar^2}{2m}\nabla_2^2- \frac{1}{4\pi \epsilon_0} \frac{2e^2}{r_2}\bigg\} \\&+ \frac{1}{4\pi \epsilon_0} \frac{e^2}{|\mathbf{r_1-r_2}|}
+% \end{aligned}
+% \]
+% Ignoring electron-electron repulsion, gives product
+% spatial eigenfunctions, we find
+% \begin{align*}
+%     \psi(\mathbf{r_1}, \mathbf{r_2})= \psi_{nlm} (\mathbf{r_1}) \psi_{n'l'm'} (\mathbf{r_2}).
+% \end{align*}
+% These are hydrogenic states with Bohr radius
+% $a_0/2$ and four times the hydrogen energies:
+% \[
+% E=4(E_n^{\rm H}+E_{n'}^{\rm H}),
+% \qquad
+% E_n^{\rm H}=-\frac{13.6\ {\rm eV}}{n^2}.
+% \]
+% For both electrons in $1s$:
+% \[
+% E=-108.8\ {\rm eV}.
+% \]
+% The symmetric spatial ground state accompanies
+% an antisymmetric spin singlet.
+% \end{tcolorbox}
+
+% \columnbreak
+
+% \begin{tcolorbox}[title=Free Electron Gas]
+% \textbf{Three-dimensional box:}
+% $V=0$ for $0<x<l_x$, $0<y<l_y$, $0<z<l_z$,
+% and $V=\infty$ otherwise. Let $V_{\rm box}=l_xl_yl_z$.
+% \[
+% \begin{aligned}
+% \psi_{n_xn_yn_z}
+% ={}&\sqrt{\frac{8}{V_{\rm box}}}
+% \sin\left(\frac{n_x\pi x}{l_x}\right)\\
+% &\times\sin\left(\frac{n_y\pi y}{l_y}\right)
+% \sin\left(\frac{n_z\pi z}{l_z}\right),
+% \end{aligned}
+% \]
+% where $n_x,n_y,n_z=1,2,\ldots$.
+% \[
+% \begin{aligned}
+% E_{n_xn_yn_z}
+% &=\frac{\hbar^2\pi^2}{2m}
+% \left(\frac{n_x^2}{l_x^2}
+% +\frac{n_y^2}{l_y^2}
+% +\frac{n_z^2}{l_z^2}\right)\\
+% &=\frac{\hbar^2k^2}{2m},
+% \qquad k_i=\frac{n_i\pi}{l_i}.
+% \end{aligned}
+% \]
+
+% \textbf{Fermi surface ($T=0$):}
+% Write $V=V_{\rm box}$.
+% Each $k$-space block has volume $\pi^3/V$
+% and holds two electrons (opposite spins).
+% For $N$ atoms contributing $d$ electrons each,
+% \[
+% N_e=Nd,\qquad \rho=\frac{N_e}{V}.
+% \]
+% The occupied states fill the positive octant:
+% \[
+% \frac18\left(\frac43\pi k_F^3\right)
+% =\frac{N_e}{2}\frac{\pi^3}{V}.
+% \]
+% Therefore
+% \[
+% \boxed{
+% k_F=(3\pi^2\rho)^{1/3},
+% \qquad
+% E_F=\frac{\hbar^2}{2m}(3\pi^2\rho)^{2/3}
+% }.
+% \]
+
+% \textbf{Total energy:}
+% A shell of thickness $dk$ has volume $1/8 (4\pi k^2)dk$. So the shell contains this many number of electrons
+% \[
+% dN_e=
+% \alpha \frac{(1/8)(4\pi k^2\,dk)}{\pi^3/V}
+% =\frac{\alpha V}{2\pi^2}k^2\,dk.
+% \]
+% In the case $\alpha = 2$, we have
+% \[
+% \begin{aligned}
+% E_{\rm tot}
+% &=\int_0^{k_F}
+%   \frac{\hbar^2k^2}{2m}\frac{V}{\pi^2}k^2\,dk\\
+% &=\frac{\hbar^2Vk_F^5}{10\pi^2m}
+% =\frac{\hbar^2(3\pi^2N_e)^{5/3}}
+%         {10\pi^2m}V^{-2/3}.
+% \end{aligned}
+% \]
+% Here, $\alpha$ depends on whether the solid has both spins or if it has only one spin.
+
+% \textbf{Degeneracy pressure:}
+% At fixed $N_e$,
+% \[
+% dE_{\rm tot}=-\frac23\frac{E_{\rm tot}}{V}\,dV.
+% \]
+% Using $dE_{\rm tot}=-P\,dV$ and $dE=-dW$,
+% \[
+% P=\frac23\frac{E_{\rm tot}}{V}.
+% \]
+% \end{tcolorbox}
+
+
+% \columnbreak
+
+% \begin{tcolorbox}[title=Band Structure]
+% \textbf{Bloch's Theorem:} For a potential of the form $V(x+a)=V(x)$, the solution of the Schrödinger equation satisfies
+% \[
+% \psi(x+a)= e^{iqa} \psi(x) \qquad \text{where $q$ is some constant.}
+% \]
+% We enforce boundary condition 
+% \[
+% \psi(x+Na)=\psi(x)
+% \]
+% It follows
+% \[
+% e^{iNqa}=1 \Rightarrow q= \frac{2\pi n}{Na}, \quad (n=0,\pm1, \pm2,...)
+% \]
+% \textbf{Dirac Comb: } We take $V(x)= \alpha \sum^{N-1}_{j=0}\delta(x-ja)$. Note we take the $N$th spike to be at $x=-a$ because of the wrap around boundry condition. In the region $0<x<a$, we find
+% \begin{align*}
+%     \frac{d^2\psi}{dx^2} = - k^2 \psi \qquad k \equiv \frac{\sqrt{2mE}}{\hbar}\\
+%     \psi= A \sin(kx)+ B\cos(kx)
+% \end{align*}
+% Using Bloch's theorem, for $(-a<x<0)$, we find
+% \begin{align*}
+%     \psi(x)=e^{-iqa}\{A\sin[k(x+a)]+ B\cos[k(x+a)]\}.
+% \end{align*}
+% At $x=0$, $\psi$ must be continuous, so 
+% \begin{align*}
+%     B = e^{-iqa}[A\sin(ka)+B\cos(ka)]  \tag{1}
+% \end{align*}
+% However, there is a discontinuity in the derivative so
+% \begin{align*}
+%     \frac{-\hbar^{2}}{2m} (\psi'(\varepsilon ) - \psi'(-\varepsilon)) + \alpha \psi (0) = 0
+% \end{align*}
+% (this equation comes from integrating the Schrodinger equation at a neighborhood around 0). Substituting $\psi$, we find
+% \begin{align*}
+%     kA -ke^{-iqa}[A\sin(ka)+B\cos(ka)]=\frac{2m\alpha}{\hbar^2} B \tag{2}
+% \end{align*}
+% Substituting (1) into (2) and simplifying, we get
+% \begin{align*}
+%     \cos(qa)= \cos(ka) +\frac{m\alpha}{\hbar^2k} \sin(ka).
+% \end{align*}
+% Writing $z\equiv ka$ and $\beta \equiv \frac{m\alpha a}{\hbar^2}$, the above equation is
+% \begin{align*}
+%     f(z) \equiv \cos(z) + \beta \frac{\sin(z)}{z}.
+% \end{align*}
+% \begin{center}
+%     \includegraphics[width=0.5\linewidth]{graph.png}
+% \end{center}
+% When $\left| f(z) \right| \leq 1$, we have an allowed band. When $\left| f(z) \right| > 1$, there is a band gap.
+% \end{tcolorbox}
+% \begin{tcolorbox}[title=Conservation and Translation]
+%     The translation operator is defined as 
+%     \begin{align*}
+%         \hat{T}_a &= \sum_{n=0}^{\infty} \frac{1}{n!} (-a)^{n} \frac{d^{n}}{dx^{n}} \\
+%         &= \exp\left(\frac{-ia}{\hbar} \hat{p}\right). 
+%     \end{align*}
+%     We can transform wavefunctions as $\psi(x-a) = \hat{T}_a \psi(x)$, and we can also transform operators. The operator transformations are required to satisfy 
+%     $$
+%         \left\langle {\psi | \hat{Q}' | \psi } \right\rangle = \left\langle {\psi' | \hat{Q} | \psi} \right\rangle \Rightarrow \hat{Q}' = \hat{T}^{\dagger} Q \hat{T}.
+%     $$
+%     \textbf{Discrete translational symmetry: }Bloch's theorem: if a Hamiltonian has discrete translational symmetry, then $[\hat{H}, \hat{T}_{a}] = 0$. This means $V(x-a) = V(x)$ and the wavefunction can be written as 
+%     $$
+%         \psi(x+a) = e^{iqa} \psi (x) \text{ OR } \psi(x) = e^{iqx} u(x)
+%     $$
+%     for some periodic function $u(x)$.
+    
+%     \textbf{Continuous Translational Symmetry:} $[\hat{H}, \hat{T}] = 0$ for any $\hat{T}$. For some infinitesimal translational $\delta$, $\hat{T}_{\delta} \approx 1 - \frac{i \delta }{\hbar} \hat{p}$. This means that $[\hat{H}, \hat{T}] = [\hat{H}, \hat{p}] = 0$. By the Generalized Ehrenfest theorem
+%     $$
+%         \frac{d}{dt} \left\langle {\hat{Q}} \right\rangle = \frac{i}{\hbar} \left\langle {[H, Q]} \right\rangle + \left\langle {\frac{dQ}{dt}} \right\rangle, 
+%     $$
+%     we have 
+%     $$
+%         \frac{d}{dt} \left\langle {\hat{p}} \right\rangle = 0,
+%     $$
+%     so that momentum is conserved.
+    
+%     \textbf{Generalized Virial Theorem: } We have 
+%     $$
+%         \frac{d}{dt} \left\langle {\hat{x}\hat{p}} \right\rangle = 2 \left\langle {T} \right\rangle - \left\langle {\boldsymbol{r} \cdot \nabla V} \right\rangle 
+%     $$
+%     For eigenstates of the Hamiltonian, 
+%     $$
+%         \frac{d}{dt} \left\langle {\hat{x} \hat{p}} \right\rangle = 0.
+%     $$
+% \end{tcolorbox}
+% \begin{tcolorbox}[title=Miscellaneous]
+%     \textbf{Energy levels for hydrogen}:
+%     $$
+%         E_{1} = -\left[\frac{m_{e}}{2 \hbar^{2}} \left(\frac{e^{2}}{4\pi \varepsilon_{0}}\right)^{2}\right], \quad E_{n} = \frac{E_{1}}{n^{2}}.
+%     $$
+%     For standard hydrogen, $E_{1} = \qty{-13.6}{\electronvolt}$. In CoM frame, substitute $m_{e}$ with the reduced mass $\mu = \frac{m_{1}m_{2}}{m_{1} + m_{2}}$.
+    
+%     Quantum mechanics relations: $E = \frac{hc}{\lambda}$ where $\lambda $ is the wavelength. $k = \frac{2\pi }{\lambda }$. For momentum, we have $p = \hbar k$. 
+
+%     For a full wavefunction with $\Psi(x_{1}, x_{2}) = \psi_{1}(x_{1})\psi_{2}(x_{2}) \ket{s \, m}$, requiring antisymmetry means either the spatial wavefunctions or the spin wavefunctions need to be antisymmetric.
+% \end{tcolorbox}
+% \newpage
+\begin{tcolorbox}[title=Perturbation theory]
+    Start with a perturbed Hamiltonian 
+    $$
+        H = H^{0} + \lambda H'.
+    $$
+    This Hamiltonian will have eigenfunctions $\psi = \psi^{0}_{n} + \lambda \psi^{1}_{n} + \lambda^{2} \psi^{2} + \ldots$ with eigenvalues $E = E^{0}_{n} + \lambda E^{1}_{n} + \lambda ^{2} E^{2}$ and so forth. This means that $\psi$ satisfies 
+    $$
+        (H^{0} + \lambda H') (\psi^{0}_{n} + \lambda \psi^{1}_{n} + \ldots) = (E^{0}_{n} + \lambda E^{1}_{n} + \ldots)(\psi^{0}_{n} + \lambda \psi^{1}_{n} + \ldots).
+    $$
+    Bringing terms of the appropriate order of $\lambda$ together, we have 
+    $$
+        \begin{aligned}
+            H^{0}\psi^{0}_{n} &+ \lambda(H'\psi^{0}_{n} + H^{0}\psi^{1}_{n}) + \lambda^{2}(H'\psi^{1}_{n} + H^{0}\psi^{2}_{n}) \\ 
+            = E^{0}_{n}&\psi^{0}_{n} + \lambda(E^{1}_{n}\psi^{0}_{n} + E^{0}_{n}\psi^{1}_{n}) + \lambda^{2}(E^{1}_{n}\psi^{1}_{n} + E^{0}_{n}\psi^{2}_{n} + E^{2}_{n}\psi^{0}_{n}).
+        \end{aligned}
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Second-order non-degenerate perturbation theory]
+    We can also find the second order corrections to the energy. This is 
+    $$
+        H'\psi ^{1}_n + H^{0}\psi^{2}_n = E^{1}_n\psi^{1}_n + E^{0}_n \psi^{2}_{n} + E^{2}_n \psi^{0}_n.
+    $$
+    Taking the inner product with $\psi^{0}_n$, we have 
+    $$
+        \begin{aligned}
+            \left\langle {\psi^{0}_{n} | H' | \psi ^{1}_n} \right\rangle &+ \left\langle {\psi^{0}_n | H^{0} | \psi^{2}_n} \right\rangle = E^{1}_n \bk{\psi^{0}_n}{\psi^{1}_n} \\ 
+            &+ E^{0}_n \bk{\psi^{0}_{n}}{\psi^{2}_{n}} + E^{2}_n \bk{\psi^{0}_{n}}{\psi^{0}_{n}}.
+        \end{aligned}
+    $$
+    $H^{0}$ is hermitian, so that 
+    $$
+        E^{2}_{n} = \left\langle {\psi^{0}_{n} | H' | \psi ^{1}_n} \right\rangle - E^{1}_n \bk{\psi^{0}_n}{\psi^{1}_n}.
+    $$
+    We know that $\psi^{1}_n \perp \psi^{0}_n$. Expanding $\psi^{1}_n$ using \cref{eqn:perturbed-function}, we have 
+    \begin{align*}
+        E^{2}_{n} &= \bra{\psi^{0}_{n}} H' \sum_{m \not = n}  \frac{ \left\langle {\psi^{0}_m | H' | \psi^{0}_{n}} \right\rangle}{(E^{0}_n - E^{0}_m)} \psi^{0}_m \\
+        &= \sum_{m \not = n}  \frac{ \left\langle {\psi^{0}_m | H' | \psi^{0}_{n}} \right\rangle}{(E^{0}_n - E^{0}_m)} \left\langle {\psi ^{0}_n | H' | \psi^{0}_m } \right\rangle \\
+        &= \sum_{m \not = n}  \frac{\left|  \left\langle {\psi^{0}_m | H' | \psi^{0}_{n}} \right\rangle\right|^{2}}{(E^{0}_n - E^{0}_m)}.
+    \end{align*}
+\end{tcolorbox}
+\begin{tcolorbox}[title=First-order non-degenerate perturbation theory]
+    \textbf{Non-degenerate perturbation theory}:
+    To first order, we have 
+    \begin{equation}
+        \label{eqn:first-order}
+        H' \psi ^{0} + H^{0} \psi ^{1} = E^{1}_{n}\psi ^{0} + E^{0}_{n}\psi ^{1}.
+    \end{equation}
+    Multiplying by $\bra{\psi^{0}_{n}}$, we have 
+    $$
+        \left\langle {\psi^{0}_{n} | H' | \psi^{0}_{n}} \right\rangle  + \left\langle {\psi^{0}_{n} | H^{0} | \psi^{1}_{n}} \right\rangle  = E^{1}_{n}\bk{\psi^{0}_{n}}{\psi^{0}_{n}} + E^{0}_{n} \bk{\psi^{0}_{n}}{\psi^{1}_{n}}.
+    $$
+    $H^{0}$ is Hermitian, so that we have 
+    $$
+        \left\langle {\psi^{0}_{n} | H' | \psi^{0}_{n}} \right\rangle  = E^{1}_{n}.
+    $$
+    Rearranging \cref{eqn:first-order}, we have 
+    \begin{equation}
+        \label{eqn:perturbed-function}
+        (H^{0} - E^{0}_{n})\psi^{1}_{n} = -(H'- E^{1}_{n})\psi^{0}_{n}.
+    \end{equation}
+    The functions $\psi^{0}_n$ form a complete basis of the Hilbert space. Also, the perturbed wavefunction $\psi^{1}_n \perp \psi^{0}_n$, so that 
+    $$
+        \psi_{n}^{1} = \sum_{m \not = n} c^{n}_m \psi^{0}_m
+    $$
+    for some coefficients $c^{n}_m$. Substituting this into \cref{eqn:perturbed-function}, we have 
+    $$
+        \sum_{m \not = n} (E^{0}_m - E^{0}_n) \psi^{0}_{m} = - (H' - E^{1}_n) \psi^{0}_n.
+    $$
+    Taking the inner product with $\bra{\psi^{0}_l}$, we have 
+    $$
+        \sum_{m \not = n} (E^{0}_m - E^{0}_n) c^{n}_m \bk{\psi^{0}_l}{\psi^{0}_{m}} =  - \left\langle {\psi^{0}_l | H' | \psi^{0}_{n}} \right\rangle  + E^{1}_n \bk{\psi^{0}_l}{\psi^{0}_n}.
+    $$
+    We are interested in the case $l \not = n$. This is 
+    $$
+        (E^{0}_l - E^{0}_n) c^{n}_l = - \left\langle {\psi^{0}_l | H' | \psi^{0}_{n}} \right\rangle.
+    $$
+    This means we can find the coefficients as 
+    $$
+        c^{n}_l = \frac{- \left\langle {\psi^{0}_l | H' | \psi^{0}_{n}} \right\rangle}{(E^{0}_l - E^{0}_n)}
+    $$
+    and 
+    \begin{equation}
+        \label{eq:first-corrected-state}
+        \psi^{1}_n = \sum_{m \not = n}  \frac{\left\langle {\psi^{0}_m | H' | \psi^{0}_{n}} \right\rangle}{(E^{0}_n - E^{0}_m)} \psi^{0}_m.
+    \end{equation}
+\end{tcolorbox}
+\begin{tcolorbox}[title=Degenerate Perturbation theory]
+    Start with 
+    \begin{equation}
+        \label{eqn:degeneracies-1}
+        H' \psi ^{0} + H^{0}\psi^{1} = E^{0}_n \psi ^{0} + E^{1} \psi^{0} + E^{0} \psi^{1}.
+    \end{equation}
+    Now, if $\psi^{0}_a, \, \psi^{0}_b, \ldots$ are eigenstates of the energy with the same eigenvalue, we can write a `good state' as a linear combination of these degenerate states. Call $\psi = \alpha \psi_{a} + \beta \psi_{b} + \ldots$. The inner product of $\psi_{a}$ on \cref{eqn:degeneracies-1} is (using the fact that $H^{0}$ is Hermitian)
+    $$
+        \alpha \left\langle {\psi^{0}_a | H' \psi^{0}_{a}} \right\rangle + \beta \left\langle {\psi^{0}_a | H' \psi^0_{b}} \right\rangle + \ldots = \alpha E^{1}.
+    $$
+    The inner product with $\psi_{b}$ is 
+    $$
+        \alpha \left\langle {\psi_{b}^{0} | H' \psi^{0}_a} \right\rangle + \beta \left\langle {\psi _{b}^{0} | H' \psi^{0}_b} \right\rangle + \ldots = \beta E^{1},
+    $$
+    and so on. So if we define a matrix $\boldsymbol{W}$ such that $W_{ij} = \left\langle {\psi^{0}_i | H' \psi^{0}_j} \right\rangle $, then we have the eigenvalue problem 
+    $$
+        \boldsymbol{W} \vec{v} = E^{1} \vec{v}
+    $$
+    where $\vec{v} = \begin{pmatrix}
+        \alpha & \beta & \ldots
+    \end{pmatrix}$ is the vector of coefficients. Solving this eigenvalue problem will provide the different `good states'. 
+
+    \textbf{Good States theorem}: Instead of the matrix approach to finding the good states, we can find an operator $A$ that commutes with $H^{0}$ and $H'$. Then, eigenstates of $A$ are the good states.
+\end{tcolorbox}
+% ============================================================
+% REMAINDER OF MIDTERM 1 CHEAT SHEET
+% Griffiths 3e: Good states, Fine Structure, Zeeman,
+% Variational Principle. Hyperfine omitted.
+% ============================================================
+
+\begin{tcolorbox}[title=Good States Theorem: Useful Form]
+Suppose $A$ is Hermitian and
+\[
+[A,H^0]=0,\qquad [A,H']=0.
+\]
+Then for
+\[
+H(\lambda)=H^0+\lambda H',
+\]
+we also have
+\[
+[A,H(\lambda)]
+=[A,H^0]+\lambda[A,H']=0.
+\]
+Hence the exact eigenstates of $H(\lambda)$ may be chosen to
+also be eigenstates of $A$.
+
+Suppose two degenerate states of $H^0$ satisfy
+\[
+A\ket{a}=\mu_a\ket{a},
+\qquad
+A\ket{b}=\mu_b\ket{b},
+\qquad \mu_a\neq\mu_b.
+\]
+Then
+\[
+\begin{aligned}
+(\mu_a-\mu_b)\bra{a}H'\ket{b}
+&=\bra{a}(AH'-H'A)\ket{b}\\
+&=\bra{a}[A,H']\ket{b}=0.
+\end{aligned}
+\]
+Therefore
+\[
+\boxed{\bra{a}H'\ket{b}=0},
+\]
+so $H'$ does not mix states with distinct $A$ eigenvalues.
+They are already ``good'' states.
+
+If one $A$ does not completely resolve the degeneracy,
+use additional mutually commuting operators, or diagonalize
+$W$ inside the unresolved block.
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Angular Momentum Identities]
+\[
+\mathbf J=\mathbf L+\mathbf S,
+\qquad
+J_z=L_z+S_z.
+\]
+Thus
+\[
+m_j=m_\ell+m_s,
+\]
+while the allowed total angular momenta are
+\[
+j=|\ell-s|,\ |\ell-s|+1,\ldots,\ell+s.
+\]
+For an electron $(s=1/2)$:
+\[
+\boxed{j=\ell\pm\frac12}
+\]
+(except $\ell=0$, where only $j=1/2$ occurs).
+
+Eigenvalues:
+\[
+\begin{aligned}
+L^2\ket{\ell m_\ell}
+ &=\hbar^2\ell(\ell+1)\ket{\ell m_\ell},\\
+L_z\ket{l m_l}
+ &=\hbar m_l\ket{l m_l}.
+\end{aligned}
+\]
+
+Commutators:
+\[
+[L_i,L_j]=i\hbar\epsilon_{ijk}L_k,
+\qquad
+[L_i,S_j]=0,
+\qquad
+[L^2,L_i]=0.
+\]
+
+% Very useful identity:
+% \[
+% \begin{aligned}
+% =L^2+S^2+2\mathbf L\cdot\mathbf S,
+% \end{aligned}
+% \]
+% so
+% \[
+% \boxed{
+% \mathbf L\cdot\mathbf S
+% =\frac12(J^2-L^2-S^2)
+% }
+% \]
+% and therefore
+% \[
+% \boxed{
+% \langle\mathbf L\cdot\mathbf S\rangle
+% =
+% \frac{\hbar^2}{2}
+% \big[j(j+1)-\ell(\ell+1)-s(s+1)\big].
+% }
+% \]
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Hydrogen Quantities for Fine Structure]
+Define
+\[
+\alpha_{\rm fs}\equiv
+\frac{e^2}{4\pi\epsilon_0\hbar c},
+\qquad
+a_0=\frac{4\pi\epsilon_0\hbar^2}{me^2}.
+\]
+The Bohr energies are
+\[
+\boxed{
+E_n=-\frac{mc^2\alpha_{\rm fs}^2}{2n^2}
+=-\frac{13.6\ {\rm eV}}{n^2}.
+}
+\]
+
+Useful hydrogen expectation values:
+\[
+\left\langle\frac1r\right\rangle
+=\frac{1}{a_0n^2},
+\]
+\[
+\left\langle\frac1{r^2}\right\rangle
+=
+\frac{1}{a_0^2n^3(\ell+1/2)},
+\]
+and, for $\ell\neq0$,
+\[
+\boxed{
+\left\langle\frac1{r^3}\right\rangle
+=
+\frac{1}{
+a_0^3 n^3
+\ell(\ell+1/2)(\ell+1)
+}.
+}
+\]
+
+For a Coulomb potential the virial theorem gives
+\[
+\boxed{\langle V\rangle=2E_n,\qquad
+\langle T\rangle=-E_n.}
+\]
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Fine Structure: Relativistic Correction]
+The relativistic kinetic energy is
+\[
+T=\sqrt{p^2c^2+m^2c^4}-mc^2.
+\]
+For $p\ll mc$,
+\[
+\begin{aligned}
+T
+&=mc^2
+\left[
+\sqrt{1+\frac{p^2}{m^2c^2}}-1
+\right]\\
+&\approx
+\frac{p^2}{2m}
+-\frac{p^4}{8m^3c^2}.
+\end{aligned}
+\]
+Hence
+\[
+\boxed{
+H'_r=-\frac{p^4}{8m^3c^2}.
+}
+\]
+
+For an eigenstate of $H_{\rm B}$,
+\[
+p^2\psi
+=2m(E_n-V)\psi.
+\]
+Since $p^2$ is Hermitian,
+\[
+\langle p^4\rangle
+=4m^2\langle(E_n-V)^2\rangle.
+\]
+Therefore
+\[
+E_r^{(1)}
+=
+-\frac{1}{2mc^2}
+\left[
+E_n^2-2E_n\langle V\rangle+\langle V^2\rangle
+\right].
+\]
+
+Using
+\[
+\langle V\rangle=2E_n,
+\qquad
+\langle V^2\rangle
+=
+\frac{4nE_n^2}{\ell+1/2},
+\]
+we obtain
+\[
+\boxed{
+E_r^{(1)}
+=
+-\frac{E_n^2}{2mc^2}
+\left[
+\frac{4n}{\ell+1/2}-3
+\right].
+}
+\]
+
+$H'_r$ is rotationally invariant:
+\[
+[H'_r,L^2]=[H'_r,L_z]=0,
+\]
+so the hydrogen states with definite $\ell,m_\ell$
+are good states for this perturbation.
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Fine Structure: Spin-Orbit Coupling]
+For a central potential,
+\[
+\boxed{
+H'_{\rm so}
+=
+\frac{1}{2m^2c^2}
+\frac1r\frac{dV}{dr}
+\,\mathbf L\cdot\mathbf S.
+}
+\]
+For hydrogen,
+\[
+V=-\frac{e^2}{4\pi\epsilon_0r},
+\]
+so
+\[
+\boxed{
+H'_{\rm so}
+=
+\frac{e^2}{8\pi\epsilon_0m^2c^2r^3}
+\,\mathbf L\cdot\mathbf S.
+}
+\]
+
+The good states are
+\[
+\boxed{\ket{n\,\ell\,s\,j\,m_j}}
+\]
+because $H'_{\rm so}$ commutes with
+\[
+L^2,\quad S^2,\quad J^2,\quad J_z.
+\]
+It does \textbf{not} generally commute with $L_z$ or $S_z$.
+
+Using
+\[
+\mathbf L\cdot\mathbf S
+=\frac12(J^2-L^2-S^2)
+\]
+and $s=1/2$,
+\[
+\boxed{
+E_{\rm so}^{(1)}
+=
+\frac{E_n^2}{mc^2}
+\frac{
+n\left[
+j(j+1)-\ell(\ell+1)-\frac34
+\right]
+}{
+\ell(\ell+1/2)(\ell+1)
+}
+}
+\]
+for $\ell\neq0$.
+
+For $s=1/2$,
+\[
+j(j+1)-\ell(\ell+1)-\frac34
+=
+\begin{cases}
+\ell, & j=\ell+\frac12,\\[2mm]
+-(\ell+1), & j=\ell-\frac12.
+\end{cases}
+\]
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Total Fine Structure]
+The fine-structure perturbation is
+\[
+H'_{\rm fs}=H'_r+H'_{\rm so}.
+\]
+The coupled basis
+\[
+\boxed{\ket{n\,\ell\,j\,m_j}}
+\]
+is good for the total fine-structure perturbation.
+
+Combining the relativistic and spin-orbit corrections gives
+\[
+\boxed{
+E_{\rm fs}^{(1)}
+=
+\frac{E_n^2}{2mc^2}
+\left[
+3-\frac{4n}{j+1/2}
+\right].
+}
+\]
+
+Therefore
+\[
+\boxed{
+E_{nj}
+=
+-\frac{13.6\ {\rm eV}}{n^2}
+\left[
+1+
+\frac{\alpha_{\rm fs}^2}{n^2}
+\left(
+\frac{n}{j+1/2}-\frac34
+\right)
+\right].
+}
+\]
+
+Fine structure depends on $n$ and $j$, but not $m_j$.
+Thus the $m_j$ degeneracy remains.
+
+Useful scale:
+\[
+\frac{|E_{\rm fs}^{(1)}|}{|E_n|}
+\sim\alpha_{\rm fs}^2.
+\]
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Zeeman Perturbation]
+For an electron,
+\[
+\boldsymbol{\mu}_L=-\frac{e}{2m}\mathbf L,
+\qquad
+\boldsymbol{\mu}_S=-\frac{e}{m}\mathbf S.
+\]
+Hence
+\[
+H'_Z
+=-(\boldsymbol{\mu}_L+\boldsymbol{\mu}_S)
+\cdot\mathbf B.
+\]
+Taking $\mathbf B=B\hat{\mathbf z}$,
+\[
+\boxed{
+H'_Z
+=
+\frac{eB}{2m}(L_z+2S_z)
+=
+\frac{\mu_BB}{\hbar}(L_z+2S_z),
+}
+\]
+where
+\[
+\boxed{
+\mu_B\equiv\frac{e\hbar}{2m}
+=5.788\times10^{-5}\ {\rm eV/T}.
+}
+\]
+
+The correct basis depends on whether the magnetic field
+or the spin-orbit interaction dominates.
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Weak-Field Zeeman Effect]
+If
+\[
+B_{\rm ext}\ll B_{\rm int},
+\]
+fine structure dominates.
+
+Take
+\[
+H^0=H_{\rm B}+H'_{\rm fs},
+\qquad
+H'=H'_Z.
+\]
+Good states:
+\[
+\boxed{\ket{n\,\ell\,j\,m_j}}.
+\]
+
+Since
+\[
+\mathbf L+2\mathbf S
+=\mathbf J+\mathbf S,
+\]
+we need the component of $\mathbf S$ along $\mathbf J$.
+Using
+\[
+\mathbf S\cdot\mathbf J
+=
+\frac12(J^2+S^2-L^2),
+\]
+the projection gives
+\[
+\langle\mathbf L+2\mathbf S\rangle
+=g_J\langle\mathbf J\rangle,
+\]
+where
+\[
+\boxed{
+g_J=
+1+
+\frac{
+j(j+1)+s(s+1)-\ell(\ell+1)
+}{
+2j(j+1)
+}.
+}
+\]
+
+For one electron $(s=1/2)$,
+\[
+g_J=\frac{2j+1}{2\ell+1}.
+\]
+
+Therefore
+\[
+\boxed{
+E_Z^{(1)}
+=
+\mu_B B\,g_Jm_j.
+}
+\]
+
+Total weak-field energy:
+\[
+\boxed{
+E\simeq E_{nj}^{(\rm fs)}
++\mu_BBg_Jm_j.
+}
+\]
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Strong-Field Zeeman Effect]
+If
+\[
+B_{\rm ext}\gg B_{\rm int},
+\]
+the Zeeman interaction dominates over spin-orbit coupling.
+
+Use the uncoupled basis
+\[
+\boxed{\ket{n\,\ell\,m_\ell\,m_s}}.
+\]
+The dominant energy is
+\[
+\boxed{
+E^{(0)}
+=
+E_n+\mu_BB(m_\ell+2m_s).
+}
+\]
+
+Fine structure is now the perturbation.
+For the spin-orbit part,
+\[
+\begin{aligned}
+\langle\mathbf L\cdot\mathbf S\rangle
+&=
+\langle L_x\rangle\langle S_x\rangle
++\langle L_y\rangle\langle S_y\rangle
++\langle L_zS_z\rangle\\
+&=\boxed{\hbar^2m_\ell m_s}.
+\end{aligned}
+\]
+
+Writing $E_R=13.6\ {\rm eV}$,
+\[
+\boxed{
+E_{\rm fs}^{(1)}
+=
+\frac{E_R\alpha_{\rm fs}^2}{n^3}
+\left[
+\frac{3}{4n}
+-
+\frac{
+\ell(\ell+1)-m_\ell m_s
+}{
+\ell(\ell+1/2)(\ell+1)
+}
+\right].
+}
+\]
+For $\ell=0$, interpret the second fraction as $1$.
+
+Thus
+\[
+\boxed{
+E\simeq
+E_n+\mu_BB(m_\ell+2m_s)+E_{\rm fs}^{(1)}.
+}
+\]
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Intermediate-Field Zeeman Effect]
+If
+\[
+B_{\rm ext}\sim B_{\rm int},
+\]
+neither the Zeeman term nor fine structure dominates.
+
+Treat
+\[
+\boxed{
+H'=H'_{\rm fs}+H'_Z
+}
+\]
+as a perturbation on the Bohr Hamiltonian.
+
+There is generally no basis that diagonalizes both pieces
+automatically, so use degenerate perturbation theory:
+\[
+W_{ij}
+=
+\bra{i}
+\left(H'_{\rm fs}+H'_Z\right)
+\ket{j},
+\qquad
+W\mathbf v=E^{(1)}\mathbf v.
+\]
+
+Both terms commute with $L^2$ and $J_z$, so $\ell$ and $m_j$
+can be used to split the matrix into smaller blocks.
+States with the same $\ell,m_j$ may still mix and must be
+diagonalized explicitly.
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Which Angular-Momentum Basis?]
+\[
+\begin{array}{c|c|c}
+\text{Problem} & \text{Dominant Hamiltonian} & \text{Useful basis}\\
+\hline
+\text{fine structure}
+&H_{\rm B}
+&\ket{n\ell jm_j}\\[1mm]
+\text{weak Zeeman}
+&H_{\rm B}+H_{\rm fs}
+&\ket{n\ell jm_j}\\[1mm]
+\text{strong Zeeman}
+&H_{\rm B}+H_Z
+&\ket{n\ell m_\ell m_s}\\[1mm]
+\text{intermediate}
+&H_{\rm B}
+&\text{diagonalize }W
+\end{array}
+\]
+
+Remember:
+\[
+m_j=m_\ell+m_s
+\]
+always, but $j$ is not generally $\ell+s$:
+\[
+j=|\ell-s|,\ldots,\ell+s.
+\]
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Variational Principle: Proof]
+For any normalized trial state,
+\[
+\ket{\psi}
+=
+\sum_n c_n\ket{\psi_n},
+\qquad
+\sum_n|c_n|^2=1,
+\]
+where
+\[
+H\ket{\psi_n}=E_n\ket{\psi_n},
+\qquad E_0\le E_1\le\cdots.
+\]
+Then
+\[
+\begin{aligned}
+\langle H\rangle
+&=\bra{\psi}H\ket{\psi}\\
+&=\sum_n|c_n|^2E_n\\
+&\ge
+E_0\sum_n|c_n|^2\\
+&=E_0.
+\end{aligned}
+\]
+Therefore
+\[
+\boxed{E_0\le\langle H\rangle.}
+\]
+
+For an unnormalized trial function,
+\[
+E_0
+\le
+\frac{\bra{\psi}H\ket{\psi}}
+{\bk{\psi}{\psi}}.
+\]
+
+Equality occurs only if the trial state is the true
+ground state (up to components degenerate with it).
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Variational Principle: Procedure]
+Choose a trial function
+\[
+\psi(x;\beta_1,\beta_2,\ldots)
+\]
+with adjustable parameters.
+
+\textbf{1. Normalize:}
+\[
+1=\int |\psi|^2\,dx.
+\]
+
+\textbf{2. Compute kinetic energy:}
+\[
+\boxed{
+\langle T\rangle
+=
+-\frac{\hbar^2}{2m}
+\int\psi^*\psi''\,dx.
+}
+\]
+If boundary terms vanish,
+\[
+\boxed{
+\langle T\rangle
+=
+\frac{\hbar^2}{2m}
+\int|\psi'|^2\,dx.
+}
+\]
+
+\textbf{3. Compute potential energy:}
+\[
+\boxed{
+\langle V\rangle
+=
+\int |\psi(x)|^2V(x)\,dx.
+}
+\]
+
+\textbf{4. Form}
+\[
+E_{\rm var}(\beta_i)
+=
+\langle T\rangle+\langle V\rangle.
+\]
+
+\textbf{5. Minimize:}
+\[
+\boxed{
+\frac{\partial E_{\rm var}}{\partial\beta_i}=0
+}
+\]
+for all parameters.
+
+The minimum is the lowest upper bound obtainable from the
+chosen family of trial functions.
+\end{tcolorbox}
+
+
+% \begin{tcolorbox}[title=Gaussian Trial Function Toolkit]
+% A common trial state is
+% \[
+% \boxed{
+% \psi_b(x)=Ae^{-bx^2},
+% \qquad b>0.
+% }
+% \]
+% Normalization:
+% \[
+% 1=A^2\int_{-\infty}^{\infty}e^{-2bx^2}\,dx
+% =A^2\sqrt{\frac{\pi}{2b}},
+% \]
+% so
+% \[
+% \boxed{
+% A=\left(\frac{2b}{\pi}\right)^{1/4}.
+% }
+% \]
+
+% Useful Gaussian integrals:
+% \[
+% \int_{-\infty}^{\infty}e^{-ax^2}dx
+% =\sqrt{\frac{\pi}{a}},
+% \]
+% \[
+% \int_{-\infty}^{\infty}x^2e^{-ax^2}dx
+% =\frac{\sqrt\pi}{2a^{3/2}},
+% \]
+% \[
+% \int_{-\infty}^{\infty}x^4e^{-ax^2}dx
+% =\frac{3\sqrt\pi}{4a^{5/2}}.
+% \]
+
+% For the normalized Gaussian,
+% \[
+% \boxed{
+% \langle x^2\rangle=\frac{1}{4b},
+% \qquad
+% \langle x^4\rangle=\frac{3}{16b^2},
+% \qquad
+% \langle |x|\rangle=\frac{1}{\sqrt{2\pi b}}.
+% }
+% \]
+
+% Since
+% \[
+% \psi_b''
+% =(4b^2x^2-2b)\psi_b,
+% \]
+% \[
+% \begin{aligned}
+% \langle T\rangle
+% &=-\frac{\hbar^2}{2m}
+% \left(4b^2\langle x^2\rangle-2b\right)\\
+% &=\boxed{\frac{\hbar^2b}{2m}}.
+% \end{aligned}
+% \]
+% \end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Variational Examples: Linear and Quartic]
+Let
+\[
+\psi_b(x)
+=
+\left(\frac{2b}{\pi}\right)^{1/4}e^{-bx^2}.
+\]
+
+\textbf{Linear potential:}
+\[
+V(x)=\alpha_V|x|.
+\]
+Then
+\[
+E(b)
+=
+\frac{\hbar^2b}{2m}
++
+\frac{\alpha_V}{\sqrt{2\pi b}}.
+\]
+Set $dE/db=0$:
+\[
+\frac{\hbar^2}{2m}
+-
+\frac{\alpha_V}{2\sqrt{2\pi}}b^{-3/2}=0,
+\]
+so
+\[
+\boxed{
+b_*=
+\left(
+\frac{m\alpha_V}
+{\sqrt{2\pi}\hbar^2}
+\right)^{2/3}.
+}
+\]
+At the minimum, $V=2T$, hence
+\[
+\boxed{
+E_{\rm var}^{\min}
+=
+3T
+=
+\frac{3\hbar^2b_*}{2m}.
+}
+\]
+
+\textbf{Quartic potential:}
+\[
+V(x)=\alpha_Vx^4.
+\]
+Then
+\[
+E(b)
+=
+\frac{\hbar^2b}{2m}
++
+\frac{3\alpha_V}{16b^2}.
+\]
+Set $dE/db=0$:
+\[
+\frac{\hbar^2}{2m}
+-\frac{3\alpha_V}{8b^3}=0,
+\]
+so
+\[
+\boxed{
+b_*=
+\left(
+\frac{3m\alpha_V}{4\hbar^2}
+\right)^{1/3}.
+}
+\]
+At the minimum $T=2V$, so
+\[
+\boxed{
+E_{\rm var}^{\min}
+=
+\frac32T
+=
+\frac{3\hbar^2b_*}{4m}.
+}
+\]
+\end{tcolorbox}
+\end{multicols*}
+\end{document}

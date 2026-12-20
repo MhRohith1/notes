@@ -1,0 +1,226 @@
+\documentclass[frame]{scrartcl}
+\usepackage{needspace}
+\usepackage{graphicx}
+% \usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{musicography}
+\usepackage{../../RM}
+\usepackage{derivative}
+\usepackage{cleveref}
+\usepackage{amsmath}
+
+\title{General Relativity: Research Notebook}
+\author{Rohith Muthukumar}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Weeks 1 \& 2}
+The first two weeks of class was a broad overview of the subject, followed by introductions to special relativity, index notation, coordinate transformations, mathematical formalism, and some examples. In my opinion, the most important concepts that I learned these two weeks were coordinate transformations and their representations using Einstein Summation Convention. The summation convention suppressed sums and made them implicit. It takes some getting used to, but I find it very helpful in remembering how different objects (like vector components, dual bases, etc.) transform under coordinate transformations. Representing the Jacobian matrix, something that was more intimidating as just a single object $\Lambda ^{\mu '}{}_{\nu}$ made memorizing the Jacobian unnecessary. 
+
+However, I am still having some trouble grasping the mathematical formalism. Throughout my own studies, I've come across tangent spaces of manifolds as abstract objects that act as derivations of functions at a point. What does this tangent space have to do with velocity? How does the abstract tangent space translate over into a manifold whose metric is not positive-definite? I also want to learn more about the one-forms object, mathematically. I have spent some time doing preliminary readings of things like the tangent space, but I did not get the chance to cover the cotangent space, and the space of differentials of functions. I hope to answer these questions throughout the semester via class and through my own readings of the material. 
+
+\newpage 
+
+\section{Week 3}
+We only had one lecture on September 8th during the 3rd week of class. It was a very, very sophisticated and in-depth lecture on fluid flows using special relativity and actions of scalar fields. This lecture was difficult to follow because it used things like the Christoffel symbols and covariant derivatives, things which we didn't formally cover in class. The first part of the lecture was about fluid flow in special relativity. We weren't given a formal definiton for what the quantites $p$ and $\rho$ were in the lecture, and it assumed that we knew things we hadn't learned in class yet. Even though I ``self-studied'' Schutz and knew covariant derivatives, I skipped Schutz's chapter on Fluids (big mistake) which made it difficult to follow the fluids portion of the class. 
+
+After Fluids, Dr. Laguna spent some time covering actions on Scalar fields. He introduced the action 
+$$
+    S = -\int (\frac{1}{2} \nabla^{\alpha }\phi  \nabla_{\alpha }\phi + V) \sqrt{-g}\,  \mathrm{d}^{4}x
+$$
+and used properties of the Einstein Tensor, stress-energy tensor, and index-raising to arrive at the following equation:
+$$
+    \nabla_{\alpha}\phi [\nabla_{\alpha }\nabla^{\beta } \phi - \frac{dV}{d\phi }] = 0.
+$$
+Even though I am familiar with index-raising and lowering, there was a lot of it happening which made it hard to follow. Looking at Carroll's chapter for this portions (which I believe is section 1.9), it is clear that we covered the material at a much higher depth during the lecture than in Carroll's textbook. 
+
+To improve my understanding, I plan on reading Chapter 4 of Schutz' Introduction to GR and chapter 1.9 of Carroll's textbook to get a better understanding of the stress-energy tensor and fluid quantities like pressure and density and what role they play in GR.
+
+I am aware that the Einstein Field equations rely on the stress-energy tensor:
+$$
+    G_{\mu \nu } + \Lambda g_{\mu \nu } = 8\pi T_{\mu \nu }
+$$
+in naturalized units. Therefore, it is imperative that I understand the stress-energy tensor. 
+
+I also spoke to Dr. Aaron Zimmerman, who said he would be willing to do a reading course with me on black-hole perturbation theory, and even suggested the \href{https://arxiv.org/pdf/0905.2975}{Berti, Cardoso, Starinets} review article as a primer to get started. I am drastically underprepared to dive into this article, so it is important that I lay good foundations in this class so that I can dive into the more advanced material. 
+\newpage
+\section{Week 4}
+Apologies for not attending the Lectures this week. I was able to read up on the lecture notes, and I could see that the lectures covered the mathematical foundations of differential geometry, something that I am familiar with. I learned a little bit of the mathematics here by reading \textit{John Lee: Introduction to Smooth Manifolds}, where we talked about charts, maximal smooth atlases, tangent spaces and manifolds with boundary. 
+
+However, reviewing the lecture notes, it is not clear to me how we use the strong and weak equivalence principle to arrive at the fact that spacetime must be studied using the tools of differential geometry. To my knowledge, it is the behavior of the metric that induces the study of spacetime in the language of differential geometry. We know that local to a point, there exists coordinates where the metric can be written as $g_{\mu  \nu } = \operatorname{diag}(-1, 1, 1, 1)$. This characteristic is fundamental to any manifold: there exists a neighborhood $U$ around a point $p$ such that $p \in U \cong \hat{U}$ where $\hat{U}$ is an open subset of $\mathbb{R}^{n}$. In this case, it our `open set' would be diffeomorphic to an open subset of $\mathbb{R}^{4}$ with the Minkowski product instead of the Euclidean product. I thought it is this behavior that caused us to study GR through the lens of differential geometry. 
+
+I think the next step for me is to connect the physics to the math. I read till the curvature chapter in Schutz, where he introduced things like the Riemann tensor and Einstein tensor and so forth. So I am able to parse some of the mathematical details of curvature, but I can't really connect it to the physics for now. That's the next step for me...reading chapter 7 of Schutz (which covers Physics in a Curved spacetime) and...actually attending lecture :D.
+\newpage
+\section{Week 5}
+This week's lectures focused on building the Levi-Civita connection and its components: the Christoffel Symbols. We talked about vector derivatives and parrallel transport. 
+
+One part I found especially interesting was the discussion of torsion. The torsion tensor is given by \(T^\rho_{\mu\nu}=\Gamma^\rho_{\mu\nu}-\Gamma^\rho_{\nu\mu}\), and standard GR assumes \(T^\rho_{\mu\nu}=0\). Together with metric compatibility, \(\nabla_\rho g_{\mu\nu}=0\), this uniquely selects the Levi-Civita connection. I would like to understand more about what happens when these assumptions are relaxed, and we chose to look at GR from a connection that was not necessarily compatible with the metric. I am curious about connections with nonzero torsion, how they are used elsewhere in differential/Riemannian geometry. When you mentioned that alternate theories of gravity use connections with torsion, I was interested, and I think I'd like to do some more reading on how those theories work. 
+
+One thing I am confused by is how the metric preserves lengths and angles. When two vectors are parallel transported, they need not remain the same vector as they move throughout the spacetime. Despite this, the metric, which remains the same throughout the spacetime, continues to preserve the lengths of individual vectors and the angles between vectors? That to me was confusing, and I would like some clarity on that. 
+
+As we continute into the semester, I am excited to finally jump into GR theory and connecting the physics to the mathematics.
+\newpage
+\section{Week 6}
+This week's lectures focused on the Riemann Tensor and Killing Vectors. We talked about how we can arrive at the Riemann Tensor using Christoffel Symbols, and how we symmetries of the metric (geometry) lead to various conserved quantities.
+
+I'm getting more comfortable with Carroll's pacing as I had to read his section on the Riemann tensor and I think I enjoyed it. However, he pushes a lot of the math into the appendices which make it kinda annoying. With that said, I enjoyed reading his section on the Riemann tensor and how he came to the conclusion that there are 20 independent components. I didn't really like how it was addressed in Schutz and it was nice to get some clarity on that. 
+
+However, I'm still missing the physical picture. Carroll motivated the structure by talking about loops defined by vectors, and that we should think about one of lower indices and the upper indices as denoted vector transformations, and the two other lower indices as denoting the path that we take around a loop. That was a nice picture to have. But it somehow still feels abstract. I think I just need to practice it some more. I also want to learn more about Killing vectors, and I was just getting started with that section of Carroll. Carroll also mentioned the Weyl Tensor as being the tracless component of the Riemann tensor...I should definitely read up on that since gravitational waves are based on the Weyl tensor :D.
+\newpage
+\section{Week 7}
+This week, we focused on the Riemann Tensor and it's different components. We briefly touched on the traceless part of the Riemann tensor as the Weyl Tensor, and the different contractions to obtain the Ricci tensor and Ricci Scalar. We also did developed the Einstein tensor by requiring a divergence free tensor, and setting it to be proportional to the stress-energy tensor. 
+
+I'm still lacking the physical picture of what is going on. What is the physical meaning of the Bianchi Identities? What is the significance of $R_{\mu [\lambda \sigma \nu ]} = 0$? What is the geometric interpretation of the Ricci tensor and Ricci scalar? We say that the Ricci scalar is the curvature scalar, but $R = 0$ doesn't imply that the spacetime is flat. Is there a clear geometric picture that can help us understand what is going on? 
+\newpage
+\section{Week 8}
+This week, we focused on geodesic deviation in a curved spacetime followed by starting to look at the Lagrangian approach to Einstein's equations.
+
+On one hand, being able to do the project helped me get a better physical picture of what each of the tensors represent and how can intuit what they mean. However, the geodesic deviation portion had me a little stumped. Even though I had read a little but of differential geometry, I was struggling with identifying vectors with differential operators so I struggled with understanding some of the commutator relations between two vector fields. Namely, when we defined the two vector fields 
+$$
+    T^{\mu } = \frac{dx^{\mu }}{d\tau }, \quad S^{\mu } = \frac{dx^{\mu }}{ds},
+$$
+I struggled with identifying their commutator $[T, S]$. This is because I forgot that vectors act on functions by differentiating them along a certain direction. I think I need to practice identifyiing the vectors with derivatives, and doing first order approximations of the Riemann tensor to be able to get a better of understanding of the concepts we learned.
+\newpage
+\section{Week 9}
+
+This week's lectures focused on deriving Einstein's equations from the
+Einstein-Hilbert action and understanding the different energy conditions
+that we impose on the stress-energy tensor.
+
+I felt like I had a pretty good understanding of the Einstein--Hilbert
+action and how varying the metric allows us to recover Einstein's field
+equations. In particular, I liked seeing how we could start with
+\[
+    S_{\mathrm{EH}} =
+    \frac{1}{16\pi G}
+    \int_{\mathcal{M}} R\sqrt{-g}\,d^4x
+\]
+and arrive at the Einstein tensor by requiring that the action be
+stationary under variations of the metric. However, I think I still need
+to review some of the mathematical details. I want to
+understand more carefully how the variation of the Ricci tensor becomes
+a total divergence, and why the resulting boundary term can be discarded
+under the assumptions we made. I would also like to understand what
+happens when we do not assume that the variations vanish near the
+boundary. I think I need to spend some time reviewing
+Lagrangians in field theory and how the familiar variational principle
+from classical mechanics extends to functionals of fields defined over
+spacetime.
+
+The other major topic was the energy conditions. We discussed the weak,
+null, dominant, and strong energy conditions, and how they impose
+different restrictions on the stress-energy tensor. Although I can
+follow some of the algebra for a perfect fluid, I don't think I have a
+particularly good physical intuition for what each condition is
+actually telling us. I would like to understand why the
+strong energy condition is related to the focusing of timelike
+geodesics, and how a fluid with negative pressure can violate it while
+still satisfying the weak energy condition. I also want to look more
+closely at how these conditions appear in singularity theorems, black
+hole physics, and discussions of exotic matter.
+\newpage
+\section{Week 10}
+
+This week's lecture focused on deriving the Schwarzschild metric from
+Einstein's vacuum field equations and understanding the geometry of
+Schwarzschild spacetime. We began by assuming a static, spherically
+symmetric metric of the form
+\[
+    ds^2 = -e^{2\alpha(r)}dt^2
+    +e^{2\beta(r)}dr^2+r^2d\Omega^2.
+\]
+We then calculated the Christoffel symbols and curvature components
+and imposed the vacuum Einstein equations, $R_{\mu\nu}=0$, to solve
+for the unknown metric functions. I found it particularly interesting
+that the mass parameter appears as an integration constant even
+though we are solving the vacuum equations, and that we don't treat the mass
+of the black hole as a part of the stress-energy term.  
+
+We also discussed the Schwarzschild coordinate singularity at
+$r=2M$ and introduced the tortoise coordinate,
+\[
+    r_* = r+2M\ln\left|\frac{r}{2M}-1\right|.
+\]
+
+The Schwarzschild black hole is the example that Starinets
+discusses in the black-hole perturbation theory review article. 
+The tortoise coordinate appears in the radial wave equations used
+to study perturbations of Schwarzschild spacetime, and the behavior
+of waves near the horizon is essential when imposing quasinormal-mode
+boundary conditions. My next goal is to understand how a wave
+equation on the Schwarzschild background can be reduced to a
+Schr\"odinger-like radial equation, and eventually how this leads
+to the quasinormal-mode spectrum.
+\newpage
+\section{Week 11}
+This week's lecture was picking up where we left off in terms of the Schwarzschild 
+metric. I was not able to attend class on Tuesday, so I did not have the chance
+to hear Touseff's lecture on orbits in GR. 
+
+I found great relevance in the Schwarzschild metric and the BH perturbation theory
+paper in the Cardoso, Starinets review article. I am glad to be studying Schwarzschild
+right now, and am eager to move on to Kerr for some more advanced physics.
+
+I also really enjoyed Pavan's paper that he presented on Thursday, where he talked
+about the conformal splitting of spacetime. ThisForm what I know, this is the
+method that the SXS group uses to split their spacetime instead of using a finite
+difference method that we use. I'd like to learn more about the conformal
+factors that Pavan mentioned and also how Gauge choices play a role in the evolution
+of the spacetime variables. I also would like to know about the STEGR formulation 
+of GR that Garrett presented as well.
+\newpage
+\section{Week 12}
+
+These past two lectures focused on Schwarzschild spacetime and
+linearized gravity. We learned the  Kretschmann scalar and how it allows us to
+distinguish between coordinate singularities and genuine
+singularities. We constructed the Kretschmann scalar in the Schwarzschild spacetime
+and showed that it does not vanish at $r=2M$:
+\[
+    K=R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}
+    =\frac{48M^2}{r^6}.
+\]
+It also helped me develop a better understanding of why the
+vanishing of the Ricci tensor does not imply the vanishing of
+the full Riemann tensor. I would like to learn more about the
+role of the Weyl tensor in describing curvature in vacuum
+spacetimes, and whether curvature invariants are always
+sufficient to identify spacetime singularities. 
+
+Chinonso also used the Kretschmann scalar when he was explaining some 
+of his research to me outside of class, so I get the sense that this 
+scalar will be important as I continue studying GR.
+
+The second lecture introduced linearized gravity. 
+We started by considering a small perturbation of the
+Minkowski metric,
+\[
+    g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu},
+    \qquad |h_{\mu\nu}|\ll 1,
+\]
+and retaining only terms linear in $h_{\mu\nu}$. By introducing
+the trace-reversed perturbation
+\[
+    \bar{h}_{\mu\nu}
+    =h_{\mu\nu}-\frac12\eta_{\mu\nu}h,
+\]
+and imposing the Lorenz gauge condition, the vacuum linearized
+Einstein equations reduce to
+\[
+    \Box\bar{h}_{\mu\nu}=0,
+    \qquad \partial^\mu\bar{h}_{\mu\nu}=0.
+\]
+It was interesting that the equations for perturbations
+of the metric reduce to wave equations. However, I think I still
+need to review the distinction between gauge transformations,
+gauge fixing, and the actual physical degrees of freedom. 
+I want to understand more rigorously how an
+infinitesimal coordinate transformation changes $h_{\mu\nu}$
+without changing the underlying physical perturbation.
+
+
+\end{document}

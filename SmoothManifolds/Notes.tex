@@ -8,7 +8,7 @@
 
 \title{An Introduction to Smooth Manifolds}
 \author{Notes: Rohith Muthukumar}
-\date{2026}
+\date{\today}
 
 \begin{document}
 
@@ -214,7 +214,6 @@ Although this above proposition is the gluing lemma on general topologies, this 
 \section{Tangent Vectors}
 Tangent vectors and linear approximations of manifolds will be the first steps towards doing calculus on manifolds. 
 \subsection{Ordinary tangent vectors in Euclidean Space}
-Lee's text is (I feel) very pedantic. He introduces a notion of a Euclidean space attached to each and every point on a curve, and describes tangent vectors as vectors in these detached copies of Euclidean spaces. The picture is clear from any multivariable or vector calculus class. 
 
 We would like to generalize the notion of tangent vectors on real valued functions to tangent vectors on arbitrary manifolds.
 
@@ -231,21 +230,68 @@ We use this as our motivation to develop the \textit{derivation}:
 \begin{definition*}[Derivation]
     A derivation is an element $w$ such that acting $w$ on two smooth function $f, \, g \in C^{\infty}(\mathbb{R}^{n})$ is linear, with scalar field $\mathbb{R}$, and $w$ satisfies the product rule. Such an element lives in a space denoted $T_{a}\mathbb{R}^{n}$ so that $w \in T_{a}\mathbb{R}^{n}$.
 \end{definition*}
-The space of derivations $T_{a}\mathbb{R}^{n}$ forms a vector space over $\mathbb{R}$. Moreover, it is finite dimensional and is isomorphic to what we would call a tangent space from multivariable calculus. 
+The space of derivations $T_{a}\mathbb{R}^{n}$ forms a vector space over $\mathbb{R}$. Moreover, it is finite dimensional and is isomorphic to what we would call a tangent space from multivariable calculus. So every vector $v \in \mathbb{R}^{n}$ can be associated to some element of this $T_{a}\mathbb{R}^{n}$: $w \leftrightarrow D_{v}\mid_{{a}}$
 
 It is important to note that the tangent plane does not collapse a dimension down. One might think of the standard example as $\mathbb{S}^{2} \subset \mathbb{R}^{3}$, but this is a two-dimensional manifold living in an ambient three dimensional space. Therefore, a function $f: \mathbb{S}^{2} \rightarrow \mathbb{R}$ is going to be approximated by a two dimensional tangent plane. However, if we had a function $g: \mathbb{R}^{3} \rightarrow \mathbb{R}$, then the tangent plane of this function is simply $\mathbb{R}^{3}$ as well, and there is no `collapsing' of the tangent plane down a dimension.
 
 There are some important propositions about the derivation map.
 \begin{proposition*}
-    Suppose $a \in \mathbb{R}^{n}, \, w \in T_{a}\mathbb{R}^{n}$ and $f, \, g \in C^{\infty}(\mathbb{R}^{n})$.
+    Suppose $a \in \mathbb{R}^{n}, \, w \in T_{a}\mathbb{R}^{n}$ and $f, \, g \in C^{\infty}(\mathbb{R}^{n})$. Prove 
     \begin{enumerate}[label=\alph*)]
         \item If $f$ is a constant function, then $wf = 0$
         \item If $f(a)=g(a)=0$, then $w(fg)=0$
-        \item For each geometric tangent vector $v_{a} \in \mathbb{R}^{n}$, the map $v_{a} \mapsto D_{v}\mid_{a}$ is an isomorphism from $\mathbb{R}^{n}$ to $D_{v}\mid_{a}$
+        \item For each geometric tangent vector $v_{a} \in \mathbb{R}^{n}$, the map $D_{v}\mid_{a}: C^{\infty}(\mathbb{R}^{n}) \rightarrow \mathbb{R}$ defined by 
+        $$
+            D_{v}\mid_{a}(\circ) = \frac{d}{dt} \circ(a + tv)\mid_{t=0}
+        $$
+        is a derivation at $a$.
+        \item The map $v_{a} \rightarrow D_{v}\mid_{a}$ is an isomorphism from $\mathbb{R}^{n}$ to $T_{a}\mathbb{R}^{n}$
     \end{enumerate}
 \end{proposition*}
+\begin{proof}
+    \begin{enumerate}[label=\alph*)]
+        \item Consider the function $f^{*} = 1$. Then, for some point $a \in \mathbb{R}^{n}$, we have
+        \begin{align*}
+            w(f^{*} \cdot f^{*}) &= f^{*}(a) w (f^{*}) + f^{*}(a) w(f^{*}) \\
+            & = 2 w(f^{*})
+        \end{align*}
+        so that $2 w (f^{*}) = w(f^{*})$. The only way this is possible is if $w(f^{*}) = 0$. We simply scale $f^{*}$ by the value of $f$ to obtain the desired result.
+        \item Since $w \in T_{a}\mathbb{R}^{n}$, 
+        \begin{align*}
+            w(fg) = f(a) w(g) + g(a)w(f) = 0 + 0 = 0.
+        \end{align*}
+        \item We have that 
+        \begin{align*}
+            D_{v}\mid_{a}(\alpha f + \beta g) &= \frac{d}{dt}(\alpha f + \beta g)(a + tv) \mid_{t=0} \\
+            &= \alpha \frac{d}{dt}(f(a + tv))\mid_{t=0} + \beta\frac{d}{dt}(g(a + tv))\mid_{t=0} \\
+            &= \alpha \, D_{v}\mid_{a}(f) + \beta \, D_{v}\mid_{a}(g) \\
+            &= \alpha \, w(f) + \beta \, w(g)
+        \end{align*}
+        and 
+        \begin{align*}
+            D_{v}\mid_{a}(fg) &= \frac{d}{dt}((f \cdot g)(a + tv))\mid_{t=0} \\
+            &= \frac{d}{dt}(f(a + tv) \cdot g(a + tv))\mid_{t=0} \\
+            &= (f(a + tv) \frac{d}{dt}(g(a + tv)) + g(a + tv) \frac{d}{dt}(f(a + tv)))\mid_{t=0} \\
+            &= f(a) D_{v}\mid_{a}g + g(a) D_{v}\mid_{a} f(a) \\
+        \end{align*}
+        so that $D_{v}\mid_{a}$ is indeed a derivation.
+        \item Consider the map $\Xi : \mathbb{R}^{n} \rightarrow T_{a}\mathbb{R}^{n}$ given by 
+        $$
+            \Xi (v_{a})(f) = \frac{d}{dt}(f(a + tv))\mid_{t=0}.
+        $$
+        I claim that this map exhibits the isomorphism from $\mathbb{R}^{n}$ to $T_{a}\mathbb{R}^{n}$. If $v_{a}, \, w_{a} \in \mathbb{R}^{n}$, then 
+        \begin{align*}
+            \Xi (v_{a} + w_{a})(f) &= \frac{d}{dt}(f(a + t(v + w)))\mid_{t=0} \\
+            &= (\nabla f(a + tv + tw) \cdot (v + w))\mid_{t=0} \\
+            &= \nabla f(a) \cdot v + \nabla f(a) \cdot w \\
+            &= (\frac{d}{dt}(f(a + tv)) + \frac{d}{dt}(f(a + tw)))\mid_{t=0} \\
+            &= \Xi (v_{a})(f) + \Xi (w_{a})(f) 
+        \end{align*}
+        so that $\Xi$ is a homomorphism. $\Xi $ is also surjective because each $D_{v}\mid_{a}$ has a corresponding vector in $\mathbb{R}^{n}$, namely $v$. Since the dimension of both vector spaces are the same, rank-nullity tells us that $\Xi $ is also injective, so that $\Xi $ is an isomorphism.
+    \end{enumerate}
+\end{proof}
 \subsection{Tangent Vectors on Manifolds}
-\begin{definition*}[Derivation on Manifolds]
+\begin{definition*}[Derivations on Manifolds]
     Let $M$ be a smooth manifold with or without boundary. Let $p \in M$ be a point on the manifold. A linear map $v: C^{\infty}(M) \rightarrow \mathbb{R}$ is a \textit{derivation} at $p$ if
     $$
         v(fg) = f(p)v(g) + g(p)v(g), \quad v(\alpha f + \beta g) = \alpha v(f) + \beta v(g)

@@ -1,0 +1,209 @@
+\documentclass[frame]{scrartcl}
+\usepackage{needspace}
+\usepackage{graphicx}
+% \usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{musicography}
+\usepackage{../../RM}
+\usepackage{derivative}
+\usepackage{cleveref}
+\usepackage{amsmath}
+\usepackage{braket}
+\graphicspath{{figs/}}
+
+\title{Quantum Mechanics 2}
+\author{Notes: Rohith Muthukumar}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+\section{Virial Theorem}
+The Virial theorem states the following:
+\begin{equation}
+    \label{eqn:gen-virial-thm}
+    \frac{d}{dt} \left\langle {xp} \right\rangle = 2 \left\langle {T} \right\rangle - \left\langle {x \frac{\partial V}{\partial x}} \right\rangle.
+\end{equation}
+This equation itself comes from the generalized Ehrenfest theorem:
+\begin{equation}
+    \label{eqn:gen-ehrenfest-thm}
+    \frac{d}{dt} \left\langle {Q} \right\rangle = \frac{i}{\hbar} \left\langle {[H, Q]} \right\rangle + \left\langle {\frac{d Q}{dt}} \right\rangle.
+\end{equation}
+This comes from taking the time derivative of some observable $Q$. Here, $T$ is the Kinetic energy and $H = T +V$. We show that \cref{eqn:gen-virial-thm} comes from the \cref{eqn:gen-ehrenfest-thm}: let $Q = xp$. We then have 
+\begin{align*}
+    \frac{d}{dt} \left\langle {Q} \right\rangle &= \frac{d}{dt} \left\langle {xp} \right\rangle \\
+    &= \frac{i}{\hbar} \left\langle {[H, xp]} \right\rangle + \left\langle {\frac{d (xp)}{dt}} \right\rangle.
+\end{align*}
+We use the identity $[A, BC] = [A, B]C + B[A, C]$ to obtain
+\begin{align*}
+    [H, xp] &= [H, x]p + x[H, p] \\
+    &= [\frac{p^{2}}{2m} + V(x), x]p + x[\frac{p^{2}}{2m} + V(x), p] \\
+    &= ([\frac{p^{2}}{2m},x] + \cancelto{0}{[V(x), x]})p + x(\cancelto{0}{[\frac{p^{2}}{2m}, p]} + [V(x), p]).
+\end{align*}
+Write $[V(x), p] = V(x)(-i \hbar \frac{d}{dx}) + i \hbar \frac{d V(x)}{dx}$. Consider this acting on a wave function $\psi:$
+\begin{align*}
+    [V(x), p] \psi &= V(-i \hbar \frac{d\psi }{dx}) + i \hbar \frac{d V\psi}{dx} \\
+    &= i\hbar \psi \frac{dV}{dx}.
+\end{align*}
+Therefore, $[V(x), p] = i \hbar \frac{dV}{dx}$.
+We know that $[p, x] = -i \hbar$. So 
+\begin{align*}
+    \frac{1}{2m}[p^{2}, x] &= \frac{1}{2m}(p[p, x] + [p, x]p) \\
+    &= -\frac{1}{2m}(2i\hbar p) = -\frac{i \hbar p}{m}.
+\end{align*}
+Therefore, 
+\begin{align*}
+    [H, xp] = -\frac{i \hbar p^{2}}{m} + i \hbar x \frac{dV}{dx}.
+\end{align*}
+$x, p$ are both time-independent operators, so that $\frac{d(xp)}{dt} = 0$. Therefore, 
+\begin{align*}
+    \frac{d}{dt} \left\langle {xp} \right\rangle &= \frac{i}{\hbar} \cdot i \hbar \left\langle {-\frac{p^{2}}{m} + x \frac{dV}{dx}} \right\rangle  \\
+    &= -2( -\left\langle {T} \right\rangle + \left\langle {x V'(x)} \right\rangle ) \\
+    &= 2\left\langle {T} \right\rangle - 2 \left\langle {x V'(x)} \right\rangle. 
+\end{align*}
+This is the Virial Theorem. Now, for energy eigenstates, we have 
+\begin{align*}
+    \Bra{\Psi}xp\Ket{\Psi} &= \exp(\frac{iE_{n}}{\hbar}t) \exp(-\frac{iE_{n}}{\hbar}t)\Bra{\psi}xp\Ket{\psi } \\
+    &= \Bra{\psi}xp\Ket{\psi }
+\end{align*}
+so that there is no time-dependence. This means that 
+$$
+    \frac{d}{dt} \left\langle {xp} \right\rangle = 0.
+$$
+Therefore, the Virial theorem for stationary states tells us
+$$
+    2 \left\langle {T} \right\rangle = 2 \left\langle {x V'(x)} \right\rangle.
+$$
+\section{Review of Quantum I}
+Suppose we have the time-independent Schrodinger equation, given as
+$$
+    -\frac{\hbar}{2m} \frac{\partial^{2} \psi }{\partial x^{2}} + V \psi  = E \psi.
+$$
+Then, we add the time-dependence as $\Psi (x, t) = \psi (x) e^{-i \frac{E}{\hbar}t}$
+\begin{theorem}[Ehrenfest's Theorem]
+    Ehrenfest's theorem says 
+    $$
+        \frac{d \left\langle {p} \right\rangle }{dt} = \left\langle {- \frac{\partial V}{\partial x}} \right\rangle 
+    $$
+    and $$
+        \left\langle {p} \right\rangle = m \frac{d \left\langle {x} \right\rangle }{dt}.
+    $$
+    This tells us expectations obey classical mechanics.
+\end{theorem}
+The expectation of an observable $\hat{Q}$ is given as 
+$$
+    \left\langle {\hat{Q}} \right\rangle = \int \psi^{*} \, \hat{Q} \, \psi \, dx = \Bra{\psi } \hat{Q} \Ket{\psi}.
+$$
+\section{Multiple Particle Systems}
+\subsection{Identical Particles}
+Suppose we have two particles that are in states $a$ and $b$ with corresponding wavefunctions $\psi_{a}(\boldsymbol{r}_{1})$ and $\psi_{b}(\boldsymbol{r}_2)$. If both particles are identical, then there is no way for us to tell which particle is in state $a$ and which is in $b$. There is no way for us to label the particles (as is the case for electrons, for example). This means we are forced to construct a wave-function that is `non-commital' to which particle is in which state. We write this as 
+$$
+    \Psi _{\pm}(\boldsymbol{r}_1, \boldsymbol{r}_2) = A[\psi_{a}(\boldsymbol{r}_1) \psi_{b}(\boldsymbol{r}_2) \pm \psi _{b}(\boldsymbol{r}_1)\psi_{a}(\boldsymbol{r}_2)].
+$$
+The plus case is called the boson, and the minus case is called the fermion. The famous \textbf{Spin-Statistics Theorem} shows that bosons have integer spin (spin $\pm$ 1) while fermions have half-spins (spin $\frac{1}{2}$). 
+\begin{theorem}[Pauli Exclusion Principle]
+    The Pauli Exclusion Principle states that two fermions \textit{cannot} co-exist in the same state. This follows from the wavefunction definition earlier, for if two fermions were in the same state, then 
+    $$
+        \Psi(\boldsymbol{r}_1, \boldsymbol{r}_2) = A[\psi_{a}(\boldsymbol{r}_1) \psi_{a}(\boldsymbol{r}_2) - \psi _{a}(\boldsymbol{r}_1)\psi_{a}(\boldsymbol{r}_2)] = 0.
+    $$
+\end{theorem}
+
+A better to approach the case of identical states is to define something called the exchange operator. This operator acts as follows: if $\Psi(\boldsymbol{r}_1, \boldsymbol{r}_{2})$ is a wavefunction that accounts for two identical particles, then this operator switches the role of the variables $\boldsymbol{r}_{1}$ and $\boldsymbol{r}_{2}$. This switching of variables makes sense because there is no correct choice of $\boldsymbol{r}_{1}$ and $\boldsymbol{r}_{2}$. If we denote this operator $P$, then 
+$$
+    P\Psi (\boldsymbol{r}_{1}, \boldsymbol{r}_{2}) = e^{i \alpha }\Psi (\boldsymbol{r}_{2}, \boldsymbol{r}_{1}).
+$$
+The exchange operator is not allowed to change probabilities of the system. Moreoever, it should also have the property (by `exchange') that $P^{2} = \boldsymbol{1}$. This leaves $\alpha = 0$ or $\alpha = \pi$, so that the eigenvalues of $P$ are $\lambda = \pm 1$. Now, also note that the particles are identical and are subject to the same potential. Therefore, the Hamiltonian treats the two particles the same, just like the exchange operator. So the Hamiltonian and the exhange operators commute and eigenstates of energy are eigenstates of $P$ as well. Therefore, we require that 
+\begin{equation}
+    \label{eqn:indis-particles}
+    \Psi(\boldsymbol{r}_{1}, \boldsymbol{r}_{2}) = \pm \Psi (\boldsymbol{r}_{2}, \boldsymbol{r}_{1}).
+\end{equation}
+\cref{eqn:indis-particles} is the most general condition for the case of indistinguishable particles. Satisfying this condition is of utmost importance.
+\begin{example}
+    Write down the Hamiltonian for two noninteracting identical particles in the infinite square well. Find the appropriate eigenfunction of $H$, with the appropriate eigenvalue.
+\end{example}
+\begin{solution}
+    For two non-interacting, distinguishable particles, we would write the time-independent Schrodinger equation as just (note that this is the infinite square well so that $V(\boldsymbol{r}_{1}, \boldsymbol{r}_{2}) = 0$)
+    $$
+        [- \frac{h^{2}}{2m} (\nabla_{1}^{2} + \nabla_{2}^{2})] \Psi (\boldsymbol{r}_{1}, \boldsymbol{r}_{2}) = E \Psi (\boldsymbol{r}_{1}, \boldsymbol{r}_{2}).
+    $$
+    We can use the same equation for the indistinguishable case as well! This will have energy $E = -\frac{\pi \hbar^{2} (n_{1}^{2} + n_{2}^{2})}{2ma^{2}}$. So for bosons, the ground state energy is $E_{1, 1} = -\frac{2 \pi \hbar^{2}}{2ma^{2}}$, while for fermions, since they are not allowed to occupy the same states, is $E_{1, 2} = -\frac{5 \pi \hbar^{2}}{2ma^{2}}$.
+\end{solution}
+\newpage
+\section{Symmetries \& Conservation Laws}
+In classical and quantum mechanics, symmetries of a system induce conservation laws. A symmetry is a transformation that leaves the system unchanged. Just like before, we define operators that do the translations, rotations, and inversions that are needed to understand symmetries and when conservation laws apply.
+\begin{definition}[The Translation Operator]
+    The translation operator shifts a wave functin $\psi $ and shifts it some distance, call it $a$. This operator is defined as 
+    $$
+        \hat{T}(a)\psi (x) = \psi'(x) = \psi (x-a).
+    $$
+\end{definition}
+\begin{definition}[The Parity Operator]
+    The parity operator reflects a function about the origin. In the case of 1D, it is defined as 
+    $$
+        \hat{\Pi } \psi (x) = \psi '(x) = \psi (-x),
+    $$
+    whereas in 3D, it is defined as 
+    $$
+        \hat{\Pi }\psi (x, y, z) = \psi(-x, -y, -z).
+    $$
+\end{definition}
+\begin{definition}[The Rotation Operator]
+    The operator that rotates a function an angle $\varphi'$ about the $z$-axis is defined as 
+    $$
+        \hat{R}_{z}(\varphi') \psi (r, \theta , \varphi ) = \psi (r, \theta , \varphi - \varphi ')
+    $$
+\end{definition}
+\subsection{The Translation Operator}
+We remind ourselves of how a Taylor Series works. Suppose we have a function $f$, and we want to do a Taylor expansion centered around the point $\gamma$. Then we have that 
+$$
+    T(x) = \sum_{n=0}^{\infty} \frac{1}{n!} (x-\gamma)^{n} \left.\frac{d^{n}}{dx^{n}}\right|_{x=\gamma} f.
+$$
+If we define $\Delta x = x - \gamma$ to be distance from the point that we are basing the taylor series on, we can say 
+$$
+    T(\gamma + \Delta x) = \sum_{n=0}^{\infty} \frac{(\Delta x)^{n}}{n!} \left.\frac{d^{n}}{dx^{n}}\right|_{x=\gamma }f.
+$$
+Let $f = \psi $, $\gamma = x$, and let $\Delta x = -a$, so that 
+$$
+    T(x - a) = \sum_{n=0}^{\infty} \frac{(-a)^{n}}{n!} \left.\frac{d^{n}}{dx^{n}}\right|_{x} \psi (x).
+$$
+This is a Taylor series expansion of $\psi$ around some $x$ that serves as an approxaimation of $\psi (x-a)$, so that this is precisely the translation operator! If we write the derivative operator $d / dx$ in terms of the momentum, we find that 
+$$
+    \hat{p} = - i \hbar \frac{d}{dx} \Longrightarrow \frac{i}{\hbar} \hat{p} = \frac{d}{dx}.
+$$  
+So the translation operator becomes 
+\begin{align*}
+    T(x-a) &= (\sum_{n=0}^{\infty} \frac{(-a)^{n}}{n!} i \hbar \hat{p})\psi \\
+    &= \exp[-\frac{i a}{\hbar} \hat{p}] \psi.
+\end{align*}
+In Lie Algebra lingo, this means that momentum $\hat{p}$ is a \textit{generator} of translations.
+
+We also define the translation of an operator to be operator satisfying the following properties: the expectation of the translated states under an operator should equal the expectation of the regular states under a translated operator. In equations, this is 
+$$
+    \Bra{\psi } \hat{Q}' \Ket{\psi} = \Bra{\psi '} \hat{Q} \Ket{\psi' }.
+$$
+We know that $\Ket{\psi '} = \hat{T} \Ket{\psi}$, so we have 
+\begin{align*}
+    \Bra{\psi } \hat{Q}' \Ket{\psi} &= \Bra{\hat{T}\psi } \hat{Q} \Ket{\hat{T}\psi } \\
+    &= \Bra{\psi } \hat{T}^{\dagger} \hat{Q} \hat{T} \Ket{\psi}
+\end{align*}
+so that $\hat{Q}' = \hat{T}^{\dagger} \hat{Q} \hat{T}$. Now, we can show that translating the momentum operator leaves it unchanged (this makes sense intuitively and mathematically), so that $\hat{p}' = \hat{p}$.
+\subsection{Translational Symmetry}
+We are now ready to discuss translational symmetry given the translation operator $\hat{T}$.
+\begin{definition}[Translational Invariance of a System]
+    A system is considered to be translationally invariant if
+    $$
+        \hat{T}^{\dagger}\hat{H} \hat{T} = \hat{H}.
+    $$
+    It is the case that $\hat{T}$ is unitary so that $\hat{T}^{\dagger} = T^{-1}$, so that 
+    $$
+    \hat{T}\hat{H} = \hat{H}\hat{T}
+    $$
+    and the two operators commute.
+\end{definition}
+If a Hamiltonian is translationally invariant for some translation by an amount $a$, then we have that $V(x+a)=V(x)$. If any value of $a$ works, then the Hamiltonian is said to have continuous translational symmetry. If there are discrete values of $a$ that work, then $\hat{H}$ has discrete translational symmetry.
+\newpage
+\section{Time Independent Perturbation Theory}
+\subsection{First Order Perturbations}
+Suppose we have some 
+\end{document}

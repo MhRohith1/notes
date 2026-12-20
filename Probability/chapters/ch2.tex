@@ -1,0 +1,788 @@
+\documentclass[../Notes.tex]{subfiles}
+\begin{document}
+    
+\section{Conditional Probability}
+The probaility that we looked at in the previous chapter is mostly concerned with theoretical interpretation of probability, as well as counting sample space sizes among other things. In the real world, we need to update probabilities based on events that we observe. This leads us to develop the theory of \textit{conditional probability}. In fact, it is a good idea to develop the perspective that \textit{all probabilities are conditional}, independent of whether that condition is explicitly mentioned or not. 
+
+Conditioning is also a powerful problem-solving strategy, as we can break complicated problems into simple conditional cases. This is done through the process of \textit{first-step analysis}. It is not at all a stretch to say that 
+
+\begin{center}
+    {\large \textbf{Conditioning is the soul of statistics.}}    
+\end{center}
+\subsection{Definition and Intuition}
+\begin{definition}[Conditional Probability]
+    For any two events $A, \, B$ in the event space, the conditional probability of $A$ given $B$ (where $P(B) > 0$) is denoted $P(A \mid B)$, and is defined as 
+    $$
+        P(A \mid B) = \frac{P(A \cap B)}{P(B)}.
+    $$
+    We call $P(A)$ the \textit{prior} probability of $A$, while we call $P(A \mid B)$ the \textit{posterior} probability of $A$. This is because when we write $P(A \mid B)$, we regard $B$ as an event that has already occurred, and that we are just updating the probability that $A$ can occur given that $B$ has already occurred.
+\end{definition}
+\begin{example}
+    Martin Gardner posed the following puzzle in the 1950s, in his column in Scientific American.
+    
+    \textit{ Mr. Jones has two children. The older child is a girl. What is the probability that both children are girls?} 
+
+    \textit{Mr. Smith has two children. At least one of them is a girl. What is the probability that both children are girls?}
+\end{example}
+\begin{solution}
+    We make some simplifying assumptions. First, we assume that the probability of a child being a boy or a girl are equal. Next, we also assume that a child's gender is independent of the gender of the previous or succsessive child. With these assumptions, we tackle the problem. 
+
+    First, we know that the probability that both children are girls is given by $P(\text{both girls}) = \frac{1}{4}$. The probability that the older child is a girl is $P(\text{older is girl}) = \frac{1}{2}$, so that 
+    $$
+        P(\text{both children are girls} \mid \text{older child is girl}) = \frac{\frac{1}{4}}{\frac{1}{2}} = \frac{1}{2}.
+    $$
+
+    On the other hand, the probability that atleast one of them is a girl is $P(\text{one of them is a girl}) = \frac{3}{4}$, since three of the four samples in the event space are where one of the children are girls. This means that 
+    $$
+        P(\text{both children are girls} \mid \text{alteast one of them is a girl}) = \frac{\frac{1}{4}}{\frac{3}{4}} = \frac{1}{3}.
+    $$
+\end{solution}
+\subsection{Bayes' Rule and the Law of Total Probability}
+The definition of conditional probability has powerful consequences and results that we explore in this chapter.
+\begin{theorem}[Intersections through Conditions]
+    Suppose $A$ and $B$ are two events with $P(A) \not = 0$ and $P(B) \not = 0$. Then, we have that 
+    $$
+        P(A \cap B) = P(A) \cdot P(B \mid A) = P(B) \cdot P(A \mid B).
+    $$
+\end{theorem}
+Some intuition: we can read $P(B \mid A)$ as the probability that $B$ occurs given that $A$ occurred. However, this doesn't tell us whether or not $A$ itself occurred, which is where $P(A)$ comes into play. Therefore, the product of $P(A)$ and $P(B \mid A)$ should tell us the probability that $A$ and $B$ occurred, which is what conditional probability tells us.
+
+We can generalize this theorem into an arbitrary amount of events as well!
+\begin{theorem}[Intersection of $n$ events]
+    For any events $A_{1}, A_{2}, A_{3}, \ldots, A_{n}$, with $P(A_{1} \cap A_{2} \cap A_{3} \cap \ldots \cap A_{n}) > 0$, we have that 
+    \begin{align*}
+        P(A_{1} \cap A_{2} \cap \ldots \cap A_{n}) &= P(A_{1}) P(A_{2} \mid A_{1}) P(A_{3} \mid A_{2} \cap A_{1}) \\ 
+        & P(A_{4} \mid A_{1} \cap A_{2} \cap A_{3}) \ldots P(A_{n} \mid A_{1} \cap A_{2} \cap \ldots A_{n-1}).
+    \end{align*}
+\end{theorem}
+We can read $P(A_{1}) P(A_{2} \mid A_{1})$ as $P(A_{1} \cap A_{2})$. This means we can multiply this with $P(A_{3} \mid A_{1} \cap A_{2})$ to get $P(A_{1} \cap A_{2} \cap A_{3})$. 
+
+This process repeats to give us $P(A_{1} \cap A_{2} \cap A_{3} \cap \ldots A_{n})$. However, we can also write $P(A_{1} \cap A_{2})$ as $P(A_{2}) P(A_{1} \mid A_{2})$. This allows us to exchange the ordering of the events. So we can write $P(A_{1} \cap A_{2} \cap A_{3} \ldots \cap A_{n})$ also as 
+\begin{align*}
+    P(A_{1} \cap A_{2} \cap \ldots \cap A_{n}) &= P(A_n) P(A_{1} \mid A_{n}) \\
+    & P(A_{2} \mid A_{1} \cap A_{n}) P(A_{n-7} \mid A_{1} \cap A_{2} \cap A_{n}) \ldots
+\end{align*}
+where I wrote $n-7$ just to demonstrate the ways in which we can write this probability. So we have $n!$ different ways to arrange the calculation of the intersection probability. This proves to be incredibly useful when calculating conditional probabilities is easier with some specific conditions.
+
+We now mention Bayes' Rule:
+\begin{theorem}[Bayes' Rule]
+    For two events $A, B$ with $P(A) > 0$ and $P(B) > 0$, we have that
+    $$
+        P(A \mid B) = \frac{P(B \mid A) P(A)}{P(B)}.
+    $$
+\end{theorem}
+This result follows directly from the definition of conditional probability. So why is it so special? Bayes' Rule is important because it allows us to easily exchange the conditionining. Often times, finding $P(A \mid B)$ is easier than finding $P(B \mid A)$. 
+
+Another significant result in the study of Bayesian statistics is \textit{the law of total probability}, which we mention here.
+\begin{theorem}[The Law of Total Probability]
+    Suppose $\{A_{i}\}_{i=1}^{n}$ is a partition of the sample space $S$ and let $B$ be another event in $S$ such that $P(A_{i}) > 0$ for any $i$ and $P(B) > 0$. Then,
+    $$
+        P(B) = \sum_{i=1}^{n} P(B \mid A_{i}) P(A_{i}).
+    $$
+\end{theorem}
+\begin{proof}
+    Since $\{A_{i}\}_{i=1}^{n}$ is a partition of $S$, we can write
+    $$
+        B = (B \cap A_{1}) \cup (B \cap A_{2}) \cup \ldots (B \cap A_{n}).
+    $$
+    Using conditional probabilities (and since $\{A_{i}\}_{i=1}^{n}$ a partition $ \Rightarrow A_{i} \cap A_{j} = \emptyset \Rightarrow P(A_{i} \cup A_{j}) = P(A_{i}) + P(A_{j})$), we can write each of those intersections as 
+    $$
+        P(B) = P(B \mid A_{1}) P(A_{1}) + P(B \mid A_{2})P(A_{2}) + \ldots + P(B \mid A_{n}) P(A_{n})
+    $$
+    as desired.
+\end{proof}
+\begin{example}[Random Coin]
+    \label{eg:random-coin}
+    You have one fair coin, and one biased coin which lands Heads with probability 3/4. You pick one of the coins at random and flip it three times. It lands Heads all three times. Given this information, what is the probability that the coin you picked is the fair one?
+\end{example}
+\begin{solution}
+    Let $H$ be the event that we flipped heads three times in a row, and let $F$ be the event that we picked the fair coin. We are looking to find $P(F \mid H)$. However, it is much easier to find $P(H \mid F)$. So we can use Bayes' rule:
+    $$
+        P(F \mid H) = \frac{P(H \mid F) P(F)}{P(H)}.
+    $$
+    If we picked the fair coin, then $P(H \mid F) = (1 / 2)^{3} = 1 / 8$. We also know $P(F) = 1 / 2$ since we are equally likely to pick both coins. Now, we find $P(H)$, which is the probability of flipping three heads in a row. This is just the weighted average of flipping three heads in either case, so that 
+    \begin{align*}
+        P(H) &= \frac{1}{2} \cdot (\frac{1}{2})^{3} + \frac{1}{2} \cdot (\frac{3}{4})^{3} \\
+        &= \frac{1}{16} + \frac{27}{128} \\
+        P(F \mid H) &= \frac{1 / 8 \cdot 1 / 2}{1 / 16 + 27 / 128}  \\
+        &\approx 0.23
+    \end{align*}
+    so that there is a 23\% chance of us having picked the fair coin given that we flipped three heads.
+\end{solution}
+\begin{example}[Testing for diseases]
+    \label{eg:conditionitis-1}
+    A patient named Fred is tested for a disease called conditionitis, a medical condition that aﬄicts 1\% of the population. The test result is positive, i.e., the test claims that Fred has the disease. Let $D$ be the event that Fred has the disease and $T$ be the event that he tests positive. Suppose that the test is “95\% accurate”; there are diﬀerent measures of the accuracy of a test, but in this problem it is assumed to mean that $P(T\mid D) = 0.95$ and $P(T^{c}\mid D^{c}) = 0.95$. The quantity $P(T \mid D)$ is known as the sensitivity or true positive rate of the test, and $P(T^{c}\mid D^{c})$ is known as the specificity or true negative rate. Find the conditional probability that Fred has conditionitis, given the evidence provided by the test result.
+\end{example}
+\begin{solution}
+    The question asks that we find $P(D \mid T)$. Once again, we use Bayes' rule:
+    $$
+        P(D \mid T) = \frac{P(T \mid D) P(D)}{P(T)}.
+    $$
+    The disease afflicts only 1\% of the population, so that $P(D) = 0.01$. The probability that the test result is true is given as 
+    \begin{align*}
+        P(T) &= P(T \mid D) P(D) + P(T \mid D^{c}) P(D^{c}) \\
+        &= 0.95 \cdot 0.01 + 0.05 \cdot 0.99 \\
+        &= 0.059.
+    \end{align*}
+    So we use Bayes' rule:
+    \begin{align*}
+        P(D \mid T) &= \frac{P(T \mid D) \cdot P(D)}{P(T)} \\
+        &= \frac{0.95 \cdot 0.01}{0.059} \\
+        &\approx 0.161
+    \end{align*}
+    i.e. he only has a 16\% chance of carrying the disease despite testing positive on a test that is 95\% accurate!
+\end{solution}
+
+\subsection{Conditional Probabilities are Probabilities}
+In our discussion, it may seem that we have regarded the entity `$A \mid E$' as an event. It is not! It is conditioning the event $A$ on the event $E$, and doing $P(A \mid E)$ is asking about our belief in the outcome of event $A$ \textit{given} that $E$ already occurred. Writing $P(A \mid E)$ is not the same as writing $P(A)$. All of the axioms developed regarding real probabilities hold on conditional probabilities. For example:
+\begin{itemize}
+    \item If $A_{1}, A_{2}, \ldots A_{n}$ form a partition on the sample space $S$, then
+    $$
+        P(A_{1} \cup A_{2} \cup \ldots \cup A_{n} \mid E) = \sum_{i =1}^{n}P(A_{i} \mid E). 
+    $$ 
+    \item $P(A \cup B \mid E) = P(A \mid E) + P(B \mid E) - P(A \cap B \mid E)$
+\end{itemize}
+and so on. Below are some useful results with conditional probabilities.
+\begin{theorem}[Conditional Bayes' and Law of Total Probability]
+    Provided that $P(A \cap E) > 0$ and $P(B \cap E) > 0$, we have that 
+    $$
+        P(A \mid B \cap E) = \frac{P(B \mid A \cap E) \cdot P(A \mid E)}{P(B \mid E)}.
+    $$
+    Also, if $\{A_{i}\}_{i=1}^{n}$ is a partition of the sample space, and if $B$ is some event, then 
+    $$
+        P(B \mid E) = \sum_{i=1}^{n} P(B \mid A_{i} \cap E) \cdot P(A_{i} \mid E)
+    $$
+\end{theorem}
+
+We can also think of all probabilities as being conditional! 
+
+\begin{example}
+    Continuing with the scenario from \cref{eg:random-coin}, suppose that we have now seen our chosen coin land Heads three times. If we toss the coin a fourth time, what is the probability that it will land Heads once more?
+\end{example}
+\begin{solution}
+    As with \cref{eg:random-coin}, suppose $H$ the event that we flipped head three times in a row, and $F$ be the event that we picked the fair coin, and let $E$ be the event that the fourth coin flip also lands heads. The question asks us to find $P(E \mid H)$. It would be helpful to know whether or not we have picked the fair coin as well. The probability that the fourth coin is also heads is going to be a weighted average of the probability to get heads. By the Law of Total Probability, this is 
+    \begin{align*}
+        P(E \mid H) &= \overbrace{P(E \mid H \cap F) \cdot P(F \mid H)}^{P(E \cap F \mid H)} + \overbrace{P(E \mid H \cap F^{c}) \cdot P(F^{c} \mid H)}^{P(E \cap F^{c} \mid H)} 
+    \end{align*}
+    We solve for $P(F \mid H)$ in \cref{eg:random-coin} as $P(F \mid H) \approx 0.23$. Therefore, 
+    \begin{align*}
+        P(E \mid H) &= 1 / 2 \cdot 0.23 + (3 / 4) \cdot (1 - 0.23) \\
+        & \approx 0.69.
+    \end{align*}
+\end{solution}
+\begin{example}[Unanimous Agreement]
+    \textit{{\centering Under ancient Jewish law, if a suspect on trial was unanimously found guilty by all judges, then the suspect was acquitted. This reasoning sounds counterintuitive, but the legislators of the time had noticed that unanimous agreement often indicates the presence of systemic error in the judicial process.}}
+
+    There are $n$ judges deciding a case. The suspect has prior probability $p$ of being guilty. Each judge votes whether to convict or acquit the suspect. With probability $s$, a systemic error occurs (e.g., the defense is incompetent). If a systemic error occurs, then the judges unanimously vote to convict (i.e., all $n$ judges vote to convict).
+
+    Whether a systemic error occurs is independent of whether the suspect is guilty. Given that a systemic error doesn't occur and that the suspect is guilty, each judge has probability $c$ of voting to convict, independently. Given that a systemic error doesn't occur and that the suspect is not guilty, each judge has probability $w$ of voting to convict, independently. Suppose that
+    $$
+        0 < p < 1, \, 0 < s < 1, \text{ and } 0 < w < \frac{1}{2} < c < 1.
+    $$
+    \begin{enumerate}[label=\alph*)]
+        \item For this part only, suppose that exactly $k$ out of $n$ judges vote to convict, where $k < n$. Given this information, find the probability that the suspect is guilty.
+        \item Now suppose that all $n$  judges vote to convict. Given this information, find the probability that the suspect is guilty.
+        \item  Is the answer to (b), viewed as a function of $n$, an increasing function? Give a short, intuitive explanation in words.
+    \end{enumerate}
+\end{example}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item This question asks us to find $P(G \mid X=k)$, where $G$ is the event that the suspect is guilty, and $X$ is the number of judges that convict the suspect. Since $k < n$, a systemic error did not occur. We use Bayes' rule to write 
+        $$
+            P(G \mid X=k) = \frac{P(X=k \mid G) P(G)}{P(X=k)}
+        $$
+        where $P(X=k) = P(X=k \mid G) P(G) + P(X=k \mid G^{c})P(G^{c})$ by the Law of Total Probability. We know that $P(G)=p$. To find $P(X=k) \mid G$, the probability that any one judge convicts the suspect is $c$, so that the probability that $k$ judges convict him is $c^{k}$. Since we require exactly $k$ judges to convict, the remaining $n-k$ judges must choose not to convict, and they have a $1-c$ chance of doing so. This is $(1-c)^{n-k}$. However, we also need to account for the fact that out of the $n$ judges, any $k$ can convict. Order does not matter, so that we have $\binom{n}{k}$ different ways to choose the $k$ judges that convict. This means 
+        \begin{align*}
+            P(G \mid X=k) &= \frac{P(X=k \mid G)P(G)}{P(X=k)} \\
+            &= \frac{\binom{n}{k} \cdot c^{k} (1-c)^{n-k} \cdot p}{\binom{n}{k} \cdot c^{k} (1-c)^{n-k} \cdot p + \binom{n}{k} \cdot w^{k} (1-w)^{n-k} \cdot (1-p)}.
+        \end{align*}
+        \item Now, we need to account for the fact that there may have been a systemic error. So the questions asks us to find $P(G \mid X=n)$. This is 
+        \begin{align*}
+            P(G \mid X=n) &= \frac{P(X=n \mid G) P(G)}{P(X=n)} \\
+            &= \frac{p P(X=n \mid G)}{P(X=n \mid G) P(G) + P(X=n \mid G^{c}) P(G^{c})}.
+        \end{align*}
+        Now, let $S$ be the event that there was systemic bias. Then, $P(X=n \mid G) = P(X = n \mid G \cap S) P(S \mid G) + P(X=n \mid G \cap S^{c}) P(S^{c} \mid G)$. 
+        
+        We know that $P(X=n \mid G \cap S)=1$, since $S$ is the event that there is a systemic error and they judges all agree to all convict if there is a systemic error. Being guilty and having a system error take place are independent, so that $P(S \mid G) = P(S) = s$. Similarly, $P(S^{c} \mid G) = 1-s$. Now, if $S^{c}$ is the event we are considering, then the probability that all judges voted guilty is $c^{n}$. Therefore, 
+        $$
+            P(X=n \mid G \cap S)  = s + (1-s)c^{n}.
+        $$
+        Likewise, 
+        \begin{align*}
+            &\begin{aligned}
+                P(X=n \mid G^{c}) = P(X=n \mid G^{c} \cap S)& P(S \mid G^{c}) + \\
+                &P(X=n \mid G^{c} \cap S^{c}) P(S^{c} \mid G^{c})
+            \end{aligned} \\
+            &= 1 \cdot s + w^{n} (1-s). 
+        \end{align*}
+        We put everything together to get 
+        \begin{align*}
+            P(G \mid X = n) = \frac{p (s + (1-s)c^{n})}{p(s + (1-s)c^{n}) + (1-p)(s + (1-s)w^{n})}.
+        \end{align*}
+        \item As $n \rightarrow \infty$, we have that 
+        $$
+            P(G \mid X=n) \rightarrow \frac{p \cdot s}{p \cdot s + p \cdot (1-s)}=p,
+        $$ 
+        so that the probability that the suspect is guilty approaches the true probability of guilt as the number of judges who convict the suspect increases.
+    \end{enumerate}
+\end{solution}
+\subsection{Independence of Events}
+We use our intuition of conditional probability to define whether two events $A$ and $B$ are dependent on each other.
+\begin{definition}[Independence of Two Events]
+    Events $A$ and $B$ are said to be independent if $P(A \cap B) = P(A) \cdot P(B)$. An equivalent (and more intuitive) definition is that $P(B \mid A) = P(B)$ and $P(A \mid B) = P(A)$. 
+\end{definition}
+\textbf{Independence and Disjointness:} Indpendence and disjointedness are completely different properties. In set theory, two sets are disjoint if $A \cap B = \emptyset$. In probability, we measure the same quality of disjointness using a different notation: we say that two events are disjoint if $P(A \cap B) = 0$. Since independence is defined as $P(A \cap B) = P(A) \cdot P(B)$, two events are disjoint and independent if and only if $P(A) = 0$ or $P(B) = 0$. Also, if $P(A \cap B) = 0$ knowing $A$ occurs also tells us that $B$ \textit{definitely did not} occur, so that the two events cannot be independent.
+
+\begin{proposition}[Independence and Complements]
+    If two events $A$ and $B$ are independent, then so are $A$ and $B^{c}$, $A^{c}$ and $B$, and $A^{c}$ and $B^{c}$.
+\end{proposition}
+\begin{proof}
+    If $P(A \mid B) = P(A)$, then $P(A^{c} \mid B) = 1 - P(A \mid B) = 1 - P(A) = P(A^{c})$ so that $A^{c}$ and $B$ are independent. Same logic can be used to obtain the other results.
+\end{proof}
+There is a slight issue when we move up from two events to three events. The issue is that we need all three events to be independent from each other, while also asserting that they are each pairwise independent. This is stated as follows:
+\begin{definition}[Independence of three events]
+    Suppose we have three events $A$, $B$ and $C$. Then these three events are said to be independent iff 
+    \begin{align}
+       &\begin{aligned}
+            P(A \cap B) &= P(A) \cdot P(B) \\
+            P(A \cap C) &= P(A) \cdot P(C) \\
+            P(B \cap C) &= P(B) \cdot P(C) \\
+        \end{aligned} \\
+        P&(A \cap B \cap C) = P(A) \cdot P(B) \cdot P(C)
+    \end{align}
+    Condition (1) is called pairwise independence. Condition (2) is total independence of all three events. It is interesting to note that 
+    $$
+        (1) \not \Rightarrow (2)
+    $$
+    AND 
+    $$
+        (2) \not \Rightarrow (1).
+    $$
+    Some examples are listed below.
+\end{definition}
+\begin{example}[Conditonal Independence does not imply independence]
+    Consider two fair coins, and let $A$ be the event that the first one lands heads, $B$ be the event that the second one lands heads, and let $C$ be the event that both of the coins land on the same outcome. Then $P(A \cap B) = P(A) \cdot P(B)$ since $P(A \mid B) = P(A)$. Likewise, $P(C) = \frac{1}{2}$, so that $P(A \cap C) = \frac{1}{4}$ and $P(A) \cdot P(C) = \frac{1}{4}$. However, $P(A) \cdot P(B) \cdot P(C) = \frac{1}{8}$, while $P(A \cap B \cap C) = \frac{1}{4}$, so that the three events are not independent even though they are pairwise independent.
+\end{example}
+\begin{example}[Total independence does not imply pairwise independence]
+    Consider the case where $P(A) = 0$, then $P(A \cap B \cap C) = 0$ and so is $P(A) \cdot P(B) \cdot P(C)$, but this tells us nothing about the events $B$ and $C$, so that it may be possible to have $P(B \cap C) \not = P(B) \cdot P(C)$.
+\end{example}
+We illustrated with three events that independence of events depends not just on pairwise independence, but on the totality of events as well. This can be extended to any arbitrary number of events.
+\begin{definition}[Arbitrary Independence]
+    Suppose $\{A_{i}\}_{i=1}^{n}$ are a sequence of events. Then these events are independent iff $P(A_{i} \cap A_{j}) = P(A_{i}) \cdot P(A_{j})$ for any $1 \leq i \leq n$ and $1 \leq j \leq n$, $P(A_{i} \cap A_{j} \cap A_{k}) = P(A_{i}) \cdot P(A_{j}) \cdot P(A_{k})$ for any $1 \leq i \leq n, \, 1 \leq j \leq n , \, 1 \leq k \leq n$ and so on for quadruples, quintuples, sextuples and so on of events.
+\end{definition}
+\begin{definition}[Conditional Independence]
+    Events $A$ and $B$ are conditionally independent if $P(A \cap B \mid E) = P(A \mid E) \cdot P(B \mid E)$.
+\end{definition}
+It is very easy to mix up conditonal independence and unconditional independence, and even conditioning on the complement. For example, two events can be independent given $E$, where $E$ is some event. However, that does not mean the same two events need to be independent given $E^{c}$. Likewise, two events can be conditionally independent given $E$, but they need not be unconditionally independent. Likewise, two events can be unconditionally independent, but may be dependent given $E$. It is not simply a matter of taking events and adding a `$\mid E$' to them. We could do that in the case of the Law of Probability because those stem from the axioms of probability, which apply to conditonal probabilities as well, and are not event-dependent.
+\begin{example}[Conditioning vs. Conditioning on the Complement]
+    Suppose there are `good classes', which assign grades based on the amount of work put in to the class: if you worked very hard, you are likely to earn an A. The other classes assign letter grades randomly. So let $A$ be the event that you earn an A in a class, $W$ be the event that you worked hard, and $G$ be the event that the class was `good'. Then $A$ and $W$ are independent when conditioned under $G^{c}$, but are definitely dependent when conditioned under $G$.
+\end{example}
+\begin{example}[Why is the baby crying?]
+    A certain baby cries if and only if she is hungry, tired, or both. Let $C$ be the event that the baby is crying, $H$ be the event that she is hungry, and $T$ be the event that she is tired. Let $P(C) = c, \, P(H) = h$, and $P(T) = t$, where none of $c, \, h, \, t$ are equal to 0 or 1. Let $H$ and $T$ be independent.
+    \begin{enumerate}[label=\alph*)]
+        \item Find $c$, in terms of $h$ and $t$.
+        \item Find $P(H \mid C), \, P(T \mid C), \, P(H \cap T \mid C)$
+        \item Are $H$ and $T$ conditionally independent given $C$? Explain in two ways: algebraically using the quantities from (b), and with an intuitive explanation in words.
+    \end{enumerate}
+\end{example}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Since $H$ and $T$ are independent, $P(H \cap T) = h \cdot t$, and $P(H \cup T) = P(H) + P(T) - P(H \cap T)$. Therefore, 
+        $$
+            c= P(C) = P(H \cup T) = h + t - ht
+        $$
+        \item By Bayes' Rule:
+        \begin{align*}
+            P(H \mid C) &= \frac{P(C \mid H) P(H)}{P(C)} \\
+            &= \frac{h}{h + t - ht} \\
+            &= \frac{h}{c} \\
+            P(T \mid C) &= \frac{P(C \mid T) P(T)}{P(C)} \\
+            &= \frac{t}{h + t - ht} \\
+            P(H \cap T \mid C) &= \frac{P(C \mid H \cap T) P(H \cap T)}{P(C)} \\
+            &= \frac{ht}{h + t - ht}
+        \end{align*}
+        \item Conditional independence is defined as $P(H \cap T \mid C) = P(H \mid C) \cdot P(T \mid C)$. However, $P(H \cap T \mid C) = \frac{ht}{c}$, while $P(H \mid C) \cdot P(T \mid C) = \frac{ht}{c^{2}}$, so that they are not conditionally independent. Intuitively, they cannot be independent, because given that the baby is crying, she must be either hungry or tired. If you know that the baby is not hungry, then the baby must be tired since it is given that she is crying.
+    \end{enumerate}
+\end{solution}
+\subsection{Coherency of Bayes' Rule}
+Before we look at the Coherency of Bayes' rule, we look at another way to interpret probability, called \textit{odds}.
+\begin{definition}[Odds]
+    The odds of an event $A$ are given as 
+    $$
+        \text{odds}(A) = \frac{P(A)}{P(A^{c})}.
+    $$
+    We can go back and forth between the odds definition and the probability definition using 
+    $$
+        P(A) = \frac{\text{odds}(A)}{1 + \text{odds}(A)}.
+    $$
+    So if $P(A) = \frac{2}{3}$, we say that the odds of $A$ are 2 : 1. We can also write Bayes' rule using odds as well, with 
+    $$
+        \frac{P(A \mid B)}{P(A^{c} \mid B)} = \frac{P(B\mid A)}{P(B \mid A^{c})} \frac{P(A)}{P(A^{c})}.
+    $$
+\end{definition}
+In words, what this says are that the posterior odds of $A$ are equal to the prior odds of $A$ multiplied by the Likelihood ratio, which is what is written above as $P(B\mid A) / P(B \mid A ^{c})$.
+
+With this definition, we will look at examples of the Coherency of Bayes' rule. What we mean by coherency is that it shouldn't matter whether we update the posterior likelihood given all the events that occurred simultaneously, or if we update the posterior probability using each event sequentially. This is illustrated using the conditionits example.
+\begin{example}[Conditionitis, Continued]
+    Refer to \cref{eg:conditionitis-1} for the first part to this question. Fred, from that example, has decided to get tested again for conditionitis. The new test is independent of the original test (given his disease status) and has the same sensitivity and specificity. Unfortunately for Fred, he tests positive a second time. Find the probability that Fred has the disease, given the evidence, in two ways: in one step, conditioning on both test results simultaneously, and in two steps, first updating the probabilities based on the first test result, and then updating again based on the second test result.
+\end{example}
+\begin{solution}
+    To illustrate let's recompute the the answer that we got in \cref{eg:conditionitis-1} using the odds definition of probability. We are looking for $P(D \mid T_{1})$, where $D$ is the event that Fred has the disease, while $T_{1}$ is the event that the test result is true. Using the odds formulation, this is
+    \begin{align*}
+        \frac{P(D \mid T_{1})}{P(D^{c} \mid T_{1})} &= \frac{P(D)}{P(D^{c})} \cdot \frac{P(T_{1} \mid D)}{P(T_{1} \mid D^{c})} \\
+        &= \frac{0.01}{0.99} \cdot \frac{0.95}{0.05} \\
+        &\approx 0.191919,
+    \end{align*}
+    as the odds of $D \mid T$, which corresponds to probability 
+    $$
+        P(D \mid T) = \frac{0.1919191\ldots}{1 + 0.19191\ldots} \approx 0.161.
+    $$
+    Now, we can illustrate the coherency of Bayes' rule by showing that updating either sequentially or immediately has no difference. Call $T_{2}$ the event that the second test is also positive. Doing immediate Bayes, we see
+    \begin{align*}
+        \frac{P(D \mid T_{1} \cap T_{2})}{P(D^{c} \mid T_{1} \cap T_{2})} &= \frac{P(D)}{P(D^{c})} \cdot \frac{P(T_{1} \cap T_{2} \mid D)}{P(T_{1} \cap T_{2} \mid D^{c})} \\
+        &= \frac{0.01}{0.99} \cdot \frac{0.95^{2}}{0.05^{2}} \\
+        &\approx 3.646
+    \end{align*}
+    which corresponds to a probability of $\approx 78.5\%$. This works with sequential conditioning as well.
+\end{solution}
+\subsection{Conditioning as a problem-solving tool}
+\begin{example}[Monty Hall]
+    On the game show Let's Make a Deal, hosted by Monty Hall, a contestant chooses one of three closed doors, two of which have a goat behind them and one of which has a car. Monty, who knows where the car is, then opens one of the two remaining doors. The door he opens always has a goat behind it (he never reveals the car!). If he has a choice, then he picks a door at random with equal probabilities. Monty then oﬀers the contestant the option of switching to the other unopened door. If the contestant's goal is to get the car, should she switch doors?
+\end{example}
+\begin{solution}
+    One of the techniques of conditional problem solving is to condition on an event that we wished happened. In this case, let $C_{i}$ be the event that the car is behind door $i$. Suppose, WLOG, that the door that the contestant picked is labeled door 1 (for we can rearrange the labeling to ensure that the door labeled 1 is the door that the contestant picked). We want to find the probability that the contestant gets the car. Using the law of total probability, we can write this as 
+    $$
+        \begin{aligned}
+            P(\text{get car}) = P(\text{get car} \mid C_{1}) &\cdot P(C_{1}) + P(\text{get car} \mid C_{2}) \cdot P(C_{2}) \\
+            & + P(\text{get car} \mid C_{3}) \cdot P(C_{3}).
+        \end{aligned}
+    $$
+    Before Monty opens any of the door, we can write $P(C_{1}) = P(C_{2}) = P(C_{3}) = \frac{1}{3}$. Monty doesn't open the door that the contestant chose, and doesn't open the door that has the car. So let's suppose that the contestant employs the switching strategy. If the car is behind door 1, then switching fails, so that $P(\text{get car} \mid C_{1}) = 0$. However, if the car is behind any of the other two doors, then switching is a success! To illustrate this point, suppose that the car is behind door 2. Since we picked door 1, Monty cannot open that door, and he also cannot open door 2. This means he is forced to open door 3. Since we employ the switching strategy, we will switch to door 1, so that $P(\text{get car} \mid C_{2})=1$. Again, this is relying on \textit{conditioning} on the car being behind door 2. The same logic holds for door 3, so that 
+    $$
+        P(\text{get car}) = 0 \cdot \frac{1}{3} + 1 \cdot \frac{1}{3} + 1 \cdot \frac{1}{3} = \frac{2}{3}.
+    $$
+    If the contestant employs the no switching strategy, then their probability of winning is only $\frac{1}{3}$. 
+\end{solution}
+\subsubsection{First Step Analysis}
+    Another important problem solving strategy is \textit{first step analysis}, which is used in problems that have a recursive structure.
+    \begin{example}[Recursive Structure]
+        A single amoeba, Bobo, lives in a pond. After one minute Bobo will either die, split into two amoebas, or stay the same, with equal probability, and in subsequent minutes all living amoebas will behave the same way, independently. What is the probability that the amoeba population will eventually die out?
+    \end{example}
+    \begin{solution}
+        Let $D$ be the event that Bobo dies. In this case, we are looking to find $P(D) = P(D \mid B_{0}) P(B_{0}) + P(D \mid B_{1}) \cdot P(B_{1}) + P(D \mid B_{2}) \cdot P(B_{2})$, where $B_{i}$ is the event that Bobo splits into $i$ amoebas. Clearly $P(D \mid B_{0}) = 1$. If the amoeba stays as 1, then we are left with the same problem that we started with, so that $P(D \mid B_{1}) = P(D)$. If the amoeba splits into two, then we are left with $P(D \mid B_2) = P(D)^{2}$, since the death of each single amoeba is independent of the other. This leaves with a quadratic equation in $P(D)$,
+        $$
+            P(D) = \frac{1}{3} + P(D) \cdot \frac{1}{3} + P(D)^{2} \cdot \frac{1}{3}
+        $$
+        whose solution is $P(D)=1$.
+    \end{solution}
+    \begin{example}[Gambler's Ruin]
+        Two gamblers, A and B, make a sequence of \$1 bets. In each bet, gambler A has probability $p$ of winning, and gambler $B$ has probability $q=1-p$ of winning. Gambler A starts with $i$ dollars and gambler $B$ starts with $N-i$ dollars; the total wealth between the two remains constant since every time A loses a dollar, the dollar goes to B, and vice versa.
+
+        We can visualize this game as a random walk on the integers between 0 and $N$, where $p$ is the probability of going to the right in a given step: imagine a person who starts at position $i$ and, at each time step, moves one step to the right with probability $p$ and one step to the left with probability $q = 1-p$. The game ends when either A or B is ruined, i.e., when the random walk reaches 0 or $N$. What is the probability that A wins the game (walking away with all the money)?
+    \end{example}
+    \begin{solution}
+        This problem, like the previous, also possesses a recursive structure. Let $p_{i}$ be the probability that A wins the entire game staring with $i$ dollars. Let $W$ be the event that A wins the entire game. Then, we can find $p_{i}$ as 
+        $$
+            \begin{aligned}
+                p_{i} = P&(W \mid \text{A starts at }i \text{ dollars, round one win})P(\text{round one win}) \\ 
+                &+ P(W \mid \text{A starts at }i \text{ dollars, round one loss}) P(\text{round one loss}).
+            \end{aligned}
+        $$ 
+        This is 
+        $$
+            p_{i} = p_{i+1} \cdot p + p_{i-1} \cdot (1-p).
+        $$
+        This holds for all $i$ from 1 to $N-1$. We also have the ``boundary conditions'' $p_{0} = 0$ and $p_{N} = 1$. This type of relation is known as a ``difference equation''. 
+
+        A difference equation is an equation that describes terms of a sequence in terms of previous terms in the same sequence. A famous example is the Fibbonaci sequence:
+        $$
+            a_{i} = a_{i - 1} + a_{i - 2}.
+        $$
+        Such sequences require initial (and/or final) terms to fully specify the sequence. This what was alluded to earlier as ``boundary conditions''. We find solutions to this by `guessing' solutions of the form $p_{i} = x^{i}$. So we apply that to the above problem:
+        $$
+            x^{i} = x^{i+1} \cdot p + x^{i-1} \cdot (1-p). 
+        $$
+        Cancelling terms, we find 
+        $$
+            px^{2} - x + 1-p = 0,
+        $$
+        with solutions
+        $$
+            \begin{aligned}
+                x = \frac{1 \pm \sqrt{1 - 4p(1-p)}}{2p} &= \frac{1 \pm \sqrt{(2p-1)^{2}}}{2p} \\
+                &= \frac{1 \pm \left | 2p-1 \right | }{2p}.
+            \end{aligned}
+        $$
+        This corresponds to solution $x=1$ and $x=(1-p)/p = q / p$. Just like in differential equations, the solutions for $x$ can be fit to $p_{i}$ as 
+        $$
+            p_{i} = a \cdot r_{1}^{i} + b \cdot r_{2}^{i}
+        $$
+        for the two roots $r_{1}, r_{2}$. So we have 
+        $$
+            p_{i} = a \cdot 1^{i} + b \cdot (\frac{q}{p})^{i}.
+        $$
+        The boundary conditions tell us $a = -b = \frac{1}{1-(\frac{q}{p})^{N}}$. Also like in differential equations, if $q=p$, the roots are identical and $p_{i}$ resembles 
+        $$
+            p_{i} = a \cdot r^{i} + b \cdot i \cdot r ^{i}.
+        $$
+        Therefore, the probability of winning the game with starting money $i$ is 
+        \[
+            p_i =
+            \begin{cases}
+                \dfrac{1-\left(\dfrac{q}{p}\right)^i}
+                    {1-\left(\dfrac{q}{p}\right)^N},
+                & p \neq \dfrac{1}{2}, \\
+                \dfrac{i}{N},
+            & p = \dfrac{1}{2}.
+            \end{cases}
+        \]
+    \end{solution}
+\subsection{Excercies}
+\begin{problem}
+    \label{ex:spam-email-simple}
+    A spam filter is designed by looking at commonly occurring phrases in spam. Suppose that 80\% of email is spam. In 10\% of the spam emails, the phrase “free money” is used, whereas this phrase is only used in 1\% of non-spam emails. A new email has just arrived, which does mention “free money”. What is the probability that it is spam?
+\end{problem}
+\begin{solution}
+    Let $S$ be the event that the email is spam, and let $F$ be the event that the email has the phrase `free money'. Then 
+    $$
+        P(S \mid F) = \frac{P(F \mid S) \cdot P(S)}{P(F)}.
+    $$
+    This is 
+    $$
+        P(S \mid F) = \frac{0.1 \cdot 0.8}{0.8 \cdot 0.1 + 0.2 \cdot 0.01} \approx 97.6\%.
+    $$
+\end{solution}
+\begin{problem}
+    A woman is pregnant with twin boys. Twins may be either identical or fraternal. Suppose that 1/3 of twins born are identical, that identical twins have a 50\% chance of being both boys and a 50\% chance of being both girls, and that for fraternal twins each twin independently has a 50\% chance of being a boy and a 50\% chance of being a girl. Given the above information, what is the probability that the woman's twins are identical?
+\end{problem}
+\begin{solution}
+    Let $I$ be the event that the woman's twins are identical, and let $B$ be the event that she is pregnant with twin boys. Then 
+    $$
+        P(I \mid B) = \frac{P(B \mid I) \cdot P(I)}{P(B)}.
+    $$
+    This is
+    $$
+        P(I \mid B) = \frac{\frac{1}{2} \cdot \frac{1}{3}}{\frac{1}{2} \cdot \frac{1}{3} + \frac{2}{3} \cdot \frac{1}{4}} = \frac{1}{2}
+    $$
+    or 50\% of being identical twins.
+\end{solution}
+\begin{problem}
+    A hat contains 100 coins, where 99 are fair but one is double-headed (always landing Heads). A coin is chosen uniformly at random. The chosen coin is flipped 7 times, and it lands Heads all 7 times. Given this information, what is the probability that the chosen coin is double-headed? (Of course, another approach here would be to look at both sides of the coin—but this is a metaphorical coin.)
+\end{problem}
+\begin{solution}
+    Let $S$ be the event that we flip heads 7 times in a row, and let $F$ be the event that we picked the fair coin. Then we have 
+    \begin{align*}
+        P(F \mid S) &= \frac{P(S \mid F) \cdot P(F)}{P(S)} \\
+        &= \frac{\frac{1}{2^{7}} \cdot \frac{99}{100}}{\frac{1}{2^{7}} \cdot \frac{99}{100} + 1 \cdot \frac{1}{100}} \\
+        &\approx 43.6\%. 
+    \end{align*}
+\end{solution}
+\begin{problem}
+    Show that if events $A_{1}$ and $A_{2}$ have the same prior probability $P(A_{1}) = P(A_{2})$, $A_{1}$ implies $B$, and $A_{2}$ implies $B$, then $A_{1}$ and $A_{2}$ have the same posterior probability $P(A_{1}\mid B) = P(A_{2}\mid B)$ if it is observed that $B$ occurred. Explain why this makes sense intuitively, and give a concrete example.
+\end{problem}
+\begin{solution}
+    Let's apply Bayes' Rule on $P(A_{1} \mid B)$. This is 
+    $$
+        P(A_{1} \mid B) = \frac{P(B \mid A_{1}) \cdot P(A_{1})}{P(B)} = \frac{P(B \mid A_{2}) \cdot P(A_{2})}{P(B)} = P(A_{2} \mid B). 
+    $$
+    The second equality follows because $P(B \mid A_{2}) = P(B \mid A_{1}) = 1$, and $P(A_{1}) = P(A_{2})$. 
+\end{solution}
+\begin{problem}
+    Fred is working on a major project. In planning the project, two milestones are set up, with dates by which they should be accomplished. This serves as a way to track Fred's progress. Let $A_{1}$ be the event that Fred completes the first milestone on time, $A_{2}$ be the event that he completes the second milestone on time, and $A_{3}$ be the event that he completes the project on time. Suppose that $P(A_{j+1} \mid A_{j})$ = 0.8 but $P(A_{j+1} \mid A^{c}_j) = 0.3$ for $j = 1,2$, since if Fred falls behind on his schedule it will be hard for him to get caught up. 
+    
+    Also, assume that the second milestone supersedes the first, in the sense that once we know whether he is on time in completing the second milestone, it no longer matters what happened with the first milestone. We can express this by saying that $A_{1}$ and $A_{3}$ are conditionally independent given $A_{2}$ and they're also conditionally independent given $A^{c}_2$.
+    \begin{enumerate}[label=\alph*)]
+        \item Find the probability that Fred will finish the project on time, given that he completes the first milestone on time. Also find the probability that Fred will finish the project on time, given that he is late for the first milestone.
+        \item Suppose that $P(A_{1}) = 0.75$. Find the probability that Fred will finish the project on time.
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item The first part asks us to find $P(A_{3} \mid A_{1})$. By the law of total probability, this is 
+        $$
+            P(A_{3} \mid A_{1}) = P(A_{3} \mid A_{1} \cap A_{2}) \cdot P(A_{2} \mid A_{1}) + P(A_{3} \mid A_{1} \cap A_{2}^{c}) P(A^{c}_{2} \mid A_{1}).
+        $$
+        Since $A_{3}$ and $A_{1}$ are conditionally independent given the condition that $A_{2}$ occurred, $P(A_{3} \mid A_{1} \cap A_{2}) = P(A_{3} \mid A_{2}) = 0.8.$ Since it is conditionally independent of $A_{2}$, it is also conditionally independent of $A_{2}^{c}$, so that $P(A_{3} \mid A_{1} \cap A_{2}^{c}) = P(A_{3} \mid A_{2}^{c}) = 0.3$. So we compute the full probability:
+        $$
+            P(A_{3} \mid A_{1}) = 0.8^{2} + 0.3 \cdot \underbrace{P(A^{c}_2 \mid A_{1})}_{=0.2} = 70\%.
+        $$
+        
+        The next part asks us to find $P(A_{3} \mid A_{1}^{c})$. This is 
+        \begin{align*}
+            P(A_{3} \mid A^{c}_1) &= P(A_{3} \mid A_{2} \cap A_{1}^{c}) P(A_{2} \mid A_{1}^{c}) + P(A_{3} \mid A_{2}^{c} \cap A^{c}_1) P(A^{c}_2 \mid A^{c}_1) \\
+            &= P(A_{3} \mid A_{2}) P(A_{2} \mid A^{c}_1) + P(A_{3} \mid A^{c}_2) P(A^{c}_2 \mid A^{c}_1) \\
+            &= 0.8 \cdot 0.3 + 0.2 \cdot 0.7 \\
+            &= 38\%.
+        \end{align*}
+        \item We are asked to find $P(A_{3})$. This is 
+        $$
+            P(A_{3}) = P(A_{3} \mid A_{2}) P(A_{2}) + P(A_{3} \mid A_{2}^{c}) P(A_{2}^{c}).
+        $$
+        This of course means we need to find $P(A_{2})$ and $P(A_{2}^{c})$. This is 
+        \begin{align*}
+            P(A_{2}) &= P(A_{2} \mid A_1) P(A_{1}) + P(A_{2} \mid A_{1}^{c}) P(A_{1}^{c}) \\
+            &= 0.8 \cdot 0.75 + 0.3 \cdot 0.25 \\
+            &= 0.675,
+        \end{align*}
+        so that $P(A_{2}^{c}) = 0.325$. Then, 
+        \begin{align*}
+            P(A_{3}) &= P(A_{3} \mid A_{2}) P(A_{2}) + P(A_{3} \mid A_{2}^{c}) P(A_{2}^{c}) \\
+            &= 0.8 \cdot 0.675 + 0.3 \cdot 0.325 \\
+            &= 63.75\%.
+        \end{align*}
+    \end{enumerate}
+\end{solution}
+\begin{problem}
+    A bag contains one marble which is either green or blue, with equal probabilities. A green marble is put in the bag (so there are 2 marbles now), and then a random marble is taken out. The marble taken out is green. What is the probability that the remaining marble is also green?
+\end{problem}
+\begin{solution}
+    So there is one marble in the bag, and we need to find the probability that it is green. Let $G_{r}$ be the event that the remaining marble is green. We also just drew a green marble, so we condition on that as evidence. If $G_{d}$ is the event that we draw a green marble, we are looking to find $P(G_{r} \mid G_{d})$. This is 
+    $$
+        P(G_{r} \mid G_{d}) = \frac{P(G_{r} \cap G_{d})}{P(G_{d})}.
+    $$
+    We first calculate the probability $G_{d}$. We use the law of total probability:
+    \begin{align*}
+        &\begin{aligned}
+            P(G_{d}) = P&(G_{d} \mid \text{two greens in bag}) \cdot P(\text{two greens in bag}) \\
+            & + P(G_{d} \mid \text{one green in bag}) \cdot P(\text{one green in bag})
+        \end{aligned} \\
+        &P(G_{d}) = 1 \cdot \frac{1}{2} + \frac{1}{2} \cdot \frac{1}{2} \\
+        &= \frac{3}{4}.
+    \end{align*}
+\end{solution}
+\newpage
+\begin{solution}
+    Let $G_{r}$ be the event that the remaining marble in the bag is green. Let $G_{d}$ be the event that we draw a green marble. We need to find $P(G_{r} \mid G_{d})$. 
+\end{solution}
+\begin{problem}
+    A family has 3 children, creatively named A, B, and C.
+    \begin{enumerate}[label=\alph*)]
+        \item Discuss intuitively (but clearly) whether the event ``A is older than B" is independent of the event ``A is older than C".
+        \item Find the probability that A is older than B, given that A is older than C.
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Let $X$ be the event `A is older than B', and let $Y$ be the event `A is older than C'. I don't believe that the two events are independent, because we can get extra information about the relation of B and C, especially if A is the middle child. This influences the events $X$ and $Y$.
+        \item 
+        $$
+            P(X \mid Y) = \frac{P(X \cap Y)}{P(Y)} = \frac{2 / 6}{3 / 6} = \frac{2}{3}.
+        $$
+    \end{enumerate}
+\end{solution}
+\begin{problem}
+    You are going to play 2 games of chess with an opponent whom you have never played against before (for the sake of this problem). Your opponent is equally likely to be a beginner, intermediate, or a master. Depending on which, your chances of winning an individual game are 90\%, 50\%, or 30\%, respectively.
+    \begin{enumerate}[label=\alph*)]
+        \item What is your probability of winning the first game?
+        \item Congratulations: you won the first game! Given this information, what is the probability that you will also win the second game (assume that, given the skill level of your opponent, the outcomes of the games are independent)?
+        \item Explain the distinction between assuming that the outcomes of the games are independent and assuming that they are conditionally independent given the opponent's skill level. Which of these assumptions seems more reasonable, and why?
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Let $W_{1}$ be the event that you win the first game. Let $B$ be the event that you are playing the beginner, $I$ the intermediate and $M$ the master. Then $P(W_{1})$, is 
+        \begin{align*}
+            P(W_{1}) &= P(W_{1} \mid B) P(B) + P(W_{1} \mid I)P(I) + P(W_{1} \mid M) P(M) \\
+            &= 0.9 \cdot \frac{1}{3} + 0.5 \cdot \frac{1}{3} + 0.3 \cdot \frac{1}{3} \\
+            &= \frac{17}{30}. 
+        \end{align*}
+        \item Let $W_{2}$ be the event that you win the second game. We are asked to find $P(W_{2} \mid W_{1})$. Whether or not you win the second game is independent of whether or not you win the first game, given the skill level of the opponent. It would be incorrect to say that $P(W_{2} \cap W_{1}) = (17 / 30)^{2}$, which assumes unconditional independence. We can write this conditional probability as 
+        $$
+            \begin{aligned}
+                P(W_{2} \mid W_{1}) = P(W_{2} \mid W_{1} \cap B)& P(B \mid W_{1}) + P(W_{2} \mid W_{1} \cap I) P(I \mid W_{1}) \\
+                & + P(W_{2} \mid W_{1} \cap M) P(M \mid W_{1}).
+            \end{aligned}
+        $$
+        We know victories are conditionally independent given the opponent's skill level. Therefore, we have that $P(W_{2} \mid W_{1} \cap Q) = P(W_{2} \mid Q)$ where $Q$ is simply a placeholder event, which can be used to denote any one of events $B, I,$ and $M$. Now, we compute the probabilities:
+        \begin{align*}
+            P(B \mid W_{1}) &= \frac{P(W_{1} \mid B) P(B)}{P(W_{1})} \\
+            &= \frac{0.9 \cdot 1 / 3}{17 / 30} \\
+            &= \frac{9}{17} \\
+            P(I \mid W_{1}) &= \frac{P(W_{1} \mid I) P(I)}{P(W_{1})} \\
+            &= \frac{\frac{1}{2} \cdot \frac{1}{3}}{17 / 30} \\
+            &= \frac{5}{17} \\
+            P(M \mid W_{1}) &= 1 - (P(B \mid W_{1}) + P(I \mid W_{1})) = \frac{3}{17} \\
+            P(W_{2} \mid B) &= P(W_{1} \mid B) = 0.9
+        \end{align*}
+        and the same for the other probabilities. So we have 
+        \begin{align*}
+            P(W_{2} \mid W_{1}) &= 0.9 \cdot \frac{9}{17} + 0.5 \cdot \frac{5}{17} + 0.3 \cdot \frac{3}{17} \\ 
+            &= \frac{81}{170} + \frac{25}{170} + \frac{9}{170} \\
+            &= \frac{115}{170} = \frac{23}{34} \approx 67.8\%.
+        \end{align*}
+        \item It makes the most sense to consider the games as being independent \textit{only when given the opponent's skill level}. If we do unconditional independence, then the probability that we win the next game becomes completely untied from the probabilty that we win the first even if the opponents change, which is unreasonable. Therefore, it makes more sense to consider the games as independent given the opponent's skill level, as an opponent with a fixed skill level will beat you only the number of times specified by the probability. 
+    \end{enumerate}
+\end{solution}
+\begin{problem}
+    We want to design a spam filter for email. As described in \cref{ex:spam-email-simple}, a major strategy is to find phrases that are much more likely to appear in a spam email than in a non-spam email. In that exercise, we only consider one such phrase: ``free money". More realistically, suppose that we have created a list of 100 words or phrases that are much more likely to be used in spam than in non-spam. 
+    
+    Let $W_{j}$ be the event that an email contains the $j$th word or phrase on the list. Let
+    $$
+        p = P(\text{spam}), \, p_{j} = P(W_{j} \mid \text{spam}), \, r_{j} = P(W_{j} \mid \text{not spam}),
+    $$
+    where ``spam" is shorthand for the event that the email is spam.
+
+    Assume that $W_{1},...,W_{100}$ are conditionally independent given that the email is spam, and conditionally independent given that it is not spam. A method for classifying emails (or other objects) based on this kind of assumption is called a naive Bayes classifier. (Here “naive” refers to the fact that the conditional independence is a strong assumption, not to Bayes being naive. The assumption may or may not be realistic, but naive Bayes classifiers sometimes work well in practice even if the assumption is not realistic.)
+
+    Under this assumption we know, for example, that
+    $$
+        P(W_{1},W_{2},W^{c}_{3} ,W^{c}_{4} ,...,W^{c}_{100} \mid \text{spam}) = p_{1}p_{2}(1-p_{3})(1-p_{4})\ldots(1-p_{100}).
+    $$
+
+    Without the naive Bayes assumption, there would be vastly more statistical and computational diﬃculties since we would need to consider $2^{100} \approx 1.3 \cdot 10^{30}$ events of the form $A_{1} \cap A_{2}\ldots \cap A_{100}$ with each $A_{j}$ equal to either $W_{j}$ or $W^{c}_{j}$. A new email has just arrived, and it includes the 23rd, 64th, and 65th words or phrases on the list (but not the other 97). So we want to compute
+    $$
+        P(\text{spam}\mid W^{c}_{1}\ldots,W^{c}_{22},W_{23},W^{c}_{24},\ldots,W^{c}_{63},W_{64},W_{65},W^{c}_{66},\ldots,W^{c}_{100}).
+    $$
+    Note that we need to condition on all the evidence, not just the fact that $W_{23} \cap W_{64} \cap W_{65}$ occurred. Find the conditional probability that the new email is spam (in terms of $p$ and the $p_{j}$ and $r_{j}$).
+\end{problem}
+\begin{solution}
+    A wordy problem indeed! We use Bayes' rule:
+    $$
+        P(\text{spam} \mid \ldots) = \frac{P(\ldots \mid \text{spam}) P(\text{spam})}{P(\ldots)}.
+    $$
+    By the law of total probability, we know that 
+    \begin{align*}
+        P(\ldots) &= P(\ldots \mid \text{spam}) P(\text{spam}) + P(\ldots \mid \text{spam}^{c}) P(\text{spam}^{c}) \\
+        &= \underbrace{p_{23}p_{64}p_{65} \prod_{i \not \in \{23, 64, 65\}} (1-p_{i}) \cdot p}_{=: X} + \underbrace{r_{23}r_{64}r_{65} \prod_{i \not \in \{23, 64, 65\}} (1-r_{i}) \cdot (1-p)}_{=:Y}
+    \end{align*}
+    This tells us that 
+    $$
+        P(\text{spam} \mid \ldots) = \frac{X}{X+Y}.
+    $$
+\end{solution}
+\begin{problem}
+    \begin{enumerate}[label=\alph*)]
+        \item Consider the following 7-door version of the Monty Hall problem. There are 7 doors, behind one of which there is a car (which you want), and behind the rest of which there are goats (which you don't want). Initially, all possibilities are equally likely for where the car is. You choose a door. Monty Hall then opens 3 goat doors, and oﬀers you the option of switching to any of the remaining 3 doors. 
+        
+        Assume that Monty Hall knows which door has the car, will always open 3 goat doors and offer the option of switching, and that Monty chooses with equal probabilities from all his choices of which goat doors to open. Should you switch? What is your probability of success if you switch to one of the remaining 3 doors?
+        \item Generalize the above to a Monty Hall problem where there are $n \geq 3$ doors, of which Monty opens $m$ goat doors, with $1 \leq m \leq n-2$.
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Similar to the version of the question in the notes, suppose that we label the doors so that the door we picked is labeled 1, and the other doors are labeled some number between 2 and 7 inclusive. We want to find $P(\text{get car})$. Let $C_{i}$ be the event that the car is behind door $i$. Suppose that we decide to switch. We use the law of total probability:
+        $$
+            \begin{aligned}
+                P(\text{get car}) = & P(\text{get car} \mid C_{1})P(C_{1}) + P(\text{get car} \mid C_{2}) P(C_{2}) \\
+                &+ \ldots + P(\text{get car} \mid C_{7}) P(C_{7}).
+            \end{aligned}
+        $$
+        The probability that the car is behind door $i$ is $P(C_{i}) = \frac{1}{7}$. If we switch from door 1 when the car is in door 1, we have that $P(\text{get car} \mid C_{1}) = 0$. Now, if the car is not behind door 1, then $P(\text{get car} \mid C_{i}) = \frac{1}{3}$, while $P(C_{i}) = \frac{1}{7}$. So we have 
+        $$
+            P(\text{get car}) = 0 \cdot \frac{1}{7} + 6 \cdot \frac{1}{3} \cdot \frac{1}{7} = \frac{2}{7}.
+        $$
+        The probability that we picked the correct door on the first try is $\frac{1}{7}$, so that the probability of us winning doubled when we employ the strategy of switching doors and switching is the correct strategy.
+        \item We generalize the question. If there are $n$ doors, then 
+        $$
+            P(\text{get car}) = \sum_{i=1}^{n} P(\text{get car} \mid C_{i}) P(C_{i}).
+        $$
+        Once again, we label the door we picked as the first door. If we switch from that door after Monty has opened $m$ doors, if we have that $P(\text{get car} \mid C_{i})$ = $\frac{n-m-1}{n}$ when $i \not = 1$. When $i=1$, since we are switching, $P(\text{get car} \mid C_{1}) = 0$. This means we have 
+        $$
+            P(\text{get car}) = \frac{n - m - 1}{n} \cdot \frac{1}{n} \cdot (n-1)
+        $$
+    \end{enumerate}
+\end{solution}
+\begin{problem}
+    Consider the Monty Hall problem, except that Monty enjoys opening door 2 more than he enjoys opening door 3, and if he has a choice between opening these two doors, he opens door 2 with probability $p$, where $\frac{1}{2} \leq p \leq 1$. To recap: there are three doors, behind one of which there is a car (which you want), and behind the other two of which there are goats (which you don't want). Initially, all possibilities are equally likely for where the car is. You choose a door, which for concreteness we assume is door 1. Monty Hall then opens a door to reveal a goat, and offers you the option of switching. 
+    
+    Assume that Monty Hall knows which door has the car, will always open a goat door and oﬀer the option of switching, and as above assume that if Monty Hall has a choice between opening door 2 and door 3, he chooses door 2 with probability $p$ (with $\frac{1}{2} \leq p \leq 1$).
+    \begin{enumerate}[label=\alph*)]
+        \item Find the unconditional probability that the strategy of always switching succeeds (unconditional in the sense that we do not condition on which of doors 2 or 3 Monty opens).
+        \item Find the probability that the strategy of always switching succeeds, given that Monty opens door 2.
+        \item Find the probability that the strategy of always switching succeeds, given that Monty opens door 3.
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Supose that $P(\text{get car})$ is the event that we get a car under the switching strategy. We need to find said probability. Similar to the actual Monty hall problem, we write 
+        $$
+            P(\text{get car}) = P(\text{get car} \mid C_{1}) P(C_{1}) + P(\text{get car} \mid C_{2})P(C_{2}) + P(\text{get car} \mid C_{3}) P(C_{3}).
+        $$
+        As before, $P(C_{i}) = \frac{1}{3}$, and $P(\text{get car} \mid C_{1}) = 0$. Now, we show that $P(\text{get car} \mid C_{2}) = P(\text{get car} \mid C_{3})$. We recall that $P(\text{get car})$ is the event that we get the car \textit{under the switching strategy}. So, if the car is behind door 2, then Monty is forced to open door 3 since we picked door 1. Since we are alsu guaranteed to swtich from door 1 to door 2 (that is our strategy), we have that $P(\text{get car} \mid C_{2}) = 1$. Similar logic holds for $P(\text{get car} \mid C_{3}) = 1$. Therefore, 
+        $$
+            P(\text{get car}) = \frac{2}{3}.
+        $$
+        \item Let $D_{i}$ be the event that Monty opens door $i$. The question asks us to find $P(\text{get car} \mid D_{2})$. Let's condition similar to how we did the conditioning in the previous problems:
+        $$
+            \begin{aligned}
+                &P(\text{get car} \mid D_{2}) = P(\text{get car} \mid D_{2} \cap C_{1}) P(C_{1} \mid D_{2}) \\ 
+                &+ P(\text{get car} \mid D_{2} \cap C_{2}) P(C_{2} \mid D_{2}) + P(\text{get car} \mid D_{2} \cap C_{3}) P(C_{3} \mid D_{2}).
+            \end{aligned}
+        $$
+        Once again, $P(\text{get car} \mid D_{2} \cap C_{1}) = 0$. Also, $P(C_{2} \mid D_{2}) = 0$ since if Monty opens door 2, the car is definitely not behind it. So we have 
+        $$
+            P(\text{get car} \mid D_{2}) = P(\text{get car} \mid D_{2} \cap C_{3}) P(C_{3} \mid D_{2})
+        $$
+        Now, if he opens door 2 and we are guaranteed to switch from door 1, then we will switch to door 3 so that $P(\text{get car} \mid D_{2} \cap C_{3}) = 1$. The difficult thing is to compute $P(C_{3} \mid D_{2})$. It's not simply $\frac{1}{2}$, because Monty prefers to open door 2 if the car is, say, behind door 1. So $P(C_{3} \mid D_{2}) \not= P(C_{3})$ so that they are not independent. We use Bayes' rule:
+        \begin{align*}  
+            P(C_{3} \mid D_{2}) &= \frac{P(D_{2} \mid C_{3})P(C_{3})}{P(D_{2})}.
+        \end{align*}
+        Now, Monty prefers to open door 2 when he has the choice between doors 2 and 3. However, he doesn't have a preference when he needs to open doors 1 and 2. So we need to account for this in our computation of $P(D_{2})$. We use the Law of Total Probability:
+        \begin{align*}
+            P(D_{2}) &= P(D_{2} \mid C_{1})P(C_{1}) + P(D_{2} \mid C_{2})P(C_{2}) + P(D_{2} \mid C_{3}) P(C_{3}) \\
+            &= p \cdot \frac{1}{3} + 0 + 1 \cdot \frac{1}{3} \\
+            &= \frac{p+1}{3}.
+        \end{align*}
+        $P(D_{2} \mid C_{3}) = 1$ because Monty cannot open door 3, while we have picked door 1 so that he is forced to open door 2. Therefore, 
+        \begin{align*}
+            P(C_{3} \mid D_{2}) &= \frac{1 \cdot \frac{1}{3}}{\frac{p + 1}{3}} \\
+            &= \frac{1}{p+1}.
+        \end{align*}
+        \item We need to find 
+        \begin{align*}
+            \begin{aligned}
+                &P(\text{get car} \mid D_{3}) = \underbrace{P(\text{get car} \mid D_{3} \cap C_{1})}_{=0} P(C_{1} \mid D_{3}) \\
+                &+ P(\text{get car} \mid D_{3} \cap C_{2}) P(C_{2} \mid D_{3}) + P(\text{get car} \mid C_{3} \cap D_{3}) \underbrace{P(C_{3} \mid D_{3})}_{=0}.
+            \end{aligned} \\
+            P(\text{get car} \mid D_{3}) = \underbrace{P(\text{get car} \mid D_{3} \cap C_{2})}_{=1} P(C_{2} \mid D_{3}).
+        \end{align*}
+        Similarly, to part b), we use Bayes' Rule:
+        \begin{align*}
+            P(D_{3}) &= P(D_{3} \mid C_{1}) P(C_{1}) + P(D_{3} \mid C_{2}) P(C_{2}) + P(D_{3} \mid C_{3}) P(C_{3}) \\
+            &= (1-p) \cdot \frac{1}{3} + 1 \cdot \frac{1}{3} + 0 \\
+            &= \frac{2-p}{3}
+        \end{align*}
+        \begin{align*}
+            P(C_{2} \mid D_{3}) &= \frac{P(D_{3} \mid C_{2}) P(C_{2})}{P(D_{3})} \\
+            &= \frac{1 \cdot \frac{1}{3}}{\frac{2-p}{3}} \\
+            &= \frac{1}{2-p}.
+        \end{align*}
+    \end{enumerate}
+\end{solution}
+\begin{problem}
+    The ratings of Monty Hall's show have dropped slightly, and a panicking executive producer complains to Monty that the part of the show where he opens a door lacks suspense: Monty always opens a door with a goat. Monty replies that the reason is so that the game is never spoiled by him revealing the car, but he agrees to update the game as follows.
+
+    Before each show, Monty secretly flips a coin with probability $p$ of Heads. If the coin lands Heads, Monty resolves to open a door with a goat (with equal probabilities if there is a choice). Otherwise, Monty resolves to open a random door, with equal probabilities. Of course, Monty will not open the door that the contestant initially chooses. The contestant knows $p$ but does not know the outcome of the coin flip. When the show starts, the contestant chooses a door. Monty (who knows where the car is) then opens a door. If the car is revealed, the game is over; if a goat is revealed, the contestant is oﬀered the option of switching. Now suppose it turns out that the contestant chooses door 1 and then Monty opens door 2, revealing a goat. What is the contestant's probability of success if they switch to door 3?
+\end{problem}
+\begin{solution}
+    Let $C_{i}$ be the event that the car is behind door $i$. Let $D_{i}$ be the event that Monty chose to open door $i$ AND revealed a goat. We are looking for $P(C_{3} \mid D_{2})$ i.e. the probability that the car is behind door 3 given that there is a goat behind door 2 (and Monty chose to open that door). By Bayes' Rule, 
+    $$
+        P(C_{3} \mid D_{2}) = \frac{P(D_{2} \mid C_{3}) P(C_{3})}{P(D_{2})}.
+    $$
+    We compute $P(D_{2})$ as 
+    $$
+        P(D_{2}) = P(D_{2} \mid C_{1}) P(C_{1}) + P(D_{2} \mid C_{2}) P(C_{2}) + P(D_{2} \mid C_{3}) P(C_{3}).
+    $$
+    Now, $D_{2}$ is the event that Monty opens door two AND reveals a goat. Therefore, $P(D_{2} \mid C_{2}) = 0$. Now, the last piece of information that we haven't used is the fact that he can flip heads or flip tails, and that decides which door he opens. So let's condition on this to find $P(D_{2} \mid C_{1}):$
+    \begin{align*}        
+        P(D_{2} \mid C_{1}) &= P(D_{2} \mid C_{1} \cap H) P(H \mid C_{1}) + P(D_{2} \mid C_{1} \cap T) P(T \mid C_{1}) \\
+        &= \frac{1}{2} \cdot p + \frac{1}{2} \cdot (1-p) \\
+        &= \frac{1}{2}.
+    \end{align*}
+    Likewise,
+    \begin{align*}
+        P(D_{2} \mid C_{3}) &= P(D_{2} \mid C_{3} \cap H) P(H \cap C_{3}) + P(D_{2} \mid C_{3} \cap T) P(T \cap C_{3}) \\
+        &= 1 \cdot p + \frac{1}{2} \cdot (1-p) \\
+        &= \frac{p + 1}{2}.
+    \end{align*}
+    Therefore, 
+    $$
+        P(D_{2}) = \frac{1}{2} \cdot \frac{1}{3} + \frac{p+1}{2} \cdot \frac{1}{3} = \frac{p + 2}{6},
+    $$
+    and 
+    $$
+        P(C_{3} \mid D_{2}) = \frac{\frac{p+1}{2} \cdot \frac{1}{3}}{\frac{p+2}{6}} = \frac{p+1}{p+2}.
+    $$
+\end{solution}
+\newpage
+\end{document}

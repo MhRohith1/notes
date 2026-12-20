@@ -1,0 +1,157 @@
+\documentclass[frame]{scrartcl}
+\usepackage{needspace}
+\usepackage{graphicx}
+% \usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{musicography}
+\usepackage{../RM}
+\usepackage{derivative}
+\usepackage{cleveref}
+\usepackage{amsmath}
+\usetikzlibrary{
+    arrows.meta,
+    decorations.pathreplacing
+}
+
+\title{PHY369: Statistical Mechanics Notes}
+\author{Rohith Muthukumar}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Temperature}
+\subsection{Thermal Expansion}
+Thermal expansion is the volume change as a result of temperature change: as temperature increases, the volume of the substance can also increase. 
+\begin{definition}[Thermal Expansion Coefficient]
+    The thermal expansion coefficient is defined as 
+    $$
+        \beta  = \frac{\frac{\Delta V}{V}}{\Delta T}
+    $$
+    and has units $[\beta ] = 1 / K$ where $K$ is Kelvin.
+    There are also line-element thermal expansion coefficients for solids, which are based on change in length instead of volume:
+    $$
+        \alpha  = \frac{\frac{\Delta l}{l}}{\Delta T}.
+    $$
+    It can be shown that $\beta  = 3\alpha$.
+\end{definition}
+\subsection{Ideal Gas Law}
+\begin{definition}[Ideal Gas Law]
+    The ideal gas law is 
+    $$
+        PV = nRT
+    $$
+    where $P$ is the pressure with units $N / m^{2}$ which is also called the Pascal, $V$ is the volume of the container, $R$ is the universal gas constant, and $T$ is the temperature of/within the container. The constant $n$ is the amount of moles of gas that are present within the container.
+\end{definition}
+The ideal gas law deviates when there are molecule-molecule interactions, which occurs at higher pressures. 
+
+The standard pressure is 1 atm or 1 atmosphere, which is the pressure at sea level. There are other ways to pressure as well. 1 atm corresponds to 1.013 $\cdot 10^{5}$ Pa. 
+
+\begin{definition}[Boltzmann Constant]
+    The Boltzmann constant is 
+    $$
+        k_{B} = \frac{R}{N_{A}}.
+    $$
+    where $N_{A}$ is avagadro's number.
+\end{definition}
+
+Let's find $P(z)$, pressure as a function of altitude $z$. This is 
+\begin{align*}
+    \underbrace{P(z + dz) \cdot A + Mg}_{\text{downward forces}} &= \underbrace{P(z) \cdot A}_{\text{upward force}} \\
+    P(z + dz) - P(z) &= - \frac{Mg}{A},
+\end{align*}
+assuming isothermality. We know that $M = \rho V = \rho A dz$. So we have
+$$
+    P'(z) = - \rho g.
+$$
+We invoke the ideal gas law to find $\rho$. The total mass of the gas is $M = m \cdot N$, where $m$ is the mass of an individual molecule and $N$ is the total number of molecules. $N = n \cdot N_{A}$, so that $M = n \cdot N_{A} \cdot m$. We can also write the volume of the gas as $V = nRT / P$. So we have 
+\begin{align*}
+    \rho &= \frac{M}{V} \\
+    &= \frac{n \cdot N_{A} \cdot m}{nRT} \cdot P \\
+    &= \frac{m}{k_{B}T}P.
+\end{align*}
+Ultimately, we have
+\begin{equation}
+    \odv{P}{z} = - (\frac{mg}{k_{B}T})P,
+\end{equation}
+which has solutions of the form
+$$
+    P(z) = P(0) e^{-(\frac{mg}{k_{B}T})}.
+$$
+The exponent $\frac{k_{B}T}{mg}$ has units $[J / N] = [m]$ and so corresponds to a length scale. This length scale corresponds to 8,500 meters. 
+
+\subsection{On the relation between Kinetic Energy and Temperature}
+Suppose for simplicity's sake that we have a piston of length $L$, cross sectional area $A$ and a single molecule within the volume of the piston. We can find the  relation between pressure and the temperature, as well pressure and force. This is $PV=nRT$, and $P = F / A$. The force is just the change in momentum $F = m \Delta v_{x} / \Delta t$. 
+\vspace{1.5em}
+\begin{center}
+    \begin{tikzpicture}[
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        thick
+    ]
+    
+    % Dimensions
+    \def\L{7}
+    \def\H{3.5}
+    \def\xp{6.3}
+    
+    % Cylinder walls
+    \draw[line width=1.2pt]
+        (0,0) -- (0,\H) -- (\L,\H);
+    
+    \draw[line width=1.2pt]
+        (0,0) -- (\L,0);
+    
+    % Piston
+    \draw[line width=4pt]
+        (\xp,0.25) -- (\xp,\H-0.25);
+    
+    % Piston rod
+    \draw[line width=4pt]
+        (\xp,\H/2) -- (\xp+1.25,\H/2);
+    
+    % Label piston area
+    \draw[->]
+        (\xp+1.5,\H-0.45)
+        -- (\xp+0.1,\H-0.8);
+    
+    \node[anchor=west] at (\xp+1.55,\H-0.4)
+        {Piston area $=A$};
+    
+    % Volume label
+    \node at (4.4,0.75)
+        {$V=LA$};
+    
+    % Length brace
+    \draw[
+        decorate,
+        decoration={brace,mirror,amplitude=6pt}
+    ]
+        (0,-0.25) -- (\xp,-0.25)
+        node[midway,below=8pt] {Length $=L$};
+    
+    \end{tikzpicture}
+\end{center}
+As this single gas molecule collides with the piston, the gas molecule experiences a momentum change of $\Delta v_{x} = - 2 v_{x}$ (assuming elastic collisions). Then the time it takes to travel to and from the piston is $\Delta t = 2 L / v_{x}$. This means that the force the piston experiences as a result of the gas molecule is 
+$$
+    P = -\frac{m}{A} (\frac{-2v_{x}}{\frac{2L}{v_{x}}}) = \frac{mv^{2}_{x}}{V}.
+$$
+This means we have $PV = mv_{x}^{2}$. If we have many gas molecules (and assuming no particle-particle interactions and elastic collisions), we have $PV = m_{1}v_{1, x}^{2} + m_{2}v_{2, x}^{2} + \ldots$. If the molecules are all the same, and if $N$ denotes the number of molecules of gas, then we have 
+\begin{align*}
+    \overline{\frac{1}{2}m v_{x}^{2}} &= \frac{1}{2}k_{B}T.
+\end{align*}
+If we extend to 3 dimensions, we have that 
+\begin{equation}
+    \overline{ K_{\text{trans}}} = \frac{3}{2} k_{B}T.
+\end{equation}
+For energy, instead of using joules, we use the electron volt, which is $1$ eV = $1.6 \cdot 10^{-19}$ J. This also means $k_{B}T = \frac{1}{40}$ eV.
+\subsection{Equipartition Theorem}
+\begin{theorem}[Equipartition Theorem]
+    For every degree of freedom, the average kinetic energy associated to that degree of freedom is $\frac{1}{2}k_{B}T$. The amount of degrees of freedom depends also on the temperature that the substance is placed in.
+\end{theorem}
+\section{Sep 4, 2026}
+\end{document}

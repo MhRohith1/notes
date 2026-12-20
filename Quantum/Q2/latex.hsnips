@@ -1,0 +1,591 @@
+Environments:
+
+snippet mk "inline math" Aw
+$$1$
+endsnippet
+
+snippet dm "display math" Aw
+$$
+    $1
+$$
+endsnippet
+
+snippet tit "Italic text" Aw
+\textit{$1}$2
+endsnippet
+
+snippet tbf "Bold text" Aw
+\textbf{$1}$2
+endsnippet
+
+snippet section "Create section" Aw
+\section{$1}
+endsnippet
+
+snippet ssection "Subsection" Aw
+\subsection{$1}
+endsnippet
+
+snippet sssection "Subsubsection" Aw
+\subsubsection{$1}
+endsnippet
+
+snippet `(\S)dm` "display math after text" A
+``rv = m[1]``
+$$
+    $1
+$$
+endsnippet
+
+snippet beg "begin/end" A
+\begin{$1}
+    $2
+\end{$1}
+endsnippet
+
+snippet `beg([^\\])` "regex begin/end" A
+``rv = m[1]``\begin{$1}
+    $2
+\end{$1}
+endsnippet
+
+snippet `([pbBvV]mat)` "matrix env" Am
+\begin{``rv = m[1] + 'rix'``}
+    $1
+\end{``rv = m[1] + 'rix'``}
+endsnippet
+
+snippet enum "Enumerate environment" Aw
+\begin{enumerate}[label=\\$1]
+    \item $2
+\end{enumerate}
+endsnippet
+
+snippet nalig "align*" Aw
+\begin{align*}
+    $1
+\end{align*}
+endsnippet
+
+snippet // "blank fraction" iAm
+\frac{$1}{$2}$0
+endsnippet
+
+snippet bb "Fancy Math Font" iAm
+\mathbb{$1}$0
+endsnippet
+
+snippet `((?:\\[A-Za-z]+)|(?:[A-Za-z0-9]+))/` "token over ..." Am
+\frac{``rv = m[1]``}{$1}$0
+endsnippet
+
+snippet par "partial derivative" iAm
+\partial
+endsnippet
+
+snippet `pa([A-Za-z])([A-Za-z])` "partial x wrt y" iAm
+\frac{\partial ``rv = m[1]``}{\partial ``rv = m[2]``}
+endsnippet
+
+snippet || "parallel" iAm
+\parallel
+endsnippet
+
+Convenient symbols:
+
+snippet `([a-zA-Z])hat` "hat" Am
+\hat{``rv = m[1]``}
+endsnippet
+
+snippet `hat` "hat" Am
+\hat{$1}$2
+endsnippet
+
+snippet `del` "Gradient Operator" iAm
+\nabla
+endsnippet
+
+snippet `nabla` "Gradient Operator" iAm
+\nabla
+endsnippet
+
+snippet `grad` "Gradient Operator" iAm
+\nabla
+endsnippet
+
+
+snippet vec "Vector" iAm
+\vec{$1}$2
+endsnippet
+
+snippet `([a-zA-Z])vec` "vec" Am
+\vec{``rv = m[1]``}
+endsnippet
+
+Auto Subscript:
+
+snippet `([A-Za-z}])(\d)` "auto subscript" Am
+``rv = m[1]``_{``rv = m[2]``}
+endsnippet
+
+snippet `([A-Za-z])_{(\d+)}(\d)` "extend subscript" Am
+``rv = m[1]``_{``rv = m[2] + m[3]``}
+endsnippet
+
+snippet `_` "auto bracket around subscript" iAm
+_{$1}$2
+endsnippet
+
+snippet build "Build set in math mode" iAm
+\{$1\\}$2
+endsnippet
+
+snippet avg "Average Notation in Math mode" iAm
+\left\langle {$1} \right\rangle $2
+endsnippet
+
+snippet norm "Vector Norm" iAm
+\left | $1 \right | $2
+endsnippet
+
+snippet partial "Partial Derivative Symbol" iAm
+\partial
+endsnippet
+
+Conveniences in math mode:
+
+snippet RR "\mathbb{R}" iAm
+\mathbb{R}
+endsnippet
+
+snippet CC "\mathbb{C}" iAm
+\mathbb{C}
+endsnippet
+
+snippet ZZ "\mathbb{Z}" iAm
+\mathbb{Z}
+endsnippet
+
+snippet " "Text Mode" iAm
+\text{$0}
+endsnippet
+
+snippet text "Text Mode" iAm
+\text{$0}
+endsnippet
+
+snippet cal "Mathcal" iAm
+\mathcal{$1}$2
+endsnippet
+
+snippet circ "Function Composition / Degree symbol" iAm
+\circ
+endsnippet
+
+snippet exp "Exponential" iAm
+\exp{$1}$2
+endsnippet
+
+snippet `scr` "Math Script" iAm
+\mathscr{$1}
+endsnippet
+
+snippet `rm` "Math RM mode" iAm
+\mathrm{$1}$2
+endsnippet
+
+snippet ,, "Space after commas" iAm
+\,
+endsnippet
+
+snippet int "Integral" iAm
+\int
+endsnippet
+
+Arrows: 
+snippet -> "rightarrow" iAm
+\rightarrow
+endsnippet
+
+snippet implies "implies" iAm
+\Rightarrow
+endsnippet
+
+snippet <- "leftarrow" iAm
+\Leftarrow
+endsnippet
+
+snippet iff "iff" iAm
+\Longleftrightarrow
+endsnippet
+
+snippet no# "Remove Number in Align Environments" iAm
+\nonumber $1
+endsnippet
+
+snippet geq "Greater than" iAm
+\geq
+endsnippet
+
+snippet >= "Greater than" iAm
+\geq
+endsnippet
+
+snippet <= "Less than" iAm
+\leq
+endsnippet
+
+snippet leq "Less than or equal to" iAm
+\leq
+endsnippet
+
+snippet mapsto "Map an element under a function" iAm
+\mapsto
+endsnippet
+
+snippet sr "square" iAm
+^{2}
+endsnippet
+
+snippet cb "cube" iAm
+^{3}
+endsnippet
+
+snippet rd "N-th power" iAm
+^{$1}$2
+endsnippet
+
+snippet sq "Square root" iAm
+\sqrt{$1}$2
+endsnippet
+
+snippet nroot "N-th root" iAm
+\sqrt[$1]{$2}$3
+endsnippet
+
+snippet cdot "Dot Multiplication" iAm
+\cdot
+endsnippet
+
+snippet times "Times Multiplication" iAm
+\times
+endsnippet
+
+snippet bf "Bold Symbol" iAm
+\boldsymbol{$1}$2
+endsnippet
+
+snippet quad "Quad space in math mode" iAm
+\quad
+endsnippet
+
+snippet ... "Lower Dots" iAm
+\ldots
+endsnippet
+
+Set theory: 
+
+snippet eset "EmptySet" iAm
+\emptyset
+endsnippet
+
+snippet subset "Subset" iAm
+\subset
+endsnippet
+
+snippet supset "SuperSet" iAm
+\supset
+endsnippet
+
+snippet and "Intersection" iAm
+\cap
+endsnippet
+
+snippet orr "Union" iAm
+\cup
+endsnippet
+
+snippet Orr "Big Union" iAm
+\bigcup_{$1}^{$2}$3
+endsnippet
+
+snippet And "Big Intersection" iAm
+\bigcap_{$1}^{$2}$3
+endsnippet
+
+snippet ele "element in" iAm
+\in
+endsnippet
+
+snippet ker "kernel" iAm
+\ker
+endsnippet
+
+snippet img "image" iAm
+\im
+endsnippet
+
+snippet sup "supremum" iAm
+\sup
+endsnippet
+
+snippet inf "infimum" iAm
+\inf
+endsnippet
+
+snippet max "max" iAm
+\max
+endsnippet
+
+snippet min "min" iAm
+\min
+endsnippet
+
+snippet cong "Congruence/Isomorphism/Homeomorphism" iAm
+\cong
+endsnippet
+
+snippet foreach "For each identifier" iAm
+\forall
+endsnippet
+
+snippet forall "For all identifier" iAm
+\forall
+endsnippet
+
+snippet exists "There Exists identifier" iAm
+\exists
+endsnippet
+
+snippet not "Not identified" iAm
+\not
+endsnippet
+
+Trigonometry:
+snippet sin "Sine" iAm
+\sin
+endsnippet
+
+snippet cos "Cosine" iAm
+\cos
+endsnippet
+
+snippet tan "Tangent" iAm
+\tan
+endsnippet
+
+snippet sec "Secant" iAm
+\sec
+endsnippet
+
+snippet csc "Cosecant" iAm
+\csc
+endsnippet
+
+snippet cot "Cotangent" iAm
+\cot
+endsnippet
+
+
+
+General Relativity and Tensors:
+
+priority 100
+snippet x-> "Arrow with sub and superscript" iAm
+\xrightarrow[$1]{$2}
+endsnippet
+
+snippet line "General Overline" iAm
+\overline{$1}
+endsnippet
+
+snippet tprod "Tensor Product" iAm
+\otimes $1
+endsnippet
+
+snippet `([A-Za-z])dual` "Dual Vector" iAm
+\tilde{``rv = m[1]``}
+endsnippet
+
+snippet tilde "Tilde" iAm
+\tilde{$1}
+endsnippet
+
+snippet ubrace "Underbrace" iAm
+\underbrace{$1}_{$2}
+endsnippet
+
+Quantum:
+snippet hbar "Reduced Planck's Constant" iAm 
+\hbar
+endsnippet
+
+snippet bra "Bra vector" iAm
+\bra{$1}
+endsnippet
+
+snippet ket "Ket Vector" iAm
+\ket{$1}$2
+endsnippet
+
+snippet braket "Inner Product" iAm
+\braket{$1 | $2}
+endsnippet
+
+Greek Letters:
+
+snippet @a "Alpha" iAm 
+\alpha $0
+endsnippet
+
+snippet @b "Beta" iAm 
+\beta $0
+endsnippet
+
+snippet @g "gamma" iAm 
+\gamma $0
+endsnippet
+
+snippet @G "gamma" iAm 
+\Gamma $0
+endsnippet
+
+snippet @d "delta" iAm 
+\delta $0
+endsnippet
+
+snippet @D "Delta" iAm 
+\Delta $0
+endsnippet
+
+snippet @e "epsilon" iAm 
+\epsilon $1
+endsnippet  
+
+snippet @ve "varepsilon" iAm 
+\varepsilon $1
+endsnippet  
+
+snippet @z "zeta" iAm 
+\zeta $1
+endsnippet 
+
+snippet eta "eta" iAm 
+\eta $1
+endsnippet 
+
+snippet @t "theta" iAm 
+\theta $1
+endsnippet 
+
+snippet @T "Theta" iAm 
+\Theta $1
+endsnippet 
+
+snippet @i "iota" iAm 
+\iota $1
+endsnippet 
+
+snippet @k "kappa" iAm 
+\kappa $1
+endsnippet 
+
+snippet @l "lambda" iAm 
+\lambda $1
+endsnippet 
+
+snippet @L "Lambda" iAm 
+\Lambda $1
+endsnippet 
+
+snippet mu "mu" iAm 
+\mu $1
+endsnippet 
+
+snippet nu "nu" iAm 
+\nu $1
+endsnippet 
+
+snippet xi "xi" iAm 
+\xi $1
+endsnippet 
+
+snippet Xi "Xi" iAm 
+\Xi $1
+endsnippet 
+
+snippet @om "omicron" iAm 
+\omicron $1
+endsnippet 
+
+snippet pi "pi" iAm 
+\pi $1
+endsnippet 
+
+snippet Pi "Pi" iAm 
+\Pi $1
+endsnippet 
+
+snippet rho "rho" iAm 
+\rho $1
+endsnippet 
+
+snippet @s "sigma" iAm 
+\sigma $1
+endsnippet 
+
+snippet @S "Sigma" iAm 
+\Sigma $1
+endsnippet 
+
+snippet tau "tau" iAm 
+\tau $1
+endsnippet 
+
+snippet @u "upsilon" iAm 
+\upsilon $1
+endsnippet 
+
+snippet @U "Upsilon" iAm 
+\Upsilon $1
+endsnippet
+
+snippet vphi "varphi" iAm 
+\varphi $1
+endsnippet 
+
+snippet phi "phi" iAm 
+\phi $1
+endsnippet 
+
+snippet Phi "Phi" iAm 
+\Phi $1
+endsnippet 
+
+snippet chi "chi" iAm 
+\chi $1
+endsnippet 
+
+snippet Chi "Chi" iAm 
+\Chi $1
+endsnippet 
+
+snippet psi "psi" iAm 
+\psi $1
+endsnippet 
+
+snippet Psi "Psi" iAm 
+\Psi $1
+endsnippet 
+
+snippet vphi "varphi" iAm 
+\varphi $1
+endsnippet 
+
+snippet @o "omega" iAm 
+\omega $1
+endsnippet
+
+snippet @O "Omega" iAm 
+\Omega $1
+endsnippet

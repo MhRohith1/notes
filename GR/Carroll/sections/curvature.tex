@@ -1,0 +1,427 @@
+\documentclass[../Notes.tex]{subfiles}
+\begin{document}
+    \section{Curvature}
+    \subsection{Covariant Derivative}
+    In curved spaces, we cannot really address the total derivative of an object with just
+    $\partial_{\mu}$. This is because this term fails to account for the intrinsic
+    curvature of a space. Moreover, vectors at different points of the manifold belong
+    to different tangent spaces, and we need to be able to compare these vectors to be
+    able to take derivatives of vectors. All of this warrants the introduction of a
+    concept called the \textit{covariant derivative}: a way of taking a derivative
+    that reduces to ordinary differentiation on flat spaces, but that mainains tensor
+    properties on curved spaces. 
+
+    In flat space, the operation $\partial_{\lambda}$ is a map from $(k, l)$ tensor
+    fields to $(k, l + 1)$ tensor fields. We need an operation on manifolds that 
+    does the exact same thing, while obeying linearity and the Leibniz rules, and to 
+    transform in a coordinate independent way. So suppose we have a vector $V^{\mu}$.
+    Then, when we take the covariant derivative, we will take an ordinary derivative and
+    apply a correction term on each component of the derivative. So if we denote the 
+    covariant derivative as $\nabla_{\lambda}$, we need to apply
+    a correction on $V^{\mu}$ for each $\lambda$. This correction will itself be a linear
+    transformation (to ensure that $\nabla_{\lambda}$ is linear), so we can denote it as 
+    $(\Gamma_{\lambda})^{\nu}{}_{\mu}$. We drop the parantheses and define the covariant
+    derivative of a vector then as follows. 
+    \begin{definition}[Covariant Derivative on Vectors]
+        For a vector $V^{\mu}$, we define its covariant derivative as 
+        \begin{equation}
+            \nabla_{\lambda }V^{\mu } = \partial_{\lambda} V^{\mu } + 
+            \Gamma^{\mu }{}_{\lambda \nu }V^{\nu}.
+        \end{equation}
+        The symbol $\Gamma^{\mu }{}_{\lambda \nu }$ is called the Christoffel symbol,
+        and denote the components of a \textit{connection}: a way of connecting
+        vectors on different tangent spaces.
+    \end{definition}
+    How do the connection components transform? Let's find out:
+    \begin{align*}
+        \nabla_{\lambda'}V^{\mu'} &= \partial_{\lambda'} V^{\mu'} + 
+            \Gamma^{\mu'}{}_{\lambda' \nu'}V^{\nu'} \\
+        &= \frac{\partial x^{\lambda }}{\partial x^{\lambda'}} \partial_{\lambda }
+        (\frac{\partial x^{\mu'}}{\partial x^{\mu }} V^{\mu }) +  \Gamma^{\mu'}{}_{\lambda' \nu'}V^{\nu'} \\
+        &= \frac{\partial x^{\lambda }}{\partial x^{\lambda'}} \frac{\partial x^{\mu'}}{\partial x^{\mu }} 
+        \partial_{\lambda } V^{\mu } + \frac{\partial x^{\lambda }}{\partial x^{\lambda'}} V^{\mu } 
+        \frac{\partial}{\partial x^{\lambda}} \frac{\partial x^{\mu '}}{\partial x^{\mu }} + \Gamma^{\mu '}{}_{\lambda' \nu'} 
+        (\frac{\partial x^{\nu'}}{\partial x^{\nu }}V^{\nu}).
+    \end{align*}
+    We want this to obey the ordinary rule for rank (1, 1) tensors:
+    \begin{align*}
+        \nabla_{\lambda'}V^{\mu'} &= \frac{\partial x^{\lambda}}{\partial x^{\lambda'}}
+        \frac{\partial x^{\mu'}}{\partial x^{\mu }} \nabla_{\lambda}V^{\mu} \\
+        &= \frac{\partial x^{\lambda}}{\partial x^{\lambda'}}
+        \frac{\partial x^{\mu'}}{\partial x^{\mu }} (\partial_{\lambda} V^{\mu } + 
+            \Gamma^{\mu }{}_{\lambda \nu }V^{\nu}) \\
+        &= \frac{\partial x^{\lambda}}{\partial x^{\lambda'}}
+        \frac{\partial x^{\mu'}}{\partial x^{\mu }}\partial_{\lambda} V^{\mu } + 
+        \frac{\partial x^{\lambda}}{\partial x^{\lambda'}} 
+        \frac{\partial x^{\mu'}}{\partial x^{\mu }} \Gamma^{\mu }{}_{\lambda \nu }V^{\nu}.
+    \end{align*}
+    Setting these two expressions equal, we find that 
+    \begin{align*}
+        \Gamma^{\mu '}{}_{\lambda' \nu'} (\frac{\partial x^{\nu'}}{\partial x^{\nu }}
+        V^{\nu}) + \frac{\partial x^{\lambda }}{\partial x^{\lambda'}} V^{\mu } 
+        \frac{\partial}{\partial x^{\lambda}} \frac{\partial x^{\mu '}}{\partial x^{\mu }} 
+        &= \frac{\partial x^{\lambda}}{\partial x^{\lambda'}} 
+        \frac{\partial x^{\mu'}}{\partial x^{\mu }} \Gamma^{\mu }{}_{\lambda \nu }V^{\nu} 
+    \end{align*}
+    Relabelling the dummy $\mu$ on the second term to a $\nu$, we find that we can 
+    eliminate the $V^{\nu}$ from every term, so that 
+    \begin{align*}
+        \Gamma^{\mu '}{}_{\lambda' \nu'} (\frac{\partial x^{\nu'}}{\partial x^{\nu }}) &= \frac{\partial x^{\mu'}}{\partial x^{\mu }} 
+        \frac{\partial x^{\lambda}}{\partial x^{\lambda'}} \Gamma^{\mu }{}_{\lambda \nu } -
+        \frac{\partial x^{\lambda }}{\partial x^{\lambda'}} \frac{\partial}{\partial x^{\lambda}} \frac{\partial x^{\mu '}}{\partial x^{\nu  }} \\
+        \Gamma^{\mu '}{}_{\lambda' \nu'} &= \frac{\partial x^{\nu }}{\partial x^{\nu '}} \frac{\partial x^{\mu'}}{\partial x^{\mu }} \frac{\partial x^{\lambda}}{\partial x^{\lambda'}} 
+        \Gamma^{\mu }{}_{\lambda \nu } - \frac{\partial x^{\nu }}{\partial x^{\nu '}} \frac{\partial x^{\lambda }}{\partial x^{\lambda'}}
+        \frac{\partial^{2} x^{\mu '}}{\partial x^{\lambda } \partial x^{\nu }}.
+    \end{align*}
+    This is not the tensor transformation law, which indicates the connection
+    is not a tensor. Raising and lowering indices of the Christoffel symbols will also
+    not produce tensors.
+
+    We know how derivatives of scalar fields work on smooth manifolds: it is still an
+    ordinary derivative. So we need to require that the connection on scalar fields 
+    be the ordinary derivative (this is not a property that can be proven, but is instead
+    a property that we require the connection satisfy). This allows us to consider the 
+    covariant derivative of a contraction $\nabla_{\mu }({\omega }_{\lambda} V^{\lambda})$. This is 
+    \begin{align*}
+        \nabla_{\mu }({\omega }_{\lambda} V^{\lambda}) &= V^{\lambda} \nabla_{\mu} {\omega_{\lambda}}
+        + {\omega}_{\lambda } \nabla_{\mu }V^{\lambda } \\
+        &= V^{\lambda} (\partial_{\mu } \omega_{\lambda } + \tilde{\Gamma}^{\sigma}{}_{\mu \lambda } \omega_{\sigma}) 
+        + \omega_{\lambda} (\partial_{\mu }V^{\lambda } + \Gamma^{\lambda }{}_{\mu \sigma} V^{\sigma}).
+    \end{align*}
+    This expression should equate to an ordinary partial derivative since $\omega_{\lambda }V^{\lambda }$
+    is a scalar. So 
+    \begin{align*}
+        \partial_{\mu }(\omega_{\lambda}V^{\lambda }) &= V^{\lambda} (\partial_{\mu } \omega_{\lambda } + \tilde{\Gamma}^{\sigma}{}_{\mu \lambda } \omega_{\sigma}) 
+        + \omega_{\lambda} (\partial_{\mu }V^{\lambda } + \Gamma^{\lambda }{}_{\mu \sigma} V^{\sigma}) \\
+        \partial_{\mu }(\omega_{\lambda}V^{\lambda }) &= V^{\lambda }\partial_{\mu } \omega_{\lambda } + 
+        \omega_{\lambda} \partial_{\mu } V^{\lambda} + V^{\lambda} \tilde{\Gamma}^{\sigma}{}_{\mu \lambda } \omega_{\sigma} 
+        + \omega_{\lambda } \Gamma^{\lambda}{}_{\mu \sigma }V^{\sigma} \\
+        \implies 0 &= \Gamma^{\lambda}{}_{\mu \sigma} \omega_{\lambda} V^{\sigma} + 
+        \tilde{\Gamma}^{\sigma }{}_{\mu \lambda} \omega_{\sigma}V^{\lambda}.
+    \end{align*}
+    Relabelling dummy variables, we find that 
+    $$
+        0 = (\Gamma^{\lambda}{}_{\mu \sigma} \omega_{\lambda} + 
+        \tilde{\Gamma}^{\lambda }{}_{\mu \sigma } \omega_{\lambda}) V^{\sigma}.
+    $$
+    This tells us that 
+    $$
+        \tilde{\Gamma }^{\lambda}{}_{\mu \sigma} = -\Gamma^{\lambda }{}_{\mu \sigma}
+    $$
+    so that one-forms transform in a manner that is opposite to their vector counterparts.
+    \begin{definition}[Transforming One-forms]
+        One-forms transform in a manner opposite to vectors when we take a covariant 
+        derivative:
+        $$
+            \nabla_{\lambda} \omega_{\mu} = \partial_{\lambda } \omega_{\mu} - 
+            \Gamma^{\sigma }{}_{\lambda \mu } \omega_{\sigma}.
+        $$
+    \end{definition}
+    So, to define a covariant derivative, one needs to define the symbols $\Gamma^{\lambda}{}_{\mu \sigma}$
+    for each value of $\lambda, \mu $ and $\sigma$. This makes for 64 independent components.
+    This means that as long as we specify the 64 components (or $n^{3}$ components for a 
+    manifold of dimension $n$), we will be able to define a connection. So there exists more
+    than one connection on a manifold. However, GR is unique because we use a connection
+    that is defined by the metric. 
+
+    So far, we have developed the following properties that a connection must satisfy:
+    \begin{enumerate}
+        \item Linear transformation: $\nabla(\alpha T + \beta S) = \alpha \nabla T + \beta \nabla S$.
+        \item Leibniz Rule: $\nabla (T \otimes S) = \nabla T \otimes S + T \otimes \nabla S$.
+        \item Commuting with contractions: $\nabla_{\mu } T^{\lambda}{}_{\lambda \rho} = 
+        (\nabla T)_{\mu}{}^{\lambda }{}_{\lambda \rho}$.
+        \item Reduces to partial derivative on scalars: $\nabla_{\mu} \phi = \partial_{\mu}\phi$.
+    \end{enumerate}
+    By studying the connection that arises from the metric, we will develop the \textit{metric
+    compatibility} and \textit{torsion-free} conditions, which define the connection 
+    that we use in GR. 
+
+    Suppose that we have two derivatives $\nabla$ and $\hat{\nabla}$ defined by two different 
+    connections. These derivatives acting on a vector produce a rank (1, 1) tensor. So 
+    their difference must also be a rank (1, 1) tensor: 
+    \begin{align*}
+        \nabla_{\lambda} V^{\mu } - \widehat{\nabla}_{\lambda} V^{\mu} &= 
+        (\Gamma^{\mu }{}_{\lambda \sigma } - \widehat{\Gamma}^{\mu}{}_{\lambda \sigma})V^{\sigma}  \\
+        &= S^{\mu }{}_{\lambda \sigma} V^{\sigma}.
+    \end{align*}
+    So any Christoffel Symbol $\Gamma^{\mu}{}_{\lambda \sigma }$ can be written as the sum a rank 
+    (1, 2) tensor along with some other Christoffel symbol. If we define this `other connection'
+    $\widehat{\Gamma}^{\mu}{}_{\lambda \sigma}$ as $\widehat{\Gamma}^{\mu}{}_{\lambda \sigma} = 
+    \Gamma^{\mu}{}_{\sigma \lambda}$, then we can define the tensor 
+    $$
+        T^{\mu}{}_{\lambda \sigma} = \Gamma^{\mu}{}{\lambda \sigma} - \Gamma^{\mu}{}_{\sigma \lambda},
+    $$
+    called the `torsion tensor'. The torsion tensor can be defined for any connection, 
+    and a connection that is symmetric in its lower indices will be `torsion-free'. For 
+    the connection in GR, we will define 
+    \begin{enumerate}[resume]
+        \item Torsion-free: $\Gamma^{\lambda}{}_{\mu \nu } = \Gamma^{\lambda}{}_{(\mu \nu)}$
+        \item Metric compatible: $\nabla_{\rho}g_{\mu \nu} = 0$.
+    \end{enumerate}
+
+    Carroll mentions in the Riemann Tensor chapter that the covariant derivative of a tensor along a certain direction measures the change relative to what the vector would have been had it been parallel transported. Let's elaborate on what this means.
+
+    Suppose we had a path $\gamma(\lambda)$. Consider two points $p, \, q$ along the path such that $p = \gamma(\lambda ), \, q = \gamma(\lambda + d\lambda)$. If we have a vector field $V^{\mu }$ defined along the curve. Then the actual value of $\vec{V}$ at $q$ is $V^{\mu}(q)$. But we can also parallel transport $V^{\mu }$ from $p$ to $q$. This is 
+    \begin{align*}
+        V^{\mu }_{\text{PT}} &= u^{\nu} \nabla_{\nu }V^{\mu} = 0 \\
+        &= \frac{dV^{\mu }}{d\lambda } + \Gamma^{\mu }{}_{\nu \sigma}u^{\nu }V^{\sigma} = 0 \\
+        \Rightarrow \frac{dV^{\mu }}{d\lambda } &= -\Gamma^{\mu }{}_{\nu \sigma}u^{\nu }V^{\sigma}.
+    \end{align*}
+    However, the actual value of $V^{\mu }$ at $q$ is  
+    \begin{align*}
+        V^{\mu}_{\text{ACTUAL}} &= V^{\mu}(p) + V^{\mu}(\gamma(p + d\lambda)) \\
+        &= V^{\mu}(\gamma(\lambda)) + \frac{dV^{\mu}}{d\lambda} d\lambda.
+    \end{align*}
+    If $V^{\mu }$ is parallel transported, then 
+    $$
+        V^{\mu}_{\text{PT}} = V^{\mu}(p) - \Gamma^{\mu }{}_{\nu \sigma}u^{\nu }V^{\sigma} d\lambda.
+    $$
+    We have then 
+    \begin{align*}
+        V^{\mu}_{\text{ACTUAL}} - V^{\mu }_{\text{PT}} = \left[\frac{dV^{\mu }}{d\lambda} + \Gamma^{\mu}{}_{\nu \sigma }u^{\nu}V^{\sigma }\right] d\lambda.
+    \end{align*}
+    So that the difference of the actual tensor relative to what it would've been had it been parallel transported is given by the overall covariant derivative.
+    The general formula for the components of the connection are given as 
+    \begin{equation}
+        \label{eqn:connection-components}
+        \frac{1}{2}g^{\nu \alpha} (g_{\nu \mu , \beta} + g_{\nu \beta, \mu } - g_{\beta \mu, \nu}) = \Gamma^{\alpha }{}_{\mu \beta}.
+    \end{equation}
+    \subsection{The Riemann Tensor}
+    The Riemann Tensor can be derived using methods of parallel transport around a closed loop. This is the methodology by which Schutz derives the Riemann tensor. However, there is a more straightforward derivation using the commutator of covariant derivatives. 
+
+    Before we do that, we can get an intuitive understanding for what the Riemann tensor should look like. If we a closed loop given by two vectors $A^{\mu }$ and $B^{\nu }$, then traversing this loop in a curved spacetime should somehow alter a vector that we started with $V^{\rho}$. This alteration is coordinate invariant, so that this transformation should be given using a tensor. Since it is a coordinate independent transformation, we should have that the tensor have atleast one upper and one lower index. Also, the transformation depends on the vectors $A^{\mu }$ and $B^{\nu}$, so that 
+    $$
+        \delta V^{\sigma } = R^{\sigma}{}_{\rho \mu \nu } V^{\rho} A^{\mu }B^{\nu }.
+    $$
+    This corresponds to moving along vector $A^{\mu }$ and then moving around $B^{\nu}$ and vice versa. If instead we moved along $B^{\nu }$ first, then we would arrive at the vector opposite to if we went around $A^{\mu }$. This means we have that the Riemann tensor is antisymmetric about it's two lower indices:
+    $$
+        R^{\sigma }{}_{\rho \mu \nu } = -R^{\sigma }{}_{\rho \nu \mu }.
+    $$
+    Instead of this approach, we derive the Riemann tensor by considering the commutator of the covariant derivatives. The commutator of covariant derivatives measures the difference in a vector field when it is parallel transported along one way vs. another, compared to the opposite ordering. 
+
+    After doing some work, we have the following definition of the Riemann tensor.
+    \begin{definition}[Riemann Tensor]
+        \label{def:riemann-tensor}
+        The Riemann tensor is defined as 
+        $$
+            R^{\rho}{}_{\sigma \mu \nu} = \partial_{\mu }\Gamma^{\rho}{}_{\nu \sigma } - \partial_{\nu}\Gamma^{\rho}{}_{\mu \sigma} + \Gamma ^{\rho}{}_{\mu \lambda }\Gamma ^{\lambda }{}_{\nu \sigma } - \Gamma ^{\rho}{}_{\nu \lambda }\Gamma ^{\lambda }{}_{\mu \sigma }.
+        $$
+    \end{definition}
+    Doing some work in Lorentz coordiantes, we find the following properties of the Riemann tensor
+    \begin{align}
+        R_{\rho \sigma \mu \nu } &= R_{\mu \nu \rho \sigma } \label{eq:first}\\
+        R_{\rho \sigma \mu \nu } &= -R_{\rho \sigma \nu \mu } \label{eq:second}\\
+        R_{\rho \sigma \mu \nu } &= - R_{\sigma \rho \mu \nu } \label{eq:third}\\
+        R_{\rho \sigma \mu \nu } + R_{\rho \nu \sigma \mu } &+ R_{\rho \mu \nu \sigma } = 0 \label{eq:fourth}.
+    \end{align}
+    Given \cref{eq:first} and \cref{eq:fourth}, we have 
+    \begin{equation}
+        \label{eq:fifth}
+        R_{\rho[\sigma \mu \nu ]} = 0.
+    \end{equation}
+    How many independent components does $R$ have? If we treat $R$ as being two $n$ by $n$ matrices given by $R_{[\rho \sigma ] [\mu \nu]}$ and treating each term within the bracket as one index, then we can think of $R$ as two symmetric matrices. Now, since $R$ is antisymmetric along the first two indices, there are $\binom{n}{2} = \frac{n(n-1)}{2}$ ways of ordering these two indices. Same for the next two indices. Call $m \equiv \frac{n(n-1)}{2}$. Then $R$ is symmetric across both pairs of indices. A symmetric matrix of dimension $m$ has $m(m+1) / 2$ dimensions. This means, substituting for $m$, that there are
+    \begin{equation}
+        \label{eqn:seventh}
+        \frac{1}{2}(\frac{n(n-1)}{2})(\frac{n(n-1)}{2} + 1)
+    \end{equation}
+    independent components with the symmetries that we have dealt with. The remaining equation that we haven't used is a consequence of \cref{eq:fifth}: that 
+    \begin{equation}
+        \label{eq:sixth}
+        R_{[\rho \sigma \mu \nu ]} = 0.
+    \end{equation}
+    If we decompose $R$ into it's symmetric and antisymmetric parts, we have that 
+    $$
+        R_{\rho \sigma \mu \nu} = T_{\rho \sigma \mu \nu } + R_{[\rho \sigma \mu \nu]}.
+    $$
+    The condition that we developed in \cref{eqn:seventh} are unrelated to \cref{eq:sixth}. Since \cref{eq:sixth} is true, we must discard the independent components by this amount. This is 
+    $$
+        \frac{1}{2}(\frac{n(n-1)}{2})(\frac{n(n-1)}{2} + 1) - \binom{n}{4} = \frac{1}{12}n^{2}(n^{2}-1)
+    $$
+    independent components on the Riemann tensor. For $n=4$, this is 20 independent components.
+
+    From the Riemann tensor, we can build the Ricci Tensor and Ricci Scalars. These play a far more important role in the theory of general relativity than the Riemann tensor itself. We define the Ricci tensor and scalar as follows:
+    \begin{equation}
+        R_{\nu \sigma } = R_{\sigma \nu } = R^{\rho}{}_{\nu \rho \sigma},
+    \end{equation}
+    and 
+    \begin{equation}
+        R = g^{\nu \sigma }R_{\nu \sigma }.
+    \end{equation}
+    The Ricci Scalar being 0 does not necessarily mean that the Riemann tensor vanishes i.e. the Ricci scalar being 0 does not mean the spacetime is flat.
+
+    \begin{theorem}[Bianchi Identities]
+        The Bianchi Identities state 
+        \begin{equation}
+            \label{eq:bianchi}
+            \nabla_{\lambda }R_{\rho \sigma \mu \nu } + \nabla_{\rho } R_{\sigma \lambda \mu \nu } + \nabla_{\sigma }R_{\lambda \rho \mu \nu } = 0.
+        \end{equation}
+        This is just even cycles of $\lambda, \sigma , \rho$. Using the antisymmetric notation, this is 
+        $$
+            \noautosize{\nabla_{[\lambda }R_{\rho \sigma] \mu \nu }} = 0.
+        $$
+    \end{theorem}
+    We use the Bianchi identities to arrive at the Einstein Tensor. This is by doing the following contraction:
+    $$
+        g^{\nu \sigma } g^{\mu \lambda } (\nabla_{\lambda }R_{\rho \sigma \mu \nu } + \nabla_{\rho } R_{\sigma \lambda \mu \nu } + \nabla_{\sigma }R_{\lambda \rho \mu \nu }).
+    $$
+    Consider just the first term: $g^{\nu \sigma } g^{\mu \lambda } \nabla_{\lambda }R_{\rho \sigma \mu \nu }$. The metric is compatible with the covariant derivative ($\nabla \boldsymbol{g} = 0$) so that we can move the metric within the derivative: 
+    \begin{align*}
+        g^{\nu \sigma } g^{\mu \lambda } \nabla_{\lambda }R_{\rho \sigma \mu \nu } &= g^{\mu \lambda } \nabla_{\lambda }(g^{\nu \sigma } R_{\rho \sigma \mu \nu }) \\
+        g^{\nu \sigma } R_{\rho \sigma \mu \nu } &= g^{\nu \sigma } R_{\nu \mu \sigma \rho} = R_{\mu \rho} \\ 
+        g^{\mu \lambda } \nabla_{\lambda} R_{\rho \mu } &= \nabla^{\mu } R_{\rho \mu }.
+    \end{align*}
+    The second term is $g^{\nu \sigma } g^{\mu \lambda }\nabla_{\rho } \nabla_{\rho }R_{\sigma \lambda \mu \nu } = \nabla_{\rho }g^{\mu \lambda }\nabla_{\rho } R_{\sigma \lambda \mu \nu } - -\nabla_{\rho }R$. The third term is $ g^{\nu \sigma } g^{\mu \lambda } \nabla_{\sigma }R_{\lambda \rho \mu \nu }$. Following similar steps to what we did on the first term (which also had a contraction on the covariant derivative instead of the Riemann tensor itself), we find 
+    $$
+        g^{\nu \sigma } g^{\mu \lambda } \nabla_{\sigma } R_{\lambda \rho \mu \nu } = \nabla^{\nu} R_{\rho \nu }.
+    $$
+    Putting everything together, we have 
+    \begin{align*}
+        \nabla^{\mu }R_{\rho \mu } - \nabla_{\rho }R + \nabla^{\nu }R_{\rho \nu } &= 0 \\
+        \nabla^{\nu }R_{\rho \nu } = \frac{1}{2}\nabla_{\rho }R.
+    \end{align*}
+    So the divergence of the Ricci tensor is not zero. We would like a divergence free tensor to call the Einstein tensor. Notice that 
+    \begin{align*}
+        \nabla^{\mu }(g_{\mu \nu }R) = g_{\mu \nu }\nabla^{\mu }R &= g_{\mu \nu }g^{\mu \alpha } \nabla_{\alpha }R \\
+        &= \delta ^{\alpha }_{\nu } \nabla_{\alpha }R = \nabla_{\nu }R.
+    \end{align*}
+    This means that the quantity $\nabla^{\mu }(R_{\mu \nu } - \frac{1}{2} g_{\mu \nu }R) = 0$, so that this forms a good candidate for the Einstein Tensor.
+    \begin{definition}[Einstein Tensor]
+        \label{def:einstein-tensor}
+        We have a notion now that the Einstein tensor should resemble 
+        $$
+            G_{\mu \nu } = R_{\mu \nu } - \frac{1}{2}g_{\mu \nu }R.
+        $$
+    \end{definition}
+
+    \vspace{8em}
+    {\Huge Go back and add Weyl Tensor stuff}.
+
+    \subsection{Symmetries and Killing Vectors}
+    As in other areas of physics, we are interested in solutions of the geometry that preserve geometric symmetries.
+
+    We think of a manifold $M$ being symmetric if a transformation of the manifold (a function $f: M \rightarrow M$) preserves the geometry (the metric). For example, the standard Minkowski metric is invariant under translation maps $x^{\mu } \rightarrow x^{\mu } + a^{\mu}$ and Lorentz transformations. The invariance of the metric under translations is made evident because the metric components are independent of $x^{\mu}$. So if $\partial_{\sigma^{*}}g_{\mu \nu } = 0$ for all the metric components (meaning for all $\mu $ and all $\nu$), then there will be symmetries under translations of $x^{\sigma^{*}}$.   
+    \subsection{Geodesic Deviation}
+    The core property of Euclidean spaces is that parallel lines remain parallel indefinitely.
+    We have established that parallel lines are geodesics of flat space. However, parallelism
+    doesn't neatly extend to curved spaces, as we have seen before. 
+
+    To consider the problem of parallelism in curved space, suppose we have a one-parameter
+    family of geodesics given by $\gamma_{s}(t)$. For each $s \in \mathbb{R}$, the curve 
+    $\gamma_{s}(t)$ defines a geodesic. The surface defined by this family is given as 
+    $x^{\mu}(t, s) \in M$ for some $t, s \in \mathbb{R}$. Here, $x^{\mu}$ is not a vector, it 
+    is a coordinate map that assigns to $(t, s) \in \mathbb{R}^{2}$ a real number that denotes
+    the $\mu$ coordinate of the point on the manifold. So $x^{\mu}$ is a path on the manifold.
+    From this map, we can define the vector components.
+    $$
+        T^{\mu} = \frac{\dd x^{\mu}}{\dd t}, \quad S^{\mu} = \frac{\dd x^{\mu}}{\dd s}.
+    $$
+    Now these are vector components due to the following argument. Fix a value for $s \in \mathbb{R}$ to get a 
+    curve that is dependent on the real number $t$. We define the curve $\gamma: I \rightarrow M$
+    to be a path on the manifold. We define $x^{\mu}(t) = (x^{\mu } \circ \gamma )(t)$, 
+    where $x^{\mu}$ is a set of points at a point $p \in M$. So $x^{\mu}(t)$ is a coordinate 
+    chart, not a vector. For a smooth function $f \in C^{\infty}(M)$, the quantity 
+    $\dot{\gamma}(t)(f) = \frac{\dd }{\dd t} (f \circ \gamma )(t)$ defines a derivation
+    of $\gamma$. The components of $\dot{\gamma}(t)$ can be found as 
+    \begin{align*}
+        (\dot{\gamma}(t))^{\mu } &= (\dot{\gamma}(t))(x^{\mu }) \\
+        &= \frac{\dd}{\dd t}(x^{\mu} \circ \gamma)(t) \\
+        &= \frac{\dd x^{\mu }}{\dd t}.
+    \end{align*}
+    We define the `relative velocity of geodesics' and the `relative acceleration of geodesics'
+    as 
+    $$
+        V^{\mu} = (\nabla_{T}S)^{\mu } = (T^{\sigma} \nabla_{\sigma} S^{\mu}), \quad 
+        A^{\mu } = (\nabla_{T}V)^{\mu} = (T^{\sigma} \nabla_{\sigma } V^{\mu }).
+    $$
+    Also, $[S, T] = 0$. From this it follows that 
+    $$
+        S^{\rho} \nabla_{\rho }T^{\mu } = T^{\rho  }\nabla_{\rho }S^{\mu}
+    $$
+    since 
+    \begin{align*}    
+        S^{\rho} \nabla_{\rho }T^{\mu } &= 
+            \frac{\partial x^{\rho}}{\partial s} \frac{\partial}{\partial x^{\rho}} \frac{\partial x^{\mu }}{\partial t}
+            + \Gamma^{\mu }{}_{\sigma \rho} \frac{\partial x^{\rho}}{\partial s} \frac{\partial x^{\sigma }}{\partial t} \\
+        &= \frac{\partial}{\partial s} \frac{\partial x^{\mu }}{\partial t} 
+            + \Gamma^{\mu}{}_{\sigma \rho } \frac{\partial x^{\rho }}{\partial s} \frac{\partial x^{\sigma}}{\partial t} \\
+        &= \frac{\partial}{\partial t} \frac{\partial x^{\mu }}{\partial s}
+            + \underbrace{\Gamma^{\mu }{}_{\sigma \rho} \frac{\partial x^{\sigma }}{\partial s} \frac{\partial x^{\rho}}{\partial t}}_{\sigma \leftrightarrow \rho} \\
+        &= T^{\rho} \nabla_{\rho }S^{\mu}.
+    \end{align*}
+
+    \begin{remark}[Commutator of vectors]
+        Vectors on manifolds are differential operators. This is an important fact that is
+        worth understanding. A vector at a point of a manifold is an element of the tangent 
+        space of the manifold that satisfies the linear transformation law and the Leibniz
+        rule for differentiation. So we can write a vector $\vec{V}$ as 
+        $$
+            \vec{V} = V^{\mu } \frac{\partial}{\partial x^{\mu }}
+        $$
+        for some coordinates $x^{\mu}$. So $\vec{V} : C^{\infty}(M) \rightarrow \mathbb{R}$ maps
+        smooth functions to real numbers: $\vec{V}(f) = V^{\mu} \partial_{\mu }f$.
+
+        To make sense of the commutator of two vectors $\vec{V}$ and $\vec{W}$, we take 
+        a look at how the commutator acts on a function. Define 
+        $$
+            [\vec{V}, \vec{W}](f) = \vec{V}(\vec{W}(f)) - \vec{W}(\vec{V}(f)).
+        $$
+        Does this even make sense? The vector $\vec{W}$ is a map from smooth functions on $M$
+        to the real numbers, so $\vec{W}(f)$ is also a map from the manifold to the reals:
+        $$
+            \left.\begin{aligned}
+                f&: M \rightarrow \mathbb{R}, \, f \in C^{\infty}(M) \\
+                \vec{W}&: C^{\infty}(M) \rightarrow \mathbb{R}
+            \end{aligned}\right\rbrace \implies \vec{W} \circ f: M \rightarrow \mathbb{R}
+        $$
+        and $\vec{W}(f) \in C^{\infty}(M)$ and so that it makes sense to write $\vec{V}(\vec{W}(f))$.
+        Now, let's use our definition of $\vec{V}(f)$ to compute the commutator:
+        \begin{align*}
+            \vec{V}(\vec{W}(f)) &= \vec{V}(W^{\nu}\partial_{\nu }f) \\
+            &= V^{\mu }(\partial_{\nu}f) \partial_{\mu } W^{\nu } + V^{\mu } W^{\nu } \partial_{\mu } \partial_{\nu }f \\
+            \vec{W}(\vec{V}(f)) &= W^{\mu} (\partial_{\nu }f) \partial_{\mu} V^{\nu } + W^{\mu } V^{\nu} \partial_{\mu } \partial_{\nu }f \\
+            [\vec{V}, \vec{W}](f) &= V^{\mu}(\partial_{\nu }f) \partial_{\mu}W^{\nu} - W^{\mu } (\partial_{\nu }f) \partial_{\mu }V^{\nu}.
+        \end{align*}
+        We find the $\lambda$ component of $[\vec{V}, \vec{W}]$ as 
+        \begin{align*}
+            [\vec{V}, \vec{W}]^{\lambda} \equiv [\vec{V}, \vec{W}](x^{\lambda}) &= V^{\mu}(\partial_{\nu} x^{\lambda}) \partial_{\mu } W^{\nu } 
+                - W^{\mu } (\partial_{\nu }x^{\lambda}) \partial_{\mu }V^{\nu} \\
+            &= V^{\mu} \partial_{\mu } W^{\lambda} - W^{\mu } \partial_{\mu } V^{\lambda}.
+        \end{align*}
+    \end{remark}
+    We now compute the acceleration vector:
+    \begin{align*}
+        A^{\mu} &= T^{\sigma } \nabla_{\sigma } (T^{\lambda} \nabla_{\lambda } S^{\mu}) \\
+        &= T^{\sigma } \nabla_{\sigma} (S^{\lambda } \nabla_{\lambda } T^{\mu}) \\
+        &= (T^{\sigma } \nabla_{\sigma } S^{\lambda }) \nabla_{\lambda } T^{\mu } 
+            + S^{\lambda } T^{\sigma } \nabla_{\sigma } \nabla_{\lambda } T^{\mu } \\
+        &= (S^{\sigma } \nabla_{\sigma } T^{\lambda }) \nabla_{\lambda } T^{\mu } +
+            S^{\lambda} T^{\sigma }(\nabla_{\lambda } \nabla_{\sigma } T^{\mu } + R^{\mu }{}_{\nu \sigma \lambda }T^{\nu }). 
+    \end{align*}
+    Let's do some work on the $S^{\lambda} T^{\sigma }\nabla_{\lambda } \nabla_{\sigma } T^{\mu}$ term.
+    We want to eliminate the $(S^{\sigma } \nabla_{\sigma } T^{\lambda }) \nabla_{\lambda} T^{\mu}$ term
+    from the equation. We seek to find an expression, that I will denote $\wp$, such that 
+    $$
+        \wp = (S^{\sigma } \nabla_{\sigma } T^{\lambda }) \nabla_{\lambda} T^{\mu} + 
+            S^{\lambda} T^{\sigma }\nabla_{\lambda } \nabla_{\sigma } T^{\mu}.
+    $$
+    Switching indices $\lambda \leftrightarrow \sigma$ on one of the terms 
+    and noting that $S^{\sigma}$ seems to straggle outside the derivatives, we have that 
+    $$
+        \wp = S^{\sigma} \nabla_{\sigma}(T^{\sigma} \nabla_{\lambda }T^{\lambda}).
+    $$
+    So 
+    \begin{align*}
+        A^{\mu } &= (S^{\sigma } \nabla_{\sigma } T^{\lambda }) \nabla_{\lambda } T^{\mu } +
+            \wp - S^{\sigma} (\nabla_{\sigma }T^{\lambda }) \nabla_{\lambda }T^{\mu} \\
+        &= R^{\mu }{}_{\nu \sigma \lambda }T^{\nu} + \wp. 
+    \end{align*}
+    Now, $T^{\sigma } \nabla_{\lambda }T^{\lambda }$ is parallel transport of a geodesic along
+    its own tangent vector, so $\wp = 0$ and 
+    $$
+        A^{\mu} = \frac{D^{2}S^{\mu }}{D t^{2}} = R^{\mu }{}_{\nu \sigma \lambda} T^{\nu}.
+    $$
+    This is the \textbf{geodesic deviation equation}. This equation tells us that the \textit{relative}
+    acceleration between two nearby geodesics is directly propotional to the curvature of 
+    the surface.
+    \newpage
+\end{document}

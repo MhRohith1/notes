@@ -1,0 +1,189 @@
+\documentclass[8pt,letterpaper,landscape]{extarticle}
+
+\usepackage[margin=0.3in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{microtype}
+\usepackage{siunitx}
+% \usepackage{../../RM}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.15in}
+\setlength{\multicolsep}{3pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\renewcommand{\arraystretch}{0.95}
+
+
+\tcbset{
+  colback=white,
+  colframe=black,
+  colbacktitle=black,
+  coltitle=white,
+  fonttitle=\bfseries,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=4pt,
+  right=4pt,
+  top=3pt,
+  bottom=3pt,
+  toptitle=2pt,
+  bottomtitle=2pt,
+  before skip=4pt,
+  after skip=4pt
+}
+\DeclareSIUnit\atmosphere{atm}
+\DeclareSIUnit\calorie{cal}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries PHY 369 MIDTERM 1 CHEAT SHEET}
+\end{center}
+\vspace{-8pt}
+\begin{multicols*}{3}
+
+\begin{tcolorbox}[title=Fundamental Constants]
+    $k_{B} = \qty{1.381e-23}{\joule\per\kelvin} = \qty{8.62e-5}{\electronvolt\per\kelvin}$.
+
+    $N_{A} = 6.022\times 10^{-23}$.
+
+    $R = \qty{8.315}{\joule \per \mole \per \kelvin} = \qty{0.08206}{\liter \atmosphere \per \mole \per \kelvin}$.
+
+    $h = \qty{6.626e-34}{\joule\second} = \qty{4.135e-15}{\electronvolt \second}$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Dimensional Analysis]
+    $\qty{1}{\liter} = \qty{0.001}{\cubic\meter} = \qty{1000}{\cubic\centi\meter}$.
+
+    $\qty{1}{\atmosphere} = \qty{101325}{\pascal} = \qty{101325}{\newton\per\meter\squared}$
+
+    $\qty{1}{\joule} = \qty{6.242e18}{\electronvolt}$.
+
+    $\qty{1}{\calorie} = \qty{4.186}{\joule}$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Ideal Gas Law]
+    The ideal gas law states $PV = nRT = Nk_{B}T$
+    where $n$ is the moles of the substance. If the $N$ molecules are the same, we can write $PV = N m \bar{v}_{x}^{2}$, so that $kT = m\bar{v}_{x}^{2}$ and 
+    $
+        v_{\mathrm{rms}} = \sqrt{\frac{3kT}{m}}.
+    $
+\end{tcolorbox}
+\begin{tcolorbox}[title=Degrees of Freedom and Equipartition Theorem]
+    \textbf{Equipartition Theorem:} For any quadratic degree of freedom, the average energy is $\frac{1}{2}kT$. A system with $f$ degrees of freedom and $N$ molecules has total thermal energy 
+    $$
+        U = N \cdot f \cdot \frac{1}{2} kT
+    $$
+    \textbf{Monatomic molecules}: $f=3$.
+
+    \textbf{Diatomic Molecules}: $f=5$ (at room temperature). 
+
+    \textbf{Vibrational freedom}: Aside from rotations and translations, molecules have vibrational freedom. Diatomic molecules have their vibrational freedoms frozen out at room temperature. Solids have $f=6$ due to their vibrational degrees of freedom. 
+
+    \textbf{Liquids} are complicatied because the energies are not quadratic. Generally, $f=3$ works for liquids.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Heat and Work]
+    Let $W$ be the work done \textit{on} the system. Then for quasistatic (when the gas can equlibrate during) compression,
+    $$
+        \Delta U_{\mathrm{sys}} = Q + W, \quad W = - \int P \, dV.
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Large Numbers]
+    For large $N$, $N! \approx N^{N} e^{-N} \sqrt{2\pi N}$. This implies $\ln N! \approx N \ln N - N$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Enthalpy \& Mean Free Path]
+    $$
+        H = U + PV, \qquad \Delta H = \Delta U + P \Delta V.
+    $$
+    $\ell \approx (1 / 4\pi r^{2})V / N$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Isothermal and Adiabatic Compression]
+    \textbf{Isothermal Compression}: Temperature (and thus internal energy) remain constant during the compression. Thus 
+    $$
+        \Delta U = 0, \, W = -Q = - \int_{V_{i}}^{V_{f}} P \, dV.
+    $$
+    \textbf{Adiabatic Compression}: Temperature changes with the compression. Use $U = N \cdot \frac{f}{2} \cdot kT$ to get 
+    $$
+        VT^{\frac{f}{2}} = V^{\gamma}P = \mathrm{constant}
+    $$
+    where $\gamma = (f+2)/f$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Heat Capacities]
+    \textbf{Heat Capacity}: amount of heat to raise an object's temperature $C = \frac{Q}{\Delta T}$. \textbf{Specific Heat Capacity} is the heat capacity per unit mass $c = C / m$.
+
+    \textbf{Heat capacity at Constant volume}: $C_{V} = \left(\frac{\partial U}{\partial T}\right)_{V}$.
+
+    \textbf{Heat Capacity at Constant Pressure}: 
+    $$
+        C_{P} = \left(\frac{\partial U}{\partial T}\right)_{P} + P \left(\frac{\partial V}{\partial T}\right)_{P}.
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Fourier Heat Conduction Law]
+    $$
+        \frac{dQ}{dt} = -k_{t} A \frac{dT}{dx}
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Einstein Solid]
+    The exact formula for arranging $q$ energies in $N$ oscillators is $\Omega = \binom{N + q - 1}{q}$. For large $N, \, q$, with $q \gg N$ we have 
+    $$
+        \Omega(N, q) \approx \left(\frac{eq}{N}\right)^{N}.
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Multiplicity of the Ideal Gas]
+    For an ideal gas, we can get it's multiplicity as 
+    $$
+        \Omega = f(N) V^{N} U^{\frac{3N}{2}}.
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Entropy]
+    The entropy of a system is defined as $S = k_{B} \ln \Omega$. So we find the entropy of an ideal gas, the \textbf{Sackur-Tetrode equation}  as 
+    $$
+        S = Nk_{B} \left[\ln\left(\frac{V}{N} \left(\frac{4\pi mU}{3Nh^{2}}\right)^{\frac{3}{2}}\right) + \frac{5}{2}\right].
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=More on Entropy]
+    For fixed $U, \, N$, the change in entropy of the ideal gas is
+    $$
+        \Delta S = Nk_{B} \ln \frac{V_{f}}{V_{i}}.
+    $$
+    Entropy is also used to define the fundamental quantities:
+    $$
+        \frac{1}{T} \equiv \left(\frac{\partial S}{\partial U}\right)_{V, N}.
+    $$
+    We use this relation to write entropy in terms of heat and thermal energy \textit{for quasistatic processes}:
+    $$
+        dS = \frac{dU}{T} = \frac{Q}{T}.
+    $$
+    At constant $V, \, dU = C_{V} dT$. 
+\end{tcolorbox}
+\begin{tcolorbox}[title=Paramagnetism]
+    For a magnetic field aligned with $+\hat{z}$, the spin down particles have $E = \mu B$ and the spin up particles have energy $E=-\mu B$. The total energy of the system is $U = \mu B (N_{\downarrow} - N_{\uparrow}).$ The highest entropy occurs at $U = 0$. The magnetization is $M = -U / B$, and
+    $$
+        U = -N \mu B \tanh\left(\frac{\mu B}{k_{B}T}\right).
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Mechanical equilibrium and Pressure]
+    Just like temperature being the quantity shared at energy equilibrium, pressure is the quantity shared at mechanical equilibrium (when their volumes don't change):
+    $$
+        P = T \left(\frac{\partial S}{\partial V}\right)_{N, U}.
+    $$
+    This gives the \textbf{Thermodynamic Identity}.
+    $$
+    T \, dS - P \, dV = dU.
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Diffusive Equilibrium and Chemical Potential]
+    Diffusive equilibrium: $\left(\frac{\partial S}{\partial N}\right)_{U, V} = 0$. 
+    $$
+        \mu \equiv -T \left(\frac{\partial S}{\partial N}\right)_{U, V}
+    $$
+    is the \textbf{chemical potential}. So the Thermodynamic identity becomes
+    $$
+        dU = T \, dS - P \, dV + \mu \, dN.
+    $$
+\end{tcolorbox}
+\end{multicols*}
+\end{document}

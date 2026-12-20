@@ -1,0 +1,166 @@
+\documentclass[../Notes.tex]{subfiles}
+\begin{document}
+    \section{Introduction}
+\subsection{Fallacies in Newtonian Gravity}
+For Einstein, it was difficult to accept that the `speed of gravity' was instantaneous. If the Sun were to magically disappear, the Earth would feel that effect instantaneously under Newtonian assumptions. This was not the case in Electromagnetism, were causality has a speed. 
+
+Additionally, this fails to account for the well-established Special Theory of Relativity that Einstein recently developed. 
+
+Einstein had the intuition (through the equivalence principles) to treat accelerated frames as frames that take straight paths in curved space. This allowed him to apply the tools of differential geometry to the study of paths.
+\subsection{Euclidean Space}
+Rotations in Euclidean space preserve the Euclidean metric. The Euclidean Metric is given as 
+$$
+    ds^{2} = dx^{2} + dy^{2}.
+$$
+Under a 2D transformation, given as 
+$$
+    \begin{bmatrix}
+        dx' \\ dy'
+    \end{bmatrix} = \begin{bmatrix}
+        \cos \theta  & \sin\theta  \\
+        - \sin \theta  & \cos \theta 
+    \end{bmatrix} \begin{bmatrix}
+        dx \\ dy
+    \end{bmatrix},
+$$
+the transformation preserves the Euclidean metric. 
+
+Lorentzian transformations obey slightly rules. If we have some reference frame moving at a speed $v$ relative to us, then we know that 
+\begin{align*}
+    t' = (t - vx) \gamma \\
+    x' = (x - vt) \gamma.
+\end{align*}
+We can write in matrix notation as 
+$$
+    \begin{bmatrix}
+        dt' \\ dx' 
+    \end{bmatrix} = \gamma  \begin{bmatrix}
+        1 & -v \\
+        -v & 1
+    \end{bmatrix} \begin{bmatrix}
+        dt \\ dx
+    \end{bmatrix}.
+$$
+However, if we attempt to use the standard metric with $ds^{2} = dx^{2} + dt^{2}$, then we see that the tranformed coordinates do not agree with the metric i.e. $ds'^{2} \not = ds^{2}$. However (by luck?) we can introduce a negative sign to get that the metrics do agree! The metric then resembles $ds^{2} = -dt^{2} + dx^{2}$.
+
+The introduction of this negative sign seems arbitrary, but this is forced by Einstein's Speed of Light Postulate. In the $t$-$x$ plane, this corresponds to time-like, space-like and light-like events. 
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[
+        scale=1.15,
+        >=Latex,
+        every node/.style={font=\small}
+    ]
+
+        % Axes
+        \draw[->] (-4.2,0) -- (4.2,0) node[right] {$x$};
+        \draw[->] (0,-0.5) -- (0,4.8) node[above] {$t$};
+
+        % Light cone
+        \draw[dashed] (0,0) -- (4,4)
+            node[pos=0.82, above right] {$x=t$};
+        \draw[dashed] (0,0) -- (-4,4)
+            node[pos=0.82, above left] {$x=-t$};
+
+        % Origin
+        \fill (0,0) circle (2pt);
+        \node[below left] at (0,0) {$O$};
+
+        % Timelike event
+        \fill (-0.8,3.3) circle (2.5pt);
+        \node[right] at (-0.8,3.3) {
+            $T$
+        };
+        \node[right, align=left] at (0,3.5) {
+            timelike\\
+            $\Delta s^2<0$
+        };
+
+        % Lightlike event
+        \fill (2.7,2.7) circle (2.5pt);
+        \node[above right] at (2.7,2.7) {
+            $L$
+        };
+        \node[right, align=left] at (3.0,3.0) {
+            lightlike\\
+            $\Delta s^2=0$
+        };
+
+        % Spacelike event
+        \fill (3.3,1.25) circle (2.5pt);
+        \node[above right] at (3.3,1.25) {
+            $S$
+        };
+        \node[right, align=left] at (3.35,0.75) {
+            spacelike\\
+            $\Delta s^2>0$
+        };
+        \node[right, align=left] at (-3.35,0.75) {
+            spacelike\\
+            $\Delta s^2>0$
+        };
+        % Optional separation vectors from O
+        \draw[->, thin] (0.0,0.0) -- (-0.76,3.16);
+        \draw[->, thin] (0.0,0.0) -- (2.58,2.58);
+        \draw[->, thin] (0.0,0.0) -- (3.15,1.20);
+
+    \end{tikzpicture}
+    \caption{
+        Events timelike, lightlike, and spacelike separated from the event
+        $\mathcal{O}$. With the $(-,+)$ signature,
+        $\Delta s^2=-c^2\Delta t^2+\Delta x^2$.
+    }
+    \label{fig:causal-separations}
+\end{figure}
+\subsection{Lagrangian Mechanics and Classical Field Theory}
+In classical mechanics, we dealt with the least action principle for some action, defined as 
+$$
+    S = \int_{t_{0}}^{t_{1}} dt \, L(q, \dot{q}),
+$$
+where $q$ are paths in the configuration space $Q$. Using the principles of variational calculus we arrive at the Euler-Lagrange equations.
+\begin{definition}[Euler Lagrange Equations in Classical Mechanics]
+    By Variational Principles on the Action, we arrive at the Euler-Lagrange equations
+    $$
+        \frac{\partial L}{\partial q} - \frac{d}{dt} \frac{\partial L}{\partial \dot{q}} = 0.
+    $$
+\end{definition}
+We take this up a notch to make the Lagrangian dependent on different spacetime fields. We denote the field as $\Phi^{i}(x^{\mu})$. Here, the $i$ indicates the $i$-th component of our field. It does not denote the spatial components here. We define the total lagrangian $L$ in terms of the Lagrangian field density:
+$$
+    L = \int d^{3}x \, \mathcal{L}(\Phi^{i}(x^{\mu }), \partial_{\mu }\Phi ^{i}(x^{\mu})),
+$$
+and the action becomes 
+$$
+    S = \int_{t_{0}}^{t_{1}} d^{4}x \, \mathcal{L}(\Phi ^{i}, \partial_{\mu} \Phi ^{i}).
+$$
+In natural units, $\hbar = k_{B} = G = c = 1$. In these units, we have that 
+$$
+    [\mathrm{energy}] = [\mathrm{mass}] = [(\mathrm{length})^{-1}] = [(\mathrm{time})^{-1}].
+$$
+The lagrangian has units of energy, and it is being integrated over time so that the action is dimensionless. Since $d^{4}x$ has dimensions $[M]^{-4}$ where $M$ is mass, we require $[\mathcal{L}] = M^{4}$. 
+
+Let's apply the principle of least action to obtain the Euler-Lagrange equations for the lagrangian scalar field density. This is
+$$
+    \delta S = \int d^{4}x \, \left[\frac{\partial \mathcal{L}}{\partial \Phi ^{i}} \delta \Phi ^{i} + \frac{\partial L}{\partial(\partial_{\mu }\Phi ^{i})}\partial_{\mu }\delta \Phi ^{i}\right].
+$$
+We apply integration by parts to isolate the $\delta \Phi ^{i}$ term on the second term of the integrand (this is really just the product rule):
+\begin{align*}
+    \int d^{4}x \frac{\partial L}{\partial(\partial_{\mu }\Phi ^{i})}\partial_{\mu }\delta \Phi ^{i} = \int \partial_{\mu}(\frac{\partial \mathcal{L}}{\partial(\partial_{\mu }\Phi ^{i})} \delta \Phi^{i}) \, d^{4}x - \int \partial_{\mu }(\partial \frac{\mathcal{L}}{\partial(\partial_{\mu} \Phi ^{i})}) \delta \Phi ^{i} \, d^{4}x.
+\end{align*}
+By Stokes' Theorem, the total integral and the total derivative term vanish if we consider $\mathcal{L}$ that vanishes along the boundary. So the variation of the action becomes 
+$$
+    \delta S = \int d^{4}x \, \left[\frac{\partial \mathcal{L}}{\partial \Phi ^{i}} - \partial_{\mu }\frac{\partial \mathcal{L}}{\partial(\partial_{\mu }\Phi ^{i})}\right] \delta \Phi ^{i} = 0.
+$$
+By the fundamental theorem of variational calculus, we have that 
+$$
+    \frac{\partial \mathcal{L}}{\partial \Phi ^{i}} - \partial_{\mu }\frac{\partial \mathcal{L}}{\partial(\partial_{\mu }\Phi ^{i})} = 0.
+$$
+These form the Euler Lagrange equations in classical field theory.
+\begin{definition}[Euler Lagrange Equations in CFT]
+    The Euler Lagrange equations in Classical Field Theory, for some scalar field density $\Phi^{i}$ that influences the Lagrangian $\mathcal{L}(\Phi ^{i}, \partial_{\mu }(\Phi ^{i}))$, resemble 
+    $$
+        \frac{\partial \mathcal{L}}{\partial \Phi ^{i}} - \partial_{\mu }\frac{\partial \mathcal{L}}{\partial(\partial_{\mu }\Phi ^{i})} = 0.
+    $$
+\end{definition}
+\newpage
+\end{document}

@@ -1,0 +1,569 @@
+
+\ProvidesPackage{RM}
+
+% Packages
+\RequirePackage{amsmath}
+\let\rishabh@stdunderbrace\underbrace
+\RequirePackage{amssymb}
+\RequirePackage{amsthm}
+% \RequirePackage{mathabx}
+\RequirePackage{float}
+\RequirePackage{derivative}
+\RequirePackage{cancel}
+\RequirePackage{units}
+
+\RequirePackage{thmtools}
+\RequirePackage{ifthen}
+\RequirePackage{xparse}
+\RequirePackage{mathtools}
+\RequirePackage[shortlabels]{enumitem}
+\RequirePackage{iftex}
+\RequirePackage{nomencl}
+\RequirePackage{mathrsfs} % for \mathscr
+
+
+% \RequirePackage{parskip}
+% https://cs.brown.edu/about/system/managed/latex/doc/nomencl.pdf
+
+% Options
+\newif\ifrishabhframe\rishabhframefalse
+\newif\ifrishabhsec\rishabhsecfalse
+\newif\ifrishabhresume\rishabhresumefalse
+\DeclareOption{sec}{\rishabhsectrue}
+\DeclareOption{frame}{\rishabhframetrue}
+\DeclareOption{resume}{\rishabhresumetrue}
+
+\ProcessOptions\relax
+
+%Numbers Macros
+\newcommand{\scin}[1]{ \cdot 10^{#1} }
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\newcommand{\dang}{\measuredangle} %% Directed angle
+\newcommand{\ray}[1]{\overrightarrow{#1}}
+\newcommand{\seg}[1]{\overline{#1}}
+\newcommand{\ii}{\item}
+\newcommand{\mailto}[1]{\href{mailto:#1}{\texttt{#1}}}
+
+\newcommand{\notimplies}{\cancel\implies}
+\newcommand{\Lim}[1]{\raisebox{0.5ex}{\scalebox{0.98}{$\displaystyle \lim_{#1}\;$}}}
+\newcommand{\stack}[2]{\stackrel{\mathclap{\normalfont\mbox{#2}}}{#1}}
+
+%Attributes
+\newcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\wt}{\widetilde}
+\newcommand{\wh}{\widehat}
+\newcommand{\inv}{^{-1}}
+\newcommand{\dg}{^\circ}
+\newcommand{\nin}{\notin}
+
+%Math Symbols
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\II}{i \mathbb R}
+
+\newcommand{\SA}{\mathcal A}
+\newcommand{\SB}{\mathcal B}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\SF}{\mathcal F}
+\newcommand{\SG}{\mathcal G}
+\newcommand{\SH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+
+\newcommand{\SCA}{\mathscr A}
+\newcommand{\SCB}{\mathscr B}
+\newcommand{\SCC}{\mathscr C}
+\newcommand{\SCD}{\mathscr D}
+\newcommand{\SCE}{\mathscr E}
+\newcommand{\SCF}{\mathscr F}
+\newcommand{\SCG}{\mathscr G}
+\newcommand{\SCH}{\mathscr H}
+
+\newcommand{\w}{\omega}
+
+%Math Operators
+\DeclareMathOperator{\cis}{cis}
+\DeclareMathOperator*{\lcm}{lcm}
+\DeclareMathOperator*{\argmin}{arg min}
+\DeclareMathOperator*{\argmax}{arg max}
+\newcommand{\cycsum}{\sum_{\mathrm{cyc}}}
+\newcommand{\symsum}{\sum_{\mathrm{sym}}}
+\newcommand{\cycprod}{\prod_{\mathrm{cyc}}}
+\newcommand{\symprod}{\prod_{\mathrm{sym}}}
+
+% Section Modification
+% \RequirePackage{tocloft}
+% \RequirePackage{titlesec}
+% \@addtoreset{section}{part}
+
+\renewcommand{\thepart}{\Roman{part}}
+% remove dot after number
+\renewcommand{\partformat}{\partname~\thepart}
+% font for "Part X"
+\setkomafont{partnumber}{\normalsize\rmfamily}
+% font for part title
+\setkomafont{part}{\Huge\rmfamily\color{red}\MakeUppercase}
+
+\renewcommand\partheadstartvskip{\clearpage\null\vfil}
+\renewcommand\partheadmidvskip{\par\nobreak\vskip 20pt\thispagestyle{empty}}
+\renewcommand\partheadendvskip{\vfil\clearpage}
+\renewcommand\raggedpart{\centering}
+
+\makeatletter
+	\renewcommand*{\@seccntformat}[1]{%
+	\S \csname the#1\endcsname \ }
+\makeatother
+
+% Headers
+\RequirePackage[headsepline]{scrlayer-scrpage}
+\RequirePackage{titling}
+\renewcommand{\headfont}{}
+\addtolength{\textheight}{3.14cm}
+\setlength{\footskip}{0.5in}
+\setlength{\headsep}{10pt}
+\ihead{\footnotesize\textbf{\theauthor} --- \thedate}
+\automark{section}
+\chead{}
+\ohead{\footnotesize\textbf{\thetitle}}
+\cfoot{\pagemark}
+
+% Preventing Header Conflicts with FancyHdr Package
+\RequirePackage{savesym}
+\savesymbol{chead}
+\savesymbol{cfoot}
+
+% Fancy Hyperrefs
+\RequirePackage[colorlinks=true,pdfusetitle]{hyperref}
+\hypersetup{urlcolor=RubineRed,linkcolor=RoyalBlue,citecolor=ForestGreen}
+
+% Simple Parenthesis
+% https://tex.stackexchange.com/questions/45946/stack-datastructure-using-latex
+\makeatletter
+\newcommand\newstack[1]{\let#1\@empty}
+\newcommand{\addQelement}[2]{\gdef\element{#2}\pushQelement{#1}}
+\newcommand{\pushQelement}[1]{\xdef#1{\element+#1}}
+\long\def\popQ#1+#2\@nil#3{\gdef\poppedQelement{#1}\gdef#3{#2}}
+\long\def\peekQ#1+#2\@nil#3{\gdef\poppedQelement{#1}}
+\newcommand\popQelement[1]{\ifx #1\@empty  Error\else\expandafter\popQ#1\@nil#1\fi}
+\newcommand\peekQelement[1]{\ifx #1\@empty  Error\else\expandafter\peekQ#1\@nil#1\fi}
+\makeatother
+
+\makeatletter
+% for amsmath "compatibility" (not sophisticated)
+\AtBeginDocument {%
+          \def\resetMathstrut@{%
+           \setbox\z@\hbox{\the\textfont\symoperators\char40}%
+           \ht\Mathstrutbox@\ht\z@ \dp\Mathstrutbox@\dp\z@}%
+}%
+\makeatother
+
+\newcommand*\autooS{\peekQelement{\bracketstack}\ifthenelse{\equal{\poppedQelement}{S}}{\right\originalbardelimiterS\popQelement{\bracketstack}}{\left\originalbardelimiterS\addQelement{\bracketstack}{S}}}
+\newcommand*\autoop{\left(\addQelement{\bracketstack}{p}}
+\newcommand*\autocp{\right)\popQelement{\bracketstack}}
+\newcommand*\autoob{\left[\addQelement{\bracketstack}{b}}
+\newcommand*\autocb{\right]\popQelement{\bracketstack}}
+\DeclareRobustCommand*\{{\ifmmode \left\lbrace\addQelement{\bracketstack}{c} \else \textbraceleft \fi }
+\DeclareRobustCommand*\}{\ifmmode \right\rbrace\popQelement{\bracketstack} \else \textbraceright \fi }
+
+\newstack{\bracketstack}
+\addQelement{\bracketstack}{START}
+\newif\ifinsidebracedgroup
+\AtBeginDocument {%
+   \let\originalbardelimiter\|
+   \let\originalbardelimiterS|
+   \def\mysbar{\peekQelement{\bracketstack}\ifthenelse{\equal{\poppedQelement}{s}}{\right\originalbardelimiter\popQelement{\bracketstack}}{\left\originalbardelimiter\addQelement{\bracketstack}{s}}}%
+   \let\|\mysbar
+   \mathcode`( 32768
+   \mathcode`) 32768
+   \mathcode`[ 32768
+   \mathcode`] 32768
+   \mathcode`| 32768
+
+   \begingroup
+       \lccode`\~`(
+       \lowercase{%
+   \endgroup
+       \let~\autoop
+   }\begingroup
+       \lccode`\~`)
+       \lowercase{%
+   \endgroup
+       \let~\autocp
+   }\begingroup
+       \lccode`\~`[
+       \lowercase{%
+   \endgroup
+       \let~\autoob
+   }\begingroup
+       \lccode`\~`]
+       \lowercase{%
+   \endgroup
+       \let~\autocb
+   }\begingroup
+       \lccode`\~`|
+       \lowercase{%
+   \endgroup
+       \let~\autooS
+   }}
+
+\delimiterfactor 1001
+
+% Frames
+    % \RequirePackage{fancyhdr}
+    \RequirePackage{xpatch}
+    \RequirePackage[usenames,svgnames,dvipsnames,table]{xcolor}
+    \RequirePackage[framemethod=TikZ]{mdframed}
+    \usetikzlibrary{shadows}
+    % https://tex.stackexchange.com/a/292090/76888
+    % https://github.com/marcodaniel/mdframed/issues/12
+    
+    \makeatletter
+    \xpatchcmd{\endmdframed}
+    {\aftergroup\endmdf@trivlist\color@endgroup}
+    {\endmdf@trivlist\color@endgroup\@doendpe}
+    {}{}
+    \makeatother
+
+    \mdfdefinestyle{mdbluebox}{%
+      roundcorner=10pt,
+      linewidth=1pt,
+      skipabove=12pt,
+      innerbottommargin=9pt,
+      skipbelow=2pt,
+      linecolor=blue,
+      nobreak=true,
+      backgroundcolor=TealBlue!5,
+    }
+    \declaretheoremstyle[
+      headfont=\sffamily\bfseries\color{MidnightBlue},
+      mdframed={style=mdbluebox},
+      headpunct={\\[3pt]},
+      postheadspace={0pt}
+    ]{thmbluebox}
+
+    \mdfdefinestyle{mdredbox}{%
+      linewidth=0.5pt,
+      skipabove=12pt,
+      frametitleaboveskip=5pt,
+      frametitlebelowskip=0pt,
+      skipbelow=2pt,
+      frametitlefont=\bfseries,
+      innertopmargin=4pt,
+      innerbottommargin=8pt,
+      nobreak=true,
+      backgroundcolor=Salmon!5,
+      linecolor=RawSienna,
+    }
+    \declaretheoremstyle[
+      headfont=\bfseries\color{RawSienna},
+      mdframed={style=mdredbox},
+      headpunct={\\[3pt]},
+      postheadspace={0pt},
+    ]{thmredbox}
+
+    \mdfdefinestyle{mdgreenbox}{%
+      skipabove=8pt,
+      skipbelow=0pt,
+      linewidth=2pt,
+      rightline=false,
+      leftline=true,
+      topline=false,
+      bottomline=false,
+      linecolor=ForestGreen,
+      backgroundcolor=ForestGreen!5,
+    }
+    \declaretheoremstyle[
+      headfont=\bfseries\sffamily\color{ForestGreen!70!black},
+      bodyfont=\normalfont,
+      spaceabove=2pt,
+      spacebelow=1pt,
+      mdframed={style=mdgreenbox},
+      headpunct={ --- },
+    ]{thmgreenbox}
+
+    \mdfdefinestyle{mdblackbox}{%
+      skipabove=8pt,
+      linewidth=3pt,
+      rightline=false,
+      leftline=true,
+      topline=false,
+      bottomline=false,
+      linecolor=black,
+      backgroundcolor=RedViolet!5!gray!5,
+    }
+    \declaretheoremstyle[
+      headfont=\bfseries,
+      bodyfont=\normalfont\small,
+      spaceabove=0pt,
+      spacebelow=0pt,
+      mdframed={style=mdblackbox}
+    ]{thmblackbox}
+
+    \mdfdefinestyle{mdpurplebox}{%
+      roundcorner=10pt,
+      linewidth=1pt,
+      skipabove=12pt,
+      skipbelow=12pt,
+      innertopmargin=9pt,
+      innerbottommargin=9pt,
+      linecolor=black,
+      nobreak=true,
+      backgroundcolor=Orchid!10,
+      shadow=true,
+      shadowsize=6pt,
+      shadowcolor=black!30,
+      frametitleaboveskip=8pt,
+      frametitlebelowskip=8pt,
+      frametitlebackgroundcolor=Violet!50!black,
+      frametitlefont=\bfseries\sffamily\color{white},
+      frametitlerule=true,
+    }
+    \declaretheoremstyle[
+      headfont=\bfseries, 
+      bodyfont=\normalfont\small, 
+      spaceabove=0pt,
+      spacebelow=0pt,
+      mdframed={style=mdpurplebox}
+    ]{thmpurplebox}
+    \newcommand{\listhack}{$\empty$\vspace{-2em}}
+    
+%Framed Enviornments
+\ifrishabhframe
+     \theoremstyle{definition}
+     \ifrishabhsec
+		\declaretheorem[style=thmbluebox,name=Theorem,numberwithin=section]{theorem}
+     \else
+		\declaretheorem[style=thmbluebox,name=Theorem]{theorem}
+     \fi
+
+     \declaretheorem[style=thmbluebox,name=Lemma,sibling=theorem]{lemma}
+     \declaretheorem[style=thmbluebox,name=Proposition,sibling=theorem]{proposition}
+%  \declaretheorem[style=thmbluebox,name=Trick,sibling=theorem]{trick}
+     \declaretheorem[style=thmbluebox,name=Corollary,sibling=theorem]{corollary}
+     \declaretheorem[style=thmbluebox,name=Theorem,numbered=no]{theorem*}
+     \declaretheorem[style=thmbluebox,name=Lemma,numbered=no]{lemma*}
+     \declaretheorem[style=thmbluebox,name=Proposition,numbered=no]{proposition*}
+%  \declaretheorem[style=thmbluebox,name=Trick,numbered=no]{trick*}
+     \declaretheorem[style=thmbluebox,name=Corollary,numbered=no]{corollary*}
+
+     
+     \declaretheorem[style=thmgreenbox,name=Algorithm,sibling=theorem]{algorithm}
+     \declaretheorem[style=thmgreenbox,name=Algorithm,numbered=no]{algorithm*}
+%  \declaretheorem[style=thmgreenbox,name=Claim,sibling=theorem]{claim}
+%  \declaretheorem[style=thmgreenbox,name=Claim,numbered=no]{claim*}
+
+     \declaretheorem[style=thmredbox,name=Example,sibling=theorem]{example}
+     \declaretheorem[style=thmredbox,name=Example,numbered=no]{example*}
+     \declaretheorem[style=thmredbox,name=Problem]{problem}
+     \declaretheorem[style=thmredbox,name=Problem,numbered=no]{problem*}
+     \declaretheorem[style=thmpurplebox,name=Extras and Bonus, numbered=no]{extras}
+
+% Standard Environemnts
+\else
+	\ifrishabhsec
+		\declaretheorem[name=Theorem,numberwithin=section]{theorem}
+	\else
+		\declaretheorem[name=Theorem]{theorem}
+	\fi
+	
+    \declaretheorem[name=Lemma,sibling=theorem]{lemma}
+    \declaretheorem[name=Proposition,sibling=theorem]{proposition}
+% \declaretheorem[name=Trick,sibling=theorem]{trick}
+    \declaretheorem[name=Corollary,sibling=theorem]{corollary}
+
+    \declaretheorem[name=Theorem,numbered=no]{theorem*}
+    \declaretheorem[name=Lemma,numbered=no]{lemma*}
+    \declaretheorem[name=Proposition,numbered=no]{proposition*}
+% \declaretheorem[name=Trick,numbered=no]{trick*}
+    \declaretheorem[name=Corollary,numbered=no]{corollary*}
+    
+    \declaretheorem[name=Algorithm,sibling=theorem]{algorithm}
+    \declaretheorem[name=Algorithm,numbered=no]{algorithm*}
+% \declaretheorem[name=Claim,sibling=theorem]{claim}
+% \declaretheorem[name=Claim,numbered=no]{claim*}
+    
+    \declaretheorem[name=Example,sibling=theorem]{example}
+    \declaretheorem[name=Example,numbered=no]{example*}
+    \declaretheorem[name=Extra, numbered=no]{extras}
+\fi
+
+\newenvironment{subproof}[1][Proof]{%
+\begin{proof}[#1] \renewcommand{\qedsymbol}{$\blacksquare$}}%
+{\end{proof}}
+
+\ExplSyntaxOn
+    \NewDocumentEnvironment{solution} { o }
+     {
+      \par\addvspace{\medskipamount}
+      \noindent
+      \IfNoValueTF{#1} { \noindent\textbf{\color{green!40!black}Solution.~} }{ \noindent\textbf{\color{green!40!black}Solution~#1.~} }
+       \ignorespaces
+       
+     }
+     {  \par\addvspace{\medskipamount} }
+
+    \NewDocumentEnvironment{answer} { o }
+     {
+      \par\addvspace{\medskipamount}
+      \noindent
+      \IfNoValueTF{#1} { \noindent\textbf{\color{green!40!black}Answer.~} }{ \noindent\textbf{\color{green!40!black}Answer~#1.~} }
+       \ignorespaces
+     }
+     {  \par\addvspace{\medskipamount} }
+\ExplSyntaxOff
+
+\ifrishabhframe
+      \declaretheoremstyle[
+        headfont=\color{blue!40!black}\normalfont\bfseries,
+        spaceabove=8pt,
+        spacebelow=8pt,
+        bodyfont=\normalfont
+      ]{basehead}
+\else
+      \declaretheoremstyle[spaceabove=12pt,spacebelow=6pt, bodyfont=\normalfont\itshape]{basehead}
+      \declaretheorem[style=basehead,name=Problem]{problem}
+      \declaretheorem[style=basehead,name=Problem,numbered=no]{problem*}
+\fi
+
+\declaretheorem[style=basehead,name=Axiom,sibling=theorem]{axiom}
+\declaretheorem[style=basehead,name=Axiom,numbered=no]{axiom*}
+\declaretheorem[style=basehead,name=Conjecture,sibling=theorem]{conjecture}
+\declaretheorem[style=basehead,name=Conjecture,numbered=no]{conjecture*}
+\declaretheorem[style=basehead,name=Definition,sibling=theorem]{definition}
+\declaretheorem[style=basehead,name=Definition,numbered=no]{definition*}
+\declaretheorem[style=basehead,name=Exercise,sibling=theorem]{exercise}
+\declaretheorem[style=basehead,name=Exercise,numbered=no]{exercise*}
+\declaretheorem[style=basehead,name=Fact,sibling=theorem]{fact}
+\declaretheorem[style=basehead,name=Fact,numbered=no]{fact*}
+\declaretheorem[style=basehead,name=Question,sibling=theorem]{question}
+\declaretheorem[style=basehead,name=Question,numbered=no]{question*}
+
+\declaretheorem[style=thmblackbox,name=Remark,sibling=theorem]{remark}
+\declaretheorem[style=thmblackbox,name=Remark,numbered=no]{remark*}
+\declaretheorem[style=thmblackbox,name=Trick,sibling=theorem]{trick}
+\declaretheorem[style=thmblackbox,name=Trick,numbered=no]{trick*}
+\declaretheorem[style=thmblackbox,name=Observation,sibling=theorem]{observation}
+\declaretheorem[style=thmblackbox,name=Observation,numbered=no]{observation*}
+
+\declaretheorem[style=thmgreenbox,name=Claim,sibling=theorem]{claim}
+\declaretheorem[style=thmgreenbox,name=Claim,numbered=no]{claim*}
+
+\declaretheorem[style=thmbluebox,name=Assumption,sibling=theorem]{assume}
+\declaretheorem[style=thmbluebox,name=Assumption,numbered=no]{assume*}
+
+% \newenvironment{subproof}[1][Proof]{%
+%\begin{proof}[#1] \renewcommand{\qedsymbol}{$\blacksquare$}}%
+% {\end{proof}}
+
+% Matrices
+\RequirePackage{physics}
+\RequirePackage{pstricks}
+\newenvironment{sysmatrix}[1]
+	 {\left[\begin{array}{@{}#1@{}}}
+	 {\end{array}\right]}
+
+\newenvironment{rowops}
+	{\!\begin{aligned}}
+	{\end{aligned}}
+\newcommand{\ro}[1]{%
+	\xrightarrow{\mathmakebox[\rowidth]{#1}}%
+}
+
+\newlength{\rowidth} % row operation width
+\AtBeginDocument{\setlength{\rowidth}{3em}}
+
+\newcommand{\psnode}[1]{\pscirclebox{#1}}
+
+\newcommand{\vect}[1]{%
+\begin{bmatrix} #1\checknextarg}
+\newcommand{\checknextarg}{\@ifnextchar\bgroup{\gobblenextarg}{ \end{bmatrix}}}
+\newcommand{\gobblenextarg}[1]{ \\ #1\@ifnextchar\bgroup{\gobblenextarg}{ \end{bmatrix}}}
+
+\newenvironment{vspan}
+	{\text{span} \left\{}
+	{\right\}}
+
+% Probability Commands
+\DeclareMathOperator{\bernoulli}{B}
+\DeclareMathOperator{\binomial}{B}
+\DeclareMathOperator{\geo}{Geometric}
+
+\DeclareMathOperator{\normal}{Normal}
+\DeclareMathOperator{\poisson}{Poisson}
+
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sd}{SD}
+
+\newcommand{\PIE}[2]{P(#1) + P(#2) - P(#1 \cap #2)}
+\newcommand{\PIEthr}[3]{P(#1) + P(#2) + P(#3) - P(#1 \cap #2) - P(#2 \cap #3) - P(#3 \cap #1) + P(#1 \cap #2 \cap #3)}
+
+\RequirePackage{tikz}
+\tikzstyle{level 1}=[level distance=3.5cm, sibling distance=3.5cm]
+\tikzstyle{level 2}=[level distance=3.5cm, sibling distance=2cm]
+
+\tikzstyle{bag} = [text width=4em, text centered]
+\tikzstyle{end} = [circle, minimum width=3pt,fill, inner sep=0pt]
+
+% Graphs
+\RequirePackage{pgfplots}
+
+% Financial Mathematics
+\DeclareRobustCommand{\lcroof}[1]{
+  \hbox{\vtop{\vbox{%
+      \hrule\kern 1pt\hbox{%
+        $\scriptstyle #1$%
+        \kern 1pt}}\kern1pt}%
+    \vrule\kern1pt}}
+\DeclareRobustCommand{\annu}[2]{
+  _{\lcroof{#1} \, #2} \,}
+  
+\DeclareMathOperator{\Bal}{Bal}
+\DeclareMathOperator{\PMT}{PMT}
+\DeclareMathOperator{\Princ}{Princ}
+  
+
+% Real Analysis
+\newcommand{\disj}{\wedge}
+\newcommand{\conj}{\vee}
+
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\interior}{int}
+\DeclareMathOperator{\bd}{bd}
+
+\DeclareMathOperator{\cl}{cl}
+
+% Algebra 1
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\im}{Im}
+
+\newcommand{\Mod}[1]{\ (\mathrm{mod}\ #1)}
+\newcommand{\gen}[1]{\ensuremath{\langle #1\rangle}}
+
+% Rohith: Classical Dynamics
+\newcommand{\hl}[1]{\colorbox{yellow}{$\displaystyle#1$}}
+\newcommand{\hc}[1]{\colorbox{cyan!40}{$\displaystyle#1$}}
+\newcommand{\ho}[1]{\colorbox{orange!25}{$\displaystyle#1$}}
+\newcommand{\hr}[1]{\colorbox{red!25}{$\displaystyle#1$}}
+
+\newcommand{\bf}[1]{\boldsymbol{#1}}
+
+% Quaternions 
+\newcommand{\scr}[2]{\textcolor{#1}{\ensuremath{\mathscr{#2}}}}
+
+% Quantum Physics
+\newcommand{\bk}[2]{\braket{#1|#2}}
+
+% Table of Contents with Problems
+\newcommand{\listofproblems}{
+  \begingroup
+  \renewcommand{\listtheoremname}{{\Large Table of Contents}}
+  \listoftheorems[ignoreall,show={problem}]
+  \endgroup
+}

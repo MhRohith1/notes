@@ -1,0 +1,895 @@
+\documentclass[frame]{scrartcl}
+\usepackage{needspace}
+\usepackage{graphicx}
+% \usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{../RM}
+\usepackage{derivative}
+\usepackage{braket}
+\usepackage{cleveref}
+
+\title{PHY381C: Lecture Notes}
+\author{Rohith Muthukumar}
+\date{\today}
+
+\numberwithin{theorem}{subsection}
+\numberwithin{problem}{subsection}
+\numberwithin{example}{subsection}
+\numberwithin{definition}{subsection}
+\numberwithin{proposition}{subsection}
+\numberwithin{remark}{subsection}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+\section{Linear Algebra and Vector Spaces}
+\subsection{Vector Spaces}
+\subsubsection{Introduction}
+\begin{definition}[Vector Space]
+    We all know what this is...
+    
+    Remember that we require addition and scalar multiplicaiton be commutative and associative.
+\end{definition}
+An important example of vector spaces are directional derivatives. In 2D, an example directional derivative is written as $a \frac{\partial}{\partial x} + b \frac{\partial }{\partial y} = \vec{v} \cdot \nabla$. In General relativity, vectors are elements of a tangent space on a manifold, so that velocities are actually directional derivatives. 
+
+% Quantum states like $\ket{\psi}$ are also members of Hilbert spaces, which are vector spaces. 
+\subsubsection{Linear Independence and Bases}
+\begin{definition}[Linear Dependence]
+    A set of $\{ \vec{v}_i\}$ is linearly dependent if 
+    $$
+        \sum \alpha_{i} v_{i} = 0
+    $$
+    for a set of $\alpha_{i}$ not \textit{all} zero.
+\end{definition}
+\begin{remark}
+    Bases do not need to be orthonormal! They don't need to be orthogonal or normal either! Also remember that bases need to be linearly independent.
+\end{remark}
+Bases allow us to visualize our abstract vector space by thinking about components associated to the basis.
+\subsubsection{Change of Bases}
+Suppose we have a rotation by an angle of $\theta $ in 2D Cartesian space. Then we can write 
+$$
+    \begin{bmatrix}
+        x' \\ y'
+    \end{bmatrix} = \begin{bmatrix}
+        \cos \theta & \sin \theta  \\
+        -\sin \theta  & \cos \theta 
+    \end{bmatrix} \begin{bmatrix}
+        x \\ y
+    \end{bmatrix}.
+$$
+In index notation, this is 
+$$
+    x_{i'} = S_{i'j} x_{j}.
+$$
+If we consider transformations of the basis vectors, we would write 
+$$
+    \vec{e}_{j} = S_{i'j} \vec{e}_{i'}.
+$$
+Now, if we have two vectors written in the two different bases
+$$
+    \vec{u} = u_{i} \vec{e}_i = u_{i'} \vec{e}_{i'},
+$$
+we can say 
+$$
+    u_{i} S_{j'i} \vec{e}_{j'} = u_{j'} \vec{e}_{j'},
+$$
+so that $S_{j'i}u_{i} = u_{j'}$. When we introduce the inverse of $S$, we write 
+\begin{align*}
+    u_{j} &= S_{j i'} \vec{e}_{i'} \\
+    \vec{e}_{j'} &= S_{j' i} \vec{e}_i
+\end{align*}
+The existence of the inverse of $S$ is guaranteed because we are working with two bases, and we are just saying $\vec{e}_{x'} = S_{1' 1} \vec{e}_{x} + S_{1' 2}\vec{e}_y$, and $S_{1', 1}, \, S_{1', 2}$ should exist if $\vec{e}_x$, $\vec{e}_y$ are to be seen as a basis.
+\subsection{Scalar Products}
+\begin{definition}[Scalar Product]
+    A scalar product is a function
+    $$
+        \left\langle { \cdot \mid \cdot } \right\rangle: V \times V \rightarrow \mathbb{C}
+    $$
+    that is linear in both of its slots. A scalar product is also an \textit{inner product} if the scalar product is positive definite. In the case that the scalar product is a map to the complex plane, positive-definiteness requires that 
+    $$
+        \braket{ \alpha  \vec{u} \mid \vec{v}} = \alpha^{*} \braket{\vec{u} \mid \vec{v}}.
+    $$
+\end{definition}
+So if we have two complex vectors $\vec{u}$ and $\vec{v}$ with the standard orthonormal basis, then 
+\begin{align*}
+    \braket{ \vec{u}\mid \vec{v}} &= \braket{ u_{j} \hat{e}_j\mid v_{k}\hat{e}_k} \\
+    &= u_{j}^{*} v_{k} \braket{ e_{j} \mid e_{k}} \\
+    &= u_{j}^{*} v_{k} \delta_{jk} \\
+    &= u_{j}^* v_{j}
+\end{align*}
+which resembles the standard inner product. We also have the standard Hermitian adjoint of a linear operator:
+\begin{definition}[Adjoint]
+    The Hermitian adjoint of an operator is written as 
+    $$
+        A^{\dagger} = (A^{*})^{T}.
+    $$
+    Here, $^{T}$ is the transpose of the matrix. 
+\end{definition}
+\subsection{Linear Operators}
+\begin{definition}[Linear Operators]
+    A linear operator is a map between two vector spaces $V$, $W$ that is linear in the traditional sense. Note that if $A, B \in \mathcal{L}(V)$, then
+    $$
+        (A + B)(\vec{u}) = A (\vec{u}) + B(\vec{u}).
+    $$
+\end{definition}
+Linear operators have the commutator imbued on to their space. This is 
+$$
+    [A, B]\vec{u} = A(B \vec{u}) + B(A(\vec{u})).
+$$
+Suppose we act $A \in \mathcal{L}(V)$ on some vector $\vec{u}$. Then we write in the component form: $A(\vec{u}) = u_{j} A(\hat{e}_j)$. We know that if we act an operator on a basis, then it just picks out that `part' of that operator. So $A(\hat{e}_j) = A_{mj}\hat{e_{j}}$. This is just saying ``pick out the $j$ column and that is now your new vector''. We can then dot this with $\vec{e}_i$ on the right as well:
+$$
+    \braket{ \hat{e}_i \mid A \vec{e}_j } = A_{mj} \braket{ \hat{e}_i \mid \hat{e}_{j}} = A_{ij}.
+$$
+So any operator, once a basis is chosen, can be written as a matrix.
+\begin{example}[Quadratic Polynomials]
+    Give the space of quadratic polynomials basis vectors $\{1, x, x^{2}\}$. Let $A = \odv{}{x}$. Then $A$ in matrix notation is 
+    $$
+        A = \begin{pmatrix}
+            0 & 1 & 0 \\
+            0 & 0 & 2 \\
+            0 & 0 & 0
+        \end{pmatrix}.
+    $$
+\end{example}
+As mentioned in 3B1B, the determinant tells us how areas and volumes change when we act the operator on the whole space. If the determinant is 0, then we interpret this operator as collapsing one or more dimensions, which means that there cannot be an inverse for this operator.
+
+Consider doing a basis transformation on an operator, which tell you the components of the operator in the new coordinates. Start with the relationship $\vec{v} = A \vec{u}$. This is general in all coordinates. If we write it in some primed coordinates, we have $v' = A' u'$. If $S$ is the coordinate transform from the unprimed to the primed coordinates, this is 
+\begin{align*}
+    Sv &= A' Su \\ 
+    Sv &= S (S^{-1} A' S) u & (\text{insert } \boldsymbol{1}) \\
+    v &= (S^{-1}A'S)u,
+\end{align*}
+so that $A = (S^{-1} A' S)$. This is called a similarity transform. This is also identical to saying $A' = S A S^{-1}$.
+
+Defective matrices: matrices that are not diagonlizable. The criteria for finding these matrices are just matrices that do not have an eigenbasis that spans the space. 
+
+Different types of matrices based on the dagger operator: Normal, unitary, special, orthogonal, etc. 
+
+\begin{definition}[Unitary Operators]
+    An operator $U$ is unitary if 
+    $$
+        U^{-1} = U^{\dagger}.
+    $$
+\end{definition}
+
+\section{Sep 3, 2026}
+\subsection{Inner product on a vector space of functions}
+$$
+    \braket{f \mid g} = \int_{a}^{b} f^{*}(x)g(x) w(x) dx.
+$$
+Here, $w(x)$ is a weight that essentially gives more priority to certain parts of the line. $w \geq 0$, and can equal 0 only on isolated points (can be 0 only on a set of measure zero).
+
+The dot product satisfies the Schwarz inequality:
+$$
+    \left | \braket{f \mid g} \right | ^{2} \leq \braket{f \mid f} \braket{g \mid g},
+$$
+with equality only when $f \propto g$. This inner product is called the $L^{2}$ norm. 
+
+If we demand that $f$ belong to a space that has finite $L^{2}$ norm. This can be extended where the integration bounds are sent to $\pm \infty$. 
+
+This norm also induces a notion of distance. If $f, \, g$ are functions:
+$$
+    \braket{f-g \mid f-g} = \int_{a}^{b} \left | f-g \right | ^{2}(x) dx.
+$$
+\subsection{Hilbert Spaces}
+Hilbert Spaces are vector spaces that possess positive defininte inner product. We also require that the vectors of a hilbert space is spanned by countably infinite amount of bases, so that the dimension of the hilbert space is countably infinite. This means that if we have a function $f \in \mathcal{H}$, we can write 
+$$
+    f(x) = \sum_{n=0}^{\infty} a_{n} \varphi_{n}(x)
+$$
+where $a_{n} \in \mathbb{C}$. We also require that the hilbert space be separable in the analysis sense. 
+
+To elaborate on this, consider that we have a function $f(x)$, and we are to do a finite sum over the basis vectors as 
+$$
+    \Delta f = f(x) - \sum_{n=0}^{N} a_{n} \varphi_{n}(x).
+$$
+We demand that as $N \rightarrow \infty$, 
+$$
+    \braket{\Delta f \mid \Delta f} \rightarrow 0.
+$$
+This is uniform convergence: we are demanding the series approaches the function not at every point, but just that it gets closer and closer in this abstract Hilbert space. An example is the step function, where the sines and cosines approximate the function better and better, but always overshoots the spike (called the Gibbs' Phenomenon).
+\subsection{Projection operator}
+We define $\Ket{f}\Bra{f}$ as 
+$$
+    \Ket{f}\Bra{f}(\Ket{g}) = c \Ket{f},
+$$
+where $c = \braket{f \mid g}$. This is a projection of $g$ onto $f$, like the standard projection. 
+
+We can write the identity in a fancy way that allows us to change bases:
+\begin{definition}[Resolution of Identity]
+    $$
+        \boldsymbol{1} = \sum_{n=0}^{\infty} \Ket{\varphi _{n}}\Bra{\varphi _{n}}.
+    $$
+    This is called the \textit{Resolution of the Identity}.
+\end{definition}
+\subsection{Graham-Schmidt}
+Suppose we have a basis $\{\chi_{n}\}$ a set of basis that is not orthonormal. We will use this to produce an orthonormal basis. The proecdure is as follows:
+\begin{enumerate}
+    \item Select a basis vector $\Ket{\chi_{0}}$, normalize it to give 
+    $$
+        \Ket{\varphi _{0}} = \frac{\Ket{\chi _{0}}}{\sqrt{\braket{ \chi _{0} \mid\chi_{0} }}}.
+    $$
+    \item Select $\Ket{\chi_{1}}$, and build a vector $\Ket{\psi_{1}}$ that removes the $\Ket{\varphi_{0}}$ component from $\Ket{\chi_{1}}$. This is
+    $$
+        \Ket{\psi_{1}} = \Ket{\chi_{1}} - \braket{ \varphi_{0} \mid \chi_{1} }
+    $$
+    and normalize it
+    $$
+        \Ket{\varphi_{1}} = \frac{\Ket{\psi_{1}}}{\left | \psi_{1} \right | }
+    $$
+    \item Select $\Ket{\chi_{2}}$. Build $\Ket{\psi_{2}}$ by removing the $\Ket{\varphi_{1}}$ and $\Ket{\varphi_{0}}$ vectors by doing the same subtraction that we see above, then normalize.
+    \item Repeat!
+\end{enumerate}
+\section{Sep 8, 2026}
+We can resolve the identity using the Dirac Delta `distribution'. The delta function has the properties that 
+$$
+    \int_{-\infty}^{\infty} \delta (x) = 1, \quad \int_{-\infty}^{\infty} f(y) \delta (x-y) dy = f(x).
+$$
+These properties of the delta function allow it be resolved nicely into the identity. We have 
+$$
+    \int_{a}^{b} \delta (x-y) f(y) dy = \sum_{n} \Ket{\varphi _{n}} \left\langle {\varphi_{n} \mid f} \right\rangle 
+$$
+which is essentially saying that 
+$$
+    \sum_{n} \varphi^{*}_{n}(y) \varphi_{n}(x) w(y) = \delta(x-y),
+$$
+where $w$ is the weight function. We can substitute this into the resolution of identity to recover $f(x)$. Specifically, we have 
+\subsection{Linear Operators}
+Linear operators are linear transformations that send objects to the same space. One of the most important types of linear operators are \textit{integral transforms}, which is
+$$
+    A(f) = \int_{a}^{b} K(x, y) f(y) w(y) dy.
+$$
+Usually, in data science, we have that $K(x, y)$ is some Gaussian function that smooths out noise. The way to think about it is hold $x$ fixed, and integrate the expression. If there is little overlap between $f$ and $K$, then the value is small. However, as $x$ varies, there might be larger overlap, so that the product is larger. This intuitively smooths out a function $f(y)$.
+
+\begin{definition}[Adjoint on Function Spaces]
+    We define the adjoint of an operator in a Hilbert Space as $\left\langle {f \mid A^{\dagger} g} \right\rangle = \left\langle {Af \mid g} \right\rangle.$
+\end{definition}
+
+We can see that basis transformations are unitary operations. For some vector $\Ket{f}$, we have 
+$$
+    \Ket{f} = \sum_{n} a_{n} \Ket{\varphi_{n}} = \sum_{m, n} a_{n} \Ket{\varphi_{m'}}\Bra{\varphi_{m'}} \Ket{\varphi_{n}}.
+$$
+We can write $U_{m'n} = \left\langle {\varphi_{m'} \mid \varphi _{n}} \right\rangle$, so that we have 
+$$
+    \Ket{f} = \sum_{n} a_{n} U_{m'n} \Ket{\varphi_{m'}}.
+$$
+So we have the useful relation 
+$$
+    b_{m'} = U_{m'n}a_{n},
+$$
+which resembles the exact same basis transformation in the finite-dimensional case. If we do out the math, we find that going from the primed to the unprimed coordinates is given by 
+$$
+    a_{n} = V_{n m'} b_{m'},
+$$
+where $V$ = $U^{\dagger} = U^{-1}$. This result follows from the fact that $\left\langle {\varphi_{m'} \mid \varphi_{n}} \right\rangle = \left\langle {\varphi_{n} \mid \varphi_{m'}} \right\rangle^{*}$. Compactly, we can write the transformations of matrices as 
+$$
+    A_{m'n'} = \sum_{mn} U_{m'm} A_{mn} (U^{\dagger})_{nn'}.
+$$
+
+This is actually a peak into the \textit{Sturm-Liouville Problem}: If a differential operator $A$ is self-adjoint, then we ask the question of ``does $A$ have a complete set of eigenfunctions?''. Usually, we can conclude that the eigenvalues are real, but the existence of the basis is more complicated and requires dealing with boundary terms (and demanding that they vanish). This is \textit{Spectral Theory} from Analysis. Spectral theory tells you when self-adjoint operators have a complete basis.
+
+To be accurate, every operator $A$ comes with a domain associated to it that it acts on: $A: D \rightarrow D$. This $D$ domain need not be equal to the Hilbert Space $\mathcal{H}$. 
+\section{Sep 10, 2026}
+\begin{theorem}[Eigenbasis]
+    Consider two matrices $A, \, B$ that commute with each other: $[A, B] = 0$. Then, $A, \, B$ share a complete eigenbasis.
+\end{theorem}
+\subsection{Differential Equations}
+We care mostly about linear differential equations. Linear differential equations are powerful because not only are they easy to solve, but perturbations of solutions to non-linear differential equations obey linear differential equations! So let $L$ be a linear differential operator, which can be written as 
+$$
+    L = p_{0}(x) \frac{d^{n}}{dx^{n}} + p_{1}(x) \frac{d^{n-1}}{dx^{n-1}} + \ldots + p_{n}(x) . 
+$$
+Here, $n$ is the order of the equation. In physics, $n=2$ usually. 
+\subsubsection{Constant Coefficients}
+An interesting class of equations is the equation of constant coefficients, where $p_{0}(x) = a_{0}$, $p_{1}(x) = a_{1}, \ldots p_{n}(x) = a_{n}$, and the equation resembles 
+$$
+    L[y] = 0.
+$$
+These kinds of differential equations have solutions $y=e^{mx}$, and the solutions of $m$ can be sovled by finding roots of the characteristic polynomial 
+$$
+    a_{0}m^{n} + a_{1}m^{n-1} + \ldots a_{n} = 0.
+$$
+If there are repeat roots, then the two solutions associated to those roots are $y=e^{mx}, \, y = x \cdot e^{mx}$.
+
+We can also consider the system of equations of this form. If 
+$$
+    y = \begin{pmatrix}
+        y_{0} \\ y_{1} \\ y_{2} \\ \vdots
+    \end{pmatrix}
+$$
+a vector of dimension $N$, we might have a differential equation  
+$$
+    \dot{y} = A y,
+$$
+which has solutions $y = e^{At} y_{0}$, where $y_{0}$ are the initial conditions that the system is based on. Systems of differential equations are useful in reducing the order of a ODE: an ODE of higher order can be reduced to a system of first order differential equations. 
+\section{Sep 15, 2026}
+\subsection{First Order Equations}
+Given:
+$$
+    \frac{dy}{dx} = F(x, y).
+$$
+If $F$ is not linear in $y$, then the differential equation is not linear and the question gets very complicated. Curves of $y(x)$ that are solutions of this differential resemble `iso-contours' in the $x$-$y$ plane. If we had some function $\Phi(x,y) = $ constant, then for the right function $\Phi $, we will have a solution to the differentail equation. We have then 
+$$
+    d\Phi  = \pdv{\Phi }{x} dx + \pdv{\Phi}{y} dy
+$$
+and 
+$$
+    \frac{dy}{dx} = -\frac{\pdv{\Phi}{x}}{\pdv{\Phi}{y}}.
+$$
+If we write $F(x,y) = -P(x,y)/Q(x,y)$, then we have the condition that 
+$$
+    P(x,y) = \pdv{\Phi}{x}, \quad Q(x,y) = \pdv{\Phi}{y}.
+$$
+Requiring that the mixed partials of $\Phi$ be equal, then we have the so called ``integrability condition'':
+$$
+    \pdv{P}{y} = \pdv{Q}{x}.
+$$
+So we can solve for $\Phi(x,y)$, set it equal to some constant, and hope that that gives you a solution to the differential equation. So we have 
+$$
+    d\Phi  = P(x,y)\,dx + Q(x,y) \,dy.
+$$
+If we have an initial condition $(x_{0}, y_{0})$, and we have some ending point $(x,y)$, then we have that 
+$$
+    \int_{(x_{0}, y_{0})}^{(x, y)} d\Phi = \Phi(x, y) - \Phi(x_{0}, y_{0}).
+$$
+This integral is path independent, so that the same integral on the other side must also be path independent. This means we can take paths that fix $y$, integrate just $Q$, and then fix $y$ and integrate along $x$. 
+
+This is all awfully confusing, so let's do an example.
+\begin{example}[Integrability Condition]
+    Start with 
+    $$
+        \frac{dy}{dx} = -(1 + \frac{y}{x}) = -\frac{x+y}{x}.
+    $$
+    Therefore, $P(x,y) = x+y$ and $Q(x,y) = x$. We require $\pdv{P}{y} = \pdv{Q}{x}$, which is true. This means that both $P$ and $Q$ can be derived from a potential $\Phi$. So we write 
+    $$
+        \Phi(x, y) - \Phi(x_{0}, y_{0}) = \int_{x_{0}}^{x} (x+y) \, dx + \int_{y_{0}}^{y} x_{0} \, dy.
+    $$
+    The final form is thus 
+    $$
+        \Phi(x,y) = \frac{x^{2}}{2} + xy + C.
+    $$
+    Since we are seeking an iso-contour that satisfies the differential equation and the initial conditions, we require $\Phi = $ const. for some constant (this constant is going to depend on the initial conditions). Recall that we are looking for $y(x)$, we attempt to liberate $y$ from $\Phi$. This is not always possible. In this case, we have 
+    \begin{align*}
+        \Phi(x,y) &= x^{2} + xy + A = D \\
+        C &\equiv D - A \\
+        y &= \frac{C - x^{2}}{2x}.
+    \end{align*}
+\end{example}
+What do we do if $P, \, Q$ don't satisfy the integrability condition? In this case, we use the trick of integrating factor. Look for some functio $\alpha(x,y)$ such that 
+$$
+    \alpha (x,y)P(x,y) \,  dx + \alpha(x,y)Q(x,y) \, dy = d\Phi.
+$$
+\begin{definition}[Homogenous \& Isobaric Differential Equation]
+    A Homogenous differential equation is an equation where the sum of the powers of $x$ and $y$ in the differential equation are the same throughout every term. We solve these equations by setting $y = x u(x)$ and solving for $u(x)$.
+
+    Isobaric equations are solved by giving $x, y$ different weights.
+\end{definition}
+
+\section{Sep 22, 2026}
+We work with the Wronskian
+$$
+    W = y_{1}y_{2}' - y_{1}'y_{2}.
+$$
+So if we have a solution $y_{1}$ of a differential equation, we can use the Wronskian to find a linearly independent solution $y_{2}$ by ensuring that $W \not=0$. Doing some differentiation, we find that 
+$$
+    W'(x) = -P(x)W(x)
+$$
+which is a first order ODE. We gave thus 
+$$
+    W = C \exp(-\int P(x) dx).
+$$
+After some clever manipulation, we can find that 
+\begin{align*}
+    W(x) &= y_{1}y_{2}' - y_{1}'y_{2} = y_{1}^{2}\frac{d}{dx}(\frac{y_{2}}{y_{1}}) \\
+    \frac{1}{y_{1}^{2}} C \exp(-\int P(x) dx) &= \frac{d}{dx}(\frac{y_{2}}{y_{1}}) \\
+    y_{2}(x) &= y_{1}(x) \int \frac{W(x)}{y_{1}^{2}} \, dx + cy_{1}.  
+\end{align*}
+We look at a worked example.
+\begin{example}[Chebyshev Polynomials]
+    The Chebyshev differential equation resembles
+    $$
+        (1-x^{2})y'' - xy'-n^{2}y = 0.
+    $$
+    Setting $n=0$, we write 
+    $$
+        (1-x^{2})y''-xy' = 0.
+    $$
+    This has a regular singular point at $x=1$ and $x=-1$. A trivial solution is $y_{1} = 1$ since the derivatives kill the constant and gives 0. We now use the formula for $y_{2}$ from the Wronskian formula:
+    $$
+        y_{2} = y_{1} \int \frac{\exp(-\int P dx)}{y_{1}^{2}} \, dx.
+    $$
+    Plugging in the appropriate values, we find 
+    \begin{align*}
+        \int P(x) \, dx = &\int \frac{x}{1-x^{2}} \, dx = \frac{1}{2} \ln (1-x^{2}) \\
+        \exp(-\int P \, dx) &= \frac{1}{\sqrt{1-x^{2}}} \\
+        y_{2} = \int \frac{1}{\sqrt{1-x^{2}}} \, dx &= \arcsin (x) + C.
+    \end{align*}
+\end{example}
+We also used the series expansion to consider what we should do when the possible indices for $s$ differ by a complete integer, which causes the arrival of a nasty natural logarithm term in the series solution, which kills the good behavior. Review with Chat and add your notes here.
+\subsection{Sturm-Liouville Theory}
+Sturm Liouville theory address the eigenvalue problem for differential equations $\mathcal{L}y = \lambda y$. Aside from the formal definition of the adjoint $\Braket{u | \mathcal{L}^{\dagger}v} = \Braket{\mathcal{L}u | v}$. In differential equation theory, we use the following definition.
+\begin{definition}[Adjoints in D.E]
+    \label{def:adjoint-de}
+    The adjoint satisfies 
+    $$
+        w(x) (u^{*} Lv - v (L^{\dagger} u)^{*}) = \frac{d}{dx} R[u^{*}, v]
+    $$
+    where $R$ is some bilinear function and $w$ is some weight function. 
+\end{definition}
+\begin{example}
+    Let $w = 1$ be the weight, and let $L=\frac{d}{dx}$. Then
+    \begin{align*}
+        u^{*} Lv &= u^{*} \frac{dv}{dx} = \frac{d}{dx} (u^{*}v) - v \frac{du^{*}}{dx} \\
+        &= u^{*} Lv - (v(-\frac{du}{dx})^{*}) = \frac{d}{dx}(u^{*}v)
+    \end{align*}
+    Therefore, $L^{\dagger} = - \frac{d}{dx}$. Doing the algebra, one would find that $L=i \frac{d}{dx}$ is `formally' self-adjoint. 
+\end{example}
+\begin{example}[Sturm-Liouville Operator]
+    \label{eg:sl-operator}
+    Set $w = 1$. The Sturm-Liouville operator is defined as 
+    $$
+        \mathcal{L} = \frac{d}{dx}(P(x) \frac{d}{dx}) + Q(x),
+    $$
+    where $P, \, Q$ are real valued functions of $x$. Since $Q$ is by itself, it is self-adjoint. For the derivative terms, 
+    \begin{align*}
+        u^{*} Lv &= u^{*} \frac{d}{dx} (P \frac{dv}{dx}) \\
+        &= \frac{d}{dx}(u^{*} P \frac{dv}{dx}) - (\frac{du^{*}}{dx} P \frac{dv}{dx}) \\
+        &= \frac{d}{dx}(u^{*} P \frac{dv}{dx}) - (\frac{d}{dx}(\frac{du^{*}}{dx} P v)) + v \frac{d}{dx}(Pu^{*}) \\
+        &= \frac{d}{dx}(u^{*} P \frac{dv}{dx} - \frac{du^{*}}{dx} Pv) + v \frac{d}{dx}(Pu^{*}).
+    \end{align*}
+    Therefore, we have the residual term is 
+    $$
+        R = u^{*} P \frac{dv}{dx} - \frac{du^{*}}{dx} Pv,
+    $$
+    and the adjoint.
+\end{example}
+It is important that the domains of the $\mathcal{L}$ and $\mathcal{L}^{\dagger}$ share domains. We restrict our domain of $\mathcal{L}$ to be functions thatare actually differentiable. Furthermore, we restrict to functions where the boundary conditions are consistent with our definition of inner product adjoint. This means that when we evaluate the residual function $R$, we must have that 
+$$
+    \int_{a}^{b} R[u(x)^{*}, v(x)] \, dx = 0 \rightarrow R(b) - R(a) = 0.
+$$
+\section{Sep 24, 2026}
+\begin{definition}[Linear Homogenous Boundary condition]
+    The linear Homogenous boundary condition is defined as 
+    \begin{align*}
+        \alpha y(a) + \beta y'(a) &= 0 \\
+        \gamma y(b) + \delta y'(b) &= 0
+    \end{align*}
+    for the two boundaries $x=a$ and $x=b$.
+\end{definition}
+If a function obeys the linear Homogenous boundary condition, then we find that the integral of the residual vanishes, so that that $\mathcal{L}=\mathcal{L}^{\dagger}$ is truly (concretely) self-adjoint (see \cref{def:adjoint-de}). 
+
+Importantly though, it only makes sense to define concrete self-adjointness when the two operators $\mathcal{L}$ and $\mathcal{L}^{\dagger}$ have the same domain. if they do not have the same domain, it doesn't make sense to consider whether there is a complete inner product and if $\mathcal{L}$ is concretely self-adjoint. 
+\begin{example}[Failure of Concrete Self-adjointedness]
+    Take $\mathcal{L} = i \frac{d}{dx}$ and consider the domain of $\mathcal{L}: D \rightarrow \mathcal{H}$ where $D = \{f \in \mathcal{H}: f(1) = 0\}$ where $\mathcal{H} = L^{2}([0, 1])$. From this, we can derive that $\mathcal{L}^{\dagger} = \mathcal{L}$. However, if we try to ensure self-adjointedness, we see that 
+    \begin{align*}
+        R[u^{*}, v] &= u^{*}v, \\
+        \int i\frac{d}{dx} (u^{*} v) \, dx &= i u^{*}(1)v(1) - iu^{*}(0)v(0).
+    \end{align*}
+    We know that $\mathcal{L}$ acts on the function $v$ (see \cref{def:adjoint-de}) so that $v(1) = 0$. However, there is no restriction on what $u^{*}(0)$ or $v(0)$ is, so that $\mathcal{L^{\dagger}}$ must have domain 
+    $$
+        D_{\dagger} = \{f \in \mathcal{H} : f(0) = 0\}.
+    $$
+    This is a different domain that $D$, so that $\mathcal{L}$ is formally self-adjoint but not concretely self-adjoint.
+\end{example}
+For a concretely self-adjoint under some boundary conditions, we can solve the eigenvalue problem $\mathcal{L}\varphi  = \lambda \varphi $. The solutions of this eigenvalue problem form a complete basis of the \textit{full} Hilbert space $\mathcal{H}$, and for some $f \in H$, we can write $f = \sum_{n=0}^{\infty} a_{n} \varphi _{n}(x)$. 
+
+Importantly, we can show that for the Sturm-Liouville operator with linear Homogenous or periodic boundary condiitons and enforcing the the residual term $R\mid_{a}^{b}$ vanish, the domain of $\mathcal{L}$ and $\mathcal{L}^{\dagger}$ will agree so that $\mathcal{L}$ is truly self-adjoint.
+
+We note that we have made no restrictions on what $P$ and $Q$ are: so so long as $P$ is differentiable, the Sturm Liouville operator remains self-adjoint (we see this in quantum: square well-potentials are badly behaved $Q$ potentials, but we can still solve them just fine). 
+\section{Sep 29, 2026}
+How do we deal with differential operators that are not of the Sturm-Liouville form? Start with the operator $\mathcal{L} = p_{0} \frac{d^{2}}{dx^{2}} + p_{1} \frac{d}{dx} + p_{2}, \, p_{0} > 0$. This is not of the Sturm Liouville form unless $p_{1} = p_{0}'$. We can make it a Sturm Liouville problem by considering a different weight. So define a function $w(x)$ (which will become the weight later on) as 
+$$
+    w(x) = \frac{1}{p_{0}(x)} \exp(\int \frac{p_{1}}{p_{0}} \, dx).
+$$
+Since we want the weight to be positive at all points and only take on the 0 value on a set of measure zero, we need $p_{0} > 0$. Now we will multiply the operator $\mathcal{L}$ with $w$:
+\begin{align*}    
+    w \mathcal{L} y &= \frac{1}{p_{0}} \exp(\int \frac{p_{1}}{p_{0}} \, dx) (p_{0} \frac{ d^{2}}{dx^{2}} y + p_{1} \frac{d}{dx} y + p_{2} y) \\
+    &= \frac{d}{dx}(\exp(\int \frac{p_{1}}{p_{0}} \, dx) \frac{d}{dx} y) + wp_{2}y,
+\end{align*}
+which is of the Sturm Liouville form. We now need to show that this is concretely self-adjoint. Fortunately, the domain of the adjoint operator is the same as the domain of the operator $w\mathcal{L}$ (hw problem), so that $w\mathcal{L}$ is indeed self-adjoint. We showed that eigenfunctions of self-adjoint with different eigenvalues are orthogonal. In this case, since the operator is $w\mathcal{L}$, the eigenfunctions are orthogonal with respect to the $w$ measure: 
+$$
+    \left\langle {u \mid v} \right\rangle = \int_{a}^{b} w(x) u^{*} (x) v(x) \, dx = 0
+$$
+when $u, \, v$ are eigenfunctions of $w\mathcal{L}$. The eigenvalues of these functions would be $\lambda w(x)$. If we call $w\mathcal{L}$ as $\mathcal{L}_{\text{sl}}$, where sl stands for Sturm Liouville, then we have that $\mathcal{L} = \frac{1}{w} \mathcal{L}_{\text{sl}}$.
+\begin{example}[Laguerre Polynomials]
+    Consider the domain $x \in \left[0, \infty)$, and the following differential operator:
+    $$
+        \mathcal{L} = x \frac{d^{2}}{dx^{2}} + (1-x)\frac{d}{dx}.
+    $$
+    For this operator, we have $p_{0} = x, \, p_{1} = 1-x$, so that 
+    $$
+        w(x) = \frac{1}{p_{0}} \exp(\int \frac{p_{1}}{p_{0}}\,dx).
+    $$
+    Doing the math, we find $w = e^{-x}, \, P(x) = xe^{-x}$ (this $P(x)$ is the function in the $\frac{d}{dx}$. See \cref{eg:sl-operator}). If we are solving the eigenvalue problem $\mathcal{L} y = \lambda y$, then we have 
+    \begin{align*}
+        \frac{d}{dx}(xe^{-x} \frac{dy}{dx}) = \lambda e^{-x} y.
+    \end{align*}
+    We can solve this to obtain the Laguerre polynomials.
+\end{example}
+\subsection{An aside from Stone and Goldbart}
+The notes for this are not based on Arfken and Weber but instead on Stone and Goldbart. On unbounded domains, eigenvalues can form a continuum, and the eigenfunctions need not be normalized.
+\begin{example}
+    Consider $\mathcal{L} = \frac{d^{2}}{dx^{2}}$ on $x \in [-\ell / 2, \ell / 2]$. The eigenvalue problem $\mathcal{L}y = \lambda y$ on periodic boundary conditions with weight 1. We know the solutions to this is $\lambda = -k_{n}^{2}$ for some indexing value $n$, and $y_{n} = e^{ik_{n}x}$, where $k_{n} = \frac{2\pi n}{\ell}$. We know 
+    that $k_{n+1} - k_{n} = \frac{2\pi }{\ell}$. If the domain continues to increase, 
+    we will have that this difference approaches 0. For these functions $y_{n}$, the normalization constant in front of these functions is $\frac{1}{\sqrt{\ell}}$. In a finite domain, we must have that we can resolve into an identity $\boldsymbol{1} = \sum_{n=-\infty}^{\infty} \Ket{\varphi_{n}}\Bra{\varphi_{n}}$. We also have, when the basis is countably infinite, that $\sum_{n=-\infty}^{\infty} \varphi_{n}(x) \varphi_{n}^{*}(x') = \delta (x-x')$. When we move to a continuum, we can have an uncountable about of basis vectors, so that the sum becomes an integral:
+    $$
+        \int_{-\infty}^{\infty} \frac{e^{ikx} e^{-ikx'}}{\ell} dn
+    $$
+    where the fraction $\ell$ comes because the basis vectors are $\frac{e^{ikx}}{\sqrt{\ell}}$. We need to find $dn$ w.r.t $dk$. By the chain rule, this is $dn = \frac{dn}{dk} dk$. We use the relation $k_{n} = \frac{2\pi}{\ell}n \rightarrow n= \frac{\ell k_{n}}{2\pi }$. This means $\frac{dn}{dk} = \frac{\ell}{2\pi}$. So we have 
+    \begin{align*}
+        &\int_{-\infty}^{\infty} \frac{e^{ikx} e^{-ikx'}}{\ell} dk \cdot \frac{\ell}{2\pi} \\
+        &= \frac{1}{2\pi} \int_{-\infty}^{\infty} e^{ikx} e^{-ikx'} dx = \delta (x-x').
+    \end{align*}
+    This means that the basis vectors are $\frac{1}{\sqrt{2\pi }}e^{ikx}$. There is a good example in Stone and Goldbart, Chapter 4. 
+\end{example}
+\subsection{Green's Functions}
+So far, we have dealt with the homogenous differential equations and eigenvalue problems. We now have to deal with the inhomogenous differential equations $\mathcal{L}y = f(x)$ for some source function $f(x)$. These problems are generally harder. Suppose we could invert the operator $\mathcal{L}$, then we would be done with $y = \mathcal{L}^{-1}f$. This is what Greens' functions help us with. However, this is not possible, because the kernel of $\mathcal{L}$ is not 0 (we can easily find solutions to $\mathcal{L}y =0$ which is the homogenous case) so that $\mathcal{L}$ is not injective and thus not invertible. Suppose there is some function $G(x, x')$, and that $\mathcal{L}_x G(x, x') = \delta (x-x')$, where $\mathcal{L}_x$ is saying that the differential operator acts w.r.t $x$. Then we define the \textit{particular solution} $y_{p}$ as 
+$$
+    y_{p} = \int_{a}^{b} G(x, x') f(x') \, dx'.
+$$
+So $\mathcal{L}^{-1}$ can be thought of as an integral operator, defined as $\mathcal{L}^{-1}f = \int_{a}^{b} G(x, x') f(x') \, dx'$.
+\section{Oct 6, 2026}
+\subsection{Separation of Variables}
+Suppose we have Laplace's equation $\nabla^{2} u (x,y) = 0$ on the rectangle $[0, 0] \times [a,b]$. Suppose that the boundary conditions are $u=0$ everywhere except at $y=b$, where $u=V$ for some constant $V$. Since the Laplacian consists of operators that act independently of $x$ and $y$ with no cross terms, we separate the solution $u$ into $u(x,y) = X(x)Y(y)$. Going through the mathematics, we have that 
+$$
+    \frac{1}{X} L_{x} X = -\frac{1}{Y} L_{y} Y = C
+$$
+for some constant $C$. So if we focus on the $x$ term, we will write $L_{x}X = -\lambda X$, which is an eigenvalue problem with Sturm-Liouville operator $L_{x} = \frac{d^{2}}{dx^{2}}$ with Dirichlet boundary conditions. This means $X = e^{\pm i kx}$ where $\lambda = k^{2}$. Enforcing boundary conditions, we have $k_{n} = \frac{\pi}{a}n$, so that the basis of solutions is $X_{n} = \sin(k_{n}x)$. On the other hand, for $y$, we have 
+$$
+    L_{y} Y = \lambda Y.
+$$
+This means that $Y$ can be written using a basis of $e^{\pm k_{m}y}$ or a basis of hyperbolic trig functions. In this case, we want $y(0) = 0$, which can only be possible with hyperbolic sines. So we have $Y_{n} = \sinh(k_{n}y)$, where $k_{n}^{2} = \lambda$ (this must be true because both $X$ and $Y$ equal the same $\lambda$). Now, we have a problem. The issue is that all along a boundary, say $x=a$, the solution $u$ must be 0. But as soon as $y=b$, $u$ must jump to $V$. This means that there is a jump in the function.
+
+Now, let's normalize our solutions. We will require $X_{n} = \sqrt{\frac{2}{a}} \sin(k_{n}x)$ s.t. $\left\langle {X_{n} \mid X_{n}} \right\rangle = 1$. We normalize $Y_{n}$ as 
+$$
+    Y_{n} = \frac{\sinh(k_{n}y)}{\sinh(k_{n}b)}.
+$$
+This DOES NOT normalize the functions as $\int Y_{n}^{2} \, dy = 1$. Instead it is done just so that $Y_{n}(b) = 1$. We now enforce the boundary conditions:
+\begin{align*}
+    u &= V \sum_{n} c_{n} X_{n} Y_{n} \\
+    u(x, y=b) = V &= V \sum_{n} c_{n} \sqrt{\frac{2}{a}} \sin (k_{n}x) \\
+    1 &= \sum_{n}c_{n} \sqrt{\frac{2}{a}} \sin (k_{n}x) \\
+    c_{n} &= \left\langle {\varphi_{n} \mid 1} \right\rangle \\
+    &= \int_{0}^{a} \sqrt{\frac{2}{a}} \sin(k_{n}x) \, dx \\
+    = \sqrt{\frac{2}{a}} &(\frac{a}{n\pi })\left.(-\cos(\frac{n\pi x}{a}))\right|_{0}^{a} & \text{when } n \text{ is odd} \\
+    &= \frac{2 \sqrt{2a}}{n\pi}.
+\end{align*}
+So we have that 
+$$
+    c_{n} = \begin{array}[c]{cc}
+        0, & n \in 2 \mathbb{Z} \\
+        \frac{2\sqrt{2a}}{n\pi }, & n \in 2\mathbb{Z} + 1
+    \end{array}
+$$
+When can we apply separation of variables? Separation of variables is not always possible because in our case, the different variables had operators that acted independently of the other variables. Usually, separation of variables works when there is a symmetry in the problem and in the boundary conditions. 
+\begin{example}
+    Consider the differential operator 
+    $$
+        \mathcal{L} = e^{ay} \frac{d^{2}}{dx^{2}} + \sinh(ay) \frac{d^{2}}{dy^{2}}.
+    $$
+    We see that there is a translation symmetry in $x$, so that we can separate a solution $u(x,y) = X(x)Y(y)$ into
+    $$
+        \frac{X''}{X} = -e^{-ay} \sinh(ay) \frac{Y''}{Y} = \lambda.
+    $$
+    If we supply Dirichlet boundary conditions along $x$ to get $X_{n}(x) = \sqrt{\frac{2}{a}} \sin(k_{n}x)$, we get the $y$ differential equation resembles 
+    $$
+        e^{-ay} \sinh(ay) Y_{n}'' = k_{n}^{2} Y.
+    $$
+    This now no longer an eigenvalue problem, and instead an infinite amount of differential equations that each require solving.
+\end{example}
+Now suppose that we have the case $\nabla^{2}u = 0$ in polar coordinates. With the boundary condition that $u(R, \phi ) = V(\phi)$ In polar, the Laplacian resembles 
+$$
+    \nabla^{2} = \frac{1}{\rho} \partial_{\rho }(\rho \partial_{\rho }) + \frac{1}{\rho ^{2}} \partial^{2}_{\phi }.
+$$
+Since there is a radial symmetry along the boundary, we trust to apply separation of variables. Doing so, we find that the separation $u(\rho , \phi ) = P(\rho ) \Phi (\phi )$ can be separated as 
+$$
+    \frac{\rho }{P} \partial_{\rho}(\rho \partial_{\rho }P) = -\frac{1}{\Phi } \partial^{2}_{\phi }\Phi = \lambda.
+$$
+The angular solution can be found as 
+$$
+    \partial_{\phi }^{2} \Phi = -\lambda \Phi.
+$$
+$\Phi$ denotes the actual angle, which must be periodic and so $\Phi(\phi )$ satisfies periodic boundary conditions. This means $\lambda = m^{2}$ where $m$ must be an integer. Now we solve for $P$, which must obey 
+$$
+    \rho \partial_{\rho }(\rho P) = m^{2}P.
+$$
+This was solved in AWH 7.6.16, which can be found as $P = \rho^{ \pm \left| m \right| }$. If $m > 0$, we eliminate the $-m$ solution, and if $m=0$, we eliminate the $\ln \rho $ solution to avoid blowups at the origin. This means 
+$$
+    u = \sum_{m=0}^{\infty} \rho ^{m} (a_{m} \sin(m\phi ) + b_{m} \cos(m\phi )).
+$$
+Applying the boundary conditions, we have that 
+$$
+    \sum_{m-0}^{\infty} R^{m} (a_{m} \sin(m\phi ) + b_{m} \cos(m\phi)) = V(\phi).
+$$
+\section{October 8, 2026}
+Solutions to Laplace's equation are harmonic: the value at a point $p$ of a function $u$ is equal to the average of $u$ on a disk around the point $p$. This forces all extrema of $u$ to be saddle points, and it also forces the minima and maxima to occur exclusively on the boundary of the domain. This also guarantees that the only solution to Laplace's equation with trivial boundary conditions must the zero function.
+\subsection{Helmholtz's Equation}
+\begin{definition}[Helmholtz equation]
+    Helmholtz' equation is follows:
+    $$
+        \nabla^{2}u + k^{2}u = 0
+    $$
+    for some constant $k$.
+\end{definition}
+\begin{example}[Schrödinger's Equation in a Box]
+    Suppose $V = 0$ and $m = 1, \hbar = 1$ on a cube with side lengths $0\leq x\leq a, \, 0 \leq y \leq b, \, 0 \leq z \leq c$. Then the Schrödinger equation is 
+    $$
+        -\frac{1}{2}\nabla^{2}u = Eu.
+    $$
+    If $u=0$ on the boundary of the cube (note that if $E = 0$, we return to Laplace's equation which has trivial solutions), then we have 
+    $$
+        \nabla^{2}u = 2Eu.
+    $$
+    Applying separation of variables, we have 
+    $$
+        \frac{1}{X} X'' + \frac{1}{Y} Y'' + \frac{1}{Z} Z'' + 2E = 0.
+    $$
+    So that we have 
+    $$
+        \frac{1}{X} X'' = \text{const}
+    $$
+    for some constant. This has solutions $X_{\ell} = \sqrt{\frac{2}{a}} \sin(\lambda _{\ell}x)$ and the constant is of the form $-(\frac{\pi }{a}\ell)^{2}$. This means $\frac{1}{X}X'' = - \pi ^{2} \frac{\ell^{2}}{a^{2}}$. If we repeat this for $Y$ and $Z$, we have that 
+    $$
+        -\pi ^{2}(\frac{\ell^{2}}{a^{2}} + \frac{m^{2}}{b^{2}} + \frac{n^{2}}{c^{2}}) + 2E = 0,
+    $$
+    for constants $\ell, m, n$. This resembles the 3D infinite square well. 
+\end{example}
+\begin{definition}[Diffusion Equation]
+    The heat equation resembles 
+    $$
+        \partial_{t} \psi(t,x,y,z) - (a^{2} \partial_{x}^{2} + b^{2} \partial_{y}^{2} + c^{2} \partial_{z}^{2})\psi(t,x,y,z) = 0.
+    $$
+\end{definition}
+In the above equation, if we take the constants to be time-independent, then there is a time-symmetry in the solution and we can apply separation of variables:
+$$
+    \psi(t,x,y,z) = T(t) u(x,y,z).
+$$
+Doing so, we will get the following separation:
+$$
+    \frac{1}{T}\frac{dT}{dt} = -k^{2} = \frac{1}{u}(a^{2} \partial_{x}^{2} + b^{2}\partial_{y}^{2} + c^{2} \partial_{z}^{2})u.
+$$
+So we get $\frac{dT}{dt} = -k^{2}T \Rightarrow T = e^{-k^{2}t}$. The remaining $u$ differentual equation resembles Helmholtz's equation.
+\subsubsection{Laplace in Spherical Coordinates}
+The Laplacian operator in Spherical coordinates looks like 
+$$
+    \nabla^{2} = \frac{1}{r^{2}} \partial_{r}(r^{2} \partial_{r}) + \frac{1}{r^{2}}(\frac{1}{\sin \theta } \partial_{\theta }(\sin\theta \partial_{\theta}) + \frac{1}{\sin^{2}(\theta )} \partial_{\phi }^{2}).
+$$
+So if we have the differential operator $\nabla^{2} u + k^{2}u - 2V(r)u = 0$, we apply separation of variables (this works because usually, multiplication of the coordinates in front of the differential operators can still work for separation). So separate $u = R(r) \Theta (\theta ) \Phi (\phi)$. We have that 
+$$
+    \frac{1}{r^{2}R} \partial_{r}(r^{2} \partial_{r}R) + \frac{1}{r^{2}} (\frac{1}{\Theta } \frac{1}{\sin\theta } \partial_{\theta } \sin\theta \partial_{\theta} \Theta) + \ldots
+$$
+We can multiply the differential equation by $r^{2}$, and we will see that the differential equation separates. So we have that the spherical part of equation is 
+$$
+    \nabla^{2}_{S} \, \Theta \Phi = (\text{const}) \Theta \Phi,
+$$
+where the constant is $-\ell(\ell + 1)$. The spherical Laplacian is 
+$$
+    (\frac{1}{\sin\theta }\partial_{\theta }(\sin\theta \partial_{\theta }) + \frac{1}{\sin^{2}\theta } \partial_{\phi }^{2}) \Theta \Phi = (-\ell(\ell + 1)) \Theta \Phi.
+$$
+Suppose that $\Phi(\phi)$ is a constant. Then, if we did a coordinate transformation, letting $\mu = \cos\theta$, then we would recover 
+$$
+    \partial_{\mu } (1-\mu ^{2}) \partial_{\mu } \Theta = -\ell(\ell + 1) \Theta.
+$$
+This is Legendre's equation, so that $\Theta = P_{\ell}(\cos(\theta)).$ Multiplying the Spherical Laplacian by $\sin^{2}(\theta )$ and dividing through by $\Theta \Phi $, we have 
+$$
+    \frac{\sin\theta }{\Theta} (\partial_{\theta }(\sin\theta \partial_{\theta } \Theta )) + \frac{1}{\Phi }\partial_{\phi }^{2} \Phi + \ell(\ell + 1)\sin^{2}(\theta) = 0.
+$$
+Isolating for $\theta$ and $\phi $, we have 
+$$
+    -\frac{1}{\Phi } \frac{d^{2}\Phi }{d\phi ^{2}} = \frac{\sin\theta }{\Theta }(\partial_{\theta }(\sin\theta \partial_{\theta } \Theta )) + \ell(\ell + 1) \sin^{2}(\theta) = \text{const}.
+$$
+Enforcing periodic conditions on $\Phi$, we have $\Phi(\phi) = e^{\pm im \phi}$ for some constant $m$. Solving now for $\theta$, we have 
+$$
+    \sin\theta  \frac{d}{d\theta } (\sin\theta  \frac{d\Theta }{d\theta }) = [-\ell(\ell + 1) + m^{2}] \Theta.
+$$
+This is the \textit{associated Legendre's equation}. 
+\section{October 15, 2026}
+Let's continue from where we left off. So we saw that solutions of the above differential equation are \textit{associated Legendre Polynomials}. So $u$ has a dependence of $e^{\pm im \phi}$ on $\phi$, and a dependence on the associated Legendre polynomials in the $\theta $ variable. We denote this angular dependence as the spherical harmonics.
+\begin{definition}[Spherical Harmonics]
+    The spherical harmonics are defined as 
+    $$
+        Y^{m_{\ell}}_{\ell} (\theta , \phi ) \propto P^{m_{\ell}}_{\ell}(\cos(\theta)) e^{im\phi}.
+    $$
+\end{definition}
+So the angular dependence of $u$ can be resolved into the spherical harmonics:
+$$
+    f(\theta, \phi) = \sum_{\ell=0}^{\infty} \sum_{m=-\ell}^{\ell} f_{\ell m} Y^{m_{\ell}}_{\ell} (\theta, \phi ).
+$$
+These spherical harmonics are orthogonal with the angular integral as the inner product. They can be normalized to some nasty normalization constant.
+
+Let's return to our differential equation 
+$$
+    [\nabla^{2} +k^{2} - 2V(r)] u = 0.
+$$
+Writing $u = \sum_{\ell, m} u_{\ell m}(r)Y^{m_{\ell}}_{\ell}(\theta , \phi)$, we act the differential operator on $u$:
+\begin{align*}
+    \nabla^{2}u &= \nabla^{2}(\sum_{\ell, m} u_{\ell m}(r)Y^{m_{\ell}}_{\ell}(\theta , \phi)) \\
+    &= \sum_{\ell, m} (\nabla^{2}_{r}(u_{\ell m}(r)) + \frac{1}{r^{2}} \nabla^{2}_{S}) Y^{m_{\ell}}_{\ell}.
+\end{align*}
+Fully simplifying, we find
+$$
+    \sum_{\ell m} \left[\frac{1}{r^{2}} \partial_{r}(r^{2} \partial_{r} u_{\ell m}) - (\frac{\ell(\ell + 1)}{r^{2}} + k^{2} -2V(r))u_{\ell m}\right] Y_{\ell}^{m_{\ell}} = 0.
+$$
+This forces the component in the bracket
+$$
+    \frac{1}{r^{2}} \partial_{r}(r^{2} \partial_{r} u_{\ell m}) - (\frac{\ell(\ell + 1)}{r^{2}} + k^{2} -2V(r))u_{\ell m} = 0.
+$$
+If we look at it as a 1D problem, we can treat the first term as the radial kinetic energy and the second term as an effective potential. Notice that we see that an $\ell(\ell+1) / r^{2}$ term pops up as in central force motion and quantum mechanics. This is the angular momentum barrier: if there is some angular momentum, we have to have some radial separation from the center of the effective potential to avoid blowups. $k^{2}$ denotes twice the total energy (since $\nabla^{2}u - 2 V(r)u = k^{2}u$ is effectively a Schrödinger eigenvalue problem). 
+\subsection{Characteristics of PDEs}
+Suppose we have a PDE that is of the form 
+$$
+    a\partial_{x}u + b \partial_{y}u = 0.
+$$
+We make the coordinate transformation as $s = ax + by, \, r = bx-ay$. Doing this substitution, we have that 
+$$
+    (a^{2}+b^{2}) \partial_{s} \hat{u} = 0.
+$$
+This allows $\hat{u}$ to be any function $r$. If we were to sketch the curve $C=bx-ay$ in the $x$-$y$ plane, we will find lines in the $x$-$y$ plane that correspond to $r$ being constant. Since $\hat{u}$ is a function of just $r$, then all along these curves, $\hat{u}$ must be constant. So the lines of constant $r$ form the characteristics of this PDE. If we specify $\hat{u}$ along a boundary, then we have a full solution for $\hat{u}$. However, we need to ensure that the boundary doesn't intersect the same characteristic twice. The kind of PDE we have influences the characteristic and thus the allowed boundary on which we are allowed to specify boundary conditions. We also require that the boundary surface does not lie along a characteristic at any point. 
+
+Consider now an inhomogenous PDE with constant coefficients:
+$$
+    a \partial_{x} u + b \partial_{y}u + q(x,y) u = 0.
+$$
+We apply the method of characteristics to obtain 
+$$
+    (a^{2}+b^{2})\partial_{s}u + q(s, r) u = 0.
+$$
+We can fix $r$ so that the equation becomes an ODE. So along the characteristic curve, the function $\hat{u}$ evolves in a fixed way that is independent of the evolution on other characteristics.
+\subsubsection{The Wave equation}
+Suppose we have the 2D wave equation
+$$
+    (-\frac{1}{c^{2}}\partial^{2}_{t} + \partial_{x}^{2})u = 0.
+$$
+Factoring, we find that this is 
+$$
+    (\partial_{x} + \frac{1}{c}\partial_{t})(\partial_{x} - \frac{1}{c} \partial_{t}) u = 0,
+$$
+so that $u$ has two characteristics: $x + ct = C_{1}$ and $x-ct = C_{2}$ for some constants $C_{1}$ and $C_{2}$. Call $w = x-ct$ and $z=x+ct$. Then we can write the wave equation as simply $-\frac{1}{c^{2}}\partial^{2}_{t} + \partial^{2}_{x} = \partial_{w}\partial_{z}$. 
+
+However, doing characteristics in complex coordinates doesn't work. For example, we can factor the Laplacian as 
+$$
+    \partial_{x}^{2} + \partial_{y}^{2} = (\partial_{x} + i \partial_{y})(\partial_{x} - i \partial_{y}).
+$$
+\section{November 3, 2026}
+\subsection{Laurent Series and Poles}
+\begin{example}[Laurent Series]
+    Suppose we have a function $f(z) = \frac{1}{z(z-1)}$ around $z=0$. This has a radius of convergence $\left| z \right| < 1$ since there is another pole at $z=1$. By partial fractions, we have 
+    $$
+        f(z) = -\frac{1}{z} - \frac{1}{1-z}. 
+    $$
+    $\frac{1}{z}$ is a pure power in terms of $z$: $\frac{1}{z} = (z-z_{0})^{-1}$ where $z_{0} = 0$. Now, since we are concerned with a Taylor series about $z=0$ with radius of convergence 1, we have $0 < \left| z \right| < 1$, and we have that 
+    $$
+        \frac{1}{1-z} = 1 + z + z^{2} + \ldots = \sum_{n=0}^{\infty} z^{n}.
+    $$
+    So we have 
+    $$
+        f(z) = -\frac{1}{z} - \frac{1}{1-z} = \frac{-1}{z} - (1 + z + z^{2} + \ldots).
+    $$
+    We can also do this formulaically, with the general formula 
+    \begin{align*}
+        a_{n} &= \frac{1}{2\pi i} \oint \frac{f(\zeta )}{(\zeta  - z_{0})^{n+1}} d\zeta \\
+        &= \frac{1}{2\pi i} \left[-\oint \frac{d\zeta }{\zeta ^{n+2}} - \oint \frac{d\zeta }{(1-\zeta )(\zeta )^{n+1}}\right],
+    \end{align*}
+    where in the last step we have substituted $f(\zeta ) = -\frac{1}{\zeta } - \frac{1}{1-\zeta }$.
+    The first integral is 0 unless $n=-1$, in which case the integral evaluates to $2\pi i$. The second integral is
+    $$
+        \oint \frac{d\zeta }{(1-\zeta )(\zeta )^{n+1}},
+    $$
+    which is 0 for $n\leq -1$ since it is analytic within the unit circle for these values of $n$. So the contributions all occur from $n \geq 0$ terms. Now, for the function $g(\zeta ) = \frac{1}{1-\zeta}$ which is analytic within and along the unit circle, we have 
+    $$
+        g^{n}(0) = \frac{n!}{2\pi i} \oint \frac{g(\zeta )}{\zeta^{n+1} } d\zeta.
+    $$
+    Using this formula, we can find that 
+    $$
+        \oint \frac{d\zeta }{(1-\zeta )(\zeta )^{n+1}} = \frac{2\pi i}{n!} \frac{d^{n}}{d\zeta ^{n}}(\frac{1}{1-\zeta }).
+    $$
+    The derivative kills the $\frac{1}{n!}$, and the $2\pi i$ kills the factor of $\frac{1}{2\pi i}$ that sits out front. So we have that the two series agree.
+\end{example}
+\begin{example}[Another tricky Laurent Series]
+    Suppose we have the function $f(z) = e^{\frac{1}{z}}$ and we wish to Taylor expand this series about $z=0$. We know that 
+    $$
+        e^{w} = 1 + w + \frac{w^{2}}{2!} + \ldots.
+    $$
+    Substituting $w = \frac{1}{z}$, we find 
+    $$
+        e^{\frac{1}{z}} = \sum_{n=0}^{\infty} \frac{1}{n! \, z^{n}} = \sum_{n=-\infty}^{0} \frac{z^{n}}{(-n)!}.
+    $$
+    Comparing this to our previous Laurent Series for $f(z) = \frac{1}{z(z-1)}$, we find that the lowest order term in $\frac{1}{z(z-1)}$ is $-1$, while $e^{\frac{1}{z}}$ has no lowest order term. These help us determine the kind of poles that functions have. In this case, we say that  $\frac{1}{z(z-1)}$ has a pole of order 1, which is also called a simple pole. However, $e^{\frac{1}{z}}$ has what is called an essential singularity. 
+\end{example}
+\subsection{Analytic Continuation}
+Suppose that a function is analytic on some circle of convergence. If we want to extend a series representation of the function outside the circle of convergence, then we need to pick a point around which to Laurent expand the function, such that the circle of convergence around this new point includes points that are outside the original circle. The analytic continuation theorem states that these two series representations are identical. However, this process encounted problems when we come across branch points and/or branches.
+\begin{example}[The Gamma Function]
+    Define a function 
+    $$
+        \Gamma (z) = \int_{0}^{\infty} e^{-t} \, t^{z-1} dt.
+    $$
+    This formula is only valid when $\mathrm{Re}[z] > 0$. We know that for $n \in \mathbb{Z}$ that 
+    $$
+        \Gamma (n+1) = n!, \quad \Gamma (n+1) = n\Gamma (n).
+    $$
+    So by analytic continuation, we can say $\Gamma (z+1) = z \Gamma (z)$ extending $n$ to the right complex plane. We can also extend the analytic continuity  to include complex numbers with $\mathrm{Re}[z] < 0$ by doing $\Gamma (z) = (z-1)\Gamma (z-1)$. For example, 
+    $$
+        \Gamma (-0.5) = \Gamma (0.5) / (-0.5).
+    $$
+\end{example} 
+\section{Nov 5, 2026}
+\subsection{Residue Theorem}
+If a contour that we are integrating a function over has several poles, the contour integral boils down to evaluating the \textit{residues} of the function $f$ around these poles. If we label the poles as points $\{z_{i}\}$, and if the pole is of order $p$, then we have the following definition:
+\begin{definition}[Residues]
+    The residue of a pole of order $p$, labelled $z_{i}$ has residue as 
+    $$
+        \mathrm{Res}(z_{i}) = \frac{2\pi i}{(p-1)!} \frac{d^{p-1}}{dz^{p-1}}((z-z_{i})^{p} f(z)).
+    $$
+    Essentially, multiplying $f(z)$ with $(z-z_{i})^{p}$ kills the singularity / pole at $z_{i}$, and we can take the derivative using ordinary methods. The integral then just becomes a sum over all the residues:
+    $$
+        \oint_{C} f = 2\pi i\sum_{i} \mathrm{Res}(z_{i}).
+    $$
+\end{definition}
+We can use this idea of residues to transform integrals that depend on trig functions to integrals that depend on rational functions in the complex plane. So if we have a function $f(\cos(\theta ), \sin(\theta ))$, then an integral such as 
+$$
+    \int_{0}^{2\pi } f \, d\theta 
+$$
+can be made easy by doing the substitution $z=e^{i\theta } \rightarrow d \theta = \frac{-i \, dz}{z}, \, \cos \theta  = \frac{z^{2} + 1}{2z}, \, \sin \theta = \frac{z^{2}-1}{2iz}$.
+\begin{example}
+    Suppose we have the integral 
+    $$
+        \int_{0}^{2\pi } \frac{d\theta }{1 + a \cos\theta },
+    $$
+    for $0 < a < 1$. Then using the previous coordinate transform, we have that the integral becomes 
+    $$
+        \oint \frac{1}{1+a \frac{z^{2}+1}{2z}} \frac{-i \, dz}{z} = -i \oint \frac{2 \, dz}{2z + a(z^{2}+1)}.
+    $$
+    The zeros of that denominator are 
+    $$
+        z_{\pm} = \frac{-1 \pm \sqrt{1-a^{2}}}{a}.
+    $$
+    We observe that for $0 < a < 1$, the positive solution will stay within the unit circle while the negative one will always sit outside it. So writing $az^{2} + 2z + a = a(z^{2} + \frac{2}{a}z + 1) = a(z-z_{+})(z-z_{-})$, we have that the integral is 
+    $$
+        -\frac{2i}{a}\oint \frac{dz}{(z-z_{+})(z-z_{-})}.
+    $$
+    This is a simple pole at $z- z_{+}$, which means we can use the residue theorem:
+    $$
+        I = \mathrm{Res}(z_{+}) = \lim_{z\rightarrow z_{+}}((z-z_{+})\frac{1}{(z-z_{+})(z-z_{-})}) = \frac{1}{(z_{+} - z_{-})}.
+    $$
+\end{example}
+We can also do indefinite integrals that are ordinarily tricky. 
+\begin{example}
+    Let
+    $$
+        I = \int_{-\infty}^{\infty} \frac{ dx}{x^{4} + 4}.
+    $$
+    We can attempt to re-engineer this into a closed-loop integral in the complex plane. The way we go about doing this is by creating an arc that extends into the complex plane and loops back to the starting point. Basically, we will start at $-\infty$, go to $\infty$, and create an arc into the complex plane that loops back to $-\infty$. We then look for residues within the arc and use that to evaluate our integral. Formally, this means taking the integral of $f(z)$ along an arc of radius $R$ and showing that as $R \rightarrow \infty$, the integral approaches 0:
+    $$
+        \lim_{R \rightarrow \infty} \int_{\text{arc}} f(z) \, dz = 0.
+    $$
+    For a constant radius arc, we have that $z = R e^{i\phi } \rightarrow dz = z \, i \, d\phi$. So we work with inequalities:
+    $$
+        \left|  \int_{\phi_{1}}^{\phi_{2}} zf(z) \, i \, d\phi\right| \leq \int_{\phi_{1}}^{\phi_{2}} \left| f(z) \, z \right| \, i \, d\phi \leq \max_{\mathrm{arc}} (zf(z)) \cdot (\phi_{2} - \phi_{1})
+    $$
+    So we need that $z f(z) \rightarrow 0$ as the radius of the arc approaches infinity. This applies for our function since $z f(z) \rightarrow \frac{1}{R^{3}} \rightarrow 0$ as $R \rightarrow \infty$. So now we have to find the residues of the function 
+    $$
+        f(z) = \frac{1}{z^{4} + 4}.
+    $$
+    This is singular when $z^{4} = -4 \rightarrow z_{i} = \{1 + i, 1-i, -1+i, -1-i\}$. The first and third of the roots are the poles within the arc. So we compute the residues about these points 
+    $$
+        \mathrm{Res}(z_{1})= \frac{-1-i}{16}, \quad \mathrm{Res}(z_{3}) = \frac{1-i}{16}.
+    $$
+    This means that the integral is
+    $$
+        \int_{-\infty}^{\infty} \frac{dx}{x^{4} + 4} = 2\pi i (\mathrm{Res}(z_{1}) + \mathrm{Res}(z_{3})) = \frac{\pi }{4}.
+    $$
+\end{example}
+\newpage
+Trick that is used in Black hole perturbation research: for a second order equation $y'' + P(x)y' + Q(x)y =0$, we can use the trick 
+$$
+    y = Z(x) \exp(-\frac{1}{2} \int P(x) dx)
+$$
+to simplify the differential equation to 
+$$
+    Z'' + q(x) Z = 0,
+$$
+where $q(x)$ is given as 
+$$
+    q(x) = Q(x) - \frac{1}{2}P'(x) - \frac{1}{4} P^{2}(x).
+$$
+\end{document}

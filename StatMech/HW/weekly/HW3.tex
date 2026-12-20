@@ -1,0 +1,80 @@
+\documentclass[../HW]{subfiles}
+
+\begin{document}
+    \section{HW3}
+\begin{problem*}[1.41]
+    To measure the heat capacity of an object, all you usually have to do is put it in thermal contact with another object whose heat capacity you know. As an example, suppose that a chunk of metal is immersed in boiling water (100$^{\circ}$C), then is quickly transferred into a Styrofoam cup containing 250 g of water at 20$^{\circ}$C. After a minute or so, the temperature of the contents of the cup is 24$^{\circ}$C. Assume that during this time no significant energy is transferred between the contents of the cup and the surroundings. The heat capacity of the cup itself is negligible.
+    \begin{enumerate}[label=\alph*)]
+        \item How much heat is lost by the water?
+        \item How much heat is gained by the metal?
+        \item What is the heat capacity of this chunk of metal?
+        \item If the mass of the chunk of metal is 100 g, what is its specific heat capacity?
+    \end{enumerate}
+\end{problem*}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item The water goes from $20^{\circ}$ to $24^{\circ}$ degrees, so the water actually gains heat instead of losing it. The specific heat capacity of water is $c=\qty{4.186}{\J\per\g\per\K}$. For $\qty{250}{\g}$ of water, we have that 
+        $$
+            Q = mc\Delta T = \qty{250}{\g} \cdot \qty{4.186}{\J\per\g\per\K} \cdot \qty{4}{\K} = \qty{4186}{\J}.
+        $$
+        \item Since the heat capacity of the cup is negligible and there is no significant transfer of energy between the cup and it's surroundings, we have that $Q = -\qty{4186}{\J}$ for the metal.
+        \item We have 
+        $$
+            C = \frac{\qty{-4186}{\J}}{\qty{24}{\K} - \qty{100}{\K}} = \qty{55.08}{\J\per\K}.
+        $$
+        \item If the metal is $\qty{100}{\g}$, then
+        $$
+            c = \frac{C}{m} = \qty{5.51}{\J\per\g\per\K}.
+        $$
+    \end{enumerate}
+\end{solution}
+\begin{problem*}[1.53]
+    Look up the enthalpy of formation of atomic hydrogen in the back of this book. This is the enthalpy change when a mole of atomic hydrogen is formed by dissociating 1/2 mole of molecular hydrogen (the more stable state of the element). From this number, determine the energy needed to dissociate a single H$_{2}$ molecule, in electron-volts.
+\end{problem*}
+\begin{solution}
+    The enthalpy of formation of atomic hydrogen is $\qty{217.97}{\kilo\J}$. This means to disassociate $\qty{0.5}{\mole} = 3.011 \cdot 10^{23}$ atoms of H$_{2}$ requires $\qty{217.97}{\kilo\J}$. So disassociate one atom of H$_{2}$ requires 
+    $$
+        \frac{\qty{217.97}{\kilo\J}}{3.011 \cdot 10^{23}} = \qty{7.24e-19}{\J}
+    $$
+    per atom. In eV, this is 
+    $$
+        \qty{7.24e-19}{\J} \frac{\qty{1}{\electronvolt}}{\qty{1.602e-19}{\joule}} = \qty{4.52}{\electronvolt}.
+    $$
+\end{solution}
+\begin{problem*}[1.56]
+    Calculate the rate of heat conduction through a layer of still air that is 1 mm thick, with an area of 1 m$^{2}$, for a temperature difference of 20$^{\circ}$C.
+\end{problem*}
+\begin{solution}
+    The Fourier heat conduction law tells us 
+    $$
+        \frac{Q}{\Delta t} = -\frac{k_{t} A \Delta T}{\Delta x}.
+    $$
+    The Fourier heat coefficient for air is relatively small at $k_{t} = \qty{0.026}{\watt\per\meter\per\K}$ at room temperatures. This means 
+    $$
+        \frac{Q}{\Delta t} = - \frac{\qty{0.026}{\watt\per\meter\per\K}\cdot\qty{1}{\meter\squared}\cdot \qty{20}{\K}}{\qty{1e-3}{\meter}} = \qty{520}{\watt}.
+    $$
+\end{solution}
+\begin{problem*}[1.63]
+    At about what pressure would the mean free path of an air molecule at room temperature equal 10 cm, the size of a typical laboratory apparatus?
+\end{problem*}
+\begin{solution}
+    We know that the mean free path is given by 
+    \begin{align*}
+        \pi (2r)^{2}\ell &= \frac{V}{N} \\
+        \Rightarrow \ell &= \frac{1}{4\pi r^{2}} \frac{V}{N}.
+    \end{align*}
+    By the ideal gas law, 
+    \begin{align*}
+        \frac{V}{N} &= \frac{kT}{P} \\
+        \ell &= \frac{1}{4 \pi r^{2}} \frac{kT}{P} \\
+        P &= \frac{1}{4\pi r^{2}} \frac{kT}{\ell}.
+    \end{align*}
+    Plugging in the appropriate values, we find 
+    \begin{align*}
+        P &= \frac{1}{4\pi \underbrace{(\qty{1.50e-10}{\meter})^{2}}_{\text{from textbook}}} \frac{\qty{1.38e-23}{\meter\squared\kilogram\per\second\squared\per\kelvin}\cdot\qty{300}{\kelvin}}{\qty{1e-1}{\meter}} \\
+        &= \qty{0.146}{\pascal} \approx \qty{1.44e-6}{\atm}.
+    \end{align*}
+\end{solution}
+\newpage
+
+\end{document}

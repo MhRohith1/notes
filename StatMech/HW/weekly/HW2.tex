@@ -1,0 +1,111 @@
+\documentclass[../HW]{subfiles}
+
+\begin{document}
+    \section{HW2}
+\begin{problem*}[1.28]
+    Estimate how long it should take to bring a cup of water to boiling temperature in a typical 600-watt microwave oven, assuming that all the energy ends up in the water. (Assume any reasonable initial temperature for the water.) Explain why no heat is involved in this process.
+\end{problem*}
+\begin{solution}
+    Let's assume a water temperature of 300K. The boiling point of water is 373.15K. The potential energy of water can be read as $U = mc_{p}T$, where $m$ is the mass of the water, $T$ the temperature and $c_{p}$ the specific heat. For water,
+    $$
+        c_{p} = \frac{4.184 \text{ J}}{\text{g } ^{\circ}\text{C}}.
+    $$
+    Then, over the course of heating, the water gains an energy of 
+    $$
+        \Delta U = mc_{p} \Delta T.
+    $$
+    Since we are imparting $P = 600$ J/s into the system, we have that the time needed to heat the water to some temperature is 
+    $$
+        \Delta t = \frac{\Delta U}{P} = \frac{mc_{p}\Delta T}{P}.
+    $$
+    A cup of water is 236.6 grams of water. So we have 
+    \begin{align*}
+        \Delta t &= \frac{236.6 \cdot 4.184 \cdot (73.15)}{600} \\
+        &= 120.69 \text{ s}
+    \end{align*}
+    or around two minutes. In this case, heat is not involved because heat is the transfer of energy through temperature gradients. In this case, the water is being heated directly by radiation. The microwave does work on the water, and there is no place for the water heat to escape.
+\end{solution}
+\begin{problem*}[1.32]
+    By applying a pressure of 200 atm, you can compress water to 99\% of its usual volume. Sketch this process (not necessarily to scale) on a PV diagram, and estimate the work required to compress a liter of water by this amount. Does the result surprise you?
+\end{problem*}
+\begin{solution}
+    We treat this as an isothermic process. Let $V_{i}$ be the initial volume of the water. Since this is water, we cannot use the ideal gas law to get $P$ as a function of $V$. Instead, we just approximate the curve describe the relation between pressure and volume in this regime as a straight line through $(V_{i}, P_{i})$ and $(V_{f}, P_{f})$. For this set up, $(V_{i}, P_{i}) = (1 \text{ L}, 1\text{ atm})$ and $(V_{f}, P_{f}) = (0.99 \text{ L}, 200 \text{ atm})$. So we can find the area under this straight line approximation as 
+    \begin{align*}
+        W &= [(0.01 \text{ L}) \cdot 1 \text{ atm} + \frac{1}{2} (0.01 \text{ L} \cdot 199 \text{ atm})] \\
+        &= 1.005 \text{ L} \cdot \text{atm} \approx 101.832 \text{ J}.
+    \end{align*}
+    \begin{center}
+        \begin{tikzpicture}[scale=0.6]
+    
+            % Axes
+            \draw[->, thick] (0,0) -- (8,0)
+                node[right] {$V$};
+            \draw[->, thick] (0,0) -- (0,6)
+                node[above] {$P$};
+    
+            % Important x-values
+            \draw (2,0.1) -- (2,-0.1)
+                node[below] {$0.99\,\mathrm{L}$};
+            \draw (7,0.1) -- (7,-0.1)
+                node[below] {$1.00\,\mathrm{L}$};
+    
+            % Important y-values
+            \draw (0.1,0.5) -- (-0.1,0.5)
+                node[left] {$1\,\mathrm{atm}$};
+            \draw (0.1,5) -- (-0.1,5)
+                node[left] {$200\,\mathrm{atm}$};
+    
+            % Shade work area
+            \fill[gray, opacity=0.2]
+                (2,0) -- (2,5) -- (7,0.5) -- (7,0) -- cycle;
+    
+            % Linear P(V) approximation
+            \draw[thick, ->]
+                (7,0.5) -- (2,5);
+    
+            % Endpoint dots
+            \fill (7,0.5) circle (2pt);
+            \fill (2,5) circle (2pt);
+    
+            % Endpoint labels
+            \node[above right] at (7,0.5)
+                {$(V_i,P_i)$};
+            \node[above right] at (2,5)
+                {$(V_f,P_f)$};
+    
+        \end{tikzpicture}
+    \end{center}
+\end{solution}
+\begin{problem*}[1.35]
+    Derive equation 1.40 from equation 1.39.
+\end{problem*}
+\begin{solution}
+    Equation 1.39 states $V_{f}T_{f}^{\frac{f}{2}} = V_{i}T_{i}^{\frac{f}{2}}$, where the subscript $f$ denotes the final state, and the $f$ on the numerator denotes the degrees of freedom of the system. Applying the ideal gas law $PV=Nk_{B}T$, we find that $T_{f} = \frac{P_{f}V_{f}}{Nk_{B}}$. We supply this back to equation 1.39 to find
+    $$
+        V_{f}(\frac{P_{f}V_{f}}{Nk_{B}})^{\frac{f}{2}} = V_{i}T_{i}^{\frac{f}{2}}.
+    $$
+    Since $Nk_{B}$ is a constant (for any closed system), we have that 
+    $$
+        P_{f} V_{f}^{\frac{2 + f}{2}} = \text{constant}
+    $$
+    since $V_{i}T_{i}^{\frac{f}{2}}$ are also constants. This is precisely equation 1.40, as desired.
+\end{solution}
+\begin{problem*}[1.37]
+    In a Diesel engine, atmospheric air is quickly compressed to about 1/20 of its original volume. Estimate the temperature of the air after compression, and explain why a Diesel engine does not require spark plugs.
+\end{problem*}
+\begin{solution}
+    This is an adiabatic process because the gas compression happens so fast that the heat that the molecules gain can't dissipated. The gas is also sufficiently insulated from the surrounding environment. We know that the quantity $VT^{\frac{f}{2}}$ is constant in an adiabatic process. Atmospheric gas is mostly composed of diatomic molecules like N$_{2}$ and O$_{2}$. These molecules have 5 degrees of freedom: 3 translational degrees and only 2 rotational degrees (since they are symmetric about their bond axis). Let $V_{i} = V$ and let $T_{i} = T$. This means 
+    \begin{align*}
+        VT^{\frac{f}{2}} &= (\frac{1}{20}V)T_{f}^{\frac{f}{2}} \\
+        T_{f}^{\frac{f}{2}} &= 20 T^{\frac{f}{2}} \\
+        T_{f} &= T \cdot ({20})^{\frac{2}{f}}.
+    \end{align*}
+    If we take the initial temperature of the gas to be room temperature (300K), then
+    $$
+        T_{f} = 300 \cdot (20)^{\frac{2}{5}} \approx 994.34 \text{K}
+    $$
+    or approximately 721.19$^{\circ}$C. This is incredibly hot, which explains why diesel engine doesn't need spark plugs. Importantly, molecules like N$_{2}$ and O$_{2}$ have characteristic vibrational temperatures far higher than 1000K, which means that the degrees of freedom of the gas does not change as the combustion process occurs, justifying our use of the adiabatic equation. The diesel in an engine ignites at temperatures of 210$^{\circ}$C, so that the mere compression of the chamber is sufficient to ignite the fuel without the need for spark plugs.
+\end{solution}
+\newpage
+
+\end{document}

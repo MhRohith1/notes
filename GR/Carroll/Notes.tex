@@ -1,0 +1,36 @@
+\documentclass[frame]{scrartcl}
+\usepackage{needspace}
+\usepackage{graphicx}
+% \usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{musicography}
+\usepackage{../../RM}
+\usepackage{derivative}
+\usepackage{cleveref}
+\usepackage{tikz}
+\usepackage{subfiles}
+\usetikzlibrary{arrows.meta}
+
+\title{Relativity Theory I: Lecture Notes}
+\author{Rohith Muthukumar}
+\date{\today}
+
+\numberwithin{theorem}{subsection}
+\numberwithin{problem}{subsection}
+\numberwithin{example}{subsection}
+\numberwithin{definition}{subsection}
+\numberwithin{proposition}{subsection}
+\numberwithin{remark}{subsection}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\subfile{sections/introduction.tex}
+\subfile{sections/curvature.tex}
+\subfile{sections/gravitation.tex}
+\subfile{sections/schwarzchild.tex}
+\subfile{sections/perturbation.tex}
+\end{document}

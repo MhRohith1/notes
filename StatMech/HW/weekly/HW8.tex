@@ -1,0 +1,128 @@
+\documentclass[../HW]{subfiles}
+
+\begin{document}
+    \section{HW8}
+    \begin{problem}[4.1]
+        Recall Problem 1.34, which concerned an ideal diatomic gas taken around a rectangular cycle on a PV diagram. Suppose now that this system is used as a heat engine, to convert the heat added into mechanical work.
+        \begin{enumerate}[label=\alph*)]
+            \item Evaluate the efficiency of this engine for the case $V_{2} = 3V_{1}, P_{2} = 2P_{1}$.
+            \item Calculate the efficiency of an ``ideal" engine operating between the same temperature extremes.
+        \end{enumerate}
+    \end{problem}
+    \begin{solution}
+        \begin{enumerate}[label=\alph*)]
+            \item Since this is a ideal diatomic gas, we can write its internal energy as 
+            $$
+                U = \frac{f}{2}Nk_{B}T,
+            $$
+            where $f=5$. We compute $C_{V}$ and $C_{P}$ first:
+            $$
+                C_{V} = \frac{d}{dT} U = \frac{f}{2}Nk_{B}, \quad C_{P} = \frac{d}{dT} U + P \frac{dV}{dT} = \frac{f + 2}{2}Nk_{B}.
+            $$
+            For the first leg, the volume is kept constant while the pressure increases, so that we can compute the heat gained as 
+            $$
+                Q_{A} = C_{V} \Delta T.
+            $$
+            Since the pressure doubles, the temperature also doubles by the ideal gas law. So 
+            $$
+                Q_{A} = C_{V} T_{1} = \frac{5}{2} Nk_{B} T_{1} = \frac{5}{2} P_{1}V_{1}.
+            $$
+            Now the second leg. The pressure is kept constant while the volume of the system changes. Therefore,
+            $$
+                Q_{B} = C_{P} \Delta T.
+            $$
+            The temperature at the end of this process is triple the temperature of the end of leg 1, or 6 times the temperature of the initial system. So $\Delta T = 4T_{1}$. Therefore,
+            $$
+                Q_{B} = \frac{7}{2}Nk_{B} 4T_{1} = 14 P_{1}V_{1}.
+            $$
+            Now, the third leg. This is a constant volume process. The volume is triple the inital volume while the pressure is the same, so that the temperature is three times larger than the inital temperature. So $\Delta T = 3T_{1} - 6T_{1} = -3T_{1}$. Therefore, 
+            $$
+                Q_{C} = C_{V} \Delta T = -\frac{5}{2} Nk_{B} 3\Delta T_{1} = -\frac{15}{2} P_{1}V_{1}.
+            $$
+            For the last leg, the temperature returns to the initial condition, so that $\Delta T = T_{1} - 3T_{1} = -2T_{1}$. This is a constant pressure process, so that 
+            $$
+                Q_{D} = C_{P} \Delta T = -\frac{7}{2}Nk_{B} 2 T_{1} = -7 P_{1} V_{1}.
+            $$
+            So the input heat is 
+            $$
+                Q_{in} = \frac{33}{2}P_{1}V_{1},
+            $$
+            while the output heat is 
+            $$
+                Q_{out} = \frac{29}{2}P_{1}V_{1}
+            $$
+            so the useful mechanical work is
+            $$
+                W = \frac{4}{2}P_{1}V_{1}.
+            $$
+            We calculate the efficiency as 
+            $$
+                e = \frac{W}{Q_{in}} = \frac{4}{33}.
+            $$
+            \item From equation (4.5), we know that the ideal engine will be 
+            $$
+                e = 1 - \frac{T_{1}}{6T_{1}} = \frac{5}{6}.
+            $$
+        \end{enumerate}
+    \end{solution}
+    \begin{problem}[4.2]
+        At a power plant that produces 1 GW ($10^{9}$ watts) of electricity, the steam turbines take in steam at a temperature of 500$^{\circ}$ C, and the waste heat is expelled into the environment at 20$^{\circ}$C.
+        \begin{enumerate}[label=\alph*)]
+            \item What is the maximum possible efficiency of this plant?
+            \item Suppose you develop a new material for making pipes and turbine, which allows the maximum steam temperature to be raised to 600$^{\circ}$ C. Roughly how much money can you make in a year by installing your improved hardware, if you sell the additional electricity for 5 cents per kilowatt-hour? (Assume that the amount of fuel consumed at the plant is unchanged.)
+        \end{enumerate}
+    \end{problem}   
+    \begin{solution}
+        \begin{enumerate}[label=\alph*)]
+            \item We use equation 4.5. Converting to kelvin so that $500^{\circ}C = \qty{873.15}{\kelvin}$ and $20^{\circ}C=\qty{293.15}{\kelvin}$, we have that the maximum efficiency of this engine as 
+            $$
+                e_{1} = 1-\frac{293.15}{773.15} = 0.6208.
+            $$
+            \item The new maximum efficiency for this plant is 
+            $$
+                e_{2} = 1-\frac{293.15}{873.15} = 0.664.
+            $$
+            $10^{6}$ kilowatts form a gigawatt. To produce 1 gigawatt based on the previous efficiency, we would require an input heat-flow of $e = \frac{W}{Q_{h}} \rightarrow e = \frac{dW / dt}{dQ_{h} / dt}$, so that 
+            $$
+                \frac{dQ_{h}}{dt} = \frac{\qty{1}{\giga\watt}}{1-\frac{293.15}{773.15}} = \qty{1.611}{\giga\watt}.
+            $$
+            With this much input heat flow, under the new efficiency, we would produce 
+            $$
+                W = e_{2} \cdot \qty{1.611}{\giga\watt} \approx \qty{1.069}{\giga\watt},
+            $$
+            which is an exta $\qty{69945.503}{\kilo\watt}$. Therefore, we would make 
+            $$
+                \qty{69945.503}{\kilo\watt} \cdot \frac{5 \, \mathrm{c}}{1 \mathrm{h} \cdot \mathrm{kW}} = 349727.5191 \, \frac{\mathrm{c}}{1 \mathrm{h}}.
+            $$
+            There are 8760 hours in a year. So, in a year, we would make
+            $$
+                \$3497.275191 \, \frac{1}{1 \mathrm{h}} \cdot \frac{8760 \, \mathrm{h}}{1 \, \mathrm{yr}} \approx \$ \frac{ 30.6 \cdot 10^{6}}{1 \, \mathrm{yr}}
+            $$
+            or 30.6 million extra dollars per calendar year.
+        \end{enumerate}
+    \end{solution} 
+    \begin{problem}[4.3 (a, b)]
+        A power plant produces 1 GW of electricity, at an efficiency of 40\% (typical of today’s coal-fired plants).
+        \begin{enumerate}[label=\alph*)]
+            \item At what rate does this plant expel waste heat into its environment?
+            \item Assume first that the cold reservoir for this plant is a river whose flow rate is $\qty{100}{\cubic\meter \per \second}$. By how much will the temperature of the river increase?
+        \end{enumerate}
+    \end{problem}
+    \begin{solution}
+        \begin{enumerate}[label=\alph*)]
+            \item We compute 
+            $$
+                \frac{dQ_{h}}{dt} = \frac{dW}{dt} \cdot e^{-1} = \qty{2.5}{\giga\watt}.
+            $$
+            Since only $\qty{1}{\giga\watt}$ of electricity is produced, we have that this plant expels waste heat into its environment at a rate of 
+            $$
+                \frac{dQ_{c}}{dt} = \qty{1.5}{\giga\watt}.
+            $$
+            \item Each second, the heat released from this process comes into contact with $\qty{100}{\cubic\meter}$ of water. Per second, there is $\qty{0.5}{\giga\joule}$ coming into contact with the $\qty{100}{\cubic\meter}$ of water. 100 cubic meters of water weighs $10^{5}$ kilograms. By the heat capacity of water, we have that 
+            \begin{align*}
+                \qty{1.5 e 9}{\joule} &= \qty{4186}{\joule\per\kilo\gram\per\kelvin} \cdot \qty{1e 5}{\kilogram} \cdot \Delta T \\
+                \Delta T &= \qty{3.58}{\kelvin}.
+            \end{align*}
+        \end{enumerate}
+    \end{solution}
+\end{document}

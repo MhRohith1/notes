@@ -1,0 +1,322 @@
+\documentclass[8pt,letterpaper,landscape]{extarticle}
+\usepackage[margin=0.30in]{geometry}
+\usepackage{amsmath,amssymb,multicol,microtype,siunitx}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.15in}
+\setlength{\multicolsep}{3pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\renewcommand{\arraystretch}{0.95}
+\tcbset{colback=white,colframe=black,colbacktitle=black,coltitle=white,
+fonttitle=\bfseries,boxrule=.6pt,arc=2pt,left=4pt,right=4pt,
+top=3pt,bottom=3pt,toptitle=2pt,bottomtitle=2pt,before skip=4pt,after skip=4pt}
+\DeclareSIUnit\atmosphere{atm}
+\DeclareSIUnit\calorie{cal}
+\newcommand{\kb}{k_{\mathrm B}}
+\newcommand{\qin}{Q_{\mathrm h}}
+\newcommand{\qout}{Q_{\mathrm c}}
+\begin{document}
+\begin{center}{\Large\bfseries PHY 369 --- THERMAL PHYSICS MIDTERM FORMULA SHEET}\end{center}
+\vspace{-8pt}
+\begin{multicols*}{3}
+\begin{tcolorbox}[title=Fundamental Constants]
+$\kb=\qty{1.381e-23}{\joule\per\kelvin}=\qty{8.62e-5}{\electronvolt\per\kelvin}$.
+
+$N_{\mathrm A}=6.022\times10^{23}\ \mathrm{mol}^{-1}$.
+
+$R=\qty{8.314}{\joule\per\mole\per\kelvin}=\qty{0.08206}{\liter\atmosphere\per\mole\per\kelvin}$.
+
+$h=\qty{6.626e-34}{\joule\second}=\qty{4.135e-15}{\electronvolt\second}$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Dimensional Analysis]
+$\qty{1}{\liter}=\qty{0.001}{\cubic\meter}=\qty{1000}{\cubic\centi\meter}$.
+
+$\qty{1}{\atmosphere}=\qty{101325}{\pascal}$.
+
+$\qty{1}{\joule}=\qty{6.242e18}{\electronvolt}$.
+
+$\qty{1}{\calorie}=\qty{4.186}{\joule}$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Some Quantum]
+Photon $p=h/\lambda=\hbar k$, $E=h\nu=\hbar\omega$.
+
+$\hbar=h/(2\pi)$; recoil $E_r=p^2/(2m)$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Ideal Gas Law]
+$PV=nRT=N\kb T$, with $n$ moles and $N$ molecules.
+
+$P V=Nm\langle v_x^2\rangle$; $\kb T=m\langle v_x^2\rangle$.
+
+$v_{\mathrm{rms}}=\sqrt{3\kb T/m}$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Degrees of Freedom / Equipartition]
+Each \emph{active quadratic energy term} contributes $\frac12\kb T$:
+$\displaystyle U=\frac{f}{2}N\kb T$ for the classical idealized model.
+
+Monatomic gas: $f=3$; diatomic gas near room $T$: $f=5$ (three translations + two rotations).
+
+Each active vibrational mode contributes \emph{two} terms (kinetic + potential). Classical 3D harmonic solid: $f=6$ terms/atom, $U=3N\kb T$.
+
+\textbf{Liquids:} no universal $f=3$ rule; use measured heat capacities.
+\end{tcolorbox}
+\begin{tcolorbox}[title={Heat, Work, Process Types}]
+Schroeder convention: $\Delta U=Q+W_{\mathrm{on}}$.
+
+For reversible/quasistatic $PV$ work: $\delta W_{\mathrm{on}}=-P\,dV$.
+
+Isothermal: $T$ fixed (ideal gas $\Delta U=0$). Adiabatic: $Q=0$, \emph{not} necessarily $T$ fixed. Isochoric: $dV=0$. Isobaric: $dP=0$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Large Numbers / Multiplicity]
+$N!\simeq\sqrt{2\pi N}(N/e)^N$, 
+$\ln N!\simeq N\ln N-N+\frac12\ln(2\pi N)$.
+
+Independent systems: $\Omega_{\rm total}=\Omega_1\Omega_2$.
+$P(\mathrm{macrostate})=\Omega_{\mathrm{macro}}/\Omega_{\mathrm{accessible}}$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Reversible Ideal-Gas Adiabats]
+Ideal gas, constant $f$, \emph{reversible and adiabatic}:
+\[
+P V^\gamma=\mathrm{const},\quad T V^{\gamma-1}=\mathrm{const},
+\quad\gamma=\frac{C_P}{C_V}=1+\frac2f.
+\]
+Equivalent: $VT^{f/2}=\mathrm{const}$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Heat Capacities]
+$\delta Q_{\rm rev}=C\,dT$ for the specified path.
+
+Specific heat $c=C/m$; $C_V=(\partial U/\partial T)_V$;
+$C_P=(\partial H/\partial T)_P$.
+
+Ideal gas: $C_V=\frac f2N\kb$, $C_P=C_V+N\kb$.
+
+Heating at constant $P$: $Q=\Delta H$ (only $PV$ work).
+\end{tcolorbox}
+\begin{tcolorbox}[title=Einstein Solid]
+$N$ oscillators, $q$ indistinguishable quanta:
+\[\Omega(N,q)=\binom{N+q-1}{q}.\]
+Large $N,q$:
+$\ln\Omega\simeq(N+q)\ln(N+q)-N\ln N-q\ln q$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Entropy and Thermodynamic Identity]
+$S=\kb\ln\Omega$; $\displaystyle\frac1T=\left(\frac{\partial S}{\partial U}\right)_{V,N}$, 
+$\displaystyle\frac PT=\left(\frac{\partial S}{\partial V}\right)_{U,N}$.
+
+At fixed $N$: $\boxed{dU=T\,dS-P\,dV}$, hence
+\[dS=\frac{dU+P\,dV}{T}.\]
+\textbf{Only for reversible heat:} $\delta Q_{\rm rev}=T\,dS$.
+For irreversible processes $\Delta S_{\rm universe}\ge0$.
+
+Ideal gas: $\Delta S=C_V\ln(T_f/T_i)+N\kb\ln(V_f/V_i)$ (constant $C_V$).
+\end{tcolorbox}
+\begin{tcolorbox}[title=Paramagnetism]
+For moments $\mu$ aligned/anti-aligned with $B$:
+$U=\mu B(N_\downarrow-N_\uparrow)$;
+$M=-U/B$;
+\[U=-N\mu B\tanh\!\left(\frac{\mu B}{\kb T}\right).\]
+$S_{\max}=N\kb\ln2$ at equal populations.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Enthalpy --- Key Bridge]
+$\boxed{H=U+PV}$; at fixed $N$, $dH=T\,dS+V\,dP$.
+
+For flowing matter $h=u+Pv$ (specific or molar form), including the pressure/flow work required to move fluid through a device.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Steady-Flow First Law / Flow Work]
+$H=U+PV$: $PV$ is the \emph{flow-work} contribution at the inlet or outlet.
+
+For equal mass in/out (per mole or kg), neglecting changes in bulk KE and gravitational PE:
+\[\boxed{h_{\rm out}-h_{\rm in}=q-w_{s,\rm out}}.\]
+Rate form for multiple outlets:
+\[\boxed{\dot Q-\dot W_{s,\rm out}
+=\sum_{\rm out}\dot n_i\bar h_i-\sum_{\rm in}\dot n_i\bar h_i}.\]
+$\bar h$: molar enthalpy; $\dot n_i$: mol/s. If $q=w_s=0$, \emph{total enthalpy flow} is conserved, not necessarily each stream's enthalpy.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Joule--Thomson Throttling]
+\centering
+\begin{tikzpicture}[>=Latex, font=\scriptsize, x=.82cm,y=.8cm]
+\draw[thick] (0,1)--(1.35,1)--(1.65,.63)--(1.95,1)--(3.3,1);
+\draw[thick] (0,0)--(1.35,0)--(1.65,.37)--(1.95,0)--(3.3,0);
+\draw[->,very thick,orange!80!black] (.2,.5)--(1.25,.5);
+\draw[->,very thick,blue!70!black] (2.05,.5)--(3.05,.5);
+\node[above] at (.65,1) {$P_h,T_{\rm in}$};
+\node[above] at (2.65,1) {$P_l,T_{\rm out}$};
+\node[below] at (1.65,-.12) {restriction};
+\end{tikzpicture}
+\raggedright
+Ideal insulated steady throttle, no shaft work, negligible KE change:
+\[\boxed{h_{\rm in}=h_{\rm out}},\quad P_{\rm out}<P_{\rm in}.\]
+$\displaystyle\mu_{\rm JT}=\left(\frac{\partial T}{\partial P}\right)_H$, 
+$\Delta T\simeq\mu_{\rm JT}\Delta P$.
+
+If $\mu_{\rm JT}>0$, pressure drop ($\Delta P<0$) cools; if $\mu_{\rm JT}<0$, it heats. Ideal gas: $h=h(T)$, so $\mu_{\rm JT}=0$. Real-gas behavior matters. Throttling is \emph{irreversible}: $s_{\rm out}>s_{\rm in}$ despite $q\simeq0$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Trap Checklist]
+\textbf{1.} Always specify the system boundary. 
+\textbf{2.} $Q=0$ does \emph{not} imply $\Delta S=0$.
+\textbf{3.} $h=\mathrm{const}$ does \emph{not} imply $T=\mathrm{const}$ for real fluids.
+\textbf{4.} No external heat to an exchanger $\ne$ no internal heat transfer.
+\textbf{5.} Track all liquid \emph{and} vapor outlet branches.
+\textbf{6.} Distinguish electrical $W_{\rm in}$ from $W_{\rm out}$; use absolute heat magnitudes in COPs.
+\textbf{7.} Only the \emph{reversible} device reaches Carnot efficiency/COP bounds.
+\end{tcolorbox}
+\end{multicols*}
+
+\newpage
+\begin{center}{\Large\bfseries CHAPTER 4 --- ENGINES, REFRIGERATION, THROTTLING, LIQUEFACTION}\end{center}
+\vspace{-8pt}
+\begin{multicols*}{3}
+
+\begin{tcolorbox}[title=Energy-Flow Diagrams: Heat Engine]
+\centering
+\begin{tikzpicture}[>=Latex, font=\scriptsize, x=1cm, y=1cm]
+\node[draw,rounded corners,minimum width=1.3cm,minimum height=.43cm,fill=orange!12] (hot) at (0,1.15) {Hot $T_h$};
+\node[draw,rounded corners,minimum width=1.3cm,minimum height=.43cm] (dev) at (0,0) {Engine};
+\node[draw,rounded corners,minimum width=1.3cm,minimum height=.43cm,fill=blue!10] (cold) at (0,-1.15) {Cold $T_c$};
+\draw[->,thick,orange!80!black] (hot)--node[right] {$Q_h$} (dev);
+\draw[->,thick,blue!70!black] (dev)--node[right] {$Q_c$} (cold);
+\draw[->,thick,teal!70!black] (dev.east)--++(1.4,0) node[right] {$W_{\rm out}$};
+\end{tikzpicture}
+\end{tcolorbox}
+\begin{tcolorbox}[title=Engine Efficiency / Carnot Bound]
+Positive magnitudes: $Q_h=Q_c+W_{\rm out}$.
+\[\eta=\frac{W_{\rm out}}{Q_h}=1-\frac{Q_c}{Q_h},\qquad
+\eta\le 1-\frac{T_c}{T_h}.\]
+Equality only for a reversible Carnot engine. $T_c,T_h$ in kelvin; engine absorbs $Q_h$, rejects $Q_c$, delivers work.
+
+Over a cycle $\Delta U=0$; on a $P$--$V$ plot, $W_{\rm by}=\oint P\,dV$ is positive for a clockwise loop (enclosed area).
+\end{tcolorbox}
+\begin{tcolorbox}[title=Energy-Flow Diagrams: Fridge / Heat Pump]
+\centering
+\begin{tikzpicture}[>=Latex, font=\scriptsize, x=1cm, y=1cm]
+\node[draw,rounded corners,minimum width=1.3cm,minimum height=.43cm,fill=orange!12] (hot) at (0,1.15) {Hot $T_h$};
+\node[draw,rounded corners,minimum width=1.3cm,minimum height=.43cm] (dev) at (0,0) {Fridge / HP};
+\node[draw,rounded corners,minimum width=1.3cm,minimum height=.43cm,fill=blue!10] (cold) at (0,-1.15) {Cold $T_c$};
+\draw[->,thick,orange!80!black] (dev)--node[right] {$Q_h$} (hot);
+\draw[->,thick,blue!70!black] (cold)--node[right] {$Q_c$} (dev);
+\draw[->,thick,teal!70!black] (1.45,0)--node[above] {$W_{\rm in}$} (dev.east);
+\end{tikzpicture}
+\end{tcolorbox}
+\begin{tcolorbox}[title=Fridge and Heat-Pump COP]
+For both: $Q_h=Q_c+W_{\rm in}$. 
+\[\mathrm{COP}_{\rm fridge}=\frac{Q_c}{W_{\rm in}}
+\le \frac{T_c}{T_h-T_c}.\]
+\[\mathrm{COP}_{\rm HP}=\frac{Q_h}{W_{\rm in}}
+\le \frac{T_h}{T_h-T_c}.\]
+For a given device $\mathrm{COP}_{\rm HP}=\mathrm{COP}_{\rm fridge}+1$. Fridge optimizes removal of $Q_c$; heat pump optimizes delivery of $Q_h$.  Both can have COP $>1$.
+
+If the fridge is at steady temperature, its cooling load is $\dot Q_c=\dot Q_{\rm leak}$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Second-Law Temperature Bound]
+Cyclic machine: $\Delta S_{\rm machine}=0$.
+
+Engine reservoirs: $\Delta S_{\rm univ}=-Q_h/T_h+Q_c/T_c\ge0$.
+
+Fridge/HP reservoirs: $\Delta S_{\rm univ}=Q_h/T_h-Q_c/T_c\ge0$.
+
+Reversible equality: $Q_h/T_h=Q_c/T_c$.
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Rankine Steam Cycle (Power Plant)]
+\centering
+\begin{tikzpicture}[>=Latex, font=\scriptsize, x=.83cm,y=.78cm,
+ dev/.style={draw,rounded corners,minimum width=1.32cm,minimum height=.52cm,align=center}]
+\node[dev] (pump) at (0,0) {Pump};
+\node[dev,fill=orange!12] (boiler) at (0,2.0) {Boiler};
+\node[dev] (turbine) at (3.0,2.0) {Turbine};
+\node[dev,fill=blue!10] (cond) at (3.0,0) {Condenser};
+\draw[->,thick] (pump)--node[left] {$2$} (boiler);
+\draw[->,thick] (boiler)--node[above] {$3$} (turbine);
+\draw[->,thick] (turbine)--node[right] {$4$} (cond);
+\draw[->,thick] (cond)--node[below] {$1$} (pump);
+\end{tikzpicture}
+\raggedright
+Per unit mass (neglect KE/PE):
+\[
+\begin{aligned}
+q_{\rm in}&=h_3-h_2 & (\text{boiler}),\\
+w_{\rm turb}&=h_3-h_4 & (\text{turbine}),\\
+q_{\rm out}&=h_4-h_1 & (\text{condenser}),\\
+w_{\rm pump}&=h_2-h_1 & (\text{pump}).
+\end{aligned}
+\]
+\[\eta=\frac{w_{\rm turb}-w_{\rm pump}}{q_{\rm in}}.\]
+Turbine and pump approx. adiabatic; boiler adds heat, condenser removes heat.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Vapor-Compression Refrigerator]
+\centering
+\begin{tikzpicture}[>=Latex,font=\scriptsize,x=.83cm,y=.78cm,
+ dev/.style={draw,rounded corners,minimum width=1.42cm,minimum height=.52cm,align=center}]
+\node[dev] (comp) at (0,2.0) {Compressor};
+\node[dev,fill=orange!12] (cond) at (3.0,2.0) {Condenser};
+\node[dev] (valve) at (3.0,0) {Throttle};
+\node[dev,fill=blue!10] (evap) at (0,0) {Evaporator};
+\draw[->,thick] (comp)--node[above] {$2$} (cond);
+\draw[->,thick] (cond)--node[right] {$3$} (valve);
+\draw[->,thick] (valve)--node[below] {$4$} (evap);
+\draw[->,thick] (evap)--node[left] {$1$} (comp);
+\end{tikzpicture}
+\raggedright
+\[\begin{aligned}
+w_{\rm in}&=h_2-h_1, & q_h&=h_2-h_3,\\
+h_3&=h_4, & q_c&=h_1-h_4.
+\end{aligned}\]
+\[\mathrm{COP}=\frac{h_1-h_4}{h_2-h_1}.\]
+Condenser rejects heat outside; evaporator absorbs heat inside; throttle drops pressure \emph{without shaft work}.
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Hampson--Linde Regenerative Cooling]
+\centering
+\begin{tikzpicture}[>=Latex,font=\scriptsize,x=.83cm,y=.86cm]
+\node[draw,rounded corners,align=center,minimum width=1.14cm,minimum height=.62cm] (comp) at (.1,2.25) {Compressor\\+ aftercooler};
+\node[draw,rounded corners,minimum width=1.87cm,minimum height=1.32cm,fill=gray!7] (hx) at (2.9,1.66) {\shortstack{Heat\\exchanger}};
+\node[draw,rounded corners,minimum width=.85cm,minimum height=.62cm] (jt) at (5.23,2.25) {Valve};
+\coordinate (sep) at (5.23,.9);
+\draw[->,thick,orange!80!black] (comp.east)--(hx.west |- comp.east);
+\draw[->,thick,orange!80!black] (hx.east |- jt.west)--(jt.west);
+\draw[->,thick,blue!70!black] (jt.south)--(sep);
+\draw[->,thick,blue!70!black] (sep)--(hx.east |- sep)--(hx.west |- sep)--(-.4,.9);
+\draw[->,thick,teal!70!black] (sep)--(5.23,.2) node[below] {Liquid product};
+\node[below,font=\tiny] at (1.1,.9) {cold return gas};
+\node[above,font=\tiny] at (4.5,2.58) {high $P$};
+\node[right,font=\tiny] at (5.35,1.28) {low $P$};
+\end{tikzpicture}
+\raggedright
+Heat exchanger: hot compressed gas is precooled by returning cold gas (opposite flow); streams do not mix. Valve: isenthalpic pressure drop creates cooling for suitable real gases. Repeated precooling makes liquefaction possible.
+
+For \emph{HX+valve only}: no external $Q$ or shaft work $\Rightarrow$ total inlet/outlet enthalpy flow equal. Compressor is \emph{outside} this boundary.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Hampson--Linde Liquid Fraction]
+Take 1 mol of high-$P$ incoming gas. Let fraction $x$ become liquid; remaining $1-x$ returns as low-$P$ gas. At steady state:
+\[\boxed{H_{\rm in}=(1-x)H_{\rm out}+xH_{\rm liq}}.\]
+These $H$ values are \emph{molar enthalpies} (Schroeder notation), not whole-stream total enthalpies. Hence
+\[\boxed{x=\frac{H_{\rm out}-H_{\rm in}}{H_{\rm out}-H_{\rm liq}}}.\]
+For ideal counterflow HX, low-$P$ returning gas exits HX at approximately incoming high-$P$ gas temperature (different pressures, so different molar enthalpies).
+\end{tcolorbox}
+
+\begin{tcolorbox}[title=Counterflow Heat Exchanger]
+\centering
+\begin{tikzpicture}[>=Latex, font=\scriptsize, x=1.5cm,y=.90cm]
+\draw[rounded corners,fill=orange!15,draw=orange!70!black] (0,.25) rectangle (3.2,.69);
+\draw[rounded corners,fill=blue!12,draw=blue!70!black] (0,-.50) rectangle (3.2,-.06);
+\draw[->,very thick,orange!85!black] (.25,.47)--(2.95,.47);
+\draw[->,very thick,blue!70!black] (2.95,-.28)--(.25,-.28);
+\node[above] at (.4,.69) {warm in}; \node[above] at (2.9,.69) {cooler out};
+\node[below] at (.4,-.50) {warmer out}; \node[below] at (2.9,-.50) {cold in};
+\end{tikzpicture}
+\raggedright
+No mixing; heat exchanged \emph{internally} through the separating wall. For an insulated, steady exchanger:
+\[\dot n_h(h_{h,\rm in}-h_{h,\rm out})
+=\dot n_c(h_{c,\rm out}-h_{c,\rm in}).\]
+In Hampson--Linde, return-gas and high-pressure molar flow rates \emph{differ} when liquid is extracted.
+\end{tcolorbox}
+
+
+\end{multicols*}
+\end{document}

@@ -1,0 +1,637 @@
+\documentclass[../Notes.tex]{subfiles}
+
+\begin{document}
+    \section{Perturbation Theory and Gravitational Waves}
+    \subsection{Linear Gravity and Gauge Transformations}
+    We verified the validity of the Einstein's equations that we came up with by 
+    passing to the weak-field, static limit. This allowed us to come up with the 
+    appropriate constant in the Einstein equation. In this chapter, we broaden our scope
+    of study by allowing the field to vary with time (dynamic field), but by still 
+    enforcing the weak-field limits apply.
+
+    We express the weak-field condition by enforcing that the metric can be decomposed
+    into a Minkowski term with a perturbation term:
+    $$
+        g_{\mu \nu } = \eta _{\mu \nu } + h_{\mu \nu }, 
+            \quad \left| h_{\mu \nu } \right| \ll 1.
+    $$
+    We work in coordinates where $\eta_{\mu \nu }$ retains its usual form. We perform
+    index raising and lowering using the Minkowski metric, which gives us 
+    $$
+        g^{\mu \nu } = \eta^{\mu \nu } - h^{\mu \nu },
+    $$
+    where $h^{\mu \nu } = \eta ^{\mu \sigma } \eta ^{\nu \lambda }h _{\sigma \lambda}$.
+    We could've also considered deviations / perturbations with some other background spacetime
+    instead of Minkowski. We can compute the Riemann tensor, Ricci tensor and Ricci scalar
+    from what we've developed so far. The main thing to note is that 
+    $\partial_{\mu } g_{\mu \nu } = \partial_{\mu } h_{\mu \nu }$ since the Minkowski metric
+    does not vary. If we are careful with the computation, we get that 
+    \begin{align*}
+        \Gamma^{\alpha}{}_{\mu \nu } &= \frac{1}{2}\eta ^{\alpha \beta} 
+            (\partial_{\mu }h_{\beta \nu } + \partial_{\nu }h_{\beta \mu } - \partial_{\beta }h_{\mu \nu }) \\
+        R_{\mu \nu } &= \frac{1}{2} (\partial_{\sigma }\partial_{\nu } h^{\sigma} {}_{\mu } 
+            + \partial_{\sigma }\partial_{\mu }h^{\sigma }{}_{\nu } - \partial_{\mu} \partial_{\nu} h 
+            - \square h_{\mu \nu }) \\
+        R &= \partial_{\mu }\partial_{\nu } h^{\mu \nu } - \square h,
+    \end{align*}
+    where $h = \eta^{\mu \nu }h_{\mu \nu } = h^{\mu }{}_{\mu }$ is the trace of the 
+    metric perturbation and $\square$ is d'Alembertian of flat space:
+    $$
+        \square = -\partial_{t}^{2} + \partial_{x}^{2} + \partial_{y}^{2} + \partial_{z}^{2}.
+    $$
+
+    The linearlized field equation is still $G_{\mu \nu } = 8\pi G T_{\mu \nu }$. We calculate
+    the stress-energy tensor $T_{\mu \nu }$ to zeroth order in $h_{\mu \nu }$. We exclude
+    higher order corrections because we are in the weak-field limit. Including higher-order
+    terms implies that the field is infact not weak. So the lowest non-vanishing perturbation
+    of the stress-energy tensor is of the same order as the perturbation. Also, to first order,
+    the conservation law is just $\partial_{\mu }T^{\mu \nu } = 0$. This is because
+    $$
+        \nabla_{\mu  }T^{\mu \nu } = \underbrace{\partial_{\mu }T^{\mu \nu}}_{O(\epsilon )} + 
+            \underbrace{\Gamma ^{\mu }{}_{\sigma \mu } T^{\sigma \nu }}_{O(\epsilon^{2})} + 
+            \underbrace{\Gamma^{\nu  }{}_{\sigma \mu} T^{\mu \sigma }}_{O(\epsilon ^{2})},
+    $$
+    and the only term of order $\epsilon$ is $\partial_{\mu }T^{\mu \nu }$. Usually, 
+    we are concerned with the vaccuum solution $R_{\mu \nu } = 0$. 
+
+    This is, however, not sufficient to solve for the perturbation. There is an issue in the fact
+    that there might be many coordinate systems where the metric might be able
+    to be written as $g_{\mu \nu } = \eta_{\mu \nu } + h_{\mu \nu }$. We formalize our notion
+    of gauges below.
+
+    Suppose that we have two different manifolds $M_{b}$ and $M_{p}$, which denote the background
+    and physical spacetimes, respectively. Also suppose that there exists a diffeomorphism
+    $\phi: M_{b} \rightarrow M_{p}$ that associates the two manifolds together. A linear
+    theory of gravity is a way to associate tensors and tensor fields in $M_{p}$ back to 
+    tensors and tensor fields in $M_{b}$. We suppose that $M_{b}$ is equipped with the 
+    Minkowski metric, while $M_{p}$ is endowed with some other metric $g_{\mu \nu }$. We 
+    would like to construct our theory of gravity as one taking place on $M_{b}$, so we need
+    to pullback the physical metric: we need to find $(\phi^{*}g)_{\mu \nu}$. We then use 
+    this pullback to define the perturbation:
+    \begin{equation}
+        \label{eqn:pullback-perturbation}
+        h_{\mu \nu } = (\phi ^{*}g)_{\mu \nu } - \eta _{\mu \nu }.
+    \end{equation}
+    Now, there may be many functions $\phi$ that exhibit the diffeomorphism between $M_{b}$
+    and $M_{p}$. If the gravitational fields on $M_{p}$ are weak, there may be \textit{some}
+    diffeomorphisms that exhibit our desired condition that $\left| h_{\mu \nu } \right| \ll 1$.
+    $g_{\mu \nu }$ obeys the Einstein equation in $M_{p}$ which means that the pullback 
+    will obey the `linear' Einstein equations (the equations using $R_{\mu \nu }$ and $R$
+    we derived earlier). We are interested in these diffeomorphisms. The fact that there are 
+    many such diffeomorphisms is the gauge invariance that we have to deal with.
+
+    It is a fact from differential geometry that a vector $\xi^{\mu }(x)$ generates a 
+    family of diffeomorphisms $\psi_{\epsilon }: M_{b} \rightarrow M_{b}$. Then, along with 
+    the pullback $\phi^{*}$, we can consider the pullback $(\phi \circ \psi_{\epsilon })^{*}$.
+    If the perturbation defined by $\phi$ is small and $\epsilon $ is small, then the perturbation
+    \begin{align*}
+        h^{(\epsilon)}_{\mu \nu } &= \left[(\phi \circ \psi_{\epsilon })^{*} g\right]_{\mu \nu } 
+            - \eta _{\mu \nu }\\
+        &= \left[(\psi_{\epsilon }^{*} \circ \phi^{*}) g\right]_{\mu \nu } - \eta_{\mu \nu }
+    \end{align*}
+    is also small. From \cref{eqn:pullback-perturbation}, we have that 
+    \begin{align*}
+        h^{(\epsilon )}_{\mu \nu} &= \psi^{*}_\epsilon (h
+            + \eta)_{\mu \nu } - \eta_{\mu \nu } \\
+        &= \psi^{*}_{\epsilon}(h_{\mu \nu }) + \psi^{*}_{\epsilon}(\eta_{\mu \nu }) - \eta_{\mu \nu }
+    \end{align*}
+    For small enough epsilon, it is the case that $\psi^{*}_{\epsilon} (h_{\mu \nu }) = h_{\mu \nu }$.
+    Meanwhile, the remaining term forms a Lie derivative:
+    \begin{align*}
+        h^{(\epsilon )}_\mu \nu &= \psi^{*}_{\epsilon}(h_{\mu \nu }) + \psi^{*}_{\epsilon}(\eta_{\mu \nu }) - \eta_{\mu \nu } \\
+        &= h_{\mu \nu } + \epsilon (\frac{\psi^{*}_{\epsilon }(\eta_{\mu \nu }) - \eta_{\mu \nu }}{\epsilon }) \\
+        &= h_{\mu \nu } + \epsilon \mathcal{L}_\xi \eta_{\mu \nu }.
+    \end{align*}
+    It is a fact that the Lie derivative of the metric along a vector field $\xi ^{\mu }$
+    is given by $\mathcal{L}_\xi g_{\mu \nu } = 2 \noautosize{\nabla_{(\mu } \xi_{\nu)}}$.
+    In this context, the spacetime is flat and the covariant derivative becomes an ordinary
+    derivative. So we have that 
+    \begin{equation}
+        \label{eqn:def-gauge}
+        h^{(\epsilon)}_{\mu \nu } = h_{\mu \nu } + 2\epsilon\noautosize{\partial_{(\mu }\xi_{\nu)}}.
+    \end{equation}
+    This formula represents the change in the metric perturbation as a result of an infinitesimal
+    diffeomorphism along the vector field $\epsilon \xi^{\mu }$. This is called a \textit{gauge transformation}.
+    So only metric perturbations that are related to each other by $2\epsilon\noautosize{\partial_{(\mu }\xi_{\nu)}}$
+    can be a part of physically equivalent spacetimes. We verify that it doesn't affect 
+    the spacetime by showing that there is no change to the Riemann tensor from this kind
+    of transformation.
+
+    \subsection{Degrees of Freedom}
+    Instead of immediately choosing some gauge condition, we manipulate the Einstein equation
+    and the metric perturbation to attempt to gain physical intuition. We do so by fixing
+    some inertial coordinates on the background spacetime and grouping together components
+    that transform the same under spatial transformations. This is similar to decomposing
+    the Faraday strength tensor into an electric and magnetic field.
+
+    The metric tensor is symmetric. The 00 component is some scalar, the $0i$ component forms
+    a 3-vector (equal to $i{0}$), while the $ij$ terms form a 3x3 spatial matrix. This spatial
+    matrix can be decomposed into a trace and trace-free part. This decomposition is written 
+    as
+    $$
+        \Psi = -\frac{1}{6} \delta^{ij} h_{ij}, \quad s_{ij} = \frac{1}{2}(h_{ij} 
+            - \frac{1}{3} \delta^{kl}h_{kl}\delta_{ij}), \quad h_{ij} = 2s_{ij} 
+                - 2\Psi\delta_{ij}
+    $$
+    over the spatial components, while over the time-components, we define 
+    $$
+        h_{00} = 2 \Phi, \quad h_{0i} = w_{i}.
+    $$
+    This allows us to write the entire metric as 
+    $$
+        \dd s^{2} = -(1 + 2\Phi)\dd t^{2} + w_{i} (\dd t \dd x^{i} + \dd x^{i} \dd t)
+            + [(1 - 2\Psi) \delta_{ij} + 2s_{ij}] \dd x^{i} \dd x^{j}.
+    $$
+    The quantity $s_{ij}$ is called \textit{strain} and encodes gravitational radiation. 
+
+    To gain some physical intuition, we consider a test particle that follows the geodesic equation.
+    We write the geodesic particle in terms of the physical 4-momentum $p^{\mu} = \dd x^{\mu} / \dd \lambda $
+    where $\lambda = \tau / m$ if the particle has mass. We have that  
+    $$
+        p^{0} = \frac{\dd t}{\dd \lambda } = E, \quad p^{i} = E \frac{\dd x^{i}}{\dd t} = E v^{ i},
+    $$
+    which sets the geodesic equation 
+    $$
+        \frac{\dd p^{\mu }}{d\lambda} + \Gamma ^{\mu }{}_{\rho \sigma } p^{\rho }p^{\sigma } = 0.
+    $$
+    Rewriting,
+    $$
+        \frac{\dd p^{\mu }}{\dd \lambda } = - \Gamma ^{\mu }{}_{\rho \sigma } p^{\rho } p^{\sigma }.
+    $$
+    We know that $E = \frac{\dd t}{\dd \lambda }$, and we have 
+    $\frac{\dd p^{\mu }}{\dd \lambda} = \frac{\dd p^{\mu}}{ \dd t} \frac{\dd t}{ \dd \lambda} 
+    = E\frac{\dd p^{\mu }}{\dd t}$. This means the geodesic equation can be written as something
+    resembling Newton's second law:
+    $$
+        \frac{\dd p^{\mu }}{\dd t} = -\frac{\Gamma ^{\mu }{}_{\rho \sigma } p^{\rho }p^{\sigma }}{E}.
+    $$
+    We find the components of the connection:
+    \begin{align*}
+        \Gamma^{\alpha}{}_{\mu \nu } &= \frac{1}{2}\eta ^{\alpha \beta} 
+            (\partial_{\mu }h_{\beta \nu } + \partial_{\nu }h_{\beta \mu } - \partial_{\beta }h_{\mu \nu }) \\
+        \Gamma^{0}{}_{00} &=  \partial_{0} \Phi \\
+        \Gamma^{i}{}_{00} &= \partial_{i} \Phi + \partial_{0} w_{i} \\
+        \Gamma^{0}{}_{j 0} &= \partial_{j} \Phi \\
+        \Gamma^{i}{}_{j 0} &= \noautosize{\partial_{[j} w_{i]}} + \frac{1}{2} \partial_{0} h_{ij} \\
+        \Gamma^{0}{}_{jk} &= -\noautosize{\partial_{(j} w_{k)}} + \frac{1}{2} \partial_{0} h_{jk} \\
+        \Gamma^{i}{}_{jk} &= \noautosize{\partial_{(j} h_{k)}}^{i} - \frac{1}{2} \partial^{i} h_{jk}.
+    \end{align*}
+    We can use these Christoffel symbol components to arrive at a geodesic equation that can 
+    help us understand the motion of test particles. We find that the motion of these particles
+    can resemble motion due to the Lorentz force in electromagnetism, along with motion
+    caused by the curvature of the spacetime.
+
+    On the other hand, the field equations for the metric perturbations can also be computed.
+    We get the following rules for the Einstein tensor in terms of the variables defined earlier:
+    \begin{align*}
+        G_{00} &= 2 \nabla^{2}\Psi + \partial_{k} \partial_{l} s^{kl} \\
+        G_{0j} &= -\frac{1}{2} \nabla^{2} w_{j} + \frac{1}{2} \partial_{j} \partial_{k}w^{k}
+            +2 \partial_{0}\partial_{j} \Psi + \partial_{0} \partial_{k} s_{j}^{k} \\
+        G_{ij} &= \begin{aligned}
+            (\delta_{ij} \nabla^{2} - \partial_{i}\partial_{j}) &(\Phi - \Psi ) 
+                + \delta_{ij}\partial_{0} \partial_{k} w^{k} - \partial_{0} \noautosize{\partial_{(i}w_{j)}} \\
+                & 2 \delta_{ij} \partial^{2}_{0} \Psi - \square s_{ij} + 2\partial_{k} \noautosize{\partial_{(i}s_{j)}}^{k}
+                -\delta_{ij} \partial_{k} \partial_{l} s ^{kl}
+        \end{aligned}
+    \end{align*}
+    where $\nabla^{2} = \delta ^{ij} \partial_{i} \partial_{j}$ is the 3D Laplacian. So 
+    the Einstein field equation in the time variable resembles 
+    $$
+        \nabla^{2} \Psi = 4\pi G T_{00} - \frac{1}{2} \partial_{k} \partial_{l} s^{kl}.
+    $$
+    We see that there is no time-dependence on either side of the equation. This means that 
+    knowing $T_{00}$ and the tensor $s_{ij}$ at any time is enough to specify $\Psi$. 
+    So $\Psi$ is not a ``propogating'' degree of freedom: it's a degree of freedom on $h_{\mu \nu }$
+    that does not evolve \textit{independently} over time: its time evolution depends on
+    the time evolution of $T_{00}$ and $s_{ij}$. Now, the 0$j$ equation:
+    $$
+        \nabla^{2}w_{j} - \partial_{j} \partial_{k} w^{k} = -16\pi G T_{0j} + 4 \partial_{0}
+            \partial_{j} \Psi + 2 \partial_{0} \partial_{k} s_{j}{}^{k}.
+    $$
+    Once again, only spatial derivatives act on $w_{j}$. So knowing $T_{0j}$ or $s_{ij}$
+    will determine $w_{j}$ and it is also not a degree of freedom that involves on its own
+    through time (it does evolve through time, especially because both $s_{ij}$ and $\Psi$
+    may be time dependent. However, the time evolution is governed by these terms and there is
+    no independent evolution as a result of the differential equation). Similarly, 
+    we will find that $\Phi$ also does not have time independence and does not possess a
+    propogating degree of freedom:
+    $$
+        (\delta_{ij} \nabla^{2} - \partial_{i} \partial_{j})\Phi 
+            = \begin{aligned}
+                8\pi GT_{ij} &+ (\delta_{ij} \nabla^{2} - \partial_{i} \partial_{j} - 2 \delta _{ij} \partial_{0}^{2})\Psi 
+                - \delta_{ij} \partial_{0} \partial_{k} w^{k} \\ 
+                & + \partial_{0} \noautosize{\partial_{(i} w_{j)}} - \square s_{ij} 
+                - 2 \partial_{k} \noautosize{\partial_{(i} s_{j)}^{k}} - \delta_{ij} \partial_{k} \partial_{l} s ^{kl}
+            \end{aligned}.
+    $$
+    There are no time derivatives on $\Phi$ so it is only a spatial differential equation. 
+    So the propogating freedom on $h_{\mu \nu }$ comes exclusively from the strain $s_{ij}$. 
+    
+    Now, if we transform the gravitational perturbation according to \cref{eqn:def-gauge},
+    then we will find that all our quantities transform as well. We set $\epsilon = 1$
+    and assume that the perturbation $\xi$ is itself small. For example, we have that 
+    $$
+        h'_{00} = h_{00} + \partial_{0} \xi_{0} \Rightarrow \Phi' = \Phi + \partial_{0} \xi_{0}.
+    $$
+    Likewise, 
+    \begin{align*}
+        h'_{0i} &= h_{0i} + 2 (\frac{1}{2} [\partial_{0}\xi_{i} + \partial_{i} \xi _{0}]) \\
+        w'_{i} &= w_{i} + \partial_{0}\xi_{i} + \partial_{i} \xi _{0}
+    \end{align*}
+    We raise the 0 index on $\xi $ to get 
+    $$
+        w'_{i} = w_{i} + \partial_{0} \xi_{i} - \partial_{i} \xi ^{0}.
+    $$
+    We also have 
+    \begin{align*}
+        h'_{ij} &= h_{ij} + 2 (\frac{1}{2}[\partial_{i}\xi_{j} + \partial_{j}\xi _{i}]) \\
+        \Psi' &= -\frac{1}{6}\delta^{ij} h'_{ij} = -\frac{1}{6} \delta^{ij} (h_{ij} + 2 (\frac{1}{2}[\partial_{i}\xi_{j} + \partial_{j}\xi _{i}])) \\
+        &= \Psi - \frac{1}{3} \delta^{ij}\noautosize{\partial_{(i} \xi _{j)}} = \Psi - \frac{1}{3} \partial_{i}\xi^{i},
+    \end{align*}
+    and 
+    \begin{align*}
+        s'_{ij} &= \frac{1}{2}(h'_{ij} - \frac{1}{3} \delta ^{kl} h'_{kl} \delta _{ij}) \\
+        &= \frac{1}{2} (h_{ij} + 2 \noautosize{\partial_{(i} \xi _{j)}}) - 
+            \frac{1}{3} \delta^{kl} (h_{kl} + 2\noautosize{\partial_{(k} \xi_{l)}}) \delta_{ij} \\
+        &= \underbrace{\frac{1}{2} h_{ij} - \frac{1}{3} \delta^{kl} h_{kl} \delta _{ij}}_{s_{ij}}
+            + \noautosize{\partial_{(i} \xi _{j)}} - \frac{1}{3} \partial_{k} \xi^{l} \delta _{ij} \\
+        &= s_{ij} + \noautosize{\partial_{(i} \xi _{j)}} - \frac{1}{3} \partial_{k} \xi^{k} \delta _{ij}.
+    \end{align*}
+    The choice of $\xi$ can be useful when we are trying to understand different physical
+    situations. The first choice of gauge that we consider is the \textbf{transverse gauge}.
+    This works by fixing the strain to be \textit{spatially transverse}:
+    $$
+        \partial_{i} s ^{ij} = 0.
+    $$
+    Raising the indices on $s_{ij}$, we have that 
+    $$
+        s'^{ij} = s ^{ij} + \noautosize{\partial^{(i}\xi^{j)}} - \frac{1}{3} \partial_{l} \xi^{l} \delta^{ij} 
+            \Rightarrow \partial_{i} s'^{ij} = \partial_{i}s^{ij} + \partial_{i}\noautosize{\partial^{(i} \xi ^{j)}}
+                -\frac{1}{3} \partial_{i} \partial_{l} \xi^{l} \delta^{ij}.
+    $$
+    We want to find $\xi$ such that $\partial_{i}s'^{ij} = 0$. We have that 
+    $$
+        \partial_{i}\noautosize{\partial^{(i} \xi^{j)}} = 
+        \frac{1}{2}\partial_{i}(\partial^{i}\xi^{j} + \partial_{j}\xi^{i}) = 
+        \frac{1}{2}(\nabla^{2} \xi^{j} + \partial_{i} \partial_{j}\xi^{i}),
+    $$
+    and 
+    $$
+        \frac{1}{3} \partial_{i} \partial_{l}\xi ^{l} \delta^{ij} = \frac{1}{3} \partial_{j}\partial_{l}\xi^{l}.
+    $$
+    The $l$ is a dummy index and can be relabelled as $i$. So the equation for the 
+    gauge vector $\xi^{\mu }$ becomes
+    $$
+        \frac{1}{2}(\nabla^{2}\xi^{j} + \partial_{i} \partial_{j}\xi^{i}) - \frac{1}{3} \partial_{j} \partial_{i}\xi^{i} 
+        = -\partial_{i}s^{ij}.
+    $$
+    So $\xi^{i}$ satisfies
+    $$
+        \nabla^{2}\xi^{j} + \frac{1}{3} \partial_{j} \partial_{i} \xi ^{i} = -2 \partial_{i}s ^{ij}
+    $$
+    Now, $\xi^{0}$ is still undetermined. We use this freedom to render $w_{i}$ transverse:
+    $$
+        \partial_{i}w'_{i} = \partial_{i}w_{i} + \partial_{i}\partial_{0}\xi^{i} - \partial_{i}\partial_{i} \xi ^{0} 
+        \Rightarrow \nabla^{2}\xi^{0} = \partial_{i}w_{i} + \partial_{0} \partial_{i} \xi_{i}.
+    $$
+    These solutions for $\xi^{\mu }$ do not fully specify $\xi$ as we require boundary conditions 
+    to do so. So using $\partial_{i}s^{ij} = 0$ and $\partial_{i}w^{i} = 0$, 
+    the Einstein equations become 
+    \begin{equation}
+        \label{eqn:transverse-gauge}
+        \begin{aligned}
+            G_{00} &= 2 \nabla^{2}\Psi = 8\pi G T_{00}, \\
+            G_{0j} &= -\frac{1}{2}\nabla^{2}w_{j} + 2\partial_{0} \partial_{j} \Psi = 8\pi G T_{0j},
+        \end{aligned} \quad
+        \begin{aligned}
+            G_{ij} &= (\delta_{ij} \nabla^{2} - \partial_{i} \partial_{j})(\Phi - \Psi) - \\ 
+            & \partial_{0}\noautosize{\partial_{(i}w_{j)}} + 2\delta_{ij} \partial_{0}^{2}\Psi - \square s_{ij} = 8\pi GT_{ij}.
+        \end{aligned}
+    \end{equation}
+    There are two other gauges worth exploring: the \textbf{synchronous gauge} 
+    and the \textbf{Lorenz gauge}.
+    
+    The synchronous gauge as the property that $\Phi = 0$ and $w_{i} = 0$. This can be done 
+    by setting $\Phi = -\partial_{0}\xi_{0}$. To set $w^{i} = 0$, we set the spatial components 
+    of $\xi^{\mu }$ such that 
+    $$
+        \partial_{0}\xi^{i} = \partial_{i}\xi ^{0} - w_{i}.
+    $$
+    In this gauge, the metric resembles 
+    $$
+        \dd s ^{2} = -\dd t^{2} + (\delta_{ij} + h_{ij}) \dd x^{i} \dd x^{j}.
+    $$
+
+    The Lorenz gauge is the particular gauge with the property that 
+    $$
+        \partial_{\mu }h^{\mu }{}_{\nu } - \frac{1}{2} \partial_{\nu }h = 0, \quad h = \eta^{\mu \nu }h_{\mu \nu }.
+    $$
+    \subsection{Gravitational Wave Solutions}
+    We come back to \cref{eqn:transverse-gauge} 
+    to solve for the freely propogating degrees of freedom of the linear Einstein 
+    equations in vaccuum. The 00 equation is 
+    $$
+        \nabla^{2}\Psi = 0.
+    $$
+    This implies that $\Psi = 0$ under well-behaved boundary conditions. The $0j$ equations are 
+    $$
+        \nabla^{2}w_{j} = 4\partial_{0} \partial_{j} \Psi.
+    $$
+    Since $\Psi = 0$, we have $w_{j} = 0$ under appropriate boundary conditions as well.
+    Lastly, for $\Phi$, we have 
+    $$
+        \delta^{ij} G_{ij} = \nabla^{2}\Phi = 0.
+    $$
+    This equation is the trace of $G_{ij}$. Since $s_{ij}$ is the traceless part of the strain,
+    we have that $\Phi = 0$ as well. So the only part of the linear Einstein equations 
+    in the tranverse gauge that remains is the trace-free part of the Einstein tensor:
+    $$
+        \square s_{ij} = 0.
+    $$
+    Usually, the equations of motion are written in terms of $h_{\mu \nu }$ in a gauge where
+    all other degrees of freedom ($\Phi , \, \Psi, w_{i}$) are set to 0. This is called 
+    the \textbf{transverse-traceless} gauge. Note that we cannot just set $s_{ij} = 0$ like
+    we did with the other degrees of freedom because there is time evolution 
+    built into the differential equation. This means that the initial conditions 
+    need not vanish and $s_{ij}$ need not be identically 0. The transverse gauge itself
+    does not have a traceless metric perturbation, for $\delta^{ij} h_{ij} = 
+    \delta ^{ij}(2s_{ij} - 2\Psi\delta _{ij}) = -6\Psi$. It is only by forcing vaccuum 
+    equations with source-free boundary conditions that the relevant scalars vanish  
+    and we enter the transvers-traceless gauge. I \textbf{emphasize the boundary conditions}
+    because the differential equations themselves do not set the full solutions. 
+
+    When we set $\Psi, \Phi$ and $w_{i}$ to be zero, we set the entire metric perturbation
+    $h_{\mu \nu }$ to be traceless. The metric in this gauge resembles 
+    $$
+        h^{TT}_{\mu \nu} = \begin{pmatrix}
+            0 & 0 & 0 & 0 \\
+            0 \\ 
+            0  & & 2s_{ij} \\
+            0 \\ 
+        \end{pmatrix}.
+    $$
+    Since the only remaining equation of motion is $\square s_{ij} = 0$, we have 
+    $$
+        \square h^{TT}_{\mu \nu } = 0.
+    $$
+    This is precisely the wave equation, and we write the solution as 
+    $$
+        h_{\mu \nu }^{TT} = C_{\mu \nu } e^{ik_{\sigma } x^{\sigma}}.
+    $$
+    The tensor $C_{\mu \nu }$ is a constant, symmetric, traceless spatial tensor.
+    We obtain a condition that $k^{\sigma}$ must satisfy:
+    \begin{align*}
+        0 &= \square h^{TT}_{\mu \nu } \\
+        &= \eta ^{\lambda \rho  }\partial_{\lambda } \partial_{\rho }(C_{\mu \nu }e^{i k_{\sigma }x^{\sigma}}) \\
+        &= \eta ^{\lambda \rho } \partial_{\lambda } (C_{\mu \nu } ik_{\sigma } 
+            (\partial_{\rho } x^{\sigma}) e^{ik_{\sigma }x^{\sigma}}) \\
+        &= \eta ^{\lambda \rho } \partial_{\lambda}(C_{\mu \nu } ik_\rho e^{ik_{\sigma }x^{\sigma }}) \\
+        &= C_{\mu \nu } ik_{\rho} \, \eta ^{\lambda \rho } \partial_{\lambda}(e^{ik_{\sigma }x^{\sigma }}) \\
+        &= C_{\mu \nu } ik_{\rho} \eta^{\lambda \rho } (ik_{\lambda } e^{ik_{\sigma }x^{\sigma }}) \\
+        &= -C_{\mu \nu } e^{ik_{\sigma }x^{\sigma }} \eta ^{\lambda \rho } k_{\rho } k_{\lambda} \\
+        &= -C_{\mu \nu } e^{ik_{\sigma} x^{\sigma}} k_{\lambda} k^{\lambda }.
+    \end{align*}
+    This means that we require $k_{\lambda } k^{\lambda } = 0$ i.e. the wave vector that 
+    indicates propogation should be lightlike. The components of the wave vector are 
+    $k^{\mu } \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+        \omega & k^{1} & k^{2} & k^{3}
+    \end{pmatrix}.$ An observer moving with four velocity $U^{\mu }$ would measure the 
+    frequency of the wave to be $-k_{\mu} U^{\mu}$ (in the MCRF, $U^{\mu }$ has only a timelike
+    component, so that in that frame, the product $-k_{\mu }U^{\mu }$ picks up the timelike
+    component of $k_{\mu}$. Since this quantity is coordinate invariant, we have that this 
+    must be the case for all coordinate systems). Of course, the most general solution
+    to the wave equation is a superposition of plane waves.
+
+    We need to ensure that the metric perturbation is transverse as well. This means we need
+    $$
+        \partial_{\mu} h^{\mu \nu } = 0.
+    $$
+    This is 
+    \begin{align*}
+        0 &= \partial_{\mu }(C^{\mu \nu }e^{ik_{\sigma }x^{\sigma }}) \\
+        &= C^{\mu \nu } \partial_{\mu }(e^{ik_{\sigma} x^{\sigma}}) \\
+        &= C^{\mu \nu } ik_{\sigma } e^{ik_{\sigma }x^{\sigma}} \partial_{\mu } x^{\sigma } \\
+        &= ik_{\mu }C^{\mu \nu } e^{ik_{\sigma }x^{\sigma }}.
+    \end{align*}
+    This means we require 
+    $$
+        k_{\mu }C^{\mu \nu } = 0.
+    $$
+    Let's choose coordinates such that $k^{\mu }$ has non zero-components only in the 0th
+    and 3rd slot. In this coordinate system, $k^{\mu} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+        \omega & 0 & 0 & \omega
+    \end{pmatrix}$. Supplying this to the condition that $k^{\mu } C_{\mu \nu } = 0$, along 
+    with the fact that $C_{\mu \nu }$ is tracelss and symmetric, we have 
+    that $C_{\mu \nu }$ resembles
+    $$
+        C_{\mu \nu } = \begin{pmatrix}
+            0 & 0 & 0 & 0 \\
+            0 & C_{11} & C_{12} & 0 \\
+            0 & C_{12} & -C_{11} & 0 \\
+            0 & 0 & 0 & 0
+        \end{pmatrix}
+    $$
+    in this coordinate scheme.
+
+    To understand what this means for particles, we consider the geodesic deviation equation.
+    This will describe how nearby particles move relative to each other. If two nearby
+    particles have for velocities given by $U^{\mu}$ separated by a spacelike vector
+    $S^{\mu}$, we have that 
+    $$
+        \frac{D^{2}}{Dt^{2}} S^{\mu } = R^{\mu }{}_{\nu \rho \sigma } U^{\nu }U^{\rho }S^{\sigma}.
+    $$
+    We want to compute the right hand side to first order in $h_{\mu \nu }$. By \cref{def:riemann-tensor}
+    and the fact that $\Gamma$ is first order in $h_{\mu \nu }$, we know that 
+    $R^{\mu }{}_{\nu \rho \sigma}$ is already first ordere in $h_{\mu \nu }$ and we 
+    neglect higher order corrections to the four velocity of the particle. This means we
+    write the four velocity as $U^{\mu } \xrightarrow[]{} \begin{pmatrix}
+        1 & 0 & 0 & 0
+    \end{pmatrix}$ and neglect higher order corrections. So the only relevant term
+    of the Riemann tensor we need to compute is $R^{\mu}{}_{00\sigma}$ over all $\mu, \, \sigma$.
+    By \cref{def:riemann-tensor}, we have that 
+    $$
+        R^{\mu }{}_{00 \sigma } = \partial_{0}\Gamma^{\mu }{}_{\sigma 0} - 
+            \partial_{\sigma } \Gamma^{\mu }{}_{00}.
+    $$
+    After some manipulation and lowering the upper index for convenience, we get that 
+    \begin{align*}
+        R_{\mu 00 \sigma } &= \frac{1}{2} (\partial_{0}\partial_{0} h^{TT}_{\mu \sigma }
+        + \partial_{\sigma }\partial_{\mu }h_{00}^{TT} - \partial_{\sigma} \partial_{0} h_{\mu 0}^{TT}
+        - \partial_{\mu }\partial_{0}h_{\sigma 0}^{TT}) \\
+        &= \frac{1}{2} \partial_{0} \partial_{0} h^{TT}_{\mu \sigma}.
+    \end{align*}
+    So the geodesic deviation equation becomes 
+    \begin{align*}
+        \frac{D^{2}}{Dt^{2}} S^{\mu} &= \frac{1}{2}\partial_{0} \partial_{0} h^{\text{TT}\mu }{}_{\sigma } 
+            \cdot 1 \cdot 1 \cdot S^{\sigma } \\
+        &= \frac{1}{2} S^{\sigma} \frac{\partial^{2}}{\partial t^{2}} h^{\text{TT} \mu }{}_{\sigma}.
+    \end{align*}
+    $h^{\mu }{}_{\sigma}$ is 0 for $\mu = 0, 3$, which suggests that $S^{1}$ and $S^{2}$ are the 
+    only terms affected by the differential equation. This suggests that the motion of test particles
+    is only along the directions perpendicular to the direction of propogation. This 
+    is also what we see with light: the field propogate in the directions perpendicular
+    to the direction of travel. Let's rename the numbers of the wave tensor as 
+    $$
+        C_{11} = h_{+}, \quad C_{12} = h_{\times}.
+    $$
+    Let's consider the case $h_{\times} = 0$. Then we have 
+    \begin{align*}
+        \frac{D^{2}}{Dt^{2}} S^{1} &= \frac{1}{2} S^{1} \frac{\partial^{2}}{\partial t^{2}} h^{\mathrm{TT} 1}{}_{1} \\
+        \frac{D^{2}}{Dt^{2}} S^{2} &= -\frac{1}{2} S^{2} \frac{\partial^{2}}{\partial t^{2}} h^{\mathrm{TT}2}{}_{2}.
+    \end{align*}
+    Solving these to lowest order in $h_{\mu \nu }$, we find that 
+    \begin{align*}
+        S^{1} &= (1 + \frac{1}{2}h_{+}e^{ik_{\sigma }x^{\sigma}})S^{1}(0) \\
+        S^{2} &=  (1 - \frac{1}{2} h_{+}e^{ik_{\sigma}x^{\sigma}}) S^{2}(0).
+    \end{align*}
+    We can do similar analysis on the $h_{\times} \not = 0, h_{+} = 0$ state as well.
+    \subsection{Production of Gravitational Waves}
+    So we have considered gravitational radiation in vaccuum, but we have yet to discuss
+    gravitational radiation caused by sources. We address this problem by considering
+    Einstein's equation with source terms: $G_{\mu \nu } = 8\pi GT_{\mu \nu }$. Since 
+    $T_{\mu \nu }$ does not vanish, we cannot set the independent components of the 
+    pertubation to 0. Therefore, the transverse-tracelss gauge does not apply, atleast 
+    not near the source terms. Instead, we keep the full metric perturbation and simply solve the 
+    equations far from the source, where we can impose the transverse-traceless gauge.
+
+    We define the trace-reversed perturbation 
+    $$
+        \bar{h}_{\mu \nu } = h_{\mu \nu } - \frac{1}{2}h \eta _{\mu \nu },
+    $$
+    defined so that $\bar{h} = \eta_{\mu \nu } \bar{h}_{\mu \nu } = -h$. Also, if we are
+    far from sources, then the trace-reversed perturbation will equate to the original
+    perturbation in the TT gauge. 
+
+    Now, we are yet to choose a gauge in the matter setting. Requiring that $\bar{h} = -h$,
+    the trace reversed perturbation transforms like 
+    $$
+        \bar{h}_{\mu \nu }' = \bar{h}_{\mu \nu } + 2\noautosize{\partial_{(\mu } \xi_{\nu )}}
+            - \partial_{\lambda }\xi ^{\lambda } \eta _{\mu \nu}.
+    $$
+    If we choose the gauge condition 
+    $$
+        \square \xi_{\mu } = -\partial_{\lambda} h^{\lambda}{}_{\mu},
+    $$
+    then we can set the trace-reversed strain to be transverse:
+    $$
+        \partial_{\mu} \bar{h}^{\mu \nu } = 0.
+    $$
+    This is the \textbf{Lorenz Gauge}. Note that the original metric perturbation is not
+    transverse in this gauge: $\partial_{\mu} h^{\mu \nu } = \frac{1}{2} \partial^{\nu }h$.
+    If we plug this expression for the trace-reversed perturbation into the Einstein
+    tensor, we get that 
+    $$
+        G_{\mu \nu } = -\frac{1}{2} \square \bar{h}_{\mu \nu}.
+    $$
+    The linearized Einstein equation is thus a wave equation for each component of the 
+    trace-reversed perturbation:
+    $$
+        \square \bar{h}_{\mu \nu } = -16 \pi G T_{\mu \nu }.
+    $$
+    This wave equation is solved using methods of Green's functions.
+
+    The Green's function for the d'Alembertian is a function satisfying 
+    $$
+        \square_{x} G(x^{\sigma } - y^{\sigma }) = \delta^{(4)}(x^{\sigma} - y^{\sigma}).
+    $$
+    Then the general solution can be found 
+    $$
+        h_{\mu \nu }(x^{\sigma }) = -16\pi G \int G(x^{\sigma } - y^{\sigma}) 
+            T_{\mu \nu }(y^{\sigma}) \, \dd^{4}y.
+    $$
+    We neglect factors of $\sqrt{-g}$ because we are in (approximately) flat spacetime.
+
+    The solutions for the Green's functions have been worked to either ``advanced''
+    or ``retarded'' functions, which denote either waves travelling either backward or 
+    forward in time, respectively. We focus on the retarded Green's function. 
+    Using this retarded Green's function, we can find a general solution for outgoing 
+    gravitational waves:
+    $$
+        \bar{h}_{\mu \nu }(t, \boldsymbol{x}) = 4G \int \frac{1}{\left| \boldsymbol{x} - \boldsymbol{y} \right| }
+            T_{\mu \nu }(t - \left| \boldsymbol{x} - \boldsymbol{y} \right|, \boldsymbol{y}) \dd^{3} y.
+    $$
+    `Retarded time' refers to the quantity $t - \left| \boldsymbol{x} - \boldsymbol{y} \right|.$
+
+    Suppose we are interested in studying the gravitational waves emitted by a source far away
+    comprised of non-relativistic matter. Since these gravitational waves are waves, we work
+    with the Fourier transform:
+    \begin{align*}
+        \tilde{\bar{h}}_{\mu \nu } &= \frac{1}{\sqrt{2\pi}}\int \dd t \, e^{i\omega t} 
+            \bar{h}_{\mu \nu }(t, \boldsymbol{x}) \\
+        &= 4G \int \dd^{3} y \, e^{i\omega \left| \boldsymbol{x} - \boldsymbol{y} \right| } 
+            \frac{\tilde{T}_{\mu \nu }(t_{r}, \boldsymbol{y})}{\left| \boldsymbol{x} - \boldsymbol{y} \right| }.
+    \end{align*}
+    Since we are far away from the source, we let $r$ be the distance from us to the 
+    source, and $\delta r$ be the distance between different parts of the source and the 
+    center, with $r \gg \delta r$. Since we are supposing that the source is non-relativistic,
+    light traverses the source much faster than matter within the source itself. This 
+    condition can be written as stating that $\omega^{-1} \gg \delta r$. Under these
+    approximations, we can write $e^{i\omega \left| \boldsymbol{x} - \boldsymbol{y} \right| } / \left| \boldsymbol{x} - \boldsymbol{y} \right| $
+    as $e^{i\omega r} / r$. This term can be brought out of the integral, so that 
+    the Fourier transform of the perturbation is 
+    $$
+        \tilde{\bar{h}}_{\mu \nu } = 4G \frac{e^{i\omega r}}{r} \int \tilde{T}_{\mu \nu } (t_{r}, \boldsymbol{y}) \, \dd^{3} y.
+    $$
+    Our next step is to apply the transversality condition of the trace-reversed perturbation
+    $\partial_{\mu } \bar{h}^{\mu \nu} = 0$ in frequency space. This is 
+    \begin{align*}
+        {\bar{h}}^{\mu \nu } (t, \boldsymbol{x}) &= \frac{1}{\sqrt{2\pi }} \int \tilde{\bar{h}}^{\mu \nu }(\omega, \boldsymbol{x}) e^{-i\omega t} \, \dd \omega \\
+        \partial_{\mu } \bar{h}^{\mu \nu } &= \frac{1}{\sqrt{2\pi }} \int \partial_{\mu}(\tilde{\bar{h}}^{\mu \nu} (\omega , \boldsymbol{x})e^{-i\omega t}) \, \dd \omega \\
+        &= \frac{1}{\sqrt{2\pi }} \int (-i \omega \tilde{\bar{h}}^{0 \nu} + \partial_{i} \tilde{\bar{h}}^{i \nu}) e^{-i\omega t} \, \dd \omega.
+    \end{align*}
+    The fourier transform of $\partial_{\mu } \bar{h}^{\mu \nu }$ is thus 
+    $$
+        -i \omega \tilde{\bar{h}}^{0 \nu} + \partial_{i} \tilde{\bar{h}}^{i \nu}.
+    $$
+    Requiring that this equal 0 is the statement that 
+    $$
+        \tilde{\bar{h}}^{0 \nu } = \frac{i}{\omega } \partial_{i}\tilde{\bar{h}}^{i \nu }.
+    $$
+    So we concern ourselves with only the spacelike components of $\bar{h}^{\mu \nu}$.
+
+    Our last step in solving for the components of $\tilde{\bar{h}}_{\mu \nu }$ is to 
+    take the integral of the components of the stress-energy tensor. We integrate by parts
+    in reverse:
+    $$
+        \int \dd^{3}y \, \tilde{T}^{ij}(\omega, \boldsymbol{y}) = \int \partial_{k} (y^{i}\tilde{T}^{kj}) \, \dd^{3}y
+            - \int y^{i} \partial_{k}T^{kj} \, \dd^{3}y,
+    $$
+    where the usual identity $\partial_{k}y^{i} = \delta ^{i}{}_{k}$ holds ($y$ is just another 
+    a symbol to denote the coordinates of the chart, and the derivative of each coordinate with 
+    respect to each other coordinate must respect the kronecker delta). The first term is 
+    an integral over a boundary which will vanish since the source is an isolated source. 
+    We use the divergence-free property of the stress-tensor in fourier space
+    $$
+        \partial_{\mu }T^{\mu \nu } = 0 \Rightarrow - \partial_{k}\tilde{T}^{k \mu } = i\omega \tilde{T}^{0 \mu}
+    $$
+    to rewrite the second term in the integral as 
+    $$
+        \int \dd^{3} y \, \tilde{T}^{ij}(\omega, \boldsymbol{y}) = i\omega \int y^{i} \tilde{T}^{0j} \, \dd^{3}y.
+    $$
+    We manipulate this integral:
+    \begin{align*}
+        \int \dd ^{3} y\, \tilde{T}^{ij} &= \frac{i\omega }{2} \int (y^{i} T^{0j} + y^{j}T^{0i}) \, \dd^{3}y \\
+        &= \frac{i \omega}{2} \int [\partial_{\ell} (y^{i}y^{j} \tilde{T}^{0\ell}) - y^{i} y^{j} \partial_{\ell} \tilde{T}^{0 \ell}] \, \dd^{3}y \\
+        &= -\frac{\omega^{2}}{2} \int y^{i} y^{j} \tilde{T}^{00} \, \dd^{3}y.
+    \end{align*}
+    We define the quadrupole moment tensor of the energy density of the source as 
+    $$
+        I^{ij}(t) = \int y^{i} y^{j} \tilde{T}^{00} (t, \boldsymbol{y}) \, \dd^{3}y.
+    $$
+    So our transformed trace-reversed perturbation can be found as 
+    $$
+        \tilde{\bar{h}}_{ij} (\omega, \boldsymbol{x}) = -2G \omega^{2} \frac{e^{i\omega r}}{r}
+            \tilde{I}_{ij}(\omega).
+    $$
+    Transforming back to the time-domain, we have that 
+    $$
+        \bar{h}_{ij} (t, \boldsymbol{x}) = \frac{2G}{r} \frac{\dd^{2}}{\dd t^{2}} I_{ij}(t_{r}).
+    $$
+    
+    It is significant that gravitational radiation depends on the change in the 
+    quadrupole moment of the energy density. In contrast, electromagnetic radiation depends
+    on the change of the \textit{dipole moment} of the charge density. This means that
+    EM radiation depends on the movement of the center of charge density. However, movement
+    of the center of energy density violates conservation of momentum. The quadrupole moment
+    measures the shape of the system, and its change is what produces gravitational radiation.  
+\end{document}

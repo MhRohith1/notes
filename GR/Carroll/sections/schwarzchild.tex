@@ -1,0 +1,193 @@
+\documentclass[../Notes.tex]{subfiles}
+
+\begin{document}
+    \section{The Schwarzschild Solution}
+    \subsection{The Schwarzschild metric}
+    The most obvious application of the Einstein Equations is to describe the spacetime around 
+    a curved body that is spherically symmetric. The unique spherically symmetric vaccuum
+    solution is the Schwarzschild solution, given as 
+    $$
+        ds^{2}=-(1-\frac{2GM}{r})dt^{2} + (1-\frac{2GM}{r})^{-1} dr^{2} + r^{2}d\Omega^{2}.
+    $$
+    Here, $d\Omega^{2}$ is the metric on the two-sphere: 
+    $d\Omega = d\theta^{2}+\sin^{2}(\theta) d\varphi.$ We interpret $M$ as being the `mass'
+    of the body, but we need to be careful about what that means.
+
+    \subsubsection{Derivation of the Schwarzschild metric}
+    We are interested in solutions of the Einstein's equation in vaccuum. This is 
+    $$
+        R_{\mu \nu } - \frac{1}{2}R g_{\mu \nu } = 0.
+    $$
+    Contracting this equation against the inverse metric, we have 
+    $$
+        R - \frac{1}{2}R \cdot 4 \Rightarrow R = 0.
+    $$
+    So the Einstein equation reduces to 
+    $$
+        R_{\mu \nu } = 0.
+    $$
+    We suppose that our source does not evolve over time and is spherically symmetric. 
+    We interpret the static part of the system as meaning that the metric components 
+    are independent of time and that there are space-time cross terms 
+    (terms resembling $dt dx^{i}$). This is because if we invert time $t \rightarrow -t$,
+    we would have that $dt dx^{i} \rightarrow -dt dx^{i}$, which breaks time reversal.
+
+    The spherical symmetry part implies that 
+    $$
+        \frac{d\varphi^{2}}{d\theta^{2}} = \sin^{2}(\theta ),
+    $$
+    which is to say that the coefficient of $d\varphi^{2}$ should be $\sin^{2}\theta $ times the
+    coefficient of the $d\theta^{2}$ term.
+    
+    Armed with this understanding of what the metric should resemble, we write 
+    $$
+        ds ^{2}=-e^{2\alpha(r)} dt^{2} + e^{2\beta (r)} dr^{2} + e^{2\gamma(r)}r^{2}d\Omega^{2}.
+    $$
+    Let's perform a coordinate transform, relabelling $r$ as $e^{\gamma (r)}r$, so that 
+    $$
+        dr_{\mathrm{NEW}} = (1 + r \frac{d\gamma }{dr})e^{\gamma } dr_{\mathrm{OLD}}.
+    $$
+    With this coordinate transform, the metric becomes
+    $$
+        ds ^{2} = -e^{2\alpha(r)} dt^{2} + (1+r \frac{d\gamma }{dr})^{-2} 
+        e^{2(\beta (r) - \gamma (r))} dr^{2}+ r^{2}d\Omega ^{2}.
+    $$
+    Suppose we absorb $(1+r \frac{d\gamma }{dr})^{-2} $ into the exponent by defining 
+    $$
+        e^{2\beta } = (1 + r \frac{d\gamma }{dr})^{-2} e^{2(\beta(r) - \gamma (r))}.
+    $$
+    This is just like another coordinate transform, so that we can write 
+    $$
+        ds ^{2} = -e^{2\alpha(r)}dt^{2} + e^{2\beta}dr^{2} + r^{2}d\Omega^{2}.
+    $$
+    We now have the components of the metric, which enables us to solve for Einstein's equations
+    by setting the Ricci tensor to 0. Doing the algebraic manipulations, we find that
+    \begin{align*}
+        R_{tt} &= e^{2(\alpha -\beta)}\left[\partial_{r}^{2}\alpha + 
+            (\partial_{r}\alpha )^{2}-\partial_{r}\partial_{r}\beta + \frac{2}{r}\partial_{r}\alpha\right] \\
+        R_{rr} &= -\partial^{2}_{r}\alpha -(\partial_{r}\alpha )^{2}
+            +\partial_{r}\alpha\partial_{r}\beta +\frac{2}{r} \partial_{r}\beta  \\
+        R_{\theta \theta }&= e^{-2\beta } \left[r(\partial_{r}\beta -\partial_{r}\alpha)
+            - 1\right] + 1 \\
+        R_{\varphi \varphi} &= \sin^{2}(\theta ) R_{\theta \theta } \\
+        R &= -2e^{-2\beta } \left[\partial^{2}_{r}\alpha + 
+            (\partial_{r}\alpha )^{2} - \partial_{r}\alpha \partial_{r}\beta 
+            + \frac{2}{r}(\partial_{r}\alpha -\partial_{r}\beta ) + \frac{1}{r^{2}}(1-e^{2\beta })\right].
+    \end{align*}
+    The Einstein equation is $R_{\mu \nu } = 0$, so that we have 
+    $$
+        R_{tt} = 0, \quad R_{rr} = 0, \quad R_{\theta \theta } = 0, \quad R_{\varphi \varphi } = 0.
+    $$
+    Being clever, we have that 
+    $$
+        0 = e^{2(\beta -\alpha)}R_{tt} + R_{rr} 
+            = \frac{2}{r} (\partial_{r}\alpha + \partial_{r}\beta ).
+    $$
+    This implies that $\alpha = -\beta  + c$ for some constant $c$. We can set this constant
+    to be 0 by transforming $t \rightarrow e^{-c}t$. With $R_{\theta \theta } = 0$, we have 
+    that 
+    $$
+        e^{2\alpha }(2r \partial_{r}\alpha  + 1) = 1.
+    $$
+    This is equivalent to 
+    $$
+        \partial_{r}(re^{2\alpha }) = 1 \rightarrow e^{2\alpha } = 1-\frac{R_{s}}{r},
+    $$
+    for some undetermined constant $R_{s}$. We find $R_{s}$ by passing to the weak-field
+    limit, finding that $R_{s} = 2GM$. In natural units, $R_{s} = 2M$. Therefore, the 
+    Schwarzschild metric resembles 
+    $$
+        ds ^{2} = -(1 - \frac{2M}{r})dt^{2} + (1 - \frac{2M}{r})^{-1} dr^{2} + r^{2}d\Omega.
+    $$
+    \subsubsection{Tortoise Coordinates}
+    Notice that for $f(r) = 1-\frac{2M}{r}$, we have $f(2M) = 0$, which implies $g_{tt} \rightarrow 0$
+    and $g_{rr} \rightarrow \infty$. This means that the spacetime in this sphere 
+    of radius $2M$ is a singularity with infinite curvature. However, this can't be the case
+    since we only have one mass, and we can have orbits at a radius away from $2M$. 
+
+    To find out how to deal with this issue, suppose we have photon moving radially so that
+    $d\theta = d\varphi = 0$. Also, the line element obeys $ds^{2} = 0$. So we have 
+    \begin{align*}
+        0 &= -f(r) dt^{2} + f(r)^{-1} dr^{2} \\
+        0 &= -(f(r))^{2} dt^{2} + dr^{2} \\
+        \frac{dr}{dt} &= \pm f(r), \quad \frac{dt}{dr} = \pm \frac{1}{f(r)}.
+    \end{align*}
+    Sending $r \rightarrow 2M$, we have $\frac{dr}{dt} \rightarrow 0$, which is suggesting
+    that light comes to a stop at the edge of the black hole. We attempt to absorb the 
+    factor of $f(r)$ that we see in $\frac{dr}{dt}$. So let's introduce a new coordinate 
+    $r_{*}$ such that 
+    $$
+        \frac{dr_{*}}{dr} = \frac{1}{f(r)},
+    $$
+    so that 
+    $$
+        \frac{dr_{*}}{dt} = \pm 1.
+    $$
+    Solving for $r_{*}$, we have 
+    $$
+        r_{*} = \int \frac{dr}{1-\frac{2M}{r}} 
+            \rightarrow r_{*} = r + 2M \ln \left| r - 2M \right| + C
+    $$
+    Usually, the factor $C$ is absorbed into the logarithm, and with the condition $r > 2M$,
+    we have 
+    $$
+        r_{*} = r + 2M \ln(\frac{r}{2M} - 1).
+    $$
+    We can see that as $r \rightarrow 2M, \, r_{*} \rightarrow -\infty$. Substituting back
+    into the metric for $r_{*}$, we have that $f(r) dr_{*} = dr$ and 
+    $$
+        ds^{2} = f(r)(-dt^{2} + dr_{*}^{2}) + r^{2}d\Omega ^{2}.
+    $$ 
+    So now the $t$ and $r_{*}$ look like the Minkowski metric multiplied by a conformal factor
+    $f(r)$. Then for radial null rays, we have that 
+    $$
+        ds^{2} = 0 \rightarrow -dt^{2} + dr_{*}^{2} = 0.
+    $$
+    This implies that $\frac{dr_{*}}{dt} = \pm 1$. This means that the radial null rays
+    of light satisfy 
+    $$
+        t \pm r_{*} = \text{constant},
+    $$
+    which resembles the standard behavior of light in Minkowski spacetime. The ingoing null
+    rays are the lines given by $t + r_{*} = \text{constant}$, while the outgoing null
+    rays are the ones given by $t-r_{*} = \text{constant}$.
+    \subsubsection{Eddington-Finkelstein and Kruskal-Szekeres Coordinates}
+    The introduction of the tortoise radius $r_{*}$ is useful for transforming the metric
+    into other coordinate systems. Take the ingoing null ray $v \equiv t + r_{*}$. From this, we
+    get that 
+    $$
+        dt = dv - dr_{*} = dv - \frac{dr}{f(r)}.
+    $$
+    If we use this equality for $dt$ in the Schwarzschild metric, we will find that 
+    \begin{align*}
+        ds ^{2} &= -f(r)(dv^{2} - \frac{2}{f(r)} dv \, dr + (\frac{dr}{f(r)})^{2}) 
+        + \frac{dr^{2}}{f(r)} + r^{2} d\Omega^{2} \\
+        &= -f(r) dv^{2} + 2 \, dv \, dr - \frac{dr^{2}}{f(r)} + \frac{dr^{2}}{f(r)} 
+            + r^{2}d\Omega ^{2} \\
+        &= -f(r) dv^{2} + 2 \, dv \, dr + r^{2}d\Omega^{2}.
+    \end{align*}
+    This is the schwarzschild geometry in terms of the ingoing null ray 
+    (called Eddington-Finkelstein coordinates). This particular transform is useful, for
+    when $r \rightarrow 2M$, $f(r) \rightarrow 0$ and we are left with 
+    $$
+        2 \, dv \, dr + (2M)^{2} d\Omega^{2} = ds^{2}.
+    $$
+    This has no singularities at $r=2M$, which tells us that the singularity that we 
+    experienced in the case of the Schwarzschild metric with radial coordinates was an 
+    artifact of the choice of coordinates, not of the physics. Moreover, radial null rays
+    in this geometry behave as 
+    $$
+        0 = -f(r) dv^{2} + 2 \, dv \, dr = dv ( -f(r) dv + 2 \, dr).
+    $$
+    This means that there are two sets of solutions for what the ingoing null rays behave
+    like: either $dv = 0$ or $-f(r) dv + 2 \, dr = 0$. In the first case where $dv = 0$, 
+    this just means that $v = \text{constant}$ which resembles a standard ingoing null ray.
+    The second case has 
+    $$
+        \frac{dr}{dv} = \frac{f(r)}{2} = \frac{1}{2} (1-\frac{2M}{r}).
+    $$
+    At $r=2M$, we have that $\frac{dr}{dv} = 0$. This case corresponds to outgoing null
+    rays, and we have that when $r < 2M$, $\frac{dr}{dv} < 0$, which implies that even
+    outgoing null rays fall inward toward the center of the black hole and have no possibility
+    of escaping. 
+\end{document}

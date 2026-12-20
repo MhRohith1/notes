@@ -1,0 +1,158 @@
+\documentclass[../HW]{subfiles}
+
+\begin{document}
+    \section{HW6}
+    \begin{problem*}[3.10]
+        An ice cube (mass 30 g) at $\qty{0}{\degreeCelsius}$ is left sitting on the kitchen table, where it gradually melts. The temperature in the kitchen is $\qty{25}{\degreeCelsius}$.
+        \begin{enumerate}[label=\alph*)]
+            \item Calculate the change in the entropy of the ice cube as it melts into water at $\qty{0}{\degreeCelsius}$ (Don't worry about the fact that the volume changes somewhat).
+            \item  Calculate the change in the entropy of the water (from the melted ice) as its temperature rises from $\qty{0}{\degreeCelsius}$ to $\qty{25}{\degreeCelsius}$
+            \item Calculate the change in the entropy of the kitchen as it gives up heat to the melting ice/water.
+            \item Calculate the net change in the entropy of the universe during this process. Is the net change positive, negative, or zero? Is this what you would expect?
+        \end{enumerate}
+    \end{problem*}
+    \begin{solution}
+        \begin{enumerate}[label=\alph*)]
+            \item The heat of fusion of $\mathrm{H}_2\mathrm{O}$ as it melts from ice to water is $\Delta H = \qty{334}{\joule\per\gram}$. So for $\qty{30}{\gram}$ of ice, we have 
+            $$
+                \Delta Q = \qty{334}{\joule\per\gram} \cdot \qty{30}{\gram} = \qty{10020}{\joule}.
+            $$
+            Therefore, the change in entropy, by the thermodynamic law, is 
+            $$
+                \Delta S_{1} = \frac{\qty{10020}{\joule}}{\qty{273.15}{\kelvin}} = \qty{36.68}{\joule\per\kelvin}.
+            $$
+            \item We use the thermodynamic law:
+            $$
+                dS = \frac{dU}{T}.
+            $$
+            For some infinitesimal change $dU$, we have that $dU = mc_{p}dT$. Therefore, 
+            $$
+                \Delta S_{2} = \int_{273.15}^{298.15} \frac{\qty{30}{\gram} \cdot \qty{4.186}{\joule\per\gram\per\kelvin}}{T} \, dT = \qty{11.00}{\joule\per\kelvin}.
+            $$
+            \item The room's temperature doesn't change as the heat is transferred from the room into the ice. The room lost $\qty{10020}{\joule}$ of heat when the ice was melted, and then lost $\qty{30}{\gram} \cdot \qty{4.186}{\joule\per\gram\per\kelvin} \cdot \qty{25}{\kelvin} = \qty{3139.5}{\joule}$ of heat when the water temperature rose. This means that 
+            $$
+                \Delta S_{3} = \frac{-\qty{10020}{\joule} - \qty{3139.5}{\joule}}{\qty{298.15}{\kelvin}} = \qty{-44.14}{\joule\per\kelvin}.
+            $$
+            \item The overall net change in entropy as the ice is melted and the water temperature increases is 
+            \begin{align*}
+                \Delta S &= \Delta S_{1} + \Delta S_{2} + \Delta S_{3} \\
+                &= \qty{36.68}{\joule\per\kelvin} + \qty{11.00}{\joule\per\kelvin} -\qty{44.14}{\joule\per\kelvin} \\
+                &= \qty{3.542}{\joule\per\kelvin},
+            \end{align*}
+            which is a overall positive change in the entropy of the universe. This makes sense, because the water is at an overall more disorderly state (more available macrostates for the water), while the macrostates available to the room wouldn't have changed as much.
+        \end{enumerate}
+    \end{solution}
+    \begin{problem*}[3.11]
+        In order to take a nice warm bath, you mix 50 liters of hot water at $\qty{55}{\degreeCelsius}$ with 25 liters of cold water at $\qty{10}{\degreeCelsius}$. How much new entropy have you created by mixing the water?
+    \end{problem*}
+    \begin{solution}
+        The water us poured in a $2:1$ ratio of hot water to cold water, so that $2 / 3$ of the water is hot. Observe that the difference in water temperature is $\qty{45}{\degreeCelsius}$, so that the final temperature of the water is $\qty{40}{\degreeCelsius}$. Since two-thirds of 45 is 30, which is what the cold water should experience as its change in temperature. So the 50 liters of water drops from 55 to 40 degrees celsius, while the cold water rises from 10 to 40 degrees celsius. 1 liter of water weighs one kilogram. The change in entropy of 50 liters of hot water is 
+        $$
+            \Delta S = \int_{328.15}^{313.15} \qty{50}{\kilogram} \cdot \qty{4186}{\joule\per\kilogram\per\kelvin} \frac{dT}{T} = \qty{-9792.84}{\joule\per\kelvin}.
+        $$
+        The change in entropy of the colder water is 
+        $$
+        \Delta S = \int_{283.15}^{313.15} \qty{25}{\kilogram} \cdot \qty{4186}{\joule\per\kilogram\kelvin} \frac{dT}{T} = \qty{10538.83}{\joule\per\kelvin}.
+        $$
+        So the new entropy created is 
+        $$
+            \Delta S_{\mathrm{tot}} = \qty{10538.83}{\joule\per\kelvin} + \qty{-9792.84}{\joule\per\kelvin} = \qty{745.99}{\joule\per\kelvin}.
+        $$
+    \end{solution}
+    \begin{problem*}[3.13 (a)]
+        When the sun is high in the sky, it delivers approximately 1000 watts of power to each square meter of earth's surface. The temperature of the surface of the sun is about 6000 K, while that of the earth is about 300 K. Assume 8 effective hours per day of full-strength ($\qty{1000}{\watt\per\square\meter}$) sunlight.
+        \begin{enumerate}[label=\alph*)]
+            \item Estimate the entropy created in one year by the flow of solar heat onto a square meter of the earth.
+        \end{enumerate}
+    \end{problem*}
+    \begin{solution}
+        The temperature of the surface of the Earth doesn't change as the Sun heats up the Earth. So 
+        $$
+            \Delta S = \frac{\Delta Q}{T}.
+        $$
+        For each square meter of the Earth, the Sun delivers $\qty{1000}{\watt}$ of power. Over 8 hours, which corresponds to 
+        $$
+            \qty{8}{\hour} \cdot \frac{\qty{3600}{\second}}{\qty{1}{\hour}} = \qty{28800}{\second},
+        $$
+        we have 
+        $$
+            \Delta Q_{\mathrm{day}} = \qty{1000}{\watt} \cdot \qty{28800}{\second} = \qty{2.88e7}{\joule}.
+        $$
+        Over an entire year, we have 
+        $$
+            \Delta Q = \qty{2.88e7}{\joule} \cdot 365 = \qty{1.052e 10}{\joule}.
+        $$
+        So the change in entropy over an entire year due to heating from the Sun is 
+        $$
+            \Delta S = \frac{\qty{1.057 e 10}{\joule}}{\qty{300}{\kelvin}} = \qty{3.52e 7}{\joule\per\kelvin}.
+        $$
+        However, the surface of the Sun also loses entropy due to giving away it's heat. Unlike the Earth, the Sun radiates this heat constant over the full 24 hours, so the change in entropy at the surface the Sun is 
+        $$
+            \Delta S = \frac{\qty{1.057 e 10}{\joule}}{\qty{6000}{\kelvin}} = \qty{1.752e 6}{\joule\per\kelvin}.
+        $$
+        So the total flow of entropy `into the Earth' is 
+        $$
+            \Delta S = \qty{3.52e 7}{\joule\per\kelvin} - \qty{1.752e 6}{\joule\per\kelvin} = \qty{3.33e 7}{\joule\per\kelvin}.
+        $$
+    \end{solution}
+    \begin{problem*}[3.20]
+        Consider an ideal two-state electronic paramagnet such as DPPH, with $\mu = \mu_{B}$ In the experiment described above, the magnetic field strength was $\qty{2.06}{\tesla}$ and the minimum temperature was 2.2 K. Calculate the energy, magnetization, and entropy of this system, expressing each quantity as a fraction of its maximum possible value. What would the experimenters have had to do to attain 99\% of the maximum possible magnetization?
+    \end{problem*}
+    \begin{solution}
+        The energy of this system, as a function of the number of molecules $N$, is 
+        \begin{align*}
+            U &= -N \cdot \qty{5.788e-5}{\electronvolt\per\tesla} \cdot \qty{2.06}{\tesla} \tanh(\frac{\qty{5.788e-5}{\electronvolt\per\tesla} \cdot \qty{2.06}{\tesla}}{\qty{8.62e-5}{\electronvolt\per\kelvin} \cdot \qty{2.2}{\kelvin}}) \\
+            &= -N \cdot \qty{6.643e-5}{\electronvolt}.
+        \end{align*}
+        The maximum of energy occurs in the limit that $\tanh(x) \rightarrow -1$. In this limit, $U \rightarrow N \cdot \qty{5.788e-5}{\electronvolt\per\tesla} \cdot \qty{2.06}{\tesla} = N \cdot \qty{1.192e-4}{\electronvolt}$. Therefore, 
+        $$
+            \frac{U}{U_{\mathrm{max}}} = -0.557.
+        $$
+        The magnetization is $M = -U / B$:
+        \begin{align*}
+            M &= N \cdot \qty{5.788e-5}{\electronvolt\per\tesla} \cdot \tanh(\frac{\qty{5.788e-5}{\electronvolt\per\tesla} \cdot \qty{2.06}{\tesla}}{\qty{8.62e-5}{\electronvolt\per\kelvin} \cdot \qty{2.2}{\kelvin}}) \\
+            &= N \cdot \qty{3.224e-5}{\electronvolt\per\tesla}.
+        \end{align*}
+        Similarly, the max magnetization occurs when $\tanh(x) \rightarrow 1$, so that $M_{\mathrm{max}} = N \cdot \qty{5.788e-5}{\electronvolt\per\tesla}$, and 
+        $$
+            \frac{M}{M_{\mathrm{max}}} = 0.557.
+        $$
+        We know $U = -\mu_{B} B (N_{\downarrow} - N_{\uparrow}), M = \mu_{B} (N_{\downarrow} - N_{\uparrow})$ and $N = N_{\downarrow}+ N_{\uparrow}$. From the magnetization, we have 
+        $$
+            N \cdot \mu_{B} \cdot \tanh(\frac{\mu_{B} B}{k_{B}T}) = \mu _{B} (N_{\downarrow} - N_{\uparrow}).
+        $$
+        Call $\tanh(\frac{\mu_{B} B}{k_{B}T}) = \alpha$, so that 
+        $$
+            N \cdot \alpha = N_{\downarrow} - N_{\uparrow}.
+        $$
+        Substituting for $N_{\uparrow}$, we have 
+        $$
+            N \cdot \alpha = N - 2N_{\downarrow} \Rightarrow \frac{N}{2}(1-\alpha ) = N_{\downarrow}.
+        $$
+        Similar calculations show that 
+        $$
+            N_{\uparrow} = \frac{N}{2}(1 + \alpha).
+        $$
+        The entropy is thus 
+        \begin{align*}
+            \begin{aligned}
+                \frac{S}{k_{B}} = N (\ln N - 1) + \frac{N}{2}(1+\alpha)& (\ln(\frac{N}{2}(1+\alpha ))- 1) \\ 
+                &+ \frac{N}{2}(1-\alpha) (\ln(\frac{N}{2}(1-\alpha ))- 1).
+            \end{aligned}
+        \end{align*}
+        The maximum entropy occurs when $N_{\uparrow} = N_{\downarrow}$, which corresponds to $\alpha = 0$. For this value of $\alpha $, the entropy is 
+        \begin{align*}
+            \frac{S_{\mathrm{max}}}{k_{B}} = N (\ln N - 1) + \frac{N}{2}& (\ln(\frac{N}{2})- 1) + \frac{N}{2} (\ln(\frac{N}{2})- 1) = N \ln 2.
+        \end{align*}
+        Let $p = (1+\alpha ) / 2$. Then $S / S_{\mathrm{max}}$ is 
+        $$
+            \frac{S}{S_{\mathrm{max}}} = \frac{-p \ln p - (1-p) \ln (1-p)}{\ln 2}.
+        $$
+        If the experimenters wanted to achieve 99\% magnetization, they need 
+        $$
+            \frac{M}{M_{\mathrm{max}}} = \tanh(\frac{\mu _{B}B}{k_{B}T}) = 0.99.
+        $$
+        Right now, $\tanh(\frac{\mu _{B}B}{k_{B}T}) = 0.557$. So they need to increase the strength of the field or decrease the temperature until they achieve 99\% magnetization.
+    \end{solution}
+    \newpage
+\end{document}

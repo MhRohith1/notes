@@ -1,0 +1,168 @@
+\documentclass[../HW]{subfiles}
+
+\begin{document}
+    \section{HW11}
+    \begin{problem}[6.47]
+        Estimate the temperature at which the translational motion of a 
+        nitrogen molecule would freeze out, in a box of width 1 cm.
+    \end{problem}
+    \begin{solution}
+        We have a single nitrogen molecule in a box of width $L = 1$ cm. The partition
+        function for the translational motion of this molecule of nitrogen is 
+        $$
+            Z = \sum_{i = 1}^{\infty} e^{-h^{2} n^{2} / 8mL^{2} k_{B}T},
+        $$
+        where $E_{n} = \frac{h^{2}n^{2}}{8mL^{2}}$. So the energy needed to transition
+        from the ground state to the first excited state is 
+        $$
+            \Delta E_{2} = E_{2} - E_{1} = \frac{3h^{2}}{8mL^{2}}.
+        $$
+        If $k_{B}T \ll \Delta E_{2}$, then all higher excitations are frozen out since
+        $$
+            e^{-E / k_{B}T} \rightarrow 0
+        $$
+        and the only state that is practically available is the ground state. This means 
+        that we require 
+        $$
+            T \ll \frac{3h^{2}}{8mk_{B}L^{2}}.
+        $$
+        Using $L = 0.01$m, we have 
+        $$
+            T \ll \frac{3 \cdot (\qty{6.626e-34}{\joule \second})^2}
+                {8 \cdot \qty{4.652e-26}{\kilogram} \cdot (\qty{0.01}{\meter})^{2} 
+                \cdot \qty{1.381e-23}{\joule\per\kelvin}}
+        $$
+        and that $T \ll \qty{2.563e-15}{\kelvin}$.
+    \end{solution}
+    \begin{problem}[7.11]
+        For a system of fermions at room temperature, compute the
+        probability of a single-particle state being occupied if its energy is
+        \begin{enumerate}[label=\alph*)]
+            \item 1 eV less than $\mu$
+            \item 0.01 eV less than $\mu$
+            \item equal to $\mu$
+            \item 0.01 eV greater than $\mu$
+            \item 1 eV greater than $\mu$
+        \end{enumerate}
+    \end{problem}
+    \begin{solution}
+        \begin{enumerate}[label=\alph*)]
+            \item This is the case $\varepsilon - \mu = -1$ eV. For fermions, the distribution
+            follows 
+            $$
+                P(n) = \frac{1}{1+e^{(\varepsilon - \mu) / k_{B}T}}.
+            $$
+            Plugging in $\varepsilon  - \mu = -1$ eV, we have 
+            $$
+                P(n) = \frac{1}{1 + e^{-1 / (8.617 \cdot 10^{-5} \cdot 298.15)}} \approx 1.
+            $$
+            \item This is the case $\varepsilon - \mu = -0.01$ eV. We have 
+            $$
+                P(n) = \frac{1}{1 + e^{-0.01 / (8.617 \cdot 10^{-5} \cdot 298.15)}} = 0.596.
+            $$
+            \item This is $\varepsilon - \mu  = 0$:
+            $$
+                P(n) = \frac{1}{1 + e^{0}} = 0.5.
+            $$
+            \item This is $\varepsilon  - \mu = 0.01$:
+            $$
+                P(n) = \frac{1}{1 + e^{0.01 / (8.617 \cdot 10^{-5} \cdot 298.15)}} = 0.403.
+            $$
+            \item This is $\varepsilon - \mu = 1$:
+            $$
+                P(n) = \frac{1}{1 + e^{1 / (8.617 \cdot 10^{-5} \cdot 298.15)}} = 1.247 \cdot 10^{-17}.
+            $$
+        \end{enumerate}
+    \end{solution}
+    \begin{problem}[7.14]
+        For a system of particles at room temperature, how large must
+        $\varepsilon - \mu$ be before the Fermi-Dirac, Bose-Einstein, and Boltzmann distributions agree 
+        within 1\%? 
+    \end{problem}
+    \begin{solution}
+        The disctributions are 
+        $$
+            \bar{n}_{BE} = \frac{1}{e^{(\varepsilon - \mu) / k_{B}T} - 1}, \quad 
+            \bar{n}_{Bolt} = e^{-(\varepsilon - \mu) / k_{B}T}, \quad 
+            \bar{n}_{FD} = \frac{1}{e^{(\varepsilon - \mu ) / k_{B}T} + 1}.
+        $$
+        The quantity $1 / k_{B}T$ at room temperature in electron volts is 
+        $$
+            \beta \equiv 1 / (8.617 \cdot 10^{-5} \cdot 298.15) = 38.923.
+        $$
+        Call $x \equiv \varepsilon - \mu$. Then, we require 
+        $$
+            \left| \frac{\frac{1}{e^{\beta x} - 1} - e^{-\beta x}}{e^{-\beta x}} \right| < 0.01, \quad 
+            \left| \frac{\frac{1}{e^{\beta x} + 1} - e^{-\beta x}}{e^{-\beta x}} \right| < 0.01.
+        $$
+        We solve these inequalities using Mathematica: 
+        \begin{verbatim}
+    beta := 1/(8.617*10^-5*298.15)
+Reduce[x > 0 && 
+  Abs[(1/(Exp[beta * x] - 1) - 
+       Exp[-beta*x])*(Exp[-beta*x])^-1] < 0.01, x, Reals]
+Reduce[x > 0 && 
+  Abs[(1/(Exp[beta * x] + 1) - 
+       Exp[-beta*x])*(Exp[-beta*x])^-1] < 0.01, x, Reals]
+    x > 0.11857
+    x > 0.118056
+        \end{verbatim}
+        So when $\varepsilon - \mu  > 0.118$ eV, we will have that the Boltzmann, Fermi-Dirac
+        and Bose-Einstein terms will agree to 1\%.
+    \end{solution}
+    \begin{problem}[7.19]
+        Each atom in a chunk of copper contributes one conduction
+        electron. Look up the density and atomic mass of copper, and calculate the Fermi
+        energy, the Fermi temperature, the degeneracy pressure, and the contribution of
+        the degeneracy pressure to the bulk modulus. Is room temperature sufficiently low
+        to treat this system as a degenerate electron gas?
+    \end{problem}
+    \begin{solution}
+        The Fermi energy is given as 
+        $$
+            \varepsilon_{F} = \frac{h^{2}}{8m} (\frac{3N}{\pi V})^{\frac{2}{3}}
+        $$
+        We can find the number of electrons as 
+        $$
+            N = \rho \cdot V \cdot M^{-1} \cdot N_{A}
+        $$
+        where $\rho$ is the mass density of copper, $V$ is the volume, $M$ is the 
+        molar mass and $N_{A}$ is Avogadro's number. So we have that 
+        $$
+            \frac{N}{V} = \frac{\rho N_{A}}{M},
+        $$
+        and 
+        $$
+            \varepsilon_{F} = \frac{h^{2}}{8m} (\frac{3\rho N_{A}}{\pi M})^{\frac{2}{3}}.
+        $$
+        Using $\rho = \qty{8960}{\kilogram \per \cubic \meter} = \qty{8.96e 6}{\gram\per\cubic\meter}, M = \qty{63.546}{\gram \per \mole}$
+        and $N_{A} = 6.022 \cdot 10^{23}$ and noting that $m$ denotes the mass of an electron, 
+        we have 
+        $$
+            \varepsilon_{F} = 1.13 \cdot 10^{-18} \text{ J} = \qty{7.05}{\electronvolt}.
+        $$
+        Since we do not know the volume of the solid, we cannot specify the potential energy 
+        completely, but we can write 
+        $$
+            U = \frac{3\rho N_{a}}{5M} \varepsilon _{F} \, V.
+        $$
+        We write the pressure as $P = \frac{2U}{3V}$, which is 
+        $$
+            P = \frac{2}{3}\frac{3 \rho  N_{a}}{5M} \varepsilon_{F} = \frac{2\rho N_{a}}{5M} \varepsilon_{F}.
+        $$
+        Substituting the appropriate constants, we have that 
+        $$
+            P = \qty{3.83 e 10}{\pascal}.
+        $$
+        The bulk modulus is 
+        $$
+            B = \frac{10}{9} \frac{U}{V} = \frac{2\rho N_{a}}{M} \varepsilon _{F} = \qty{1.92e 11}{\pascal}.
+        $$
+        We define the Fermi temperature as 
+        $$
+            T_{F} = 7.05 / k = \qty{81314}{\kelvin}.
+        $$
+        This is substantially larger than room temperature, so that we can treat this 
+        system as a highly degenerate fermi gas.
+    \end{solution}
+\end{document}

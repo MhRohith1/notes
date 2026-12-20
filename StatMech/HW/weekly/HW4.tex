@@ -1,0 +1,85 @@
+\documentclass[../HW]{subfiles}
+
+\begin{document}
+    \section{HW4}
+\begin{problem}[2.2]
+    Suppose you flip 20 fair coins.
+    \begin{enumerate}[label=\alph*)]
+        \item How many possible outcomes (microstates) are there?
+        \item What is the probability of getting the sequence HTHHTTTHTHHHTHHHHTHT (in exactly that order)?
+        \item What is the probability of getting 12 heads and 8 tails (in any order)?
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item There are $2^{20}$ possible microstates.
+        \item This is one sample in a sample space of size $2^{20}$, so that the probability of this outcome is 
+        $$
+            P = \frac{1}{2^{20}}.
+        $$
+        \item Since order doesn't matter, we are counting the number of microstates within the 12-macrostates, which is given as 
+        $$
+            \Omega(12) = \Omega (8) = \binom{20}{8} = 125970.
+        $$
+        So the probability of this outcome is 
+        $$
+            P = \frac{125970}{2^{20}} \approx 12.01 \%.
+        $$
+    \end{enumerate}
+\end{solution}
+\begin{problem}[2.6]
+    Calculate the multiplicity of an Einstein solid with 30 oscillators and 30 units of energy. (Do not attempt to list all the microstates.)
+\end{problem}
+\begin{solution}
+    By the stars-and-bars method, we have that 
+    $$
+        \Omega(30, 30) = \binom{30 + 30 - 1}{30} = \binom{59}{30} \approx 5.913 \cdot 10^{16}.
+    $$
+\end{solution}
+\begin{problem}[2.7]
+    For an Einstein solid with four oscillators and two units of energy, represent each possible microstate as a series of dots and vertical lines, as used in the text to prove equation 2.9. 
+\end{problem}
+\begin{solution}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.8\textwidth]{image.png}
+        \caption{Number of allowed states in an Einstein solid with $N=4, \, q=2$}
+        \label{fig:stars_and_bars}
+    \end{figure}
+\end{solution}
+\begin{problem}[2.8 (a-d)]
+    Consider a system of two Einstein solids, $A$ and $B$, each containing 10 oscillators, sharing a total of 20 units of energy. Assume that the solids are weakly coupled, and that the total energy is fixed.
+    \begin{enumerate}[label=\alph*)]
+        \item How many different macrostates are available to this system?
+        \item How many different microstates are available to this system?
+        \item Assuming that this system is in thermal equilibrium, what is the probability of finding all the energy in solid $A$?
+        \item What is the probability of finding exactly half of the energy in solid $A$?
+        \item Under what circumstances would this system exhibit irreversible behavior?
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item The number of macrostates in an Einstein solid is just the different ways to arrange which solid has how much energy. This corresponds to 21 different different macrostaes ($20-0+1$).
+        \item The total number of microstates is 
+        $$
+            \Omega(20, 20) = \binom{39}{20} \approx 6.89 \cdot 10^{10}.
+        $$
+        \item Each microstate has an equal likelihood of occurence. The multiplicity of the $q_{A} = 20$ state is when all 20 units of energy are in the 10 oscillators of solid $B$, which has 
+        $$
+            \Omega_{B}(10, 20) = \binom{29}{20} \approx 1.0 \cdot 10^{7}.    
+        $$
+        This has a roughly $0.014 \%$ chance of occurring.
+        \item The multiplicity of the $q_{A} = 10$ is 
+        $$
+            \Omega_{A}(10, 10) = \binom{19}{10} = 92378,
+        $$
+        which is also the multiplicity $\Omega_{B}$. So we have 
+        $$
+            P = \frac{\Omega_{A} \cdot \Omega_{B}}{6.89 \cdot 10^10} \approx 12.4 \%
+        $$
+        chance of occurring.
+    \end{enumerate}
+\end{solution}
+\newpage
+
+\end{document}

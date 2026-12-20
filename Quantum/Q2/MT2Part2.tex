@@ -1,0 +1,580 @@
+
+\documentclass[8pt,letterpaper,landscape]{extarticle}
+\usepackage[margin=0.29in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,multicol,microtype}
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{0.16in}
+\setlength{\multicolsep}{1.3pt}
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\renewcommand{\arraystretch}{0.95}
+\tcbset{enhanced,colback=white,colframe=black,colbacktitle=black,coltitle=white,
+  fonttitle=\bfseries\footnotesize,boxrule=0.5pt,arc=0.8pt,
+  left=2.5pt,right=2.5pt,top=2pt,bottom=2pt,
+  toptitle=1pt,bottomtitle=1pt,before skip=2.5pt,after skip=2.5pt,
+  before upper={\raggedright}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1\vert #2\rangle}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bohr}{a_0}
+\newcommand{\Ry}{E_1}
+\newcommand{\hw}{\hbar}
+\begin{document}
+\begin{center}\vspace*{-3pt}{\large\bfseries Quantum Mechanics II --- Griffiths 3e, \S\S8.2--10.3}\hfill{\small\bfseries 1 / 2}\vspace*{-3pt}\end{center}
+\begin{multicols*}{3}
+\begin{tcolorbox}[title=10.4 Born Approximation]
+    The general solution of the Schrodinger equation is 
+    $$
+        \psi(\boldsymbol{r}) = \psi_{0}(\boldsymbol{r}) - 
+            \int \frac{e^{ik\left| \boldsymbol{r} - \boldsymbol{r}_{0} \right| }}
+                {\left|  \boldsymbol{r} - \boldsymbol{r}_0 \right| } V(\boldsymbol{r}_0) 
+                \psi (\boldsymbol{r}_0) \dd^{3}\boldsymbol{r}_0,
+    $$
+    where $\psi_{0}(\boldsymbol{r})$ is the incoming wave. 
+    
+    Suppose $\left| \boldsymbol{r} \right| \gg \left| \boldsymbol{r}_0 \right|$, then
+    $\left| \boldsymbol{r} \right| \gg \left| \boldsymbol{r}_0 \right| $. This leads us to 
+    $\left| \boldsymbol{r} - \boldsymbol{r}_0 \right| \approx r^{2} 
+        \left(1 - 2\frac{\boldsymbol{r} \cdot \boldsymbol{r}_{0}}{r^{2}}\right)$, and 
+    $\left| \boldsymbol{r} - \boldsymbol{r}_0 \right| \approx r - \hat{r} \cdot \boldsymbol{r}_0$.
+    So we can make the approximation 
+    $$
+        \frac{e^{ik \left| \boldsymbol{r} - \boldsymbol{r}_0 \right| }}
+            {\left| \boldsymbol{r} - \boldsymbol{r}_0 \right| } \approx \frac{e^{ikr}}{r}e^{-i \boldsymbol{k} \cdot \boldsymbol{r}_{0}},
+    $$
+    where $\boldsymbol{k} = k \hat{r}$. This leads us to the following approximation:
+    $$
+        \psi(\boldsymbol{r}) \approx Ae^{ikz} - \frac{m}{2\pi \hbar^{2}} \frac{e^{ikr}}{r}
+            \int e^{-i\boldsymbol{k} \cdot \boldsymbol{r}_0} V(\boldsymbol{r}_0) \psi(\boldsymbol{r}_0)
+            \dd^{3} \boldsymbol{r}_0.
+    $$
+    This resembles the general solution for $\psi: \psi \approx 
+        A\left[ e^{ikz} + f(\theta, \varphi) e^{ikr} / r\right]$. So we have 
+    $$
+        f(\theta , \varphi ) = -\frac{m}{2\pi A \hbar^{2}} \int e^{-i\boldsymbol{k} \cdot \boldsymbol{r}_0} V(\boldsymbol{r}_0) \psi(\boldsymbol{r}_0)
+            \dd^{3} \boldsymbol{r}_0.
+    $$
+    \textbf{The first Born Approximation}:
+    The first Born Approximation comes from approximating that the potential does not alter
+    the incoming wavefunction: $\psi(\boldsymbol{r}_{0}) \approx \psi_{0}(\boldsymbol{r}_{0}) 
+        = Ae^{ikz_{0}}$. Defining $\boldsymbol{k}' = k \hat{z}$. Then 
+        $\psi(\boldsymbol{r}_0) = Ae^{ikz_{0}} = Ae^{i\boldsymbol{k} \cdot \boldsymbol{r}_0}$.
+    Substituting this expression for $\psi_{0}(\boldsymbol{r}_0)$ into the integral, we have the 
+    first Born approximation:
+    $$
+        f(\theta, \varphi ) = -\frac{m}{2\pi A \hbar^{2}} \int 
+            e^{i (\boldsymbol{k}' - \boldsymbol{k}) \cdot \boldsymbol{r}_{0}} V(\boldsymbol{r}_0) \dd^{3} \boldsymbol{r}_{0}.
+    $$
+    We use this to define the momentum transfer vector: $\hbar (\boldsymbol{k} - \boldsymbol{k}')$.
+    If we have low energy scattering, then the exponential is constant over the scattering and
+    we have 
+    $$
+        f(\theta, \varphi ) = -\frac{m}{2\pi \hbar^{2}} \int V(\boldsymbol{r}) \dd^{3} \boldsymbol{r}, \quad (\text{low energy})
+    $$
+    When the potential is \textbf{spherically symmetric}, we have that 
+    $$
+        f(\theta, \varphi ) = -\frac{2m}{\hbar^{2}k} \int_{0}^{\infty} rV(r) \sin(\kappa r) \, dr
+    $$
+    where $\kappa = 2k \sin(\theta / 2)$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Time-dependent Perturbation theory]
+    Take the standard Hamiltonian $H^{0}$ and add a time-dependent piece:
+    $$
+        \hat{H} = \hat{H}^{0} + \hat{H}'(t).
+    $$
+    Suppose we have a state 
+    $$
+        \Psi(x, t) = c_{a}(t) \psi_{a}(x) e^{-\frac{iE_{a}}{\hbar}t} + 
+            c_{b}(t) e^{-\frac{iE_{b}}{\hbar}t} \psi_{b}(x)
+    $$
+    where $\psi _{a}, \, \psi_{b}$ are ordinary eigenstates of the time-independent Hamiltonian.
+    Solving for these coefficients, we have that 
+    $$
+        \dot{c}_{a} = -\frac{i}{\hbar} H'_{ab}e^{-i\omega_{0}t} c_{b}, \quad 
+            \dot{c}_{b} = -\frac{i}{\hbar} H'_{ba} e^{i\omega_{0}t}c_{a}
+    $$
+    where $\omega_{0} \equiv \frac{E_{b} - E_{a}}{\hbar}$ and 
+    $$
+        H'_{ab} = \bra{\psi_{a}} H' \ket{\psi_{b}}.
+    $$
+    
+    \textbf{Zeroth Order:} Suppose that $\Psi$ is purely in state $\psi_{a}$ to start. In that 
+    case, $c_{a} = 1, \, c_{b} = 0$. To zeroth order, there is no change in these coefficients.
+
+    \textbf{First Order:} We substitute the zeroth order relations into the first order. In 
+    the case of $c_{a} = 1, \, c_{b} = 0$, we have 
+    $$
+        c_{a} = 0 \Rightarrow c_{a}(t) = 1, \quad 
+            \left\{\begin{aligned}
+                \dot{c_{b}} &= -\frac{i}{\hbar} H'_{ba} e^{i \omega_{0}t} \\
+                c_{b} &= -\frac{i}{\hbar} \int_{0}^{t} H'_{ba}(t') e^{i \omega_{0}t'}
+            \end{aligned}\right.
+    $$
+    \textbf{Second Order:} We apply the solution of the first order pertubation into the 
+    differential equation condition. We repeat this until we get the desired order. 
+\end{tcolorbox}
+\begin{tcolorbox}[title=Sinusoidal Perturbations]
+    Suppose that our time dependent perturbation is $\hat{H}'(t) = V(\boldsymbol{r}) \cos(\omega t)$.
+    Then $H'_{ab} = V_{ab} \cos(\omega t), \, V_{ab} = \bra{\psi_{a}} V \ket{\psi_{b}}$.
+    For this potential, we find that 
+    $$
+        c_{b}(t) \approx -\frac{i}{\hbar} V_{ba} \int_{0}^{t} \cos (\omega t') e^{i \omega_{o}t'}dt' 
+    $$
+    $$
+        = -\frac{V_{ba}}{2\hbar} \left[\frac{e^{i(\omega_{0} + \omega )t} - 1}{\omega_{0} + \omega}
+                + \frac{e^{i(\omega_{0} - \omega)t } - 1}{\omega_{0} - \omega } \right]
+    $$
+    If we make the approximation that $\omega_{0} + \omega \gg \left| \omega_{0} - \omega \right|$, 
+    we find that 
+    $$
+        c_{b}(t) \approx -\frac{i}{\hbar} V_{ba} \frac{\sin\left[(\omega_{0} - \omega)t / 2\right]}{\omega_{0} - \omega} 
+            e^{i(\omega_{0} - \omega)t / 2},
+    $$
+    and transition probability 
+    $$
+        P_{a \rightarrow b}(t) = \left| c_{b}(t) \right| ^{2} \approx \frac{\left| V_{ab} \right|^{2} }{\hbar^{2}}
+            \frac{\sin^{2}\left[(\omega_{0} - \omega)t / 2 \right]}{(\omega_{0} - \omega)^{2}}.
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Emission and Absorption of Radiation]
+    If the wavelength of the light is long compared to the size of the atom, we can treat
+    light as simply a time dependent electric field $\boldsymbol{E} = E_{0} \cos(\omega t) \hat{k}$.
+    This assumes monochromatic light polarized along the $z$-direction. The Hamiltonian for this
+    beam of light is 
+    $$
+        H' = -q E_{0} z \cos (\omega t). 
+    $$
+    So we can find the off-diagonal term of the Hamiltonian matrix:
+    $$
+        H'_{ba} = -\wp E_{0} \cos (\omega t), \quad \wp = q \bra{\psi_{b}} z \ket{\psi_{a}}.
+    $$
+    Call $\psi _{a}$ the less-excited state and $\psi_{b}$ as the more-excited state. From above,
+    we find that $V_{ba} = -\wp E_{0}$. We can then take 
+    $$
+        P_{a \rightarrow b}(t) \approx \frac{\left| \wp E_{0} \right|^{2} }{\hbar^{2}} 
+            \frac{\sin^{2}\left[(\omega_{0} - \omega)t / 2 \right]}{(\omega_{0} - \omega)^{2}}.
+    $$
+    In this process, the atom absorbs an energy $E_{b} - E_{a} = \hbar \omega_{0}$. If we started
+    in $\psi_{b}$ and emitted a photon, we get the exact same equation for the probability as above.
+    This indicates that shining a light on a particle has an equal likelihood of exciting 
+    the lower state as it does of bumping the excited state into the lower state. This process
+    is called \textit{stimulated emission}, since we are stimulating the emission of a photon
+    by firing photons into the system.
+
+    For a monochromatic wave (a wave with a fixed $\omega$), the energy density is 
+    $$
+        u = \frac{\epsilon_{0}}{2} E_{0}^{2}.
+    $$
+    So we can write the transition probability in terms of the energy density as well by solving 
+    for $E_{0}^{2}$. If we have light of many frequencies, then the energy density becomes
+    a function of $\omega$. After some computation, we can approximate the probability of transition
+    as 
+    $$
+        P_{b \rightarrow a} (t) \approx \frac{\pi \left| \wp \right|^{2} }{\epsilon_{0} \hbar^{2}}
+            \rho(\omega_{0})t.  
+    $$
+    We can also define the \textit{transition rate}, which is 
+    $$
+        R_{b \rightarrow a} \equiv \frac{dP}{dt} = \frac{\pi \left| \wp \right|^{2} }{\epsilon_{0} \hbar^{2}}
+            \rho(\omega_{0}).
+    $$
+    If instead, we considered light coming in from all directions and all polarizations, 
+    we divide the transition rate by 3:
+    $$
+        R_{b \rightarrow a} = \frac{\pi \left| \boldsymbol{\wp} \right|^{2} }{3\epsilon_{0}\hbar^{2}}
+            \rho(\omega_{0}),
+    $$
+    where $\boldsymbol{\wp} = q \bra{\psi_{b}} \boldsymbol{r} \ket{\psi_{a}}$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Einstein's $A$ and $B$ coefficients]
+    Suppose there is a container of atoms, $N_{a}$ in the less excited state and $N_{b}$ of them
+    in the more excited state. Let $A$ be the spontaneous emission rate. Then the number of 
+    particles leaving the more excited state is $N_{b}A$. The transition rate for stimulated
+    emission is $B_{ba} \rho (\omega_{0})$, where 
+    $$B_{ba} = \frac{\pi \left| \wp \right|^{2} }{3 \epsilon_{0} \hbar}.$$ 
+    So the number of particles leaving the upper state is $N_{b} B_{ba} \rho(\omega_{0})$. 
+    Call the absorption rate 
+    $B_{ab} \rho(\omega_{0})$, and the number of particles joining the upper level is 
+    $N_{a} B_{ab} \rho(\omega_{0})$. Putting everything together, we have 
+    $$
+        \frac{dN_{b}}{dt} = -N_{b}A + N_{a} B_{ab}\rho(\omega_{0}) - N_{b} B_{ba} \rho(\omega_{0})
+    $$
+    If this system is in thermal equilibrium, then $dN_{b} / dt = 0$ and 
+    $$
+        \rho(\omega_{0}) = \frac{A}{(N_{a} / N_{b}) B_{ab} - B_{ba}}, \quad (\text{thermal eq.})
+    $$
+    From stat mech, we know that $N_{a} / N_{b} = e^{\hbar \omega_{0} / k_{B}T}$. Using the 
+    Planck blackbody formula, we can find that $B_{ab} = B_{ba}$ and 
+    $$
+        A = \frac{\omega_{0}^{3} \hbar}{\pi ^{2}c^{3}}B_{ba}.
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Thermal Disequilibrium and the liftime of Excited States]
+    Suppose that many of the atoms have been pumped into the more excited state. Spontaneous
+    emission is going to cause some of them to leave the more excited state, given by 
+    $$
+        dN_{b} = -A N_{b} \, dt \Rightarrow N_{b}(t) = N_{b}(0) e^{-At}.
+    $$
+    The value 
+    $$\tau = \frac{1}{A}$$ 
+    is called the \textit{lifetime} of the state.
+    This assumes that the state $\psi_{b}$ decays into only one state. If $\psi_{b}$ can decay
+    into one of many states $\{\psi_{a_{1}}, \psi_{a_{2}}, \psi_{a_{3}}, \ldots\}$, then the
+    transition rates add and the net lifetime is 
+    $$
+        \tau = \frac{1}{\sum_{i} A_{i}}.
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Selection Rules for Hydrogen]
+    We have established that calculating the emission rates comes down to computing 
+    $\boldsymbol{\wp} \propto \bra{\psi_{b}} \boldsymbol{r} \ket{\psi_{a}}$. For hydrogen,
+    this comes down to computing $\bra{n'\ell' m'} \boldsymbol{r} \ket{n \ell m}$. Doing so,
+    we obtain the selection rules:
+    $$
+        \Delta \ell = \ell' - \ell = \pm 1, \quad \Delta m = m' - m = 0, \pm 1.
+    $$
+    If these conditions are not met, the matrix entry is 0 and the transition is forbidden.
+\end{tcolorbox}
+
+% \begin{tcolorbox}[title={Born Approximation: Wave-Vector Geometry}]
+% \scriptsize
+% \textbf{First Born approximation:}
+% For a sufficiently weak potential, replace
+% the exact wavefunction in the scattering
+% integral with the incident plane wave.
+
+% Incoming wave:
+% $\psi_{\rm in}=e^{i\mathbf k\cdot\mathbf r}$.
+
+% \[
+% \boxed{k=\frac{\sqrt{2mE}}{\hbar}
+% =\frac{2\pi}{\lambda}.}
+% \]
+
+% $\mathbf k$: incident wave vector.
+
+% $\mathbf k'$: outgoing wave vector.
+
+% $\theta$: angle between $\mathbf k$ and
+% $\mathbf k'$ (scattering angle).
+
+% For \textbf{elastic scattering},
+% energy is conserved:
+% \[
+% \boxed{|\mathbf k|=|\mathbf k'|=k.}
+% \]
+
+% Choose the incident direction as $+z$:
+% \[
+% \begin{aligned}
+% \mathbf k&=k\hat{\mathbf z},\\
+% \mathbf k'&=k(\sin\theta\,\hat{\mathbf x}
+% +\cos\theta\,\hat{\mathbf z}).
+% \end{aligned}
+% \]
+
+% \textbf{Momentum-transfer wave vector:}
+% \[
+% \boxed{\mathbf q=\mathbf k'-\mathbf k.}
+% \]
+% Actual momentum transfer:
+% $\Delta\mathbf p=\hbar\mathbf q$.
+
+% Use the cosine rule:
+% \[
+% \begin{aligned}
+% q^2&=|\mathbf k'-\mathbf k|^2\\
+% &=k^2+k^2-2k^2\cos\theta\\
+% &=4k^2\sin^2(\theta/2).
+% \end{aligned}
+% \]
+% \[
+% \boxed{q=2k\sin(\theta/2).}
+% \]
+
+% \textbf{Special angles:}
+% \[
+% \begin{array}{c|c}
+% \theta&q\\ \hline
+% 0&0\\
+% \pi/2&\sqrt2\,k\\
+% \pi&2k
+% \end{array}
+% \]
+
+% Forward scattering: $\mathbf k'=\mathbf k$,
+% so $q=0$.
+
+% Backscattering: $\mathbf k'=-\mathbf k$,
+% so $q=2k$.
+
+% \textbf{Key point:} $k$ measures incident
+% energy, whereas $q$ measures how much the
+% wave vector changes direction.
+% \end{tcolorbox}
+
+% Requires: amsmath, amssymb, tcolorbox
+
+\begin{tcolorbox}[title={Lasers: Physical Concepts and Constants}]
+\scriptsize
+\textbf{Population inversion:}
+More atoms occupy the upper lasing level
+than the lower level:
+\[
+\boxed{\Delta N=N_2-N_1>0.}
+\]
+Without pumping, thermal equilibrium normally
+favors the lower energy level.
+
+\textbf{Notation:}
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item $N_i$: population of energy level $i$
+(number or number density; use consistently).
+\item $N_T$: total population of atoms.
+\item $\dot N_i=dN_i/dt$: rate of change
+of population.
+\item $P$: pumping rate per atom ($\mathrm{s}^{-1}$);
+external energy excites atoms to higher levels.
+\item $\Gamma_{ij}$: spontaneous (or specified
+nonradiative) decay rate $i\to j$
+($\mathrm{s}^{-1}$). Lifetime $\tau_i=1/\Gamma_i$
+when only one decay channel exists.
+\item $B_{21}$: Einstein coefficient for
+stimulated emission $2\to1$.
+\item $\rho(\nu)$: spectral radiation energy
+density at the transition frequency $\nu$.
+\item $W=B_{21}\rho(\nu)$: stimulated
+transition rate per atom ($\mathrm{s}^{-1}$).
+\end{itemize}
+
+\textbf{Three processes between levels 1 and 2:}
+\[
+\begin{array}{ll}
+\text{Absorption }(1\to2):&+WN_1
+\text{ into level 2},\\
+\text{Stim. emission }(2\to1):&-WN_2
+\text{ from level 2},\\
+\text{Spont. emission }(2\to1):&-\Gamma_{21}N_2
+\text{ from level 2}.
+\end{array}
+\]
+Net stimulated loss from level 2:
+\[
+-WN_2+WN_1=-W(N_2-N_1).
+\]
+Equal upward/downward $B$ coefficients
+assumed (equal level degeneracies).
+
+A positive $\Delta N$ makes stimulated
+emission exceed absorption: \textbf{optical gain}.
+\end{tcolorbox}
+
+\begin{tcolorbox}[title={Laser Cavity, Threshold, and Modes}]
+\scriptsize
+\textbf{Stimulated emission:}
+An incident photon induces emission of
+another photon with the same frequency,
+phase, direction, and polarization.
+
+\textbf{Spontaneous emission:}
+Occurs without an incident photon;
+typically has random phase and direction.
+
+\textbf{Optical cavity:}
+Mirrors provide feedback, allowing light
+to pass repeatedly through the gain medium.
+One mirror can transmit useful laser output.
+
+\textbf{Population inversion:}
+$N_2>N_1$, so amplification is possible.
+
+\textbf{Lasing threshold:}
+\[
+\boxed{\text{Optical gain}=\text{cavity losses}.}
+\]
+Above threshold, net gain supports
+sustained laser oscillation.
+
+Losses include mirror transmission,
+absorption, and scattering.
+
+\textbf{Longitudinal modes:}
+For a simple cavity of length $L$,
+approximately
+\[
+\nu_n=\frac{nc}{2L},\qquad
+\Delta\nu=\frac{c}{2L}
+\]
+(vacuum; standing-wave cavity).
+
+\textbf{Single-mode:} narrow frequency output.
+
+\textbf{Mode locking:} fixed relative phases
+among many modes produce short pulses.
+\end{tcolorbox}
+\begin{tcolorbox}[title={Four-Level Laser: Population Inversion}]
+\scriptsize
+\textbf{Level scheme:}
+\[
+0\xrightarrow{P}3
+\xrightarrow{\Gamma_{32}}2
+\xrightarrow[\text{laser}]{\Gamma_{21},\,W}1
+\xrightarrow{\Gamma_{10}}0.
+\]
+
+Level 0: ground state.
+
+Level 3: pump level, quickly relaxes.
+
+Level 2: upper lasing state.
+
+Level 1: lower lasing state, rapidly
+emptied to level 0.
+
+\[
+\boxed{
+\begin{aligned}
+\dot N_3&=PN_0-\Gamma_{32}N_3,\\
+\dot N_2&=\Gamma_{32}N_3-\Gamma_{21}N_2
+-W(N_2-N_1),\\
+\dot N_1&=\Gamma_{21}N_2-\Gamma_{10}N_1
++W(N_2-N_1),\\
+\dot N_0&=\Gamma_{10}N_1-PN_0.
+\end{aligned}}
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[title=4-level laser: continued]
+    \scriptsize
+
+\textbf{Steady state, near onset:}
+Set $\dot N_i=0$, $W\approx0$.
+If $\Gamma_{32}$ is very large, $N_3\approx0$
+and $N_T\approx N_0+N_1+N_2$.
+
+\[
+PN_0=\Gamma_{21}N_2=\Gamma_{10}N_1.
+\]
+Therefore:
+\[
+N_2=\frac{P}{\Gamma_{21}}N_0,
+\qquad
+N_1=\frac{P}{\Gamma_{10}}N_0.
+\]
+
+Using $N_0+N_1+N_2=N_T$:
+\[
+\boxed{
+\Delta N=
+\frac{P(\Gamma_{10}-\Gamma_{21})}
+{\Gamma_{10}\Gamma_{21}
++P(\Gamma_{10}+\Gamma_{21})}N_T.
+}
+\]
+
+\[
+\boxed{\Delta N>0\iff
+\Gamma_{10}>\Gamma_{21}\quad(P>0).}
+\]
+
+\textbf{Physical interpretation:}
+The lower lasing state empties faster
+than the upper state decays.
+If $\Gamma_{10}\gg\Gamma_{21}$,
+then $N_1$ remains very small.
+
+Unlike the three-level laser, we need
+not put half the atoms into level 2.
+
+\textbf{Important:} Any positive inversion
+does not guarantee lasing. The pump must
+also establish enough gain to overcome
+cavity losses.
+\end{tcolorbox}
+
+\begin{tcolorbox}[title={Three-Level Laser: Population Inversion}]
+\scriptsize
+\textbf{Level scheme:}
+Pump $1\to3$ at rate $P$; rapid
+relaxation $3\to2$; lasing $2\to1$.
+Level 1 is the ground state.
+
+Assume $\Gamma_{32}\gg\Gamma_{21}$:
+level 3 empties quickly ($N_3\approx0$).
+Therefore $N_1+N_2=N_T$.
+
+Write $W=B_{21}\rho(\nu)$.
+
+\[
+\boxed{
+\begin{aligned}
+\dot N_1={}&-PN_1+\Gamma_{21}N_2
++W(N_2-N_1),\\
+\dot N_2={}&PN_1-\Gamma_{21}N_2
+-W(N_2-N_1).
+\end{aligned}}
+\]
+
+\textbf{Meaning of each term in $\dot N_2$:}
+
+$+PN_1$: atoms pumped into upper
+lasing level (via fast level 3).
+
+$-\Gamma_{21}N_2$: spontaneous decay.
+
+$-W(N_2-N_1)$: net stimulated emission
+minus absorption.
+
+\textbf{Steady state:}
+$\dot N_1=\dot N_2=0$.
+At lasing onset, assume weak optical field:
+$W\approx0$.
+
+\[
+PN_1=\Gamma_{21}N_2.
+\]
+Together with $N_1+N_2=N_T$:
+\[
+\boxed{
+\begin{aligned}
+N_1&=\frac{\Gamma_{21}}{P+\Gamma_{21}}N_T,\\
+N_2&=\frac{P}{P+\Gamma_{21}}N_T.
+\end{aligned}}
+\]
+
+Subtract to find population inversion:
+\[
+\boxed{
+\Delta N=
+\frac{P-\Gamma_{21}}{P+\Gamma_{21}}N_T.
+}
+\]
+\[
+\boxed{\Delta N>0\iff P>\Gamma_{21}.}
+\]
+
+If $W$ is retained, steady state gives:
+\[
+\Delta N=
+\frac{P-\Gamma_{21}}
+{P+\Gamma_{21}+2W}N_T.
+\]
+
+\textbf{Physical interpretation:}
+Pumping must beat spontaneous decay.
+Because the lower lasing level is the
+ground state, $N_2>N_T/2$ is needed.
+Thus three-level lasers are relatively
+difficult to invert.
+\end{tcolorbox}
+\end{multicols*}
+\end{document}

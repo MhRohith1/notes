@@ -1,0 +1,36 @@
+\documentclass[frame]{scrartcl}
+\usepackage{needspace}
+\usepackage{graphicx}
+% \usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{musicography}
+\usepackage{../RM}
+\usepackage{derivative}
+\usepackage{cleveref}
+\usepackage{amsmath}
+\usepackage{subfiles}
+\graphicspath{{figs/}}
+
+\crefname{problem}{problem}{problems}
+\numberwithin{theorem}{subsection}
+\numberwithin{problem}{subsection}
+\numberwithin{example}{subsection}
+\numberwithin{definition}{subsection}
+
+\DeclareMathOperator{\dunif}{DUnif}
+
+\title{STAT101: Blitzstein, Hwang}
+\author{Notes: Rohith Muthukumar}
+\date{\today}
+
+\begin{document}
+\maketitle
+These are notes based on very many textbooks. The first few chapters are based on \textit{STAT 110}, the Harvard Statistics course. 
+\tableofcontents
+\newpage
+
+\subfile{chapters/ch1}
+\subfile{chapters/ch2}
+\subfile{chapters/ch3}
+
+\end{document}

@@ -10,7 +10,7 @@
 \RequirePackage{float}
 \RequirePackage{derivative}
 \RequirePackage{cancel}
-\RequirePackage{units}
+% \RequirePackage{units}
 
 \RequirePackage{thmtools}
 \RequirePackage{ifthen}
@@ -333,7 +333,8 @@
       mdframed={style=mdpurplebox}
     ]{thmpurplebox}
     \newcommand{\listhack}{$\empty$\vspace{-2em}}
-    
+  
+  
 %Framed Enviornments
 \ifrishabhframe
      \theoremstyle{definition}
@@ -546,7 +547,9 @@
 \newcommand{\Mod}[1]{\ (\mathrm{mod}\ #1)}
 \newcommand{\gen}[1]{\ensuremath{\langle #1\rangle}}
 
-% Rohith: Classical Dynamics
+% Rohith
+% \newcommand{\dd}{\mathrm{d}}
+% Classical Dynamics
 \newcommand{\hl}[1]{\colorbox{yellow}{$\displaystyle#1$}}
 \newcommand{\hc}[1]{\colorbox{cyan!40}{$\displaystyle#1$}}
 \newcommand{\ho}[1]{\colorbox{orange!25}{$\displaystyle#1$}}
@@ -558,7 +561,7 @@
 \newcommand{\scr}[2]{\textcolor{#1}{\ensuremath{\mathscr{#2}}}}
 
 % Quantum Physics
-\newcommand{\bk}[2]{\braket{#1|#2}}
+% \newcommand{\bk}[2]{\braket{#1|#2}}
 
 % Table of Contents with Problems
 \newcommand{\listofproblems}{
@@ -566,4 +569,20 @@
   \renewcommand{\listtheoremname}{{\Large Table of Contents}}
   \listoftheorems[ignoreall,show={problem}]
   \endgroup
+}
+
+% Probability and Statistics
+\DeclareMathOperator{\hgeom}{HGeom}
+\DeclareMathOperator{\bern}{Bern}
+\DeclareMathOperator{\bin}{Bin}
+
+% GR
+\newcommand{\noautosize}[1]{%
+    {%
+        \mathcode`(="4028\relax
+        \mathcode`)="5029\relax
+        \mathcode`[="405B\relax
+        \mathcode`]="505D\relax
+        #1%
+    }%
 }

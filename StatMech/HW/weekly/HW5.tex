@@ -1,0 +1,145 @@
+\documentclass[../HW]{subfiles}
+
+\begin{document}
+    \section{HW5}
+\begin{problem*}[2.26]
+    Consider an ideal monatomic gas that lives in a two-dimensional universe (“flatland”), occupying an area $A$ instead of a volume $V$. By following the same logic as above, find a formula for the multiplicity of this gas, analogous to equation 2.40.
+\end{problem*}
+\begin{solution}
+    Since we are now in only two dimensions instead of three, the multiplicity $\Omega$ is proportional to the area of the object that it is confined in. Similarly, it is also directly proportional to the `amount' of states in momentum space the gas can occupy. This means
+    $$
+        \Omega = \frac{1}{N!}(\frac{A}{h^{2}})^{N} \cdot (\text{area of momentum hypersphere}).
+    $$
+    The factor of $h^{2}$ follows from the Heisenberg uncertainty principle, and the factor of $\frac{1}{N!}$ assumes that the particles are each indistinguishable from the others. The $N$ molecules of gas can occupy an area $A$, so that we have $A^{N}$ as a proportionality factor. If $U$ is the potential energy of the solid, then the momenta must satisfy
+    \begin{align*}
+        p_{1x}^{2}+p_{1y}^{2}+p_{2x}^{2}+p_{2y}^{2}+p_{3x}^{2}+p_{3y}^{2}+\ldots&= 2mU \\
+        \sum_{i=1}^{N} p_{ix}^{2} + p_{iy}^{2} &= 2mU. 
+    \end{align*}
+    This forms a hypersphere in $\mathbb{R}^{2N}$ space of radius $r=\sqrt{2mU}$. The general formula for the area of a $d$-dimensional sphere is 
+    $$
+        \text{area} = \frac{2\pi ^{\frac{d}{2}}}{(\frac{d}{2} - 1)!}r^{d-1}.
+    $$
+    So for $d=2N, r=\sqrt{2mU}$, 
+    $$
+        \text{area of momentum hypersphere} = \frac{2\pi^{N}}{(N-1)!}(\sqrt{2mU})^{2N-1}
+    $$
+    and
+    \begin{align*}
+        \Omega &= \frac{1}{N!}(\frac{A}{h^{2}})^{N} \frac{2\pi^{N}}{(N-1)!}(\sqrt{2mU})^{2N-1} \\
+        &\approx \frac{1}{(N!)^{2}} (\frac{A}{h^{2}})^{N} \pi^{N}(2mU)^{N} & (\text{for large }N).
+    \end{align*}
+\end{solution}
+\begin{problem}
+    Consider a system of two Einstein solids, with $N_{A}=300$, $N_{B} = 200$ and $q_{\text{total}} = 100$ (as discussed in Section 2.3). Compute the entropy of the most likely macrostate and of the least likely macrostate. Also compute the entropy over long time scales, assuming that all microstates are accessible. (Neglect the factor of Boltzmann's constant in the definition of entropy; for systems this small it is best to think of entropy as a pure number.)
+\end{problem}
+\begin{solution}
+    From the discussion in page 58, we have that the most likely macrostate is with $q_{A} = 60$ and $q_{B} = q-q_{A} = 40$. The multiplicity of this state is 
+    \begin{align*}
+        \Omega(q_{A}, q_{B}) &= \Omega(N_{A}, q_{A}) \Omega (N_{B}, q_{B}) \\
+        &= \binom{N_{A} + q_{A} - 1}{q_{A}} \cdot \binom{N_{B} + q_{B} - 1}{q_{B}} \\
+        &= \frac{(N_{A} + q_{A} - 1)!}{q_{A}! (N_{A}-1)!} \cdot \frac{(N_{B} + q_{B} - 1)!}{q_{B}! (N_{B}-1)!}.
+    \end{align*}
+    Taking the natural logarithm to find the entropy (neglecting $k_{B}$), we have 
+    \begin{align*}
+        \ln & \,\Omega (q_{A}, q_{B}) = \ln (\frac{(N_{A} + q_{A} - 1)!}{q_{A}! (N_{A}-1)!}) + \ln (\frac{(N_{B} + q_{B} - 1)!}{q_{B}!(N_{B}-1)!}) \\
+        &= \ln ((N_{A} + q_{A} - 1)!) + \ln ((N_{B} + q_{B} - 1)!) - \ln(q_{A}!(N_{A}-1)!) - \ln (q_{B}!(N_{B}-1)!).
+    \end{align*}
+    We saw in table 2.3 that the logarithm error in the Stirling approximation is not very large for $N=100$. So we will use that to approximate the factorials above:
+    \begin{align*}
+        \ln ((N_{A} + q_{A} - 1)!) &\approx (N_{A} + q_{A} - 1) \ln (N_{A} + q_{A} - 1) - (N_{A}+q_{A}-1) \\
+        &= 359 (\ln 359 - 1) = 1753.1127 \\
+        \ln ((N_{B} + q_{B} - 1)!) &\approx (N_{B} + q_{B} - 1) \ln (N_{B} + q_{B} - 1) - (N_{B}+q_{B}-1) \\
+        &= 239 (\ln(239) - 1) = 1069.8747 \\
+        \ln (q_{A}! (N_{A}-1)!) &= \ln q_{A}! + \ln(N_{A}-1)! \\
+        & \approx (q_{A} (\ln {q_{A}} - 1)) + (N_{A}-1) (\ln(N_{A}-1) - 1) \\
+        &= 299 (\ln 299 - 1) + 60 (\ln 60 - 1) = 1591.093 \\
+        \ln (q_{B}! (N_{B}-1)!) &= \ln q_{B}! + \ln((N_{B}-1)!) \\
+        &\approx (q_{B} (\ln {q_{B}} - 1)) + (N_{B}-1) (\ln(N_{B}-1) - 1) \\
+        &= 199 (\ln 199 - 1) + 40 (\ln 40 - 1) = 961.922.
+    \end{align*}
+    So the entropy of the most likely state is 
+    $$
+        \ln \Omega \approx 1753.1127 + 1069.8747 - 1591.093-961.922 = 269.971.
+    $$
+    We now compute the same for the least likely macrostate with $q_{A} = 0, \, q_{B} = 100$:
+    \begin{align*}
+        \Omega (N_{A}, q_{A}) &= \binom{300+0-1}{0} = 1 \\
+        \Omega (N_{B}, q_{B}) &= \binom{200+100-1}{100} \\
+        &= \binom{299}{100} \\
+        &= \frac{299!}{100! 199!}.
+    \end{align*}
+    Taking the natural log, we have 
+    \begin{align*}
+        \ln \Omega &= \ln \Omega(N_{B}, q_{B}) = \ln (\frac{299!}{100!199!}) \\
+        &= \ln 299! - (\ln 100! + \ln 199!) \\
+        &\approx 299 (\ln 299 - 1) - (100(\ln 100 - 1) + 199(\ln 199 - 1)) \\
+        &= 190.55,
+    \end{align*}
+    as the entropy of the least likely state.
+
+    Over long time scales, each and every microstate and macrostate is accessible. This corresponds to the energies being able to flow across both solids, which corresponds to $\Omega(500, 100) = \binom{599}{100}$. This means that the entropy of the whole system is 
+    $$
+        \ln \Omega = 599 \ln 599 - 100 \ln 100 -  499 \ln 499 \approx 270.15
+    $$
+\end{solution}
+\begin{problem*}[2.37]
+    Using the same method as in the text, calculate the entropy of mixing for a system of two monatomic ideal gases, $A$ and $B$, whose relative proportion is arbitrary. Let $N$ be the total number of molecules and let $x$ be the fraction of these that are of species $B$. You should find
+    $$
+        \Delta S_{\text{mixing}} = - Nk[x \ln x + (1-x)\ln(1-x)].
+    $$
+\end{problem*}
+\begin{solution}
+    There are a total of $xN$ particles of ideal gas $B$. Since this is entropy of mixing, both the gases need to be of the same temperature and pressure. This means that 
+    $$
+        \frac{P_{A}}{T_{A}} = \frac{P_{B}}{T_{B}}.
+    $$
+    In terms of the ideal gas law, this is
+    \begin{align*}
+        \frac{N_{A}}{V_{A}} &= \frac{N_{B}}{V_{B}} = \frac{N}{V}\\
+        \frac{(1-x)N}{V_{A}} &= \frac{xN}{V_{B}} = \frac{N}{V}.
+    \end{align*}
+    Armed with this, we compute the initial entropy of gas $A$. If $U_{A}$ is the internal energy of the gas, then $U_{A} = \frac{3}{2}(1-x)Nk_{B}T$. Therefore,
+    \begin{align*}        
+        S_{A,0} &= (1-x)Nk_{B}\left[\ln(\frac{V_{A}}{(1-x)N}(\frac{4\pi m_{A} \frac{3}{2}(1-x)Nk_{B}T}{3(1-x)Nh^{2}})^{\frac{3}{2}}) + \frac{5}{2}\right] \\
+        &= (1-x)Nk_{B}\left[\ln(\frac{V_{A}}{(1-x)N}(\frac{2\pi m_{A} k_{B}T}{h^{2}})^{\frac{3}{2}}) + \frac{5}{2}\right] \\
+        S_{A,f} &= (1-x)Nk_{B}\left[\ln(\frac{V}{(1-x)N}(\frac{2\pi m_{A} k_{B}T}{h^{2}})^{\frac{3}{2}}) + \frac{5}{2}\right]
+    \end{align*}
+    Now, all the terms in $S_{A,0}$ and $S_{A,f}$ are the same, so that the products within the logarithm become sums, which cancel. The only terms that don't cancel are the $V_{A}$ and $V$ terms. So we have 
+    \begin{align*}
+        \Delta S_{A} &= (1-x)Nk_{B}\left[\ln(V) - \ln V_{A}\right] \\
+        &= (1-x)Nk_{B} \ln(\frac{V}{V_{A}}) \\
+        &= (1-x)Nk_{B} \ln(\frac{1}{1-x}) \\
+        &= -(1-x) Nk_{B} \ln(1-x).
+    \end{align*}
+    Similarly, we have
+    \begin{align*}
+        S_{B,0} &= xNk_{B}\left[\ln(\frac{V_{B}}{xN}(\frac{4\pi m_{B} \frac{3}{2}xNk_{B}T}{3xNh^{2}})^{\frac{3}{2}}) + \frac{5}{2}\right] \\
+        &= xNk_{B}\left[\ln(\frac{V_{B}}{xN}(\frac{2\pi m_{B} k_{B}T}{h^{2}})^{\frac{3}{2}}) + \frac{5}{2}\right] \\
+        S_{B,f} &= xNk_{B}\left[\ln(\frac{V}{xN}(\frac{2\pi m_{B} k_{B}T}{h^{2}})^{\frac{3}{2}}) + \frac{5}{2}\right].
+    \end{align*}
+    Once again, we find the difference in the initial and final entropy:
+    \begin{align*}        
+        \Delta S_{B} &= xNk_{B}\ln(\frac{V}{V_{B}}) \\
+        &= -xNk_{B} \ln(x).
+    \end{align*}
+    Putting the two together, we have the total entropy is 
+    \begin{align*}
+        \Delta S &= \Delta S_{A} + \Delta S_{B} \\
+        &= -Nk_{B}\left[(1-x) \ln(1-x) + x \ln x\right],
+    \end{align*}
+    as desired.
+\end{solution}
+\begin{problem*}[2.39]
+    Compute the entropy of a mole of helium at room temperature and atmospheric pressure, pretending that all the atoms are distinguishable. Compare to the actual entropy, for indistinguishable atoms, computed in the text.
+\end{problem*}
+\begin{solution}
+    We use equation (2.57) to write 
+    \begin{align*}
+        \ln\Omega &= 6.02\cdot10^{23}\cdot1.38\cdot10^{-23}\cdot\left(\ln\left(0.025\cdot\left(\frac{4\pi\cdot6.65\cdot10^{-27}\cdot3700}{3\cdot6.02\cdot10^{23}\cdot\left(6.63\cdot10^{-34}\right)^{2}}\right)^{\frac{3}{2}}\right)+\frac{3}{2}\right) \\
+        &\approx \qty{572.82}{\joule \per \kelvin}.
+    \end{align*}
+    Equation (2.50) says that the entropy of a mole of helium, assuming that the molecules are not distinguishable, is around $\qty{126}{\joule \per \kelvin}$. So if we treated the molecules as being distinguishable, then the entropy is around 4.5 times larger.
+\end{solution}
+    \newpage
+
+\end{document}

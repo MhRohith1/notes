@@ -1,0 +1,301 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% MatPlotLib and Random Cheat Sheet
+%
+% Edited by Michelle Cristina de Sousa Baltazar
+%
+% http://matplotlib.org/api/pyplot_summary.html
+% http://matplotlib.org/users/pyplot_tutorial.html
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[0pt]{article}
+\usepackage[landscape]{geometry}
+\usepackage{url}
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing}
+\usepackage{amsmath,amssymb}
+\usepackage{mathrsfs}
+\usepackage{cancel}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{braket}
+\usepackage{needspace}
+\usepackage{dsfont}
+\usepackage{siunitx}
+
+\title{MatPlotLib and Random Cheat Sheet}
+\usepackage[brazilian]{babel}
+\usepackage[utf8]{inputenc}
+
+\advance\topmargin-.8in
+\advance\textheight3in
+\advance\textwidth3in
+\advance\oddsidemargin-1.5in
+\advance\evensidemargin-1.5in
+\parindent0pt
+\parskip2pt
+\newcommand{\hr}{\centerline{\rule{3.5in}{1pt}}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\bk}[2]{\braket{#1|#2}}
+%\colorbox[HTML]{e4e4e4}{\makebox[\textwidth-2\fboxsep][l]{texto}
+\begin{document}
+
+\begin{center}{\large{\textbf{Quantum Mechanics Final Formula Sheet}} \\ Rohith Muthukumar: EID rm64786}
+\end{center}
+\begin{multicols*}{3}
+
+\tikzstyle{mybox} = [draw=black, fill=white, very thick,
+    rectangle, rounded corners, inner sep=10pt, inner ysep=10pt]
+\tikzstyle{fancytitle} =[fill=black, text=white, font=\bfseries]
+%------------ CONTEÚDO CAIXA RANDOM ---------------
+
+
+
+%------------ CONTEÚDO CAIXA MatPlotLib ---------------
+% \begin{tikzpicture}
+% \node [mybox] (box){%
+%     \begin{minipage}{0.3\textwidth}
+%     % \begin{small}
+% 		\textbf{Momentum:} $$p = -i\hbar \frac{\partial}{\partial x},\quad \quad p^2=-\hbar^2 \frac{\partial^2}{\partial x^2}$$ 
+%         % \textbf{Total Energy: } $$E=i\hbar \frac{\partial}{\partial t}$$ 
+%         \textbf{Time-Dependent Schrödinger Equation}: 
+%         $$i \hbar \frac{\partial}{\partial t}\Psi=\underbrace{\left(-\frac{\hbar^2}{2m} \nabla^2 +V(x,y,z)\right)}_{\text{Hamiltonian } H} \Psi$$
+%         \textbf{Standard form of the Normal Distribution:}
+%         $$y=\frac{1}{\sigma\sqrt{2\pi}}\exp{\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)}$$
+%         has mean $\mu$, std. $\sigma$ and is properly normalized. If you see a wavefunction that resembles a Gaussian, match the $\sigma_\psi$ of the wave function (remember to do $|\psi|^2$) to this $\sigma$ to calculate the standard deviation.
+%     % \end{small}
+%     \end{minipage}
+% };
+% %------------ CAIXA PRELIMINARES ---------------------
+% \node[fancytitle, right=10pt] at (box.north west) {Operators and the Gaussian};
+% \end{tikzpicture}
+%------------ CONTEUDO EXEMPLO BASICO ---------------------
+% \begin{tikzpicture}
+% \node [mybox] (box){%
+%     \begin{minipage}{0.3\textwidth}
+%     % Probabilities are given as the mod-square of the wave function $\Psi$ (or $\psi$, note that $\Psi = \Psi(x,t)$ i.e the full time-dependent solution, while $\psi=\psi(x)$ is a time-independent solution, often used to denote specific eigenstates of specific observables). So the probability of finding $\Psi$ at some position $x_0$ at some time $t_0$ is $|\Psi(x_0, t_0)|^2$ (note that this is because $\Psi$ is written in the position basis). \\ \\
+%     Let $Q$ be some observable, with associated \textbf{discrete} outcomes denoted $\{q_i\}_{i\in \NN}$. So the expected value is 
+%     $$\langle Q\rangle=\sum_{i}P_i q_i = \sum_i |\Psi(q_i)|^2 q_i$$
+%     {\footnotesize Here, $\Psi(q_i)$ is the probability amplitude of measuring outcome $q_i$, not position or time.} \\
+%     On the other hand, if the observable has \textbf{continuous} outcomes, then 
+%     $$\langle Q \rangle= \int \Psi^* Q \ \Psi \  dx$$
+%     The \textbf{variance} of an observable $Q$ is computed as 
+%     $$\sigma_Q^2 = \langle Q^2 \rangle - \langle Q \rangle ^2$$
+%     and \textbf{standard deviation} is the $\sqrt{-}$ of the variance.
+%     \end{minipage}
+% };
+% \node[fancytitle, right=10pt] at (box.north west) {Probability and Statistics};
+% \end{tikzpicture}
+
+\begin{tikzpicture}
+\node [mybox] (box){%
+    \begin{minipage}{0.3\textwidth}
+        $H = -\frac{h^{2}}{2m} \nabla^{2} + V(\boldsymbol{r})$
+
+        t.d.S.E: $i \hbar \frac{\partial }{\partial t}\ket{\psi} = H \ket{\psi}$
+
+        t.i.S.E: $H\ket{\psi} = E \ket{\psi}$
+        
+        Time evolution of $E$ eigenstates: $\varphi(t) = \exp\left(-i \frac{E}{\hbar} t\right)$.
+
+        Identity operator: $\mathds{1} = \int \ket{x}\bra{x} \, dx = \sum_{i} \ket{E_{i}}\bra{E_{i}}$
+
+        Variance identity: $\sigma_{Q}^{2} = \left\langle {Q^{2}} \right\rangle - \left\langle {Q} \right\rangle^{2} $
+        
+        Also, $V(\left\langle {r} \right\rangle ) \not= \left\langle {V(r)} \right\rangle $. 
+
+        $e^{i \omega t} + e^{-i \omega t} = 2 \cos(\omega t), \, e^{i \omega t} - e ^{i \omega t} = 2i \sin(\omega t), \, $
+
+        \textbf{Virial Theorem:} $\frac{d}{dt} \left\langle {xp} \right\rangle = 2 \left\langle {T} \right\rangle - \left\langle {\boldsymbol{r} \cdot \nabla V} \right\rangle$. For energy eigenstates $\frac{d}{dt} \left\langle {xp} \right\rangle = 0.$
+        
+        \textbf{Ehrenfest Theorem:} $\frac{d}{dt} \left\langle {Q} \right\rangle = \frac{i}{\hbar} \left\langle {[H, Q]} \right\rangle + \left\langle {\frac{d Q}{dt}} \right\rangle$.
+    \end{minipage}
+};
+\node[fancytitle, right=10pt] at (box.north west) {Basics};
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\node [mybox] (box){%
+    \begin{minipage}{0.3\textwidth}
+        Energy values: $E_n = n^{2}E_{1}$ where $E_{1} = \frac{\pi^2 \hbar^2}{2mL^{2}}$.
+        The energy eigenstates are $\psi_{n}(x) = \sqrt{\frac{2}{L}}\sin\left(n\frac{\pi}{L}x\right)$.
+    \end{minipage}
+};
+\node[fancytitle, right=10pt] at (box.north west) {Infinite Square Well};
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\node [mybox] (box){%
+    \begin{minipage}{0.3\textwidth}
+        $V(x)=\frac{1}{2}m\omega^2x^2 \Rightarrow E_n=\hbar\omega(n+\frac{1}{2})$. Ground state: $\psi_{0} = C\exp{(-\frac{m \omega x^2}{2\hbar})}.$ Normalization: $C=\sqrt[4]{\frac{m\omega}{\pi \hbar}}$. Variance of $x$: $\sigma_x^2=\frac{\hbar}{2m\omega}$.
+        % \begin{align*}
+        %     a_+&=\frac{1}{\sqrt{2\hbar m\omega}}(m \omega x - ip) \\
+        %     a_-&=\frac{1}{\sqrt{2\hbar m\omega}}(m \omega x + ip). \\
+        %     a_+a_-&=\frac{1}{\hbar \omega}\left(H - \frac{1}{2}\right) \\
+        %     a_-a_+ &= \frac{1}{\hbar \omega}\left(H + \frac{1}{2}\right)
+        % \end{align*}
+        % Then $H(a_+ \psi_n) = (E_n + \hbar\omega)(a_+ \psi_n)$ and $H(a_- \psi_n) = (E_n - \hbar \omega)(a_- \psi_n)$. So $(a_+ \psi_n)$ and $(a_- \psi_n)$ are also eigenstates of the Hamiltonian with energy increase / decrease by $\hbar \omega$.
+        % We require that there exist a lowest energy level, denoted $\psi_0$ such that $a_-\psi_0=0$. 
+        
+        If $\psi_n$ properly normalized, then $a_+ \psi_n = \sqrt{n+1}\  \psi_{n+1}, a_-\psi_n = \sqrt{n} \ \psi_{n-1}$.
+        Also, $a_+=\frac{1}{\sqrt{2\hbar m\omega}}(m \omega x - ip)$
+        % so to find the normalized state $\psi_1$ from $\psi_0$, we apply $a_+$ to $\psi_0$, using the formula for $a_+$ above. Dividing the resulting quantity by $\sqrt{0+1}=1$ will yield the correctly normalized form for $\psi_1$. This can be repeated until some arbitrary $n$.
+    \end{minipage}
+};
+\node[fancytitle, right=10pt] at (box.north west) {Harmonic Oscillator};
+\end{tikzpicture}
+
+% \begin{tikzpicture}
+% \node [mybox] (box){%
+%     \begin{minipage}{0.3\textwidth}
+%         {\large\textbf{The method of differential equations}}\\
+%         We write 
+%         $$H \psi=\left(-\frac{\hbar}{2m} \psi'' + \frac{1}{2}m\omega^2x^2 \psi\right) = E\psi$$
+%         and we non-dimensionalize this equation by letting 
+%         $$y=\frac{x}{\sqrt{\frac{\hbar}{m \omega}}}, \quad \epsilon = \frac{E}{\hbar \omega}.$$
+%         This yields 
+%         $$\psi''=(y^2-2\epsilon)\psi.$$
+%         Applying the method of series solutions, this differential equation is satisfied when 
+%         $$\psi=P(y)\exp\left(-\frac{y^2}{2}\right)$$
+%         where $P(y) = \sum a_ny^n$ is a power series in $y$. The power series itself must satisfy 
+%         $$P''-2yP'+(2\epsilon-1)P=0.$$
+%         This allows us to find a relationship for the coefficients of the power series recursively:
+%         $$a_{n+2}=a_n\frac{2n+1-2\epsilon}{(n+1)(n+2)}.$$
+%         This sequence is required to terminate at some $n \in \NN$ to satisfy the boundary conditions at $\pm \infty$. This termination is only possible if for some $n \in \NN$, $2n+1-2\epsilon=0 \Rightarrow \epsilon=n+\frac{1}{2} \Rightarrow E=\hbar \omega(n + \frac{1}{2})$. So when $n \in 2\NN$ is chosen, all the odd $a_n$'s are required to vanish, while if $n \in 2\NN + 1$ is chosen, all the even $a_n$'s are required to vanish. These properties allow us to write the full solution for $\psi_n$:
+%         $$\psi_n=\frac{1}{\sqrt{2^n n!}} \sqrt[4]{\frac{m\omega}{\pi \hbar}}\ H_n(y) \exp{\left(-\frac{y^2}{2}\right)}.$$
+%         This $\psi_n$ is normalized, and has the same standard deviation of position measurement as the value from the raising and lowering operators.
+%     \end{minipage}
+% };
+% \node[fancytitle, right=10pt] at (box.north west) {Harmonic Oscillator (cont.)};
+% \end{tikzpicture}
+
+
+\begin{tikzpicture}
+\node [mybox] (box){%
+    \begin{minipage}{0.3\textwidth}
+        \begin{align*}
+            \tilde \psi(k) &= \frac{1}{\sqrt{2\pi}} \int \psi(x) \exp(-ikx) \ dx \\
+            \psi(x) &= \frac{1}{\sqrt{2\pi}} \int \tilde \psi(k) \exp(ikx) \ dk \\
+            \int \exp(ikx) & \exp(-ik'x) dx = 2\pi \delta(k-k')
+        \end{align*}
+       We have $\int f(x)\,\delta(x-x_0) \, dx=f(x_0)$. \\
+       Also, $\delta(f(x))=\frac{\delta(x)}{f' |_{f=0}}$
+    \end{minipage}
+};
+\node[fancytitle, right=10pt] at (box.north west) {Fourier Transform and Dirac $\delta$ Function};
+\end{tikzpicture}
+\begin{tikzpicture}
+    \node [mybox] (box){%
+    \begin{minipage}{0.3\textwidth}
+        \textbf{Non-degenerate perturbation theory:} Perturbed observable is $H = H^{0} + \lambda H'$. First order corrections: $E^{1}_{n} = \left\langle {\psi ^{0}_n \mid H' \mid \psi ^{0}_n} \right\rangle,$ and $\psi^{1}_n = \sum_{m \not = n}\frac{\left\langle {\psi^{0}_m \mid H' \mid \psi^{0}_n} \right\rangle }{E^{0}_n - E^{0}_m} \psi^{0}_m.$ Second order corrections: $E^{2}_n = \sum_{m \not = n} \frac{\left| \left\langle {\psi^{0}_m | H' | \psi^{0}_n} \right\rangle  \right|^{2} }{E^{0}_n - E^{0}_{m}}.$
+
+        \textbf{Degenerate perturbation theory:} Perturbed observable is $H = H^{0} + \lambda H'$. Find an operator $A$ such that $[A, H] = [A, H'] = 0$. Eigenstates of this operator resolve the degeneracies. Either that, or set up the eigenvalue problem $W \vec{v} = E^{1} \vec{v}$ where $W_{ij} = \left\langle {\psi_{i} | H' | \psi_{j}} \right\rangle$ and $\vec{v}$ is the vector of components of the degenerate states. Eigenvectors of the problem are the good states.
+    \end{minipage}
+    };
+    \node[fancytitle, right=10pt] at (box.north west) {Perturbation Theory};
+\end{tikzpicture}
+\begin{tikzpicture}
+\node [mybox] (box){%
+    \begin{minipage}{0.3\textwidth}
+        $\int d\Omega \, Y^{m_\ell}_\ell \, Y^{m_\ell'}_{\ell'} = \delta_{\ell\ell'} \delta_{m_\ell m_\ell'}, d\Omega=r\sin(\theta) \, d\theta \, d\varphi$.
+       
+        $\ell \in \{0, 1, \ldots n-1\}, m_{\ell} \in \{-\ell, \ell + 1, \ldots, \ell - 1, \ell\}$.
+       
+        $L^{2}\psi_{n\ell m} = \hbar^{2} \ell (\ell + 1)\psi_{n\ell m}, L_{z} \psi_{n \ell m} = \hbar m_{\ell} \psi_{n \ell m}$.  
+
+       Total angular momentum: $\boldsymbol{J} = \boldsymbol{L} + \boldsymbol{S}, \, j \in \{\ell - s, \ell - s + 1, \ldots, \ell + s\}$.
+       
+        Good states of fine-structure of hydrogen: $\psi_{n j \ell}$. Energy levels for fine-structure: $E_{nj} = \frac{\qty{-13.6}{\electronvolt}}{n^{2}}(1 + \frac{\alpha^{2}}{n^{2}} (\frac{n}{j + 1 / 2} - \frac{3}{4}))$.
+    \end{minipage}
+};
+\node[fancytitle, right=10pt] at (box.north west) {Fine structure of Hydrogen};
+\end{tikzpicture}
+\begin{tikzpicture}
+\node [mybox] (box){%
+    \begin{minipage}{0.3\textwidth}
+        \textbf{Free Electron Gas Model:} Energy of individual electron: $E = \frac{\hbar^{2}k^{2}}{2m}$. Volume of one unit in $k$-space: $V_{k} = \frac{\pi ^{3}}{V}$. Each $V_{k}$ contains two electrons due to spin-degeneracy. Approximate the $k$-space object as a sphere. $N$: number of nucleons, $d$: number of electrons contributed per nucleon. Then $k_{F} = (3\rho\pi ^{2})^{\frac{1}{3}}$, $\rho = \frac{Nd}{V} \rightarrow E_{F} = \frac{\hbar^{2}k_{F}^{2}}{2m}$. This is the maximum energy of an electron. 
+
+        The volume of a thin slice in $k$-space is $\frac{1}{8} \cdot 4 \pi k^{2} dk$. This thin slice has $\pi^{3}/V$ $k$-cubes, so that it's energy is $\frac{\hbar^{2}}{2m}\frac{\alpha \cdot 1 / 2 \pi k^{2}}{\pi ^{3} / V} dk$. Here, $\alpha $ depends on whether there are 1 or 2 electrons in each cube.
+    \end{minipage}
+};
+\node[fancytitle, right=10pt] at (box.north west) {Solids};
+\end{tikzpicture}
+\begin{tikzpicture}
+\node [mybox] (box){%
+    \begin{minipage}{0.3\textwidth}
+        \textbf{Potential}: $V(x_{1}, x_{2}) = (V(|x_{1}-x_{2}|))$.
+        Switch to center of mass frame. $\mu = \frac{m_1m_2}{m_1 + m_2}, \,  x_{\mathrm{CM}} = \frac{m_1x_1 + m_2x_2}{m_1 + m_2}, \, x_{\mathrm{rel}} = \left| x_{1} - x_{2} \right|$
+        with Hamiltonian 
+        $
+            H =
+          -\frac{\hbar^2}{2m_{\mathrm{tot}}}\frac{\partial^2}{\partial x_{\mathrm{CM}}^2}
+          -\frac{\hbar^2}{2\mu}\frac{\partial^2}{\partial x_{\mathrm{rel}}^2}
+          + V(x_{\mathrm{rel}})
+        $
+
+        \textbf{Identical Particles:}
+        
+        $\Psi_{B}(x_{1}, x_{2}) = \frac{1}{\sqrt{2}}(\psi_{n_{1}}(x_{1})\psi_{n_{2}}(x_{2}) + \psi_{n_{1}}(x_{2}) \psi _{n_{2}}(x_{1}))$    
+        $\Psi_{F}(x_{1}, x_{2}) = \frac{1}{\sqrt{2}}(\psi_{n_{1}}(x_{1})\psi_{n_{2}}(x_{2}) - \psi_{n_{1}}(x_{2}) \psi _{n_{2}}(x_{1}))$.
+        
+        If $n_{1} = n_{2}$, then $\frac{1}{\sqrt{2}} \rightarrow \frac{1}{2}$ for the boson.
+         
+        $$
+            \langle (x_{1}-x_{2})^{2} \rangle_{\text{dist}} = \langle x^2 \rangle_{1} +\langle x^{2} \rangle_{2} -2\langle x \rangle_{1} \langle x \rangle_{2}
+        $$  
+        $$
+            \langle (x_{1}-x_{2})^2 \rangle_{\text{boson}} = \langle (x_{1}-x_{2})^2 \rangle_{\text{dist}} - 2 \left | z_{12} \right |^2
+        $$
+        $$
+            \langle (x_{1}-x_{2})^2 \rangle_{\text{ferm}} = \langle (x_{1}-x_{2})^2 \rangle_{\text{dist}} + 2 \left | z_{12} \right |^2.
+        $$
+        where $\left | z_{12} \right | = \int y \, \psi_{1}(y) \psi_{2}^{*}(y) \, dy$. 
+    \end{minipage}
+};
+\node[fancytitle, right=10pt] at (box.north west) {Systems of Identical Particles};
+\end{tikzpicture}
+\begin{tikzpicture}
+\node [mybox] (box){%
+    \begin{minipage}{0.3\textwidth}
+        Bloch's Theorem: $\psi(x+a) = e^{iqa} \psi (x) \rightarrow \psi (x) = e^{iqx} u(x)$ for some periodic function $u(x)$.
+
+        Schrödinger equation across a delta function: $\psi'(\varepsilon) - \psi'(-\varepsilon) = \pm \frac{2m\alpha }{\hbar^{2}}\psi(0)$.
+
+        Wavefunction must satisfy $\psi(x + Na) = \psi(x) \rightarrow e^{iNqa}\psi (x) = \psi (x) \rightarrow q = \frac{2\pi n}{Na}$. This gives $\cos(qa) = \cos(ka) + \frac{m\alpha }{\hbar^{2} k} \sin (ka)$. $k$ relates to the allowed energies via $k = \frac{\sqrt{2mE}}{\hbar}$.
+    \end{minipage}
+};
+\node[fancytitle, right=10pt] at (box.north west) {Band Structure};
+\end{tikzpicture}
+\begin{tikzpicture}
+\node [mybox] (box){%
+    \begin{minipage}{0.3\textwidth}
+       Translation by $a: \hat{T}_a = \exp[\frac{-ia}{\hbar} \hat{p}]$. Operators transform according to $\hat{Q}' = \hat{T}^{\dagger} \hat{Q} \hat{T}$.
+
+       If $[\hat{H}, \hat{T}_a] = 0$, discrete translational symmetry holds and $\psi(x) = e^{iqx}u(x)$ for a periodic function $u(x)$ for some $q$.
+
+       If $[\hat{H}, \hat{T}] = 0$, continuous translation symmetry holds $\Rightarrow [\hat{H}, \hat{p}] = 0$ and momentum is conserved.
+    \end{minipage}
+};
+\node[fancytitle, right=10pt] at (box.north west) {Conservation Laws};
+\end{tikzpicture}
+\begin{tikzpicture}
+\node [mybox] (box){%
+    \begin{minipage}{0.3\textwidth}
+       If $\psi $ arbitrary, then $E_{gs} \leq \left\langle {H} \right\rangle = \left\langle {\psi | H | \psi} \right\rangle.$
+       
+       If $\psi \perp \psi_{gs}$, then $E_{gs + 1} \leq \left\langle {\psi | H | \psi } \right\rangle.$
+    \end{minipage}
+};
+\node[fancytitle, right=10pt] at (box.north west) {Variational Principle};
+\end{tikzpicture}
+\end{multicols*}{3}
+\end{document}

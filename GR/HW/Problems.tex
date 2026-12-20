@@ -1,0 +1,261 @@
+\documentclass[frame]{scrartcl}
+\usepackage{needspace}
+\usepackage{graphicx}
+% \usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{musicography}
+\usepackage{../../RM}
+\usepackage{derivative}
+\usepackage{cleveref}
+\usepackage{amsmath}
+
+
+\title{General Relativity: HW}
+\author{Rohith Muthukumar}
+\date{\today}
+
+\begin{document}
+    \maketitle
+    \begin{problem}[Lorentz transformations of the electric and magnetic fields]
+        Electric and magnetic fields transform into each other under boosts, much in the same way that space and time coordinates mix. These fields are better understood as the components of the \textit{field strength tensor} $F_{\mu \nu}$ , an antisymmetric (0, 2) tensor. Its components are related to the usual electric and magnetic fields as follows:
+        $$
+            F^{\mu \nu } = \begin{pmatrix}
+                0 & E^{x} & E^{y} & E^{z} \\
+                -E^{x} & 0 & B^{z} & -B^{y} \\
+                -E^{y} & -B^{z} & 0 & B^{x} \\
+                -E^{z} & B^{y} & -B^{x} & 0
+            \end{pmatrix}.
+        $$
+        Notice the components $F^{0i} = E^{i}$ encode the electric field vector, and the spatial components encode the magnetic field in a more complicated way: $B^{i} = \varepsilon^{ijk}F_{jk}/2$.
+        \begin{enumerate}[label=\alph*)]
+            \item Consider $\mathcal{O}'$ who moves with velocity $v$ in the $x$ direction. Use the appropriate Lorentz transformation to compute $F^{\mu ' \nu '}$, the components of the field tensor as measured by $\mathcal{O}'$, in terms of $E^{i}$ and $B^{i}$. For this part, it is acceptable to use a symbolic algebra software to carry out contractions (or equivalently, matrix multiplications), if you find that helpful.
+            \item In her own frame, $\mathcal{O}'$ interprets the components of $F^{\mu' \nu'}$ in terms of electric and magnetic fields with components 
+            $E^{i'}$ and $B^{i'}$. Look up the transformation rules for $E^{i}$ and $B^{i}$ under a Lorentz boost, like that written by Griffiths, or Jackson, or the famous author Wikipedia. Show that your expression for the transformed field strength tensor agrees with these definitions.
+        \end{enumerate}
+        Maxwell’s equations can also written in terms of the field strength tensor,
+        \begin{align}
+            \partial_{\nu }F^{\mu \nu } &= J^{\mu} \\
+            \partial_{[\mu} F_{\nu\lambda]} &= 0 \\
+            J^{\mu} &= (\rho, J^{i}).
+        \end{align}
+        \begin{enumerate}[resume, label=\alph*)]
+            \item Show that (2) gives two of the maxwell equations.
+        \end{enumerate}
+    \end{problem}
+    \begin{solution}
+        \begin{enumerate}[label=\alph*)]
+            \item If we denote the Lorentz transform on the Faraday tensor with two indices raised up, we can use the Lorentz transformation given by 
+            $$
+                \Lambda^{\mu'}{}_{\nu } = \begin{pmatrix}
+                    \gamma & - \gamma v & 0 & 0 \\
+                    -\gamma v & \gamma  & 0 & 0 \\
+                    0 & 0 & 1 & 0 \\
+                    0 & 0 & 0 & 1
+                \end{pmatrix}.
+            $$
+            Therefore, 
+            \begin{align*}
+                F^{\mu'\nu '} &= \Lambda ^{\mu '}{}_{\mu } \Lambda ^{\nu '}{}_{\nu} F^{\mu \nu} \\
+                \Lambda ^{\nu '}{}_{\nu} F^{\mu \nu} &= \begin{pmatrix}
+                    \gamma & - \gamma v & 0 & 0 \\
+                    -\gamma v & \gamma  & 0 & 0 \\
+                    0 & 0 & 1 & 0 \\
+                    0 & 0 & 0 & 1
+                \end{pmatrix} \begin{pmatrix}
+                0 & E^{x} & E^{y} & E^{z} \\
+                -E^{x} & 0 & B^{z} & -B^{y} \\
+                -E^{y} & -B^{z} & 0 & B^{x} \\
+                -E^{z} & B^{y} & -B^{x} & 0
+            \end{pmatrix} \\
+            &= \begin{pmatrix}
+                \gamma v E^{x} & \gamma E^{x} & \gamma E^{y} - \gamma v B^{z} & \gamma E^{z} + \gamma v B^{y} \\
+                -\gamma E^{x} & -\gamma v E^{x} & -\gamma v E^{y} + \gamma B^{z} & -\gamma vE^{z} - \gamma B^{y} \\
+                -E^{y} & -B^{z} & 0 & B^{x} \\
+                -E^{z} & B^{y} & -B^{x} & 0
+            \end{pmatrix} \\
+            F^{\mu'\nu '} &= \begin{pmatrix}
+                    \gamma & - \gamma v & 0 & 0 \\
+                    -\gamma v & \gamma  & 0 & 0 \\
+                    0 & 0 & 1 & 0 \\
+                    0 & 0 & 0 & 1
+                \end{pmatrix}\begin{pmatrix}
+                \gamma v E^{x} & \gamma E^{x} & \gamma E^{y} - \gamma v B^{z} & \gamma E^{z} + \gamma v B^{y} \\
+                -\gamma E^{x} & -\gamma v E^{x} & -\gamma v E^{y} + \gamma B^{z} & -\gamma vE^{z} - \gamma B^{y} \\
+                -E^{y} & -B^{z} & 0 & B^{x} \\
+                -E^{z} & B^{y} & -B^{x} & 0
+            \end{pmatrix} \\
+            F^{\mu'\nu'} &= \Lambda^{\mu'}{}_{\mu}F^{\mu \nu'} \\
+            F^{\mu'\nu'} &= (\Lambda)(F)(\Lambda^{T}) \\
+            F^{\mu'\nu '} &= \begin{pmatrix}
+                0 & E^{x} & \gamma(E_{y} - VB^{y}) & \gamma(E_{z} + B^{y}) \\
+                -E^{x} & 0 & \gamma(B_{z}-vE_{y}) & -\gamma (B_{y}+vE_{z})\\
+                -\gamma(E_{y} - VB^{y}) & - \gamma(B_{z}-vE_{y}) & 0 & B_{x}  \\
+                -\gamma(E_{z} + B^{y}) & \gamma (B_{y}+vE_{z}) & -B_{x} & 0
+            \end{pmatrix}.
+            \end{align*}
+            \item We can check later.
+            \item Write $\partial_{[\mu}F_{\nu \lambda]}$ as $T_{[\mu \nu \lambda]}$. This equation is saying that $\boldsymbol{T}$ is anti-symmetric in these indices. Basically, any even permutation of $\mu \nu \lambda $ retains a positive sign, while odd permutations pick up a negative sign. Essentially, we require $T_{\mu \nu \lambda} = T_{\lambda \mu \nu} = T_{\nu \lambda \mu}$, $T_{\mu \nu \lambda } = -T_{\nu \mu \lambda}$ and $T_{\mu \nu \lambda} = -T_{\lambda \nu \mu}$. Requiring all these conditions, we can form (something similar to the Slater Determinant)
+            $$
+                T_{[\mu \nu \lambda]} = \frac{1}{6}(T_{\mu \nu \lambda } + T_{\lambda \mu \nu } + T_{\nu \lambda \mu } - T_{\nu \mu \lambda } - T_{\lambda \nu \mu } - T_{\mu \lambda \nu}).
+            $$ 
+            Substituting the relation $\boldsymbol{T}_{\mu \nu \lambda } = \partial_{\mu }F_{\nu \lambda}$. This is 
+            \begin{align*}
+                \partial_{[\mu}F_{\nu\lambda]} &= \frac{1}{6} (\partial_{\mu}F_{\nu \lambda} + \partial_{\lambda}F_{\mu \nu} + \partial_{\nu }F_{\lambda \mu} - \partial_{\nu}F_{\mu \lambda} - \partial_{\lambda}F_{\nu \mu} - \partial_{\mu}F_{\lambda \nu})
+            \end{align*}
+            We know that the Faraday tensor is itself antisymmetric, so that a term like $\partial_{\lambda}F_{\mu \nu} = -\partial_{\lambda}F_{\nu \mu}$. Therefore, 
+            $$
+                \partial_{[\mu}F_{\nu\lambda]} = \frac{1}{3} (\partial_{\mu}F_{\nu \lambda} + \partial_{\lambda}F_{\mu \nu} + \partial_{\nu }F_{\lambda \mu}) = 0.
+            $$
+            Using $\partial_{[0}F_{12]}, \partial_{[0}F_{13]},$ and $\partial_{[0}F_{23]}$, we recover 
+            $$
+                \nabla \times \boldsymbol{E} = -\frac{\partial \boldsymbol{B}}{\partial t},
+            $$
+            Faraday's Law. Using $\partial_{[3}F_{21]}$ gives us Gauss' Law for magnetism
+            $$
+                \nabla \cdot \boldsymbol{B} = 0.
+            $$
+        \end{enumerate}
+    \end{solution}
+    \begin{problem}
+        The stress-energy tensor, with components $T^{\mu \nu}$, is a tensor that represents the matter content in spacetime. It is a symmetric tensor. In a given coordinate system, $T^{00}$ represents the energy density of matter, $T^{0i}$ represents the momentum density, and $T^{ij}$ represents the flux of the $i$-th component of momentum in the $j$-th direction (think about friction between two surfaces, where frictional forces can transmit momentum between the surfaces in a direction parallel, rather than perpendicular, to the surfaces).
+        
+        In flat spacetime, a perfect fluid with pressure $P$ and four-velocity $U^{\mu }$ has the stress energy tensor
+        $$
+            (\rho + P)U^{\mu} U^{\nu} + P \eta^{\mu \nu },
+        $$
+        where $\rho$ is the rest mass density of the fluid, $U^{\mu}$ is the four-velocity of the fluid elements, and $P$ is the pressure. Note that the properties of the fluid can vary in space and time.
+        \begin{enumerate}[label=\alph*)]
+            \item In the case where the fluid is at rest, write the components of $T^{\mu \nu}$. Notice that $\rho$ is indeed the energy density in this rest frame of the fluid.
+            \item Now let the fluid move uniformly in the $x$ direction (only) with velocity $v=\frac{dx}{dt}$. Write the components of $T^{\mu \nu}$ in this case, in terms of $\rho$, $P$ and $v$. You should find that the energy density of the moving fluid contains a term $\gamma^{2}\rho$. Explain the physical reason for the two factors of $\gamma$.
+        \end{enumerate}
+        One of the most important properties of the stress energy tensor is that it is conserved meaning $\partial_{\mu} T^{\mu \nu}$. This gives four equations, with the 0 component expressing conservation of energy and the remaining $i$ components expressing conservation of momentum. We'll see how this reduces to familiar expressions in the nonrelativistic case.
+        \begin{enumerate}[resume, label=\alph*)]
+            \item Return to the case of a generic fluid velocity. Keeping in mind that the overall units of $T^{\mu\nu}$ should be those of energy density, and those of $U^{\mu}$ are velocity, restore the correct factors of $c$, and to the components of $U^{\mu}$ written in terms of the velocity $v^{i}$ and corresponding $\gamma$ factor.
+            \item Keeping only leading orders in $\frac{v}{c}$ and $\frac{P}{c^{2}}$, show that $\partial_{\mu }T^{\mu 0}$ reduces to the continuity equation
+            $$
+                \partial_{t}\rho + \partial_{i}(\rho v^{i}) = 0.
+            $$
+            \item Keeping only leading orders in $\frac{v}{c}$ and $\frac{P}{c^{2}}$, show that $\partial_{\mu }T^{\mu j}$ reduces to the Euler equations for the fluid velocity
+            $$
+                \rho(\partial_{t}v^{j} + v^{i}\partial_{i}v^{j}) + \eta ^{ij} \partial_{i}P = 0.
+            $$
+        \end{enumerate}
+    \end{problem}
+    \begin{solution}
+        \begin{enumerate}[label=\alph*)]
+            \item In the MCRF of the fluid (which is the same as the fluid being at rest), we have 
+            $$
+                T^{\mu \nu } = \begin{pmatrix}
+                    \rho \\ & P \\ && P \\ &&&P
+                \end{pmatrix}.
+            $$
+            \item We need to apply to Lorentz transformations. Now, we need to be careful about the Lorentz transformations that we apply. Since the previous tensor we wrote is in the rest frame of the fluid, we need to transform this tensor using the Lorentz transform with velocity $-v$ so that our tensor will read the stress-energy components for if the fluid was moving with velocity $+v$. This is:
+            \begin{align*}
+                T^{\mu ' \nu '} &= \Lambda^{\mu'}{}_{\mu} \Lambda ^{\nu '}{}_{\nu} T^{\mu \nu } \\
+                (T)' &= (\Lambda) T (\Lambda)^{T} \\
+                \begin{pmatrix}
+                    \gamma  & \gamma v & & \\
+                    \gamma v & \gamma & & \\
+                    & & 1 & \\
+                    &&&1
+                \end{pmatrix} &\begin{pmatrix}
+                    \rho \\ & P \\ && P \\ &&& P
+                \end{pmatrix} \\ 
+                &= \begin{pmatrix}
+                    \gamma \rho & \gamma v P & &\\ 
+                    \gamma v \rho & \gamma P & & \\
+                    & & P & \\
+                    & & & P
+                \end{pmatrix} \\
+                \begin{pmatrix}
+                    \gamma \rho & \gamma v P & &\\ 
+                    \gamma v \rho & \gamma P & & \\
+                    & & P & \\
+                    & & & P
+                \end{pmatrix} & \begin{pmatrix}
+                    \gamma  & \gamma v & & \\
+                    \gamma v & \gamma & & \\
+                    & & 1 & \\
+                    &&&1
+                \end{pmatrix} \\ 
+                &= \begin{pmatrix}
+                    \gamma^{2}\rho  + \gamma^{2}v^{2} P & \gamma ^{2}v\rho + \gamma ^{2}vP  & & \\
+                    \gamma^{2} v\rho + \gamma^{2}vP & \gamma ^{2}v^{2}\rho + \gamma ^{2}P \\
+                    & & P & \\
+                    & & & P
+                \end{pmatrix}.
+            \end{align*}
+            There are two factors of $\gamma^{2}$ for because there are two things that are happening: the velocity is being converted from the MCRF to the current from $\mathcal{O}$, but there is also a length contraction that is occuring, altering the volume of the element, while the number of particles within an element remains the same. This double relativistic affect causes a $\gamma^{2}$ term to appear.
+            \item Since $U^{\mu}$ has units velocity, the velocity of a fluid in the MCRF should be written as 
+            $$
+                U^{\mu} = \begin{pmatrix}
+                    c \\ 0 \\ 0 \\ 0
+                \end{pmatrix}.
+            $$
+            However, the metric remains
+            $$
+                \eta^{\mu \nu } = \begin{pmatrix}
+                    -1 & & & \\
+                    & 1 & & \\
+                    & & 1 & \\
+                    & & & 1
+                \end{pmatrix}.
+            $$
+            This means that the general stress energy tensor can be written, with the correct factors of $c$ as 
+            $$
+                T^{\mu \nu} = \begin{pmatrix}
+                    \rho c^{2} & & & \\
+                    & P & & \\
+                    & & P & \\
+                    & & & P
+                \end{pmatrix}.
+            $$
+            This expression for the stress energy tensor is in the rest frame of the velocity. We can perform a Lorentz transform 
+            \begin{align*}
+                T^{\mu'\nu'} &= (\Lambda ) (T) (\Lambda )^{T} \\
+                &= \begin{pmatrix}
+                    \gamma & \gamma  (\frac{v}{c}) \\
+                    \gamma (\frac{v}{c}) & \gamma \\
+                    & & 1 & \\
+                    & & & 1
+                \end{pmatrix} \begin{pmatrix}
+                    \rho c^{2} \\
+                    & P \\ 
+                    & & P \\
+                    & & & P
+                \end{pmatrix} \begin{pmatrix}
+                    \gamma & \gamma  (\frac{v}{c}) \\
+                    \gamma (\frac{v}{c}) & \gamma \\
+                    & & 1 & \\
+                    & & & 1
+                \end{pmatrix} \\
+                &= \begin{pmatrix}
+                    c^{2}\gamma^{2}\rho + P(\frac{v}{c})^{2}\gamma^{2} & c^{2}(\frac{v}{c})\gamma^{2}\rho +P \frac{v}{c}\gamma^{2} & & \\
+                    c^{2}\frac{v}{c}\gamma^{2}\rho +P \frac{v}{c}\gamma^{2} & c^{2}\gamma^{2}\rho + P(\frac{v}{c})^{2}\gamma^{2} & & \\
+                    & & P & \\
+                    & & & P
+                \end{pmatrix}.
+            \end{align*}
+            \item We know that $\gamma = \frac{1}{\sqrt{1-x^{2}}}$. If we taylor expand this around $x=0$, we can write 
+            $$
+                \gamma \approx 1 + \frac{1}{2} x^{2} + \mathcal{O}(x^{3}).
+            $$
+            When $v \ll c$, this is 
+            $$
+                \gamma = 1 + \frac{1}{2}(\frac{v}{c})^{2} + \mathcal{O}((\frac{v}{c})^{3}).
+            $$
+            Since we keep terms of order $\frac{v}{c}$, $\gamma = 1$. So we can write $\partial_{\mu }T^{\mu 0}$ as (noting that $x^{0}=ct$ so that $\partial_{0} = \frac{\partial}{\partial_{x_{0}}} = \frac{1}{c}\partial_{t}$)
+            $$
+                \frac{1}{c}\partial_{t} (c^{2}\rho + P \frac{v^{2}}{c^{2}}) + \partial_{x} (cv\rho + P \frac{v}{c})=0.
+            $$
+            Since $v \ll c$, $\frac{v}{c}, v^{2}/c^{2} \rightarrow 0$, so that 
+            \begin{align*}
+                \frac{1}{c}\partial_{t} c^{2}\rho + \partial_{x} cv\rho &=0 \\
+                c(\partial_{t}\rho + \partial_{x} v\rho) &= 0 \\
+                \partial_{t}\rho  + \partial_{x} v\rho &= 0.
+            \end{align*}
+            More generally, if we had other components of $v$, we would indeed recover the full continuity equation, as is stated in the question.
+        \end{enumerate}
+    \end{solution}
+
+\end{document}

@@ -1,0 +1,478 @@
+\documentclass[../Notes.tex]{subfiles}
+\begin{document}
+    
+\section{Probability and Counting}
+\subsection{Sample Spaces}
+Like any other subject in mathematics, the language of probability is based on set theory. 
+\begin{definition}[Sample Spaces and Events]
+    \begin{enumerate}
+        \item A space $S$ is the called the sample space of an experiment if it encompasses all possible outcomes of that experiment. 
+        \item A set $A$ is called an event of $S$ if $A \subseteq S$. 
+        \item The event $A$ occurred in $S$ if the outcome of the experiment is contained in $A$.
+    \end{enumerate}
+\end{definition}
+The sample space $S$ can be finite, infinite, or uncountable infinite.
+\begin{remark}
+    It is often naively assumed that the sample space of an experiment is finite. This is most often not the case. Take the measurement of an electron's energy, given by $\left\langle {E \mid \psi} \right\rangle $ were $\psi$ is the state of the electron. Although this is more likely to be certain values than others, the electron's energy can truly be any number (depending on the set up of the problem), so that the sample space of energies is infinite.
+\end{remark}
+Set theory is powerful because it easily translates back and forth from set theoretic language to probability language: if $A, \, B \subseteq S$ and $S$ is a sample space, then
+\begin{align*}
+    \text{either }A \text{ or } B \text{ occurred } &\Longleftrightarrow A \cup B \\
+    A \text{ and } B \text{ \textit{both} occurred} & \Longleftrightarrow A \cap B \\
+    \text{ neither } A \text{ nor } B \text{ occurred } & \Longleftrightarrow (A \cup B)^{c} \\
+    \text{only } A \text{ occurred but not } B &\Longleftrightarrow A \cap B^{c}
+\end{align*}
+and so on. These also couple well with De Morgan's Laws. 
+\begin{example}
+    A coin is flipped 10 times. A possible outcome is $s = HTHHTHTHTH$. The sample space is thus all strings of length 10 whose entries are letters, either $H$ or $T$. We can also say, if we denote heads as 0 and tails as 1, that the sample space is 
+    $$
+        S = \{(s_{1}, s_{2}, \ldots, s_{10}): s_{i} \in \{0, 1\}, \, 1 \leq i \leq 10\}.
+    $$
+    If $A_{1}$ is the event that the first flip is heads, then 
+    $$
+        A_{1} = \{(s_{1}, s_{2}, \ldots, s_{10}): s_{i} \in \{0, 1\}, \, 2 \leq i \leq 10, \, s_{1} = 0\}.
+    $$
+    Denote $A_{j}$ as the event that denotes the $j$-th coin toss being heads. Now, if we were to define an event $B$ as the event where \textit{atleast one} coin was flipped heads, then 
+    $$
+        B = \bigcup_{j = 1}^{10}A_{j}.
+    $$
+    If $C$ is the event that all coin tosses where heads, then 
+    $$
+        C = \bigcap_{j = 1}^{10}A_{j}.
+    $$
+    If $D$ is the event that two consecutive coin tosses were heads, then 
+    $$
+        D = \bigcup_{j=1}^{9}A_{j} \cap A_{j + 1}.
+    $$
+\end{example}
+\subsection{Counting}
+Understanding probabilities will requires us to count the number of outcomes in the sample space and the number of outcomes in an event. So we learn how to count efficiently. We start by studying the multiplication principle:
+\begin{theorem}[Multiplication Principle]
+    Suppose there are two simultaneous experiments $A$ and $B$. If there are $a$ outcomes in $A$ and $b$ outcomes in $B$, then the combined experiment of doing $A$ and $B$ has $a \cdot b$ number of outcomes.
+\end{theorem}
+\begin{example}
+    Suppose that 10 people are running a race. Assume that ties are not possible and that all 10 will complete the race, so there will be well-defined first place, second place, and third place winners. How many possibilities are there for the first, second, and third place winners?
+\end{example}
+\begin{solution}
+    The sample space for first place winners is 
+    $$
+        S_{1} = \{r_{i} : 1 \leq i \leq 10\}
+    $$
+    where $r_{i}$ denotes a runner's index. So there are 10 outcomes for this experiment. Likewise, there are 9 outcomes for the experiment to deduce 2nd place, and 8 to deduce 3rd place. The multiplication principle holds, so that there are $10 \cdot 9 \cdot 8 = 720$ outcomes in the combined experiment.
+\end{solution}
+The multiplication principle is useful for the following theorems:
+\begin{theorem}[Sampling with and without replacement]
+    Suppose there are $n$ objects and we are choosing $k$ objects between them. If we pick an object, and we are not allowed to pick that object again, it is called sampling without replacement. If we pick some object, and we are allowed to pick it again, then this is called sampling with replacement. In sampling $k$ elements with replacement, there are $n^{k}$ total possible outcomes. In sampling $k$ elements without replacement, there are $n(n-1)(n-2)\ldots(n-k+1)$ total possible outcomes.
+\end{theorem}
+\begin{definition}[Permutations and factorials]
+    A \textit{permutation} of $n$ elements is a way of arranging those $n$ elements. Suppose we had the sequence of numbers $1, 2, \ldots, n$. Then, we are effectively sampling without replacement. So for the first experiment, our sample space has order $n$. For the next experiment, our sample space has order $n-1$, and so on. This called the \textit{factorial}: $n! = n(n-1)(n-2)\ldots \, \,$.
+\end{definition}
+Sometimes, it is easier to count more times than we actually intend to count. So if we count something $c$ times more than we should've, we can just divide by $c$ to ensure we count correctly. This is called \textit{adjusting for overcounting}.
+\begin{example}
+    Consider a group of four people.
+    \begin{enumerate}[label=\alph*)]
+        \item How many ways are there to choose a two-person committee?
+        \item How many ways are there to break the people into two teams of two?
+    \end{enumerate}
+\end{example}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Consider the sample spaces of these choices. We have 4 choices to make for who we choose as our commitee member initally. Once we choose this person, we have 3 other people left, and so our sample space for the second person to choose has order 3. So there must be 12 ways ot choose a two-person commitee. However, this is incorrect! This fails to acknowledge the fact that choosing person A first, then choosing person B, is the same as choosing person B first, then choosing person A (so long as the order of choosing doesn't matter, which it doesn't in this case). So we actually double counted what should've been a single outcome. So we can just divide 12 by 2 to get 6 as the number of ways of choosing a two-person commitee.
+        \item By doing (a), we have effictively created 6 pairs among the four people. However, we are double counting here again! This is because specifying that two people, say A and B, are on one team, is the same as specifying that C and D are on the same team. So we divide 6 by 2 to get 3 ways to break 4 people into two teams of two.
+    \end{enumerate}
+\end{solution}
+Like our example of selecting two-people in a group of 4, we can generalize the notion of choosing $k$ elements out of a set of $n$ elements. 
+\begin{definition}[Binomal Coefficient]
+    The process of choosing $k$ elements out of a set of $n$ elements is called a \textit{combination}, and is computing using the `choose' notation, denoted $\begin{pmatrix}
+        n \\ k
+    \end{pmatrix}$. This is read as `$n$ choose $k$', short for choosing $k$ elements out of a set of $n$ elements. The computation is
+    $$
+        \begin{pmatrix}
+             n \\ k
+        \end{pmatrix} = \frac{n!}{k! (n-k)!}.
+    $$
+\end{definition}
+\begin{remark}[Permuation]
+    When we choose $k$ elements out of a set of $n$, we usually do not separate between order: when we chose the two people, we didn't care whether we chose person A and then person B or if we chose person B and then person A. However, if order did matter (like if we were choosing the president then the treasurer, where choosing person A for president and choosing person B for treasurer would be a different outcome than choosing person B for president and person A for treasurer), then we would not use the general combination formula. This is instead called a \textit{permutation}, which is computed as 
+    $$
+        \frac{n!}{k!}.
+    $$
+\end{remark}
+\begin{example}[Birthdays]
+    There are $k$ people in a room. Assume each person's birthday is equally likely to be any of the 365 days of the year (we exclude February 29), and that people's birthdays are independent (we will define independence formally later, but intuitively it means that knowing some people's birthdays gives us no information about other people's birthdays; this would not hold if, e.g., we knew that two of the people were twins). What is the probability that at least one pair of people in the group have the same birthday?
+\end{example}
+\begin{solution}
+    We'll answer the complement question: what is the probability that for any pair among a group of $k$ people, no pair will have the same birthday. This is basically asking the odds that no one among a group of $k$ people have the same birthday. The sample space has order $\left | S \right | = 365^{k}$. For none of them to share a birthday, we would have 365 choices for the first person we pick, 364 for the 2nd, 363 for the 3rd, and so on. This is $\prod_{i=0}^{k-1}(365-i)$. So the probability that none of them share a birthday is 
+    $$
+        P^{c} = \frac{\prod_{i=0}^{k-1} (365 - i)}{365^{k}}
+    $$
+    and the probability that one pair share a birthday is 
+    $$
+        P = 1 - \frac{\prod_{i=0}^{k-1} (365 - i)}{365^{k}}
+    $$
+\end{solution}
+\begin{example}[Full House]
+    A 5-card hand is dealt from a standard, well-shuffled 52-card deck. The hand is called a full house in poker if it consists of three cards of some rank and two cards of another rank, e.g., three 7's and two 10's (in any order). What is the probability of a full house?
+\end{example}
+\begin{solution}
+    There are $\begin{pmatrix}
+         52 \\ 5
+    \end{pmatrix}$ ways to select 5 cards. This counts the order of our sample space. How do we count the number of samples where 2 of them are the same? There are 4 different card types. Suppose we want 7's. Then there are 4 different 7's and we are choosing 2 of them irrespective of order. So we have $\begin{pmatrix}
+        4 \\ 2
+    \end{pmatrix}$ ways of choosing 7. Like 7, there are 12 other cards we could've chosen. So this is $13 \cdot \begin{pmatrix}
+        4 \\ 2
+    \end{pmatrix}$. Now, once we have one set of 2 cards, we need to choose a set of 3 cards that are the same, out of 4 possible card types. There are 12 of these cards (since we do not want 7 again). This is $12 \cdot \begin{pmatrix}
+        4 \\ 3
+    \end{pmatrix}$. So the probability is out of all samples:
+    $$
+        P(\text{full house}) = \frac{13 \cdot \begin{pmatrix}
+            4 \\ 2
+        \end{pmatrix} \cdot 12 \cdot \begin{pmatrix}
+            4 \\ 3
+        \end{pmatrix}}{\begin{pmatrix}
+            52 \\ 5
+        \end{pmatrix}}.
+    $$
+\end{solution}
+\begin{example}[Newton-Pepys problem]
+    Isaac Newton was consulted about the following problem by Samuel Pepys, who wanted the information for gambling purposes. Which of the following events has the highest probability?
+    \begin{enumerate}[label=\alph*)]
+        \item At least one 6 appears when 6 fair dice are rolled.
+        \item At least two 6's appear when 12 fair dice are rolled.
+        \item At least three 6’s appear when 18 fair dice are rolled.
+    \end{enumerate}
+\end{example}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item The sample space is of order $6^{6}$. The probabilty that none of them are 6 is $\frac{5^{6}}{6^{6}},$ and the probability that atleast one of them is 6 is $1 - \frac{5^{6}}{6^{6}}$.
+    \end{enumerate}
+\end{solution}
+\subsection{Definition of Probability}
+Up to now, we have been using a an intuitive understanding for probability without really formally defining what it is. We define probability as an axiom as follows:
+\begin{definition}[Definition of probability]
+    A \textit{probability space} is a sample space $S$ along with a probability function $P$. The function $P: S \rightarrow [0, 1]$ and sends ``events'' (subsets of $S$ denoted $S \subseteq A$) to numbers that denote that events' ``probability''. The function $P$ must satisfy
+    \begin{enumerate}
+        \item P($\emptyset$) = 0, $P(S) = 1$.
+        \item If $A_{1}, \, A_{2}, \ldots$ are disjoint events, meaning that $A_{i} \cap A_{j} \cap \ldots = \emptyset$ for some $i, \, j$, then 
+        $$
+            P(\bigcup_{j=i}^{\infty}A_{j}) = \sum_{j=1}^{\infty} P(A_{j}).
+        $$
+    \end{enumerate}
+\end{definition}
+This defintion about the probability function allows us to prove the following useful results about the probability function:
+\begin{theorem}[Properties of Probability]
+    We have the following properties about the probability function $P$:
+    \begin{enumerate}
+        \item $P(A^{c}) = 1-P({A})$.
+        \item If $A \subseteq B$, then $P(A) \leq P(B)$.
+        \item $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.
+    \end{enumerate}
+\end{theorem}
+\begin{proof}
+    \begin{enumerate}
+        \item We have that $S = A \cup A^{c}$, so that $P(S) = P(A \cup A^{c})$. We know that $P(S)=1$. Now, $A \cap A^{c} = \emptyset$, so that $P(A \cap A^{c}) = 0$, and 
+        $$
+            1 = P(A) \cup P(A^{c})
+        $$
+        as desired.
+        \item Consider the set $B \cap A^{c}$. Then $A \cup (B \cap A^{c}) = B$ (since $A \subseteq B$) and $A \cap (B \cap A^{c}) = \emptyset$. Therefore, $P(B) = P(A \cup (B \cap A^{c})) = P(A) + P(B \cap A^{c}) - \cancel{P(A \cap (B \cup A^{c}))}$. Now, we know $P(B \cap A^{c}) \geq 0$, so that $P(A) \leq P(B)$, as desired.
+        \item This can be generalized to a broader result that is discussed below.
+    \end{enumerate}
+\end{proof}
+Instead of a union of just two events, we can take the union of several events. This leads us to the inclusion-exclusion theorem:
+\begin{theorem}[Inclusion-Exclusion]
+    For any events $A_{1}, A_{2}, A_{3}, \ldots, A_{n}, $
+    \begin{align*}
+        \left(\begin{aligned}
+            P(\bigcup_{j=1}^{n} A_{j}) &= \sum_{j=1}^{n}P(A_{j}) - \sum_{i < j}P(A_{i} \cap A_{j}) + \sum_{i < j < k} {P(A_{i} \cap A_{j} \cap A_{k})} - \ldots \\ 
+            & + (-1)^{n + 1} P(A_{1} \cap A_{2} \cap A_{3} \cap A_{n})
+        \end{aligned}\right)
+    \end{align*}
+\end{theorem}
+A proof of this theorem will be dealt with later.
+\begin{example}[Bose-Einstein]
+    How many ways are there to choose $k$ times from a set of $n$ objects with replacement, if order doesn't matter (we only care about how many times each object was chosen, not the order in which they were chosen)
+\end{example}
+\begin{solution}
+    If order did matter, then we would just have the multiplication rule. If order did not matter, then this is just choosing a subset of size $k$ from a set of size $n$, which we know is just a combination. However, this is none of those things, and we deal with this problem by considering a different, though analagous (`isomorphic'), problem. 
+
+    Consider putting $k$ indistinguishable particles into $n$ distinguishable boxes. The analogy to the original problem can then be that if there are $j$ particles in the $i$'th box, then we chose the $i$'th object $j$ number of times, where $i < n, \, j < k$.
+
+    If we draw this pictorially, then we will have to draw $n$ boxes and between these boxes there must be $k$ particles. 
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.8\textwidth]{stars_and_bars.png}
+        \caption{A pictorial representation of choosing $k$ objects to fit in $n$ boxes.}
+        \label{fig:stars_and_bars}
+    \end{figure}
+    
+    So we need to draw $n-1$ lines such that the first and last character of our `string' are lines, and we need to fit $k$ particles (`dots') between them. So there are $n+k-1$ total characters to fill out. Also, we need only choose where the $k$ particles go within this setup. Therefore, there are $\begin{pmatrix}
+        n + k - 1 \\ k
+    \end{pmatrix}$ ways to place $k$ indistinguishable particles between $n$ boxes, so that there $\begin{pmatrix}
+        n + k - 1 \\ k
+    \end{pmatrix}$ different ways of selecting $k$ items from a set of $n$ items with replacement. 
+\end{solution}
+\subsection{Exercises}
+\begin{problem}
+    How many ways are there to permute the letters MISSISSIPPI?
+\end{problem}
+\begin{solution}
+    There are 11 total letters in the word MISSISSIPPI, of which four are are the letters `S' and `I', two `P's and one M. There are four slots to choose where `S' goes. Of the remaining seven, four must be allocated to `I'. Of the remaining three, two are allocated to `P', which then fixes the `M'. This is
+    \begin{align*}
+        \binom{11}{4} \cdot \binom{7}{4} \cdot \binom{3}{2} &= 34650
+    \end{align*}
+    different ways to arrange the letters in the word MISSISSIPPI.
+\end{solution}
+\begin{problem}
+    Fred is planning to go out to dinner each night of a certain week, Monday through
+Friday, with each dinner being at one of his ten favorite restaurants.
+    \begin{enumerate}[label=\alph*)]
+        \item How many possibilities are there for Fred’s schedule of dinners for that Monday through Friday, if Fred is not willing to eat at the same restaurant more than once?
+        \item How many possibilities are there for Fred’s schedule of dinners for that Monday through Friday, if Fred is willing to eat at the same restaurant more than once, but is not willing to eat at the same place twice in a row (or more)?
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item On Monday, Fred has 10 choices of restaurants that he can go to. On Tuesday, he has 9, since he doesn't go to the one he went on monday. Similarly, he has 8 on wednesday, and so on. Since the order is relevant as we are merely planning different schedules, this is 
+        $$
+            \frac{10!}{5!} = 30240
+        $$
+        different schedules.
+        \item On Monday, Fred has 10 choices of restaurants he can go to. On Tuesday, he has 9, since he can't go to the restaurant that he went to on Monday. On Wednesday, he still has 9 choices, since he can go to the restaurant he went to on Monday but not to the one on Tuesday. This means that Fred has 
+        $$
+            10 \cdot 9 \cdot 9 \cdot 9 \cdot 9 = 65610
+        $$
+        different possible schedules. 
+    \end{enumerate}
+\end{solution}
+\begin{problem}
+    A round-robin tournament is being held with $n$ tennis players; this means that every player will play against every other player exactly once.
+    \begin{enumerate}[label=\alph*)]
+        \item How many possible outcomes are there for the tournament (the outcome lists out who won and who lost for each game)?
+        \item How many games are played in total?
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Suppose we start with some player. This player plays $n-1$ total games, and there are thus $2^{n-1}$ different ways the results could go for this player. If we consider some other player, then there are $n-2$ different games for this player, and thus $2^{n-2}$ results. Since these are different choices for how the games could go, this forms a product: 
+        $$
+            2^{n-1} \cdot 2^{n-2} \cdot 2^{n-3} \cdot \ldots \cdot 2^{1}.
+        $$
+        This is 
+        $$
+            \prod_{i=1}^{n-1}2^{i} = 2^{\frac{n(n-1)}{2}}
+        $$
+        different possible results of the tournament.
+        \item Player 1 plays the other $n-1$ players. Player 2 plays player 1, and that game is accounted for in player 1's games, so there are a separate $n-2$ games that player 2 plays. We repeat this process to get 
+        $$
+            \sum_{i=1}^{n-1}i = \frac{n(n-1)}{2}
+        $$
+        total games played. 
+    \end{enumerate}
+\end{solution}
+\begin{problem}
+    A knock-out tournament is being held with $2^{n}$ tennis players. This means that for each round, the winners move on to the next round and the losers are eliminated, until only one person remains. For example, if initially there are $2^{4}$ = 16 players, then there are 8 games in the first round, then the 8 winners move on to round 2, then the 4 winners move on to round 3, then the 2 winners move on to round 4, the winner of which is declared the winner of the tournament. (There are various systems for determining who plays whom within a round, but these do not matter for this problem.)
+    \begin{enumerate}[label=\alph*)]
+        \item How many rounds are there?
+        \item Count how many games in total are played, by adding up the numbers of games played in each round.
+        \item Count how many games in total are played, this time by directly thinking about it without doing almost any calculation.
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item After each round, half the players get eliminated. So the number of players after each round is given as a list:
+        $$
+            2^{n}, 2^{n-1}, 2^{n-2}, \ldots, 2^{0}=1
+        $$
+        so that there are clearly $n$ rounds.
+        \item We established that there are $n$ rounds. The last round plays only 1 game. The penultimate round plays two games, and the round before that plays four games. This gives a clear pattern of
+        $$
+            \sum_{i=0}^{n-1} {2}^{i} = 2^{n} - 1
+        $$
+        total games played.
+        \item ??
+    \end{enumerate}
+\end{solution}
+\begin{problem}
+    \begin{enumerate}[label=\alph*)]
+        \item How many ways are there to split a dozen people into 3 teams, where one team has 2 people, and the other two teams have 5 people each?
+        \item How many ways are there to split a dozen people into 3 teams, where each team has 4 people?
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item There are $\binom{12}{5}$ to choose the first team of 5, and there are $\binom{7}{5}$ ways to choose the second team of 5. We also need to avoid double counting, so that there are 
+        $$
+            \frac{1}{2}\binom{12}{5} \binom{7}{5} = 8316
+        $$
+        different ways to choose two teams of 5 and one team of 2.
+        \item Instead of having two teams of 5, we have three teams of 4. This means that selecting four for one team is identical to selecting the same 4 for a different team. So there are 6 ways of choosing the same teams but in different orders. So we have 
+        $$
+            \frac{1}{6} \binom{12}{4} \binom{8}{4} = 5775
+        $$
+        ways to choose three teams of 4.
+    \end{enumerate}
+\end{solution}
+\begin{problem}
+    \begin{enumerate}[label=\alph*)]
+        \item How many paths are there from the point (0, 0) to the point (110, 111) in the plane such that each step either consists of going one unit up or one unit to the right?
+        \item How many paths are there from (0, 0) to (210, 211), where each step consists of going one unit up or one unit to the right, and the path has to go through (110,111)?
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Consider encoding the directions to get to (110, 111) from (0,0) in the form of a 221 character string. Then this string needs to have 110 R's and 111 U's. There are $\binom{221}{111}$ ways to places the U's, which immediately fix the R's. So there are 
+        $$
+            \binom{221}{111}
+        $$
+        ways to get from (0, 0) to (110, 111).
+        \item We already established that there are $\binom{221}{111}$ ways to go from (0,0) to (110,111). Now, going from (110, 111) to (210, 211) is the same as going from (0, 0) to (100, 100), and with similar logic to part (a), there are $\binom{200}{100}$ ways to do that. Therefore, there are 
+        $$
+            \binom{221}{111} \cdot \binom{200}{100}
+        $$
+        ways to go from (0, 0) to (210, 211) while also passing (110, 111).
+    \end{enumerate}
+\end{solution}
+\begin{problem}
+    Three people get into an empty elevator at the first floor of a building that has 10 floors. Each presses the button for their desired floor (unless one of the others has already pressed that button). Assume that they are equally likely to want to go to floors 2 through 10 (independently of each other). What is the probability that the buttons for 3 consecutive floors are pressed?
+\end{problem}
+\begin{solution}
+    This is sampling with replacement, so that the sample space has size $\left | S \right | = 9^{3} = 729$. Now, if someone presses floor 2, then the only option for consecutive floors is the ordering (2, 3, 4), so that pressing floor two immediately fixes the sample that we are looking for. There are 6 ways to order the numbers (2, 3, 4), so that there are 6 samples contributed by these floors.  Similarly, someone pressing three only has two samples: (2, 3, 4) and (3, 4, 5). However, (2, 3, 4) is already accounted, so there is only one unique sample that pressing 3 contributes. This contributes 6 to the sample space. Similarly, we find that there are 6 samples provided by all numbers up to 8. Floors 9 and 10 do not contribute to this sample space. Therefore, there are $6 \cdot 7 = 42$ total samples in this sample space. So the naive probability is 
+    $$
+        \frac{42}{729} = \frac{14}{243}.
+    $$
+\end{solution}
+\begin{problem}
+    A certain family has 6 children, consisting of 3 boys and 3 girls. Assuming that all birth orders are equally likely, what is the probability that the 3 eldest children are the 3 girls?
+\end{problem}
+\begin{solution}
+    The sample space has order $6!=720$. If we label the girls as $\{A, B, C\}$ and the boys as $\{X, Y, Z\}$, then we are looking for samples where all three of $A, \, B, \, C$ come before $X, \, Y, \, Z$. To count this, consider splitting the set into boys and girls, and arranging them in any order. There are 6 ways to arrange the order of the girls and 6 to arrange the order of the boys. Putting this together means that there are 36 scenarios where all the girls were born ahead of the boys. This is 
+    $$
+        \frac{36}{720} = \frac{1}{20}.
+    $$
+\end{solution}
+\begin{problem}
+    A city with 6 districts has 6 robberies in a particular week. Assume the robberies are located randomly, with all possibilities for which robbery occurred where equally likely. What is the probability that some district had more than 1 robbery?
+\end{problem}
+\begin{solution}
+    Instead of finding the probability for this directly, we should count the probability that no district had more than one robbery. Since there are only 6 districts, the only way this would be possible is if every district had exactly one robbery i.e. the case where the sample is $(1,1,1,1,1,1)$. There are a total of $\left | S \right | = 6^{6}$ samples, so that the probability that no district had more than one robbery is 
+    $$
+        P^{c} = \frac{6!}{6^{6}}
+    $$
+    and the desired probability is 
+    $$
+        P = 1 - \frac{6!}{6^{6}} \approx 0.98456.
+    $$
+    The 6! is required because each robbery is a distinct event, and there are 6 robberies that you can choose to each city, then 5, then 4, and so on to get 6!.
+\end{solution}
+\begin{problem}
+    A survey is being conducted in a city with 1 million residents. It would be far too expensive to survey all of the residents, so a random sample of size 1000 is chosen (in practice, there are many challenges with sampling, such as obtaining a complete list of everyone in the city, and dealing with people who refuse to participate). The survey is conducted by choosing people one at a time, with replacement and with equal probabilities. Find the probability that at least one person will get chosen more than once.
+\end{problem}
+\begin{solution}
+    This sample space is huge, with $\left | S \right | = (10^{6})^{1000}$ as there are a million residents ($10^{6}$) and you choose one among the million a 1000 times. Consider the event $A = \{\text{1000 people s.t no one was chosen more than once}\}$ i.e. sampling without replacement. This space has size
+    $$
+        \left | A \right | = \binom{10^{6}}{1000}.
+    $$
+    We need to find the probability of the complement of this event. This is 
+    $$
+        P = 1 - \frac{\binom{10^{6}}{1000}}{(10^{6})^{1000}}.
+    $$
+\end{solution}
+\begin{problem}
+    A college has 10 time slots for its courses, and blithely assigns courses to completely random time slots, independently. The college oﬀers exactly 3 statistics courses. What is the probability that 2 or more of the statistics courses are in the same time slot?
+\end{problem}
+\begin{solution}
+    The sample space is of order $\left | S \right | = 10^{3}$. The sample space size where none of the statistics courses share time slots is $10 \cdot 9 \cdot 8 = 720$. This means that the probability that two or more share a slot is
+    $$
+        P = 1 - \frac{720}{1000} = 0.28 \, .
+    $$
+\end{solution}
+\begin{problem}
+    For each part, decide whether the blank should be filled in with =, <, or >, and give a clear explanation.
+    \begin{enumerate}[label=\alph*)]
+        \item probability that the total after rolling 4 fair dice is 21 \_\_\_ probability that the total after rolling 4 fair dice is 22
+        \item probability that a random 2-letter word is a palindrome \_\_\_ probability that a random 3-letter word is a palindrome
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item The sample space is of order $\left | S \right | = 6^{4}$. The permutations where the sum of the four dice are 21 are given as $(6, 6, 6, 3), \, (6, 6, 5, 4), \, (6, 5, 5, 5).$ The permutations where the sum of the four dice are 22 is $(6, 6, 6, 4), (6, 6, 5, 5)$. However, these are all permutations. We need to avoid Leibniz's mistake and ensure that each die are labeled. This means that there are 4 ways to get the (6, 6, 6, 3) configuration (4 choices where the 3 go, the 6's follow). Similarly, there are 12 ways to get the (6, 6, 5, 4) configuration, and 4 ways to get the (6, 5, 5, 5) configuration (pick where the 1 6 goes). This makes a total of 4 + 12 + 4 = 20 total configurations. On the other hand, there are 4 ways to arrange the (6, 6, 6, 4) configuration. Now, since there are two 6's and these need to be counted as the same (since the 6's themselves are not distinguishable), there are $(4 \cdot 3) / 2 = 6$ ways to arrange the (6,6,5,5) configuration for an event space of order 10, and 
+        $$
+            \frac{20}{6^{4}} > \frac{10}{6^{4}}.
+        $$
+        \item The sample space of two letter ``words" are of order $\left | S_{2} \right | = 26^{2}$. The two letter palindromes are just words that have the same letter. There are 26 such ``words", for a probability of $1 / 26$. The sample space of three letter ``words'' are of order $\left | S_{3} \right | = 26^{3}.$ The ``words'' that are palindromes are of order $26^{2}$. This is because we have the freedom to choose the first two letters, but the third letter must match the first for it to be a palindrome. This means the probability is $26^{2}/26^{3} = \frac{1}{26}$, so that the two are equal.
+    \end{enumerate}
+\end{solution}
+\begin{problem}
+    Elk dwell in a certain forest. There are $N$ elk, of which a simple random sample of size $n$ are captured and tagged (“simple random sample” means that all $\binom{N}{n}$ sets of $n$ elk are equally likely). The captured elk are returned to the population, and then a new sample is drawn, this time with size $m$. This is an important method that is widely used in ecology, known as capture-recapture. What is the probability that exactly $k$ of the $m$ elk in the new sample were previously tagged? (Assume that an elk that was captured before doesn't become more or less likely to be captured again.)
+\end{problem}
+\begin{solution}
+    After sampling, the fraction of tagged elk in the forest is $\frac{n}{N}$. The sample space of $m$ draws from this forest is $\binom{N}{m}$. If $n \geq k$, then there are $\binom{n}{k}$ ways of drawing $k$ elk that were tagged. It is not logical to consider the case that $k > n$, since then it is impossible that `exactly' $k$ of the $m$ elk were previously tagged. The remaining $m-k$ elk in the population draw must be untagged. There are $\binom{N-n}{m-k}$ ways to choose the untagged population in the sample draw. This gives a probability of 
+    $$
+        P = \frac{\binom{n}{k} \cdot \binom{N-n}{m-k}}{\binom{N}{m}}.
+    $$
+\end{solution}
+\begin{problem}
+    A random 5-card poker hand is dealt from a standard deck of cards. Find the prob-
+    ability of each of the following possibilities (in terms of binomial coeﬃcients).
+\begin{enumerate}[label=\alph*)]
+    \item A flush (all 5 cards being of the same suit; do not count a royal flush, which is a flush with an ace, king, queen, jack, and 10).
+    \item Two pair (e.g., two 3’s, two 7’s, and an ace).
+\end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Let's think about this in terms of suits instead of cards. We have 4 choices of suits. We need to select 5 out of the 13 cards from this suit. This is 
+        $$
+            \binom{13}{5} \cdot 4.
+        $$
+        However, we also remove the 4 types royal flushes. The sample space is of order $\left | S \right | = \binom{52}{5}$, so that 
+        $$
+            P(\text{flush, no royal flush}) = \frac{(\binom{13}{5} - 1) \cdot 4}{\binom{52}{5}}.
+        $$
+        \item Once again, we think in terms of suits. The sample space is still of order $\left | S \right | = \binom{52}{5}$. Now, out of the 13 ranks, we need to choose 2 ranks. From those 2 ranks we need to select 2 cards out of a total 4 suits. That leaves us with one card that cannot be the same rank as the previous two ranks. This is given as
+        $$
+            \binom{13}{2} \cdot \binom{4}{2}^{2} \cdot 11 \cdot 4,
+        $$
+        and the probability of a two-pair is 
+        $$
+            P(\text{two-pair}) = \frac{\binom{13}{2} \cdot \binom{4}{2}^{2} \cdot 11 \cdot 4}{\binom{52}{5}}.
+        $$
+        We square the $\binom{4}{2}$ factor because having one factor of $\binom{4}{2}$ is saying that we are selecting two cards out of four suits for one choice of rank, and we need to make that same choice for both ranks. 
+    \end{enumerate}
+\end{solution}
+\begin{problem}
+    A group of 30 dice are thrown. What is the probability that 5 of each of the values 1,2,3,4,5,6 appear?
+\end{problem}
+\begin{solution}
+    Think of 30 available slots that are initially open. The sample space is of order $\left | S \right | = 6^{30}$. We have 5 choices for where to put the 1, so that this can be written as $\binom{30}{5}$. Similarly, we will have $\binom{25}{5}$ choices for the 2, and so forth, and the probability is 
+    $$
+        P = \frac{\binom{30}{5} \cdot \binom{25}{5} \cdot \binom{20}{5} \cdot \binom{15}{5} \cdot \binom{10}{5}}{6^{30}}.
+    $$
+\end{solution}
+\begin{problem}
+    A deck of cards is shuﬄed well. The cards are dealt one by one, until the first time an ace appears.
+    \begin{enumerate}[label=\alph*)]
+        \item Find the probability that no kings, queens, or jacks appear before the first ace.
+        \item Find the probability that exactly one king, exactly one queen, and exactly one jack appear (in any order) before the first ace.
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Instead of thinking about the entire 52! sample space, let us collapse the space of events. Suppose that we do indeed draw all 52 cards. However, we write down only the order in which we received kings, queens, jacks or aces. This would mean that we write 16 letters for each draw of 52 cards to create a sample space of size $\left | S \right | = 16!$. There are 4 aces, so that in this sample space, the aces must come first in the ordering of cards drawn, while the other 15 cards can be freely chosen. This gives us a probability of 
+        $$
+            P(\text{aces first}) = \frac{4 \cdot 15!}{16!} = \frac{4}{16} = \frac{1}{4}.
+        $$
+        \item We continue with the same sample space that has size 16!. We have 12 choices for what can be the first card that we draw, 8 for the second (since we lose an entire rank worht of cards once we draw the first card), 4 for the third and 4 for the fourth (the four aces). After this, we still select 12 cards in any ordering, so that we have 12! choices. This means
+        $$
+            P(\text{one of each}) = \frac{12 \cdot 8 \cdot 4 \cdot 4 \cdot 12!}{16!} = \frac{12 \cdot 8 \cdot 4 \cdot 4}{16 \cdot 15 \cdot 14 \cdot 13} \approx 3.52\%.
+        $$
+    \end{enumerate}
+\end{solution}
+\begin{problem}
+    A certain casino uses 10 standard decks of cards mixed together into one big deck, which we will call a superdeck. Thus, the superdeck has 52·10 = 520 cards, with 10 copies of each card. How many diﬀerent 10-card hands can be dealt from the superdeck? The order of the cards does not matter, nor does it matter which of the original 10 decks the cards came from. Express your answer as a binomial coeﬃcient.
+\end{problem}
+\begin{solution}
+    Is this just $\binom{520}{10}$?
+\end{solution}
+\end{document}

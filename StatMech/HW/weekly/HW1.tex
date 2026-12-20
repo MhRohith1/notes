@@ -1,0 +1,77 @@
+\documentclass[../HW]{subfiles}
+
+\begin{document}
+    \section{HW1}
+    \begin{problem*}[1.12]
+        Calculate the average volume per molecule for an ideal gas at room temperature and atmospheric pressure. Then take the cube root to get an estimate of the average distance between molecules. How does this distance compare to the size of a small molecule like N$_{2}$ or H$_{2}$O?
+    \end{problem*}
+    \begin{solution}
+        We approximate room temperature to around 300 K, and atmospheric pressure at 1 atm. We use $k_{B} = 1.381 \cdot 10^{-23}$ m$^{2}$ kg s$^{-2}$ K$^{-1}$. So we compute the average volume per molecule as 
+        \begin{equation*}
+            \frac{V}{N} = \frac{k_{B}T}{P}.
+        \end{equation*}
+        Therefore, the average distance between molecules can be approximated as 
+        \begin{equation}
+            d = \sqrt[3]{\frac{k_{B}T}{P}} = \sqrt[3]{\frac{RT}{PN_{A}}}.
+        \end{equation}
+        We will use the chemistry value for $R$, given as $R = 0.08206$ L $\cdot$ atm $\cdot$ mol$^{-1} \cdot$ $K^{-1}$. This means 
+        \begin{equation}
+            d = \sqrt[3]{\frac{0.08206 \cdot 300}{1 \cdot 6.022 \cdot 10^{23}}} \approx 3.44 \cdot 10^{-8} \sqrt[3]{\frac{\text{L} \cdot \text{mol}^{-1}}{\text{mol}^{-1}}}, 
+        \end{equation}
+        i.e. $3.44 \cdot 10^{-8}$ decimeters per molecule (as a liter is 1 cubic decimeter), which corresponds to $3.44 \cdot 10^{-9}$ meters per molecule. A google search indicates that the molecular diameter of $N_{2}$ is approximately 0.36 nm, which corresponds to $3.6 \cdot 10^{-10}$ meters. This suggests that the distance between nearby molecules is approximately 10 times larger than the size of the molecule itself. Also, the average volume per molecule is 
+        $$
+            \frac{V}{N} = \frac{RT}{PN_{A}} \approx 4.09 \cdot 10^{-26} \text{ m}^{3}.
+        $$
+    \end{solution}
+    \begin{problem*}[1.20]
+        Uranium has two common isotopes, with atomic masses of 238 and 235. One way to separate these isotopes is to combine the uranium with fluorine to make uranium hexafluoride gas, UF$_{6}$, then exploit the difference in the average thermal speeds of molecules containing the different isotopes. Calculate the rms speed of each type of molecule at room temperature, and compare them.
+    \end{problem*}
+    \begin{solution}
+        We use $k_{B} = 1.381 \cdot 10^{-23}$ m$^{2}$ kg s$^{-2}$ K$^{-1}$. Since the Boltzmann constant is in kilograms, we need to write the mass of uranium-238 and uranium-235 when combined with the fluorine in kilograms as well. We know that 1 $u = 1.6605 \cdot 10^{-27}$ kg, so that the mass of uranium-238 is around $3.953 \cdot 10^{-25}$ kg, while the mass of uranium-235 is around $3.903 \cdot 10^{-25}$ kg. The standard isotope of fluroine ($^{19}$F) weighs $3.16 \cdot 10^{-26}$ kg. We know that 
+        $$
+            v_{\text{rms}} = \sqrt{\frac{3 k_{B}T}{M}}.
+        $$
+        So for UF$_{6}$ with uranium-238, the root-mean square velocity is 
+        \begin{equation}
+            v_{\text{rms}} = \sqrt{\frac{3 k_{B} \cdot 300 \text{ K}}{3.953 \cdot 10^{-25} + 6 \cdot 3.16 \cdot 10^{-26} \text{ kg}}} \approx 145.77 \text{ m} \cdot \text{s}^{-1}. 
+        \end{equation}
+        For UF$_{6}$ with uranium-235, the root-mean square velocity is 
+        \begin{equation}
+            v_{\text{rms}} = \sqrt{\frac{3 k_{B} \cdot 300 \text{ K}}{3.903 \cdot 10^{-25} + 6 \cdot 3.16 \cdot 10^{-26} \text{ kg}}} \approx 146.40 \text{ m} \cdot \text{s}^{-1}.
+        \end{equation}
+        From this, we see that the lighter uranium compound has a slightly faster speed that the heavier uranium compound. 
+    \end{solution}
+    \begin{problem*}[1.21]
+         During a hailstorm, hailstones with an average mass of 2 g and a speed of 15 m/s strike a window pane at a $45^{\circ}$ angle. The area of the window is 0.5 m$^{2}$ and the hailstones hit it at a rate of 30 per second. What average pressure do they exert on the window? How does this compare to the pressure of the atmosphere?
+    \end{problem*}
+    \begin{solution}
+        The change in velocity after the collision for each snowball is $\Delta v = -15 $ m/s. The momentum transfer on to the window after the collision is thus 
+        $$
+            \Delta p = (mv \cos 45^{\circ}).
+        $$
+        There are 30 such collisions on the window, and the average force transferred is 
+        $$
+            F_{\text{avg}} = \frac{\Delta p_{\text{total}}}{\Delta t} = 30 \cdot 0.002 \cdot 15 \cdot \frac{1}{\sqrt{2}} = \frac{0.9}{\sqrt{2}} N.
+        $$
+        The pressure is thus 
+        $$
+            P = \frac{0.9}{0.5 \cdot \sqrt{2}} = \frac{1.8}{\sqrt{2}} \text{Pa},
+        $$
+        which is approximately $1.26 \cdot 10^{-5}$ atm. This is significantly smaller than the sea-level pressure due to the atmosphere.
+    \end{solution}
+    \begin{problem*}[1.24]
+        Calculate the total thermal energy in a gram of lead at room temperature, assuming that none of the degrees of freedom are ``frozen out'' (this happens to be a good assumption in this case).
+    \end{problem*}
+    \begin{solution}
+        As mentioned in the textbook, there are 6 degrees of freedom in a solid like lead. There is 1 gram of lead, so that 
+        $$
+            1 \text{ g} \cdot \frac{1 \text{ mol}}{207.20 \text{ g}} \cdot \frac{6.022 \cdot 10^{23}}{1 \text{ mol}} = 2.91 \cdot 10^{21}
+        $$
+        molecules in a gram of lead. For the 6 degrees of freedom, we have that the total thermal energy is 
+        $$
+            U = 6 \cdot 2.91 \cdot 10^{21} \cdot \frac{1}{2} k_{B} \cdot 300 = 0.12 \text{ J}.
+        $$
+    \end{solution}
+\newpage
+
+\end{document}

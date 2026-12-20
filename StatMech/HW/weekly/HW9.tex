@@ -1,0 +1,143 @@
+\documentclass[../HW]{subfiles}
+
+\begin{document}
+    \section{HW9}
+    \begin{problem}[4.10]
+        Suppose that heat leaks into your kitchen refrigerator at an average rate of 
+        300 watts. Assuming ideal operation, how much power must it draw from the wall?
+    \end{problem}
+    \begin{solution}
+        Suppose that the temperature of the room the fridge is in is 298 K, while the
+        temperature inside the fridge is 255 K, as Schroeder does on page 128. Then, 
+        $$
+            \mathrm{COP} = \frac{Q_{c}}{Q_{h} - Q_{c}} = \frac{T_{c}}{T_{h} - T_{c}}.
+        $$
+        So we have 
+        $$
+            \mathrm{COP} = \frac{255}{298 - 255} = 6.93
+        $$
+        and 
+        $$
+            Q_{h} = \frac{1 + \mathrm{COP}}{\mathrm{COP}}\qty{300}{\watt} 
+            = \qty{343.29}{\watt}. 
+        $$
+    \end{solution}
+    \begin{problem}[4.14 (a-c)]
+        A heat pump is an electrical device that heats a building by
+        pumping heat in from the cold outside. In other words, it's the same as a 
+        refrigerator, but its purpose is to warm the hot reservoir rather than 
+        to cool the cold reservoir (even though it does both). Let us define 
+        the following standard symbols, all taken to be positive by convention:
+        \begin{align*}
+            T_{h} &= \text{temperature inside building} \\
+            T_{c} &= \text{temperature outside} \\
+            Q_{h} &= \text{heat pumped into building in 1 day} \\
+            Q_{c} &= \text{heat taken from outdoors in 1 day} \\
+            W &= \text{electrical energy used by heat pump in 1 day}
+        \end{align*}
+        \begin{enumerate}[label=\alph*)]
+            \item Explain why the coefficient of performance for a heat pump should 
+            be defined as $\frac{Q_{h}}{W}$.
+            \item What relation among $Q_{h}$, $Q_{c}$ and $W$ is implied for energy
+            conservation alone? Will energy conservation permit the COP to be greater 
+            than 1?
+            \item Use the second law of thermodynamics to derive an upper limit on the
+            COP in terms of the temperatures $T_{h}$ and $T_{c}$ alone
+        \end{enumerate}
+    \end{problem}
+    \begin{solution}
+        \begin{enumerate}[label=\alph*)]
+            \item The coefficient of performance tracks the benefit that we gain from
+            using the pump relative to the cost of operating the pump. The cost to operate
+            the pump is the electrical energy $W$, while the benefit is the heat that the
+            interior gains, which is $Q_{h}$. Therefore, we should define the coefficient
+            of performance as $Q_{h} / W$.
+            \item Energy conservation says that $W = Q_{h} - Q_{c}$ i.e. $Q_{h} = W + Q_{c}$.
+            This means that we can write the coefficient of performace as 
+            $$
+                \mathrm{COP} = \frac{W + Q_{c}}{W} = 1 + \frac{Q_{c}}{W} \geq 1.
+            $$
+            \item The first step of the cycle is the heat pumping `grabbing' the heat from the
+            outside. This causes a change in entropy given by $Q_{c} / T_{c}$. The second step
+            is the pump dumping the heat indoors. This causes a change in entropy given by 
+            $Q_{h} / T_{h}$. By the second law of thermodynamics, we have that 
+            $$
+                \frac{Q_{h}}{T_{h}} \geq \frac{Q_{c}}{T_{c}} \Rightarrow 
+                    \frac{Q_{h}}{Q_{c}} \geq \frac{T_{h}}{T_{c}}.
+            $$
+            Rewriting $Q_{c} / W$ as $1 / (\frac{Q_{h}}{Q_{c}} - 1)$, we have that 
+            $$
+                1 + \frac{Q_{c}}{W} \leq 1 + \frac{T_{c}}{T_{h} - T_{c}} 
+                    = \frac{T_{h}}{T_{h} - T_{c}}.
+            $$
+            Therefore, the coefficient of performance can be written as 
+            $$
+                1 + \frac{Q_{c}}{W} \leq \mathrm{COP} \leq \frac{T_{h}}{T_{h} - T_{c}}.
+            $$
+        \end{enumerate}
+    \end{solution}
+    \begin{problem}[4.34 (b-c)]
+        Consider an ideal Hampson-Linde cycle in which no heat is lost to the environment.
+        \begin{enumerate}[label=\alph*)]
+            \item Argue that the combination of the throttling valve and the heat exchanger 
+            is a constant-enthalpy device, so that the total enthalpy of the fluid coming
+            out of this combination is the same as the enthalpy of the fluid going in.
+            \item Let $x$ be the fraction of the fluid that liquefies on each pass through
+            the cycle. Show that
+            $$
+                x = \frac{H_{\mathrm{out}} - H_{\mathrm{in}}}{H_{\text{out}} - H_{\mathrm{liq}}}
+            $$
+            where $H_{\mathrm{in}}$ is the enthalpy of each mole of compressed gas that goes into the heat exchanger, $H_{\mathrm{out}}$ is the enthalpy of each mole of low-pressure gas and $H_{\mathrm{liq}}$ is the enthalpy of each mole of liquid produced.
+            \item Use the data in Table 4.5 to calculate the fraction of nitrogen liquefied 
+            on each pass through a Hampson-Linde cycle operating between 1 bar and 
+            100 bars, with an input temperature of 300 K. Assume that the heat exchanger 
+            works perfectly, so the temperature of the low-pressure gas coming
+            out of it is the same as the temperature of the high-pressure gas going in. 
+            Repeat the calculation for an input temperature of 200 K.
+        \end{enumerate}
+    \end{problem}
+    \begin{solution}
+        \begin{enumerate}[label=\alph*)]
+            \item 
+            \item Suppose that we started with 1 mole of substance of gas. After one pass through the heat exchanger, suppose that we now have $x$ moles of liquid so that $1-x$ moles of substance remain as gas. $H_{\mathrm{out}}$ is the enthalpy of the $1-x$ moles of gas. We are told that the enthalpy of each mole of low-pressure gas is $H_{\mathrm{out}}$, which means that the enthalpy of the gaseous part is $(1-x)H_{\mathrm{out}}$. Similarly, the enthalpy of the liquid part is $x H_{\mathrm{liq}}$. We are told $Q = 0$, which means that $U=Q+W=PV$ and enthalpy is conserved. So we have 
+            \begin{align*}
+                H_{\mathrm{in}} &= (1-x)H_{\mathrm{out}} + xH_{\mathrm{liq}} \\
+                H_{\mathrm{in}} - H_{\mathrm{out}} &= x (H_{\mathrm{liq}} - H_{\mathrm{out}}) \\
+                x = \frac{H_{\mathrm{in}} - H_{\mathrm{out}}}{H_{\mathrm{liq}} - H_{\mathrm{out}}} &= \frac{H_{\mathrm{out}} - H_{\mathrm{in}}}{H_{\mathrm{out}} - H_{\mathrm{liq}}}.
+            \end{align*}
+            \item At 300K, treating $H_{\mathrm{out}}$ to be the 1 bar enthalpy values and $H_{\mathrm{in}}$ to be the 100 bar enthalpy values, we have
+            $$
+                x = \frac{8717-8174}{8717-(-3407)} = 0.045.
+            $$
+            At 200K, we have 
+            $$
+                x = \frac{5800-4442}{5800+3407} = 0.147.
+            $$
+        \end{enumerate}
+    \end{solution}
+    \begin{problem}[4.36]
+        An apparent limit on the temperature achievable by laser cooling 
+        is reached when an atom's recoil energy from absorbing or emitting a single photon
+        is comparable to its total kinetic energy. Make a rough estimate of this limiting
+        temperature for rubidium atoms that are cooled using laser light with a wavelength
+        of 780 nm.
+    \end{problem}
+    \begin{solution}
+        The momentum transferred to the rubidium as a result of this energy is 
+        $$
+            p = \frac{h}{\lambda } = \qty{8.494e-28}{\newton\second}.
+        $$
+        The energy transferred to the rubidium is then 
+        $$
+            E_{\mathrm{Rb}} = \frac{p^{2}}{2m_{\mathrm{Rb}}} = \frac{(8.494\cdot10^{-28})^{2}}{2 \cdot 87 \cdot 1.66 \cdot 10^{-27}}.
+        $$
+        By the equipartition theorem of a solid, we have that 
+        $$
+            E_{\mathrm{Rb}} = \frac{3}{2}k_{B}T \Rightarrow \frac{2}{3k_{B}}E_{\mathrm{Rb}} = T.
+        $$
+        With this formula, we have that 
+        $$
+            T = \frac{2}{3 \cdot 1.38 \cdot 10^{-23}} \frac{p^{2}}{2m_{\mathrm{Rb}}} = 1.206 \cdot 10^{-7} \, \mathrm{K}.
+        $$
+    \end{solution}
+\end{document}

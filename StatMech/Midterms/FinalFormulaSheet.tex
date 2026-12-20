@@ -1,0 +1,1285 @@
+\documentclass[8pt,letterpaper,landscape]{extarticle}
+
+\usepackage[margin=0.3in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{microtype}
+\usepackage{siunitx}
+\usepackage{tikz}
+% \usepackage{../../RM}
+\usetikzlibrary{arrows.meta, positioning, calc,
+     decorations, decorations.markings, patterns}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.15in}
+\setlength{\multicolsep}{3pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\renewcommand{\arraystretch}{0.95}
+
+
+\tcbset{
+  colback=white,
+  colframe=black,
+  colbacktitle=black,
+  coltitle=white,
+  fonttitle=\bfseries,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=4pt,
+  right=4pt,
+  top=3pt,
+  bottom=3pt,
+  toptitle=2pt,
+  bottomtitle=2pt,
+  before skip=4pt,
+  after skip=4pt
+}
+\DeclareSIUnit\atmosphere{atm}
+\DeclareSIUnit\calorie{cal}
+\newcommand{\dd}{\mathrm{d}}
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries PHY 369 FINAL CHEAT SHEET}
+\end{center}
+\vspace{-8pt}
+\begin{multicols*}{3}
+
+\begin{tcolorbox}[title=Fundamental Constants]
+    $k_{B} = \qty{1.381e-23}{\joule\per\kelvin} = \qty{8.62e-5}{\electronvolt\per\kelvin}$.
+
+    $N_{A} = 6.022\times 10^{-23}$.
+
+    $R = \qty{8.315}{\joule \per \mole \per \kelvin} = \qty{0.08206}{\liter \atmosphere \per \mole \per \kelvin}$.
+
+    $h = \qty{6.626e-34}{\joule\second} = \qty{4.135e-15}{\electronvolt \second}$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Dimensional Analysis]
+    $\qty{1}{\liter} = \qty{0.001}{\cubic\meter} = \qty{1000}{\cubic\centi\meter}$.
+
+    $\qty{1}{\atmosphere} = \qty{101325}{\pascal} = \qty{101325}{\newton\per\meter\squared}$
+
+    $\qty{1}{\joule} = \qty{6.242e18}{\electronvolt}$.
+
+    $\qty{1}{\calorie} = \qty{4.186}{\joule}$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Some Quantum]
+    Momentum: $p = \hbar k = h / \lambda$.
+
+    Energy: $E=\hbar \omega = hf$.
+
+    Reduced Planck: $\hbar = h / 2\pi$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Ideal Gas Law]
+    Let $n$ be the moles of substance, $N$ the number of molecules. Then
+    $$PV = nRT = Nk_{B}T.$$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Degrees of Freedom and Equipartition Theorem]
+    \textbf{Equipartition Theorem:} For any quadratic degree of freedom, the average energy is $\frac{1}{2}kT$. A system with $f$ degrees of freedom and $N$ molecules has total thermal energy 
+    $$
+        U = N \cdot f \cdot \frac{1}{2} kT
+    $$
+    \textbf{Monatomic molecules}: $f=3$.
+
+    \textbf{Diatomic Molecules}: $f=5$ (at room temperature). 
+
+    \textbf{Vibrational freedom}: Usually frozen out at room temperature.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Heat and Work]
+    Let $W$ be the work done \textit{on} the system. Then for quasistatic (when the gas can equlibrate during) compression,
+    $$
+        \Delta U_{\mathrm{sys}} = Q + W, \quad W = - \int P \, \dd V.
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Large Numbers and Enthalpy and Mean Free Path]
+    For large $N$, 
+    $$
+        N! \approx N^{N} e^{-N} \sqrt{2\pi N} \implies \ln N! \approx N \ln N - N.
+    $$
+    $$
+        H = U + PV, \qquad \ell \approx (1 / 4\pi r^{2})V / N.
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Isothermal and Adiabatic Compression]
+    \textbf{Isothermal Compression}: Temperature (and thus internal energy) remain constant during the compression. Thus 
+    $$
+        \Delta U = 0, \, W = -Q = - \int_{V_{i}}^{V_{f}} P \, dV.
+    $$
+    \textbf{Adiabatic Compression}: Temperature changes with the compression. Use $U = N \cdot \frac{f}{2} \cdot kT$ to get 
+    $$
+        VT^{\frac{f}{2}} = V^{\gamma}P = \mathrm{constant}
+    $$
+    where $\gamma = (f+2)/f$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Heat Capacities]
+    \textbf{Heat Capacity}: $C = \frac{Q}{\Delta T}$. \textbf{Specific Heat Capacity}:  $c = C / m$.
+
+    \textbf{Heat capacity at Constant volume}: $C_{V} = \left(\frac{\partial U}{\partial T}\right)_{V}$.
+
+    \textbf{Heat Capacity at Constant Pressure}: 
+    $$
+        C_{P} = \left(\frac{\partial U}{\partial T}\right)_{P} + P \left(\frac{\partial V}{\partial T}\right)_{P}.
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Fourier Heat Conduction Law]
+    $$
+        \frac{dQ}{dt} = -k_{t} A \frac{dT}{dx}
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Einstein Solid]
+    The exact formula for arranging $q$ energies in $N$ oscillators is $\Omega = \binom{N + q - 1}{q}$. For large $N, \, q$, with $q \gg N$ we have 
+    $$
+        \Omega(N, q) \approx \left(\frac{eq}{N}\right)^{N}.
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Multiplicity of the Ideal Gas]
+    For an ideal gas, we can get it's multiplicity as 
+    $$
+        \Omega = f(N) V^{N} U^{\frac{3N}{2}}.
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Entropy]
+    The entropy of a system is defined as $S = k_{B} \ln \Omega$. So we find the entropy of an ideal gas, the \textbf{Sackur-Tetrode equation}  as 
+    $$
+        S = Nk_{B} \left[\ln\left(\frac{V}{N} \left(\frac{4\pi mU}{3Nh^{2}}\right)^{\frac{3}{2}}\right) + \frac{5}{2}\right].
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=More on Entropy]
+    For fixed $U, \, N$, the change in entropy of the ideal gas is
+    $$
+        \Delta S = Nk_{B} \ln \frac{V_{f}}{V_{i}}.
+    $$
+    Entropy is also used to define the fundamental quantities:
+    $$
+        \frac{1}{T} \equiv \left(\frac{\partial S}{\partial U}\right)_{V, N}.
+    $$
+    We use this relation to write entropy in terms of heat and thermal energy \textit{for quasistatic processes}:
+    $$
+        dS = \frac{dU}{T} = \frac{Q}{T}.
+    $$
+    At constant $V, \, dU = C_{V} dT$. 
+\end{tcolorbox}
+\begin{tcolorbox}[title=Paramagnetism]
+    For a magnetic field aligned with $+\hat{z}$, the spin down particles have $E = \mu B$ and the spin up particles have energy $E=-\mu B$. The total energy of the system is $U = \mu B (N_{\downarrow} - N_{\uparrow}).$ The highest entropy occurs at $U = 0$. The magnetization is $M = -U / B$, and
+    $$
+        U = -N \mu B \tanh\left(\frac{\mu B}{k_{B}T}\right).
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Mechanical equilibrium and Pressure]
+    Just like temperature being the quantity shared at energy equilibrium, pressure is the quantity shared at mechanical equilibrium (when their volumes don't change):
+    $$
+        P = T \left(\frac{\partial S}{\partial V}\right)_{N, U}.
+    $$
+    This gives the \textbf{Thermodynamic Identity}.
+    $$
+    T \, dS - P \, dV = dU.
+    $$
+\end{tcolorbox}
+\begin{tcolorbox}[title=Carnot Cycle and Ideal Engines]
+    Engines take heat from a hot reservoir and use that energy to do mechanical work, 
+    while releasing latent energy into a cold reservoir. These processes always 
+    generate entropy. For an engine, 
+    $$
+        \eta = \frac{\text{benefit}}{\text{cost}} = \frac{W}{Q_{h}}.
+    $$
+    $S_{c} > S_{h}$, so that $\eta \leq 1 - \frac{T_{c}}{T_{h}}$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Ideal Refridgerators]
+    A fridge takes heat away from a cold reservoir and pumps it into a hot reservoir
+    by doing mechanical work. For a fridge, 
+    $$
+        \eta = \frac{\text{benefit}}{\text{cost}} = \frac{Q_{c}}{W}.
+    $$
+    Here, $S_{h} > S_{c}$, so that $\eta \leq \frac{T_{c}}{T_{h} - T_{c}}$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Real Engines]
+    \textbf{Otto Engines}: Adiabatic compression of gas $\Rightarrow$ spark plug ignites
+    gas, increasing pressure $\Rightarrow$ adiabatic expansion of gas to do work $\Rightarrow$
+    remaining gas is released. Call $V_{1} / V_{2}$ the compression ratio. Efficiency is 
+    $$
+        \eta = 1 - \left(\frac{V_{2}}{V_{1}}\right)^{\gamma -1}.
+    $$
+
+    \textbf{Diesel Engine}: Compress air $\Rightarrow$ add fuel once air can ignite fuel
+    while maintaining constant pressure $\Rightarrow$ adiabatic expansion to do work
+    $\Rightarrow$ release hot air to cold reservoir. 
+    
+
+    \textbf{Steam Engine}: Water is pumped to high pressure $\Rightarrow$ sent to a boiler
+    where heat is added at constant pressure $\Rightarrow$ steam hits the turbine 
+    and cools adiabatically, expanding $\Rightarrow$ the fluid is cooled in a condenser.
+    Since the heat is added at constant pressure, the change in enthalpy corresponds
+    to the heat absorbed. Then $\eta \approx 1 - (H_{4}-H_{1}) / (H_{3} - H_{1})$. This
+    cycle is called the Rankine cycle.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Real Refridgerators]
+    Real refridgerators operate on the reverse Rankine cycle. A fluid (gas) is compressed
+    adiabatically $\Rightarrow$ gives up heat and liquefies in the condensor
+    $\Rightarrow$ passes through a throttling valve and lowers pressure and temperature
+    $\Rightarrow$ absorbs heat and transforms into a gas. The efficiency is 
+    $\eta = \frac{H_{1} - H_{4}}{H_{2}-H_{3}-H_{1}+H_{4}}$.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Joule-Thomson Throttling Process]
+    There is no heat flow during the throttling process. Pretend that there is a volume
+    $V_{i}$ of fluid entering at pressure $P_{i}$ and there is a volume $V_{f}$ of fluid
+    leaving with pressure $P_{f}$. So $U_{f} - U_{i} = 0 + W_{\text{in}} + W_{\text{out}}$
+    since $Q = 0$ during this process. So we have $U_{f} - U_{i} = P_{i}V_{i} - P_{f}V_{f}$
+    i.e. $U_{f} + P_{f}V_{f} = U_{i} + P_{i}V_{i}$. If the fluid were an ideal gas, this
+    process would not work. Since the fluid is not ideal, there is an internal energy
+    term due to attractive and repulsive forces of the molecules. Usually, the attractive
+    forces dominate and $U_{\text{potential}}$ is negative but becomes less negative as 
+    $P$ decreases.
+\end{tcolorbox}
+\begin{tcolorbox}[title=Hampson-Linde Cycle]
+    This process relies on using the throttled fluid to cool the incoming gas before
+    compression.
+\end{tcolorbox}
+% \begin{tcolorbox}[title=Diffusive Equilibrium and Chemical Potential]
+%     Diffusive equilibrium: $\left(\frac{\partial S}{\partial N}\right)_{U, V} = 0$. 
+%     $$
+%         \mu \equiv -T \left(\frac{\partial S}{\partial N}\right)_{U, V}
+%     $$
+%     is the \textbf{chemical potential}. So the Thermodynamic identity becomes
+%     $$
+%         dU = T \, dS - P \, dV + \mu \, dN.
+%     $$
+% \end{tcolorbox}
+% \begin{tcolorbox}[title=Diffusive Equilibrium and Chemical Potential]
+%     Diffusive equilibrium: $\left(\frac{\partial S}{\partial N}\right)_{U, V} = 0$. 
+%     $$
+%         \mu \equiv -T \left(\frac{\partial S}{\partial N}\right)_{U, V}
+%     $$
+%     is the \textbf{chemical potential}. So the Thermodynamic identity becomes
+%     $$
+%         dU = T \, dS - P \, dV + \mu \, dN.
+%     $$
+% \end{tcolorbox}
+    \begin{tcolorbox}[title= Statistical Mechanics]
+        \textbf{Probability} of finding a system in state $s$:
+        $$
+            \mathcal{P}(s) = \frac{1}{Z} e^{-E(s) / k_{B}T}, \quad
+            Z = \sum_{s} e^{-E(s) / k_{B}T}.
+        $$
+        \textbf{Expectation} of an observable $X$ is 
+        $$
+            \mathbb{E}[X] = \sum_{s} \mathcal{P}(s) X(s).
+        $$
+        General formulation of energy ($\beta \equiv \frac{1}{k_{B}T}$): 
+        $$
+            \mathbb{E}[E] = -\frac{1}{Z} \frac{\partial Z}{\partial \beta} = 
+            -\frac{\partial}{\partial \beta } \ln Z.
+        $$
+        \textbf{Diatomic Molecules}: Let $j$ denote an excitation. Then the energy
+        at this excitation is $E(j) = j(j+1)\varepsilon$. At each $j$, there are 
+        $2j+1$ allowed states. So 
+        $$
+            Z = \sum_{j=0}^{\infty} (2j+1) e^{-j(j+1) \varepsilon / k_{B}T}.
+        $$
+        $\varepsilon$ sets the rotational excitations. Usually, $\frac{\varepsilon}{k_{B}}$
+        is very small. We are interested (usually) in large $T$, so that $kT / \varepsilon \gg 1$.
+        In this case, we can replace the sum with an integral to get 
+        $$
+            Z_{\mathrm{rot}} \approx \frac{kT}{\varepsilon}.
+        $$
+        In the case the diatomic molecules are made of the same molecule 
+        (like $\mathrm{N}_2$ instead of HCl) then 
+        $$
+            Z_{\mathrm{rot}} \approx \frac{kT}{2\varepsilon}.
+        $$
+    \end{tcolorbox}
+    \begin{tcolorbox}[title=Maxwell Distribution]
+        $$
+            \mathcal{D}(v) = \left(\frac{m}{2\pi k_{B}T}\right)^{3 / 2} 4\pi v^{2} 
+            e^{-mv^{2} / k_{B}T}
+        $$
+        $$
+            \mathcal{P}(v_{1} \leq v \leq v_{2}) = \int_{v_{1}}^{v_{2}} \mathcal{D}(v) \, \dd v.
+        $$
+        $$
+            v_{\mathrm{max}} = \sqrt{\frac{2kT}{M}}, \quad 
+            \bar{v} = \sum_{v} v \, \mathcal{D}(v) = \sqrt{\frac{8kT}{\pi m}}
+        $$
+    \end{tcolorbox}
+    \begin{tcolorbox}[title=Composite Systems]
+        Let $Z_{i}$ by the partition function for a piece of the system. Then 
+        \begin{align*}
+            Z = Z_{1} Z_{2} \ldots Z_{N} & &(\text{noninteracting, distinguishable}) \\
+            Z = \frac{1}{N!} Z_{1}^{N} & & (\text{noninteracting, indistinguishable}).
+        \end{align*}
+    \end{tcolorbox}
+    \begin{tcolorbox}[title=Partition Function for Ideal Gas]
+        Treat the gas chamber as an infinite square well. Then 
+        $$
+            E_{n} = \frac{h^{2}n^{2}}{8mL^{2}}, \quad 
+            Z_{1\mathrm{d}} = \sum_{n=0}^{\infty} e^{-\frac{h^{2}n^{2}}{8mL^{2} k_{B}T}}.
+        $$
+        Unless $L$ or $T$ is extremely small, this can be approximated as an integral:
+        $$
+            Z_{1\mathrm{d}} = \int_{0}^{\infty} e^{-\frac{h^{2}n^{2}}{8mL^{2} k_{B}T}} = 
+            \sqrt{\frac{2\pi mkT}{h^{2}}}L.
+        $$
+        Define the quantum length 
+        $$
+            \ell_{Q} = \frac{h}{\sqrt{2\pi m k T}}.
+        $$
+        in 3D, this becomes 
+        $$
+            Z_{\mathrm{tr}} = \frac{V}{\ell_{Q}^{3}}.
+        $$
+        This $Z$ corresponds to the translational partition function. The total partition
+        function is 
+        $$
+            Z_{\mathrm{tot}} = Z_\mathrm{tr} Z_{\mathrm{int}},
+        $$
+        where $Z_{\mathrm{int}}$ denotes the partition function due to internal energy
+        states. 
+    \end{tcolorbox}
+    \begin{tcolorbox}[title=Quantum Statistics]
+        $$
+            \mathcal{P}(s) = \frac{1}{\mathcal{Z}} e^{-E(s) - \mu N(s) / kT}, \quad
+            \mathcal{Z} = \sum_{s} e^{-E(s) - \mu N(s) / kT}
+        $$
+        Quantum statistics arises when particles try to occupy the same state, so that 
+        $Z = \frac{1}{N!}Z^{N}_{1}$ derivation breaks (division by $N!$ assumes particles
+        are not likely to occupy the same state). This translates to the condition that 
+        $Z_{1} \gg N$. $Z_{1}$ denotes the number of states accessible to the particle.
+        If $Z_{1} \gg N$, then particles are not likely to occupy the same state at
+        the same time. If $N \gtrsim Z_{1}$, then particles might want to occupy 
+        the same state and quantum statistics would kick in.
+    \end{tcolorbox}
+    \begin{tcolorbox}[title=Distribution Functions]
+        Let $\varepsilon$ denote the energy required to occupy a certain state. Then
+        \begin{align*}
+            \overline{n}_{\mathrm{FD}} = \frac{1}{e^{(\varepsilon - \mu) / kT} + 1}, &\quad
+            \overline{n}_{\mathrm{BE}} = \frac{1}{e^{(\varepsilon - \mu) / kT} - 1} \\
+            \overline{n}_{\mathrm{Bltz}} &= e^{-(\varepsilon -\mu) / kT}.
+        \end{align*}
+    \end{tcolorbox}
+    \begin{tcolorbox}[title=Degenerate Fermi Gases]
+        To treat Fermi gases, we need the condition that 
+        $$
+            Z \ll N \implies \frac{V}{N} \ll \ell_{Q}^{3} \Longleftrightarrow kT \ll \varepsilon_{F}.
+        $$
+        This is called the \textbf{low temperature limit}. For most intents, we can treat
+        $T=0$. This means that no states can occupy energies $\varepsilon > \mu$. $\mu $ is 
+        called the \textbf{Fermi Energy} $\varepsilon_{F}$:
+        $$
+            \varepsilon_{F} = \frac{h^{2}}{8m}(\frac{3N}{\pi V})^{2 / 3}.
+        $$
+        This energy is the highest occupied energy. The total energy of a Fermi Gas is 
+        $$
+            U = \frac{3}{5}N\varepsilon_{F}.
+        $$
+        \textbf{Degeneracy Pressure \& Bulk Modulus}:
+        $$
+            P = \frac{2}{3}\frac{U}{V}, \quad 
+            B = \frac{10}{9}\frac{U}{V}.
+        $$
+    \end{tcolorbox}
+    \begin{tcolorbox}[title=Blackbody Radiation]
+        We suppose that the allowed energies come in discrete packets dependent
+        on the frequency $E = 0, hf, 2hf, \ldots$. The partition function is 
+        $Z = 1 + e^{-\beta hf} + e^{-2\beta hf} + \ldots$ (where $\beta \equiv \frac{1}{k_{B}T}$)
+        $$  
+            Z = \frac{1}{1 - e^{-\beta hf}} \implies \bar{E} = \frac{hf}{e^{hf / k_{B}T} - 1}.
+        $$
+        We treat the energy as coming in units of $hf$, which means that 
+        $$
+            \bar{n}_{\mathrm{Pl}} = \frac{1}{e^{hf / k_{B}T} - 1}.
+        $$
+        This resembles the bosonic distribution with $\varepsilon = hf$ and $\mu = 0$. 
+        For photons, $\mu = 0$ because they can be created or destroyed. 
+
+        \textbf{Totality and summing over modes}: The photons are trapped in a box with 
+        dimensions $L$ on each axis. The allowed wavelengths and momenta are 
+        $$
+            \lambda_{i} = \frac{2L}{n_{i}}, \quad p_{i} = \frac{hn_{i}}{2L}
+        $$
+        where $n_{i}$ is the excitation mode of the $i$-th axis. 
+        The energy unit of the photons are given as 
+        $$
+            \varepsilon = pc = \frac{hcn}{2L}, \quad n = \sqrt{n_{x}^{2} + n_{y}^{2} + n_{z}^{2}}.
+        $$
+        The energy in an excitation level is $\varepsilon$ times the number of photons in said 
+        excitation level. The total energy of the system is 
+        $$
+            U = 2 \sum_{n_{x, y, z}} \varepsilon \, \bar{n}_{\mathrm{Pl}}(\varepsilon ) 
+            = \sum_{n_{x, y, z}} \frac{hcn}{L} \frac{1}{e^{hcn / 2LkT} - 1}.
+        $$
+    \end{tcolorbox}
+    \begin{tcolorbox}[title=Blackbody Radiation (cont.)]
+        Convert to integral:
+        $$
+            U = \int_{0}^{\infty} \dd n \int_{0}^{\pi /2} \dd \theta \int_{0}^{\pi /2} 
+                \dd \varphi \, n^{2} \sin(\theta ) \frac{hcn}{L} \frac{1}{e^{hcn / 2LkT} - 1}. 
+        $$
+        Transforming variables to $\varepsilon = \frac{hcn}{2L}$, the integral becomes
+        $$
+            \frac{U}{V} = \int_{0}^{\infty} \frac{8\pi \varepsilon ^{2} / (hc)^{3}}
+                {e^{\varepsilon / kT} - 1} \, \dd \varepsilon, \quad u(\varepsilon ) = 
+                \frac{8\pi \varepsilon ^{2} / (hc)^{3}}{e^{\varepsilon / kT} - 1}.
+        $$
+        $u(\varepsilon)$ is the energy density per unit photon energy, also called the 
+        \textbf{spectrum}. This spectrum peaks at $\varepsilon = 2.82 kT$. This integral 
+        evaluates to $\pi ^{4} / 15$, which means 
+        $$
+            \frac{U}{V} = \frac{8\pi ^{5} (kT)^{4}}{15(hc)^{3}}.
+        $$
+        From this, we can get the power emitted per unit area by a blackbody:
+        $$
+            \frac{P}{\text{area}} = \frac{c}{4} \frac{U}{V} = \frac{2\pi^{5}}{15} 
+            \frac{(k_{B}T)^{4}}{h^{3}c^{2}} = \sigma T^{4}
+        $$
+        where $\sigma $ is the Stefan-Boltzmann constant 
+        $\sigma = \qty{5.67e-8}{\watt \per \meter\squared \kelvin^{4}}$.
+        The luminosity of a star is the total power output $P$. 
+    \end{tcolorbox}
+    \begin{tcolorbox}[title=Carnot Cycle]
+        \centering
+        \resizebox{0.7\linewidth}{!}{%
+        \begin{tikzpicture}[
+            scale=0.64,
+            >=Latex,
+            every node/.style={font=\scriptsize}
+        ]
+            % State coordinates and constants
+            \def\Va{1.10}
+            \def\Vb{2.10}
+            \def\Vc{5.30}
+            \def\Th{5.40}
+
+            \pgfmathsetmacro{\gam}{5/3}
+            \pgfmathsetmacro{\Tc}{
+                \Th*pow(\Vb/\Vc,\gam-1)
+            }
+            \pgfmathsetmacro{\Vd}{
+                \Va*pow(\Th/\Tc,1/(\gam-1))
+            }
+
+            \pgfmathsetmacro{\Pa}{\Th/\Va}
+            \pgfmathsetmacro{\Pb}{\Th/\Vb}
+            \pgfmathsetmacro{\Pc}{\Tc/\Vc}
+            \pgfmathsetmacro{\Pd}{\Tc/\Vd}
+
+            % Axes
+            \draw[-Latex,thick]
+                (0.46,0.22) -- (0.46,5.75)
+                node[above] {$P$};
+
+            \draw[-Latex,thick]
+                (0.46,0.22) -- (6.05,0.22)
+                node[right] {$V$};
+
+            % Arrows placed along curves
+            \tikzset{
+                flow/.style={
+                    very thick,
+                    postaction={decorate},
+                    decoration={
+                        markings,
+                        mark=at position 0.56 with {
+                            \arrow{Latex}
+                        }
+                    }
+                }
+            }
+
+            % 1 -> 2: Hot isothermal expansion
+            \draw[flow]
+                plot[domain=\Va:\Vb,
+                    variable=\x,samples=65]
+                (\x,{\Th/\x});
+
+            % 2 -> 3: Adiabatic expansion
+            \draw[flow]
+                plot[domain=\Vb:\Vc,
+                    variable=\x,samples=65]
+                (\x,{
+                \Th*pow(\Vb,\gam-1)/pow(\x,\gam)
+                });
+
+            % 3 -> 4: Cold isothermal compression
+            \draw[flow]
+                plot[domain=\Vc:\Vd,
+                    variable=\x,samples=65]
+                (\x,{\Tc/\x});
+
+            % 4 -> 1: Adiabatic compression
+            \draw[flow]
+                plot[domain=\Vd:\Va,
+                    variable=\x,samples=65]
+                (\x,{
+                \Th*pow(\Va,\gam-1)/pow(\x,\gam)
+                });
+
+            % State points
+            \fill (\Va,\Pa) circle (1.8pt)
+                node[above left] {$1$};
+            \fill (\Vb,\Pb) circle (1.8pt)
+                node[above right] {$2$};
+            \fill (\Vc,\Pc) circle (1.8pt)
+                node[right] {$3$};
+            \fill (\Vd,\Pd) circle (1.8pt)
+                node[above left] {$4$};
+
+            % Process labels
+            \node at (2.70,3.68)
+                {$T_h$ isotherm};
+
+            \node at (3.78,0.42)
+                {$T_c$ isotherm};
+
+            \node[rotate=97] at (1.15,2.67)
+                {Adiabat};
+
+            \node[rotate=-25] at (3.85,1.57)
+                {Adiabat};
+
+        \end{tikzpicture}%
+        }
+        \[
+        \eta_{\mathrm{Carnot}}=1-\frac{T_c}{T_h},
+        \qquad
+        PV^\gamma=\mathrm{const.}
+        \]
+        \end{tcolorbox}
+    \begin{tcolorbox}[title=Steam Engine \& Rankine Cycle]
+        \begin{center}
+            \begin{tikzpicture}[scale=0.72, >=Latex, every node/.style={font=\scriptsize}]
+                % Reservoirs
+                \draw[rounded corners=8pt, thick, fill=gray!10] (0,5.8) rectangle (4.2,6.6);
+                \node at (2.1,6.2) {\textbf{Hot reservoir}};
+                
+                \draw[rounded corners=8pt, thick, fill=gray!10] (0,-0.4) rectangle (4.2,0.4);
+                \node at (2.1,0.0) {\textbf{Cold reservoir}};
+                
+                % Main components
+                \draw[thick, fill=white] (1.2,4.1) rectangle (3.0,5.0);
+                \node at (2.1,4.55) {\textbf{Boiler}};
+                
+                \draw[thick, fill=white] (3.5,2.8) rectangle (4.6,4.5);
+                \node[rotate=90] at (4.05,3.65) {\textbf{Turbine}};
+                
+                \draw[thick, fill=white] (1.2,1.1) rectangle (3.0,2.0);
+                \node at (2.1,1.55) {\textbf{Condenser}};
+                
+                \draw[thick, fill=white] (-0.4,2.8) rectangle (0.7,4.5);
+                \node[rotate=90] at (0.15,3.65) {\textbf{Pump}};
+                
+                % Cycle arrows
+                    \draw[thick]
+                    (0.15,4.5) -- (0.15,4.7) -- (1.2,4.7);
+                \draw[-{Latex[length=2mm]},thick]
+                    (0.45,4.7) -- (0.95,4.7);
+    
+                % 2. Boiler -> Turbine
+                \draw[thick]
+                    (3.0,4.55) -- (3.25,4.55)
+                    -- (3.25,3.65) -- (3.5,3.65);
+                \draw[-{Latex[length=2mm]},thick]
+                    (3.25,4.35) -- (3.25,3.90);
+    
+                % 3. Turbine -> Condenser
+                \draw[thick]
+                    (4.05,2.8) -- (4.05,1.55) -- (3.0,1.55);
+                \draw[-{Latex[length=2mm]},thick]
+                    (3.95,1.55) -- (3.40,1.55);
+    
+                % 4. Condenser -> Pump
+                    \draw[thick]
+                    (1.2,1.55) -- (0.15,1.55) -- (0.15,2.8);
+                    \draw[-{Latex[length=2mm]},thick]
+                        (0.15,2.10) -- (0.15,2.60);
+                
+                % Heat/work arrows
+                \draw[->, thick] (2.1,5.8) -- (2.1,5.0);
+                \node[right] at (2.15,5.35) {$Q_h$};
+                
+                \draw[->, thick] (2.1,1.1) -- (2.1,0.4);
+                \node[right] at (2.15,0.75) {$Q_c$};
+                
+                \draw[->, thick] (4.6,3.65) -- (5.4,3.65);
+                \node[above] at (5.0,3.65) {$W$};
+            \end{tikzpicture}
+            \begin{tikzpicture}[scale=0.78, >=Latex, every node/.style={font=\scriptsize}]
+                % Axes
+                \draw[->, thick] (0,0) -- (0,5.5) node[left] {\textbf{Pressure}};
+                \draw[->, thick] (0,0) -- (6.8,0) node[below] {\textbf{Volume}};
+                
+                % Key points
+                \coordinate (1) at (1.0,1.0);
+                \coordinate (2) at (1.0,3.7);
+                \coordinate (3) at (4.8,3.7);
+                \coordinate (4) at (5.5,1.0);
+                
+                % Cycle
+                \draw[thick] (1) -- (2) -- (3) -- (4) -- cycle;
+                
+                % Arrows along cycle
+                \draw[->, thick] (1.0,2.0) -- (1.0,2.9);   % pump
+                \draw[->, thick] (2.1,3.7) -- (3.3,3.7);   % boiler
+                \draw[->, thick] (5.0,3.3) -- (5.25,2.2);  % turbine
+                \draw[->, thick] (3.7,1.0) -- (2.4,1.0);   % condenser
+                
+                % Dashed saturation-dome-like curves
+                \draw[dashed, thick] (0.7,0.0) .. controls (1.3,1.8) and (2.1,4.9) .. (2.8,5.2);
+                \draw[dashed, thick] (3.1,5.2) .. controls (3.8,4.7) and (4.5,2.3) .. (6.2,0.0);
+                
+                % Labels
+                \fill (1) circle (1.5pt) node[below left] {$1$};
+                \fill (2) circle (1.5pt) node[above left] {$2$};
+                \fill (3) circle (1.5pt) node[above right] {$3$};
+                \fill (4) circle (1.5pt) node[below right] {$4$};
+                
+                \node at (2.7,4.05) {\textbf{Boiler}};
+                \node[rotate=-75, right] at (5.45,3.05) {\textbf{Turbine}};
+                \node at (2.8,1.35) {\textbf{Condenser}};
+                \node[rotate=90, left] at (0.55,2.9) {\textbf{Pump}};
+                
+                \node at (1.2,4.5) {(Water)};
+                \node at (5.2,4.5) {(Steam)};
+                \node at (3.1,0.45) {(Water + steam)};
+            \end{tikzpicture}
+        \end{center}
+        $ \eta = \frac{W_{\text{net}}}{Q_h}, W_{\text{net}} = Q_h - Q_c$. For ideal steady-flow 
+        components:
+        $$
+            \begin{aligned}
+                Q_{h} = Q_{\text{boiler}} = h_3-h_2,&\quad W_{\text{turbine}} = h_3-h_4,\\
+                Q_{c} = Q_{\text{cond}} = h_4-h_1,&\quad W_{\text{pump}} = h_2-h_1.
+            \end{aligned}
+        $$
+    \end{tcolorbox}
+    \begin{tcolorbox}[title=Joule--Thomson Throttling]
+    \centering
+    \resizebox{0.97\linewidth}{!}{%
+    \begin{tikzpicture}[
+        >=Latex,
+        every node/.style={font=\scriptsize}
+    ]
+        % Cylinder walls
+        \draw[thick] (0.10,2.02)--(5.97,2.02);
+        \draw[gray,thin] (0.10,1.94)--(5.97,1.94);
+        \draw[thick] (0.10,0.10)--(5.97,0.10);
+        \draw[gray,thin] (0.10,0.18)--(5.97,0.18);
+
+        % High-pressure gas (dense particles)
+        \foreach \i in {0,...,10}{
+        \foreach \j in {0,...,5}{
+            \fill[black!65]
+            ({0.57+0.16*\i+0.04*mod(\j,2)},
+            {0.31+0.29*\j})
+            circle (0.75pt);
+        }
+        }
+
+        % Low-pressure gas (sparse particles)
+        \foreach \i in {0,...,7}{
+        \foreach \j in {0,...,3}{
+            \fill[black!65]
+            ({3.37+0.29*\i+0.05*mod(\j,2)},
+            {0.36+0.42*\j})
+            circle (0.75pt);
+        }
+        }
+
+        % ====================================
+        % POROUS PLUG -- IMPORTANT!
+        % ====================================
+        \fill[gray!30]
+            (2.48,0.18) rectangle (3.07,1.94);
+
+        \fill[
+            pattern=north east lines,
+            pattern color=black!55
+        ]
+            (2.48,0.18) rectangle (3.07,1.94);
+
+        \draw[very thick]
+            (2.48,0.18) rectangle (3.07,1.94);
+
+        % Explicit label and pointer
+        \node[font=\bfseries\scriptsize]
+            at (2.78,2.61) {POROUS PLUG};
+
+        \draw[-{Latex[length=2mm]},thick]
+            (2.78,2.48)--(2.78,2.09);
+
+        % Left piston
+        \fill[black]
+            (0.36,0.18) rectangle (0.47,1.94);
+
+        \draw[line width=2.3pt]
+            (-0.10,1.07)--(0.36,1.07);
+
+        % Right piston
+        \fill[black]
+            (5.56,0.18) rectangle (5.67,1.94);
+
+        \draw[line width=2.3pt]
+            (5.67,1.07)--(6.05,1.07);
+
+        % Piston-motion arrows
+        \draw[-{Latex[length=2.4mm]},thick]
+            (-0.62,1.07)--(-0.16,1.07);
+
+        \draw[-{Latex[length=2.4mm]},thick]
+            (6.11,1.07)--(6.58,1.07);
+
+        % Pressure labels
+        \node[fill=white,inner sep=1pt]
+            at (1.38,0.56) {$P_i$ (high)};
+
+        \node[fill=white,inner sep=1pt]
+            at (4.28,0.56) {$P_f$ (low)};
+
+    \end{tikzpicture}%
+    }
+    In a dense gas or liquid, the energy $U$ also contains a potential energy term 
+    due to the forces between the molecules. The force between any two molecules is 
+    weakly attractive at long distances and strongly repulsive at short distances.
+    Under most conditions the attraction dominates; then $U_{\text{potential}}$ 
+    is negative, but becomes less negative as the pressure drops and the distance between molecules increases. 
+    To compensate for the increase in potential energy, the kinetic energy 
+    generally drops, and the fluid cools as desired.
+    \end{tcolorbox}
+    \begin{tcolorbox}[title=Otto Cycle]
+    \centering
+    \resizebox{0.7\linewidth}{!}{%
+    \begin{tikzpicture}[
+        >=Latex,
+        every node/.style={font=\scriptsize},
+        flow/.style={
+            thick,
+            postaction={decorate},
+            decoration={
+                markings,
+                mark=at position 0.55 with
+                    {\arrow{Latex[length=2mm]}}
+            }
+        }
+    ]
+        % Parameters
+        \def\Vone{5}
+        \def\Vtwo{2}
+        \def\Pone{0.8}
+        \def\Pthree{5.0}
+        \def\gam{1.4}
+
+        \pgfmathsetmacro{\Ptwo}{
+            \Pone*pow(\Vone/\Vtwo,\gam)
+        }
+        \pgfmathsetmacro{\Pfour}{
+            \Pthree*pow(\Vtwo/\Vone,\gam)
+        }
+
+        % Axes
+        \draw[->,thick] (0.6,0.2) -- (0.6,5.8)
+            node[above] {$P$};
+
+        \draw[->,thick] (0.6,0.2) -- (6.3,0.2)
+            node[right] {$V$};
+
+        % 1 -> 2: Adiabatic compression
+        \draw[flow]
+            plot[domain=\Vone:\Vtwo,
+                variable=\x,samples=60]
+            (\x,{\Pone*pow(\Vone/\x,\gam)});
+
+        % 2 -> 3: Constant-volume ignition
+        \draw[flow]
+            (\Vtwo,\Ptwo) -- (\Vtwo,\Pthree);
+
+        % 3 -> 4: Adiabatic expansion (power)
+        \draw[flow]
+            plot[domain=\Vtwo:\Vone,
+                variable=\x,samples=60]
+            (\x,{\Pthree*pow(\Vtwo/\x,\gam)});
+
+        % 4 -> 1: Constant-volume heat rejection
+        \draw[flow]
+            (\Vone,\Pfour) -- (\Vone,\Pone);
+
+        % State points
+        \fill (\Vone,\Pone) circle (2pt)
+            node[below right] {$1$};
+
+        \fill (\Vtwo,\Ptwo) circle (2pt)
+            node[left] {$2$};
+
+        \fill (\Vtwo,\Pthree) circle (2pt)
+            node[above] {$3$};
+
+        \fill (\Vone,\Pfour) circle (2pt)
+            node[right] {$4$};
+
+        % Volume markers
+        \draw (\Vtwo,0.12) -- (\Vtwo,0.28);
+        \draw (\Vone,0.12) -- (\Vone,0.28);
+
+        \node[below] at (\Vtwo,0.18) {$V_2$};
+        \node[below] at (\Vone,0.18) {$V_1$};
+
+        % Process labels
+        \node[left] at (1.96,4.05) {Ignition};
+
+        \node[right] at (5.10,1.10) {Exhaust};
+
+        \node[rotate=-25] at (3.85,2.72)
+            {Power};
+
+        \node[rotate=-18] at (3.30,1.00)
+            {Compression};
+
+    \end{tikzpicture}%
+    }
+    \vspace{1pt}
+    \[
+    \eta_{\mathrm{Otto}}
+    =1-\left(\frac{V_2}{V_1}\right)^{\gamma-1}
+    \]
+    \end{tcolorbox}
+    \begin{tcolorbox}[title=Diesel Cycle]
+    \centering
+    \resizebox{0.95\linewidth}{!}{%
+    \begin{tikzpicture}[
+    >=Latex,
+    every node/.style={font=\scriptsize},
+    flow/.style={
+        thick,
+        postaction={decorate},
+        decoration={
+        markings,
+        mark=at position 0.53 with
+            {\arrow{Latex[length=2mm]}}
+        }
+    }
+    ]
+    % Parameters
+    \def\Vone{5.2}
+    \def\Vtwo{1.55}
+    \def\Vthree{2.65}
+    \def\Pone{0.72}
+    \def\gam{1.4}
+
+    \pgfmathsetmacro{\Ptwo}{
+        \Pone*pow(\Vone/\Vtwo,\gam)
+    }
+    \pgfmathsetmacro{\Pfour}{
+        \Ptwo*pow(\Vthree/\Vone,\gam)
+    }
+
+    % Axes
+    \draw[->,thick] (0.48,0.22) -- (0.48,4.75)
+        node[above] {$P$};
+    \draw[->,thick] (0.48,0.22) -- (6.15,0.22)
+        node[right] {$V$};
+
+    % 1 -> 2: Adiabatic compression
+    \draw[flow]
+        plot[domain=\Vone:\Vtwo,
+            variable=\x,samples=75]
+        (\x,{\Pone*pow(\Vone/\x,\gam)});
+
+    % 2 -> 3: Constant-pressure ignition
+    \draw[flow]
+        (\Vtwo,\Ptwo) -- (\Vthree,\Ptwo);
+
+    % 3 -> 4: Adiabatic power stroke
+    \draw[flow]
+        plot[domain=\Vthree:\Vone,
+            variable=\x,samples=75]
+        (\x,{\Ptwo*pow(\Vthree/\x,\gam)});
+
+    % 4 -> 1: Constant-volume heat rejection
+    \draw[flow]
+        (\Vone,\Pfour) -- (\Vone,\Pone);
+
+    % State points
+    \fill (\Vone,\Pone) circle (1.8pt)
+        node[below right] {$1$};
+    \fill (\Vtwo,\Ptwo) circle (1.8pt)
+        node[left] {$2$};
+    \fill (\Vthree,\Ptwo) circle (1.8pt)
+        node[right] {$3$};
+    \fill (\Vone,\Pfour) circle (1.8pt)
+        node[right] {$4$};
+
+    % Volume markers
+    \foreach \x/\lab in {
+        \Vtwo/V_2,
+        \Vthree/V_3,
+        \Vone/V_1
+    }{
+        \draw (\x,0.15) -- (\x,0.29);
+        \node[below] at (\x,0.14) {$\lab$};
+    }
+
+    % Process labels
+    \node[above] at (2.1,\Ptwo)
+        {Injection / ignition};
+
+    \node[right] at (4.3,2.52)
+        {Power};
+
+    \node[rotate=-27] at (3.1,1.22)
+        {Compression};
+
+    \node[right] at (5.27,1.08)
+        {Exhaust};
+
+    \end{tikzpicture}%
+    }
+
+    \vspace{2pt}
+    $1\to2,\;3\to4$: Adiabatic 
+
+    $2\to3$: Isobaric 
+
+    $4\to1$: Isochoric.
+    \end{tcolorbox}
+
+    \begin{tcolorbox}[title=Hampson--Linde Gas Liquefaction]
+    \centering
+    \resizebox{0.97\linewidth}{!}{%
+    \begin{tikzpicture}[
+        >=Latex,
+        every node/.style={font=\scriptsize},
+        pipe/.style={thick},
+        dir/.style={-{Latex[length=1.7mm]},thick}
+    ]
+
+    % ==========================================
+    % COMPRESSOR
+    % ==========================================
+    \draw[thick,fill=white]
+        (0.60,3.83) rectangle (2.48,4.55);
+
+    \node[font=\bfseries\scriptsize]
+        at (1.54,4.19) {Compressor};
+
+    \draw[dir] (0.01,4.19)--(0.60,4.19);
+    \node[above] at (0.30,4.19) {$W_{\rm in}$};
+
+    % ==========================================
+    % INITIAL COOLING BATH
+    % ==========================================
+    \fill[gray!23]
+        (0.91,0.50) rectangle (2.46,1.59);
+
+    \draw[very thick]
+        (0.91,1.73)--(0.91,0.50)
+        --(2.46,0.50)--(2.46,1.73);
+
+    \node[below] at (1.68,0.44)
+        {Aftercooler bath};
+
+    % High-pressure pipe from compressor
+    % through the U-shaped cooling section
+    \draw[pipe]
+        (1.16,3.83)
+        --(1.16,2.62)
+        --(1.22,2.62)
+        --(1.22,1.23)
+        arc[start angle=180,end angle=360,radius=0.50]
+        --(2.22,2.62)
+        --(7.17,2.62);
+
+    % Flow arrows
+    \draw[dir] (1.16,3.24)--(1.16,2.82);
+    \draw[dir] (1.77,1.25)--(1.96,1.43);
+    \draw[dir] (2.66,2.62)--(3.30,2.62);
+    \draw[dir] (5.34,2.62)--(5.98,2.62);
+
+    % ==========================================
+    % LIQUID COLLECTION VESSEL
+    % ==========================================
+    \begin{scope}
+        \clip
+            (7.10,2.79)--(7.10,1.11)
+            arc[start angle=180,end angle=360,radius=.63]
+            --(8.36,2.79)--cycle;
+
+        \fill[gray!26]
+            (7.10,0.36) rectangle (8.36,1.36);
+    \end{scope}
+
+    \draw[very thick]
+        (7.10,2.79)--(7.10,1.11)
+        arc[start angle=180,end angle=360,radius=.63]
+        --(8.36,2.79);
+
+    \node at (7.73,1.08) {\textbf{Liquid}};
+    \node at (7.73,0.79) {$x$};
+
+    % ==========================================
+    % LOW-PRESSURE RETURN GAS
+    % ==========================================
+    % Gas returns from collection vessel
+    % through exchanger to compressor
+
+    \draw[pipe]
+        (7.76,2.78)
+        --(7.76,3.46)
+        --(2.84,3.46)
+        --(2.84,4.19)
+        --(2.48,4.19);
+
+    % Return flow arrows
+    \draw[dir] (6.25,3.46)--(5.55,3.46);
+    \draw[dir] (4.36,3.46)--(3.66,3.46);
+    \draw[dir] (2.84,3.68)--(2.84,4.03);
+    \draw[dir] (2.78,4.19)--(2.54,4.19);
+
+    \node[left] at (7.74,3.08) {$1-x$};
+
+    % ==========================================
+    % COUNTERFLOW HEAT EXCHANGER
+    % ==========================================
+    \draw[
+        gray!70,
+        dashed,
+        thick,
+        rounded corners=3pt
+    ]
+        (2.96,2.42) rectangle (6.83,3.68);
+
+    % Heat transfer from incoming high-P gas
+    % to outgoing cold low-P return gas
+    \foreach \xx in {
+        3.28,3.80,4.32,4.84,5.36,5.88,6.40
+    }{
+        \draw[
+            -{Latex[length=1.1mm]},
+            thin,
+            black!65
+        ]
+            (\xx,2.78)--(\xx,3.27);
+    }
+
+    \node[above] at (4.88,3.74)
+        {\textbf{Heat exchanger}};
+
+    \node[below] at (4.90,2.42)
+        {High-pressure feed $\rightarrow$};
+
+    \node[above] at (4.95,3.46)
+        {Cold return $\leftarrow$};
+
+    % ==========================================
+    % THROTTLE / POROUS PLUG
+    % ==========================================
+    % Explicitly shaded and hatched restriction
+
+    \fill[gray!38]
+        (7.17,2.40) rectangle (7.42,2.84);
+
+    \fill[
+        pattern=north east lines,
+        pattern color=black!60
+    ]
+        (7.17,2.40) rectangle (7.42,2.84);
+
+    \draw[thick]
+        (7.17,2.40) rectangle (7.42,2.84);
+
+    % Gas passes through porous plug
+    \draw[dir]
+        (7.46,2.62)--(7.65,2.62);
+
+    % Important label
+    \node[
+        align=left,
+        anchor=west,
+        font=\bfseries\scriptsize
+    ]
+        at (8.02,3.12)
+        {Throttle};
+
+    \draw[dir]
+        (8.08,2.97)--(7.40,2.76);
+
+    \node[right] at (7.79,2.24)
+        {Low $P$};
+
+    \end{tikzpicture}%
+    }
+
+    \vspace{2pt}
+
+    {\scriptsize
+    Ideal throttling:
+    \[
+    q=0,\qquad
+    w_{\rm shaft}=0,\qquad
+    h_{\rm before}=h_{\rm after}.
+    \]
+
+    For one mole entering the insulated
+    heat-exchanger/throttle/separator combination:
+    \[
+    H_{\rm in}
+    =(1-x)H_{\rm out}+xH_{\rm liq}.
+    \]
+
+    \[
+    \boxed{
+    x=\frac{H_{\rm out}-H_{\rm in}}
+            {H_{\rm out}-H_{\rm liq}}
+    }
+    \]
+    }
+    \end{tcolorbox}
+
+    \begin{tcolorbox}[title=Refrigerator \& Vapor-Compression Cycle]
+        \begin{center}
+            % =========================
+            % Schematic refrigerator loop
+            % =========================
+            \begin{tikzpicture}[scale=0.72, >=Latex, every node/.style={font=\scriptsize}]
+                % Reservoirs
+                \draw[rounded corners=8pt, thick, fill=gray!10] (0,5.8) rectangle (4.2,6.6);
+                \node at (2.1,6.2) {\textbf{Hot reservoir}};
+                
+                \draw[rounded corners=8pt, thick, fill=gray!10] (0,-0.4) rectangle (4.2,0.4);
+                \node at (2.1,0.0) {\textbf{Cold reservoir}};
+                
+                % Main components
+                \draw[thick, fill=white] (1.2,4.1) rectangle (3.0,5.0);
+                \node at (2.1,4.55) {\textbf{Condenser}};
+                
+                \draw[thick, fill=white] (3.5,2.4) rectangle (4.6,4.7);
+                \node[rotate=90] at (4.05,3.55) {\textbf{Compressor}};
+                
+                \draw[thick, fill=white] (1.2,1.1) rectangle (3.0,2.0);
+                \node at (2.1,1.55) {\textbf{Evaporator}};
+                
+                \draw[thick, fill=white] (-0.45,2.4) rectangle (0.8,4.7);
+                \node[rotate=90] at (0.175,3.55) {\textbf{Throttle}};
+                
+                % -------------------------
+                % Flow lines + arrows
+                % -------------------------
+
+                % ======================================
+                % Corrected refrigerator flow arrows
+                % ======================================
+
+                % 1. Compressor -> Condenser
+                % Up from compressor, left, then down into condenser
+                \draw[thick]
+                    (4.05,4.7) -- (4.05,5.25)
+                    -- (3.25,5.25) -- (3.25,4.55)
+                    -- (3.0,4.55);
+
+                \draw[-{Latex[length=1.8mm]},thick]
+                    (3.95,5.25) -- (3.48,5.25);
+
+                % 2. Condenser -> Throttle
+                % Connect left side of condenser to right side of throttle
+                \draw[-{Latex[length=1.5mm]},thick]
+                    (1.2,4.55) -- (0.8,4.55);
+
+                % 3. Throttle -> Evaporator
+                % Down from throttle, then right into evaporator
+                \draw[thick]
+                    (0.175,2.4) -- (0.175,1.55)
+                    -- (1.2,1.55);
+
+                \draw[-{Latex[length=1.8mm]},thick]
+                    (0.55,1.55) -- (1.0,1.55);
+
+                % 4. Evaporator -> Compressor
+                % Right from evaporator, then up into compressor
+                \draw[thick]
+                    (3.0,1.55) -- (4.05,1.55)
+                    -- (4.05,2.4);
+
+                \draw[-{Latex[length=1.8mm]},thick]
+                    (4.05,1.8) -- (4.05,2.25);
+
+                % Throttle -> Evaporator (down then right)
+                \draw[thick]
+                    (0.15,2.4) -- (0.15,1.55) -- (1.2,1.55);
+                \draw[-{Latex[length=2mm]}, thick]
+                    (0.45,1.55) -- (0.95,1.55);
+                
+                % Evaporator -> Compressor (right then up)
+                \draw[thick]
+                    (3.0,1.55) -- (4.05,1.55) -- (4.05,2.4);
+                \draw[-{Latex[length=2mm]}, thick]
+                    (4.05,1.85) -- (4.05,2.25);
+                
+                % Heat/work arrows
+                \draw[->, thick] (2.1,5.0) -- (2.1,5.8);
+                \node[right] at (2.15,5.35) {$Q_h$};
+                
+                \draw[->, thick] (2.1,0.4) -- (2.1,1.1);
+                \node[right] at (2.15,0.75) {$Q_c$};
+                
+                \draw[->, thick] (5.35,3.55) -- (4.6,3.55);
+                \node[above] at (4.95,3.55) {$W$};
+            \end{tikzpicture}
+            \hspace{0.5cm}
+            % =========================
+            % PV-style cycle sketch
+            % =========================
+            \begin{tikzpicture}[scale=0.78, >=Latex, every node/.style={font=\scriptsize}]
+                % Axes
+                \draw[->, thick] (0,0) -- (0,5.5) node[left] {\textbf{Pressure}};
+                \draw[->, thick] (0,0) -- (6.8,0) node[below] {\textbf{Volume}};
+                
+                % Key points
+                \coordinate (1) at (5.3,1.0);
+                \coordinate (2) at (4.7,3.8);
+                \coordinate (3) at (1.4,3.8);
+                \coordinate (4) at (1.7,1.0);
+                
+                % Cycle lines
+                \draw[thick] (1) -- (2);
+                \draw[thick] (2) -- (3);
+                \draw[thick, dotted] (3) -- (4);
+                \draw[thick] (4) -- (1);
+                
+                % Arrows along cycle
+                \draw[->, thick] (5.10,1.8) -- (4.88,2.9);   % compressor
+                \draw[->, thick] (3.5,3.8) -- (2.3,3.8);     % condenser
+                \draw[->, thick] (1.52,3.0) -- (1.60,1.9);   % throttle
+                \draw[->, thick] (2.6,1.0) -- (4.0,1.0);     % evaporator
+                
+                % Dashed dome-like curves
+                \draw[dashed, thick] (0.7,0.0) .. controls (1.2,1.8) and (1.8,4.8) .. (2.3,5.2);
+                \draw[dashed, thick] (3.8,5.2) .. controls (4.2,4.4) and (4.8,2.3) .. (6.0,0.0);
+                
+                % Labels and points
+                \fill (1) circle (1.5pt) node[below right] {$1$};
+                \fill (2) circle (1.5pt) node[above right] {$2$};
+                \fill (3) circle (1.5pt) node[left] {$3$};
+                \fill (4) circle (1.5pt) node[below left] {$4$};
+                
+                \node at (2.7,3.45) {\textbf{Condenser}};
+                \node[rotate=-72] at (5.3,2.4) {\textbf{Compressor}};
+                \node at (3.4,1.35) {\textbf{Evaporator}};
+                \node[rotate=-80] at (1.85,2.35) {\textbf{Throttle}};
+                
+                \node[rotate=90] at (0.9,4.25) {(Liquid)};
+                \node at (5.7,4.3) {(Gas)};
+                \node at (3.2,0.45) {(Liquid + gas)};
+            \end{tikzpicture}
+        \end{center}
+        $ \mathrm{COP}_{\mathrm{fridge}} = \frac{Q_c}{W}, \, Q_h = Q_c + W. $
+        For ideal steady-flow components:
+        $$
+            \begin{aligned}
+                Q_{\text{evap}} = h_1-h_4, &\quad W_{\text{comp}} = h_2-h_1,\\
+                Q_{\text{cond}} = h_2-h_3, &\quad h_4 = h_3 \text{ (throttle)}.
+            \end{aligned}
+        $$
+    \end{tcolorbox}
+\end{multicols*}
+\end{document}

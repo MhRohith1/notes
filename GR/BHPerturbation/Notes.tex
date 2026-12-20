@@ -1,0 +1,332 @@
+\documentclass[frame]{scrartcl}
+\usepackage{needspace}
+\usepackage{graphicx}
+% \usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{musicography}
+\usepackage{../../RM}
+\usepackage{derivative}
+\usepackage{cleveref}
+\usepackage{tikz}
+\usepackage{subfiles}
+\usepackage{hyperref}
+\usepackage{float}
+\usetikzlibrary{arrows.meta}
+
+\title{Quasinormal Modes of Black Holes and Branes}
+\author{Rohith Muthukumar}
+\date{\today}
+
+\begin{document}
+    Notes based on \href{https://arxiv.org/pdf/0905.2975}{Berti, Cardoso, Starines} review
+    article on Black Holes and Black Branes
+    \tableofcontents
+    \newpage
+    \section{A Primer}
+    Quasinormal modes are the result of excitations of spacetimes around black holes.
+    These excitations cause wave-like phenomena to emerge from the spacetime around
+    the black hole, and their study has proven fruitful to the analysis of 
+    gravitational waves. There is also an exciting correspondence between 
+    Anti-de Sitter (AdS) spacetimes and Conformal Field Theory. 
+
+    A perturbation is a modification of an already existing metric. If there is a
+    background metric $g_{\mu \nu }^{\mathrm{BG}}$ along with some background scalar
+    matter field $\Phi^{\mathrm{BG}}$, we consider linear perturbations of this field
+    so that the true matter field and metric can be given as 
+    $$
+        g_{\mu \nu } = g_{\mu \nu }^{\mathrm{BG}} + h_{\mu \nu }, \quad
+        \Phi = \Phi ^{\mathrm{BG}} + \phi.
+    $$
+    We can linearlize the resulting system of equations to obtain full equations
+    for $h_{\mu \nu }$ and $\phi$. 
+    \subsection{Perturbations of Schwarzschild Geometry}
+    All black holes, including the Black hole studied in the UT Austin's Gravity 
+    group are Kerr Black holes and are rotating. We start with Schwarzschild Geometry
+    to get our footing before moving on to Kerr Black Holes. 
+
+    The standard Schwarzschild metric in $d$-dimensional spacetime is given as 
+    $$
+        \dd s^{2} = -f \, \dd t^{2} + f^{-1} \, \dd r^{2} + r^{2} \dd \Omega_{d-2}^{2},
+    $$
+    where 
+    $$
+        f(r) = 1 + \frac{r^{2}}{L^{2}} - \frac{r_{0}^{d-3}}{r^{d-3}}, \quad 
+        L^{2} = -(d-2)(d-1) / 2\Lambda.
+    $$
+    $\Lambda$ is the cosmological constant, and the variable $r_{0}$ is proportional
+    to the mass of the black hole.
+    \subsubsection{Scalar Field Perturbations}
+    The easiest kinds of perturbations to study are scalar field perturbations. Such
+    perturbations are not usually the focus of our study since the only scalar field is 
+    the Higgs field. Still, we
+    consider the mathematics that follows from a scalar field perturbations. For such 
+    scalar field perturbations, we can consistently set $h_{\mu \nu }$ to 0, and obtain
+    $$
+        \frac{1}{\sqrt{-g_{\scriptscriptstyle \text{BG}}}} 
+        \partial_{\mu }(\sqrt{-g_{\scriptscriptstyle \text{BG}}}
+            \, g_{\scriptscriptstyle \text{BG}}^{\mu \nu } \, \partial_{\nu }\phi) 
+            = \frac{d(d-2)\gamma}{4L^{2}}\phi.
+    $$
+    We can apply separation of variables since the Schwarzschild metric is time-independent
+    and spherically symmetric. Solving for each piece of $\phi$ and recombining, we 
+    will find that 
+    $$
+        \phi(t, r, \theta) = \sum_{\ell m} e^{-i\omega t} 
+            \frac{\Psi_{s=0}(r)}{r^{(d-2)/2}} Y_{\ell m} (\theta).
+    $$
+    Here, $s=0$ denotes the spin of the field. Substituting this relation back into the 
+    differential equation for $\phi$, we find that 
+    $$
+        f^{2} \frac{\dd^{2} \Psi_{s=0}}{\dd r^{2}} + f f' \frac{\dd \Psi_{s=0}}{\dd r}
+        + (\omega^{2} - V_{s=0}) \Psi_{s=0} = 0.
+    $$
+    There is a particular form of $V$ in the case that the perturbing field is 
+    of 0-spin. This form of $V$ will change as we change the spin of the perturbing field.
+
+    If we switch to tortoise coordinates $\dd r_{*} / \dd r = 1 / f$, we have that
+    the radial differential equation simplifies into a Schrödinger equation:
+    \begin{equation}
+        \frac{\dd^{2}\Psi_{s=0}}{\dd r_{*}^{2}} + (\omega^{2} - V_{s=0}) \Psi_{s=0} = 0.
+    \end{equation}
+    The radial component of the scalar perturbation $\Psi$ for 
+    other types of perturbations also follows a similar Schrödinger equation (with different
+    potentials, of course). This is the master equation for the study of Quasinormal
+    modes, and it is solutions of this equation that we study. Even perturbations of
+    vector or tensor type can be showed to obey this differential equation, so 
+    finding the $\omega$ and $\Psi$ values that satisfy this equation will be our ultimate
+    goal.
+    \section{Identifying QNM frequencies}
+    The main method by which we identify the QNM frequencies is through the methods 
+    of Laplace transforms and Green's functions. Start with the homogenous differential 
+    equation 
+    \begin{equation}
+        \label{eqn:homo-master-eqn}
+        \frac{\dd^{2} \Psi}{\dd r_{*}^{2}} + [\omega^{2} - V_{s}]\Psi = 0.
+    \end{equation}
+    As $r_{*} \rightarrow -\infty$ i.e. $r \rightarrow r_{s}$, $V_{s} \rightarrow 0$ 
+    and we have that the solution must be of the form 
+    $$
+        \Psi_{r_{+}} \sim e^{\pm i \omega r_{*}}.
+    $$
+    The negative solution corresponds to ingoing waves. So in the limit that 
+    $r_{*} \rightarrow -\infty$, we should have $\Psi_{r_{+}} \sim e^{-i\omega r_{*}}$.
+    These ingoing waves can also have outgoing parts as we move away from the black hole 
+    horizon, so that as  $r_{*} \rightarrow \infty$, $\Psi_{r_{+}} \sim A_{\mathrm{in}}(\omega)e^{-i \omega r_{*}}
+    + A_{\mathrm{out}}(\omega)e^{i\omega r_{*}}$, where $A_{\mathrm{in}}$ and $A_{\mathrm{out}}$
+    are amplitudes that depend on the frequency $\omega$. Next, we study the 
+    differential equation \cref{eqn:homo-master-eqn} in the limit that $r_{*} \rightarrow \infty$, 
+    which will also have solutions of the form $\Psi_{\infty} e^{\pm i \omega r_{*}}$.
+    In this case, we reject ingoing solutions (due to both mathematical constraints and
+    to prevent radiation ``from infinity''). So the general solutions are 
+    \[
+        \begin{aligned}
+            \Psi_{r_{+}} &\sim e^{-i\omega r_{*}},
+                && r_{*}\to-\infty, \\[4pt]
+            \Psi_{r_{+}} &\sim A_{\mathrm{in}}(\omega)e^{-i\omega r_{*}}
+                + A_{\mathrm{out}}(\omega)e^{i\omega r_{*}},
+                && r_{*}\to+\infty, \\[4pt]
+            \Psi_{\infty} &\sim e^{i\omega r_{*}},
+                && r_{*}\to+\infty.
+        \end{aligned}
+    \]
+    \begin{center}
+        \parbox{0.85\linewidth}{
+            \footnotesize\textit{Note:}
+            The requirement that the outgoing-wave boundary condition 
+            resembles $e^{i\omega r_{*}}$ is true only for
+            an asymptotically flat spacetime. De Sitter and anti-de Sitter
+            spacetimes require separate consideration of the outgoing wave.
+        }
+    \end{center}
+    The Wronskian away from the Black Hole horizon is 
+    \begin{align*}
+        W(\omega) &= \Psi_{\infty}' \Psi_{r_{+}} - \Psi_{\infty} \Psi_{r_{+}}' \\
+        &= 2i\omega A_{\mathrm{in}}(\omega).
+    \end{align*}
+    We also have the two wavefunctions that satisfy either boundary condition, which
+    means we can cook up a Green's function. The Green's function will allow us to solve
+    for $\Psi$ in the more general case that \cref{eqn:homo-master-eqn} is inhomogenous, which
+    is the case when we are studying the most general perturbations. Such a differential
+    equation resembles 
+    \begin{equation}
+        \label{eqn:inhomo-master-eqn}
+        \frac{\dd^{2} \Psi}{\dd r^{2}} + [\omega^{2} - V_{s}] \Psi = I(t, r)
+    \end{equation}
+    for some perturbation $I(t, r)$. We perform the Laplace transform of $I(t, r)$
+    to get it in $\omega$ space:
+    $$
+        \mathcal{L} I(t, r) \equiv I(\omega, r) = \int_{t_{0}}^{\infty} e^{i\omega t}
+        I(t, r) \, \dd t.
+    $$
+    The usual Laplace variable is $s=-i\omega$, but both are valid expressions.
+    So the Schrodinger equation resembles 
+    \begin{equation}
+        \label{eqn:inhomo-master-lpl}
+        \frac{\dd^{2} \Psi}{\dd r_{*}^{2}} + [\omega^{2}-V_{s}] \Psi = I(\omega, r).
+    \end{equation}
+    The Green's function for this family of differential equations is 
+    \begin{equation}
+        \label{eqn:green-function}
+        \begin{aligned}
+            G(r_{*}, r_{*}') &= \frac{1}{W(\omega)}
+                \begin{cases}
+                        \Psi_{r_{+}}(r_{*}) \Psi_{\infty}(r_{*}') & r_{*} < r_{*}' \\
+                        \Psi_{r_{+}}(r_{*}') \Psi_{\infty}(r_{*}) & r_{*} > r_{*}'
+                \end{cases} \\
+            &= \frac{1}{2i\omega A_{in}}\begin{cases}
+                        \Psi_{r_{+}}(r_{*}) \Psi_{\infty}(r_{*}') & r_{*} < r_{*}' \\
+                        \Psi_{r_{+}}(r_{*}') \Psi_{\infty}(r_{*}) & r_{*} > r_{*}'
+                \end{cases}
+        \end{aligned}
+    \end{equation}
+    and the general solution for a source term $I(\omega , r)$ is 
+    \begin{equation}
+        \label{eqn:lpl-full-solution}
+        \Psi(\omega, r) = \Psi_{\infty}\int_{-\infty}^{r_{*}} \frac{I(\omega, r) \Psi_{r_{+}}(r_{*}')}{2i \omega A_{\mathrm{in}}}
+        \, \dd r_{*}' + \Psi_{r_{+}} \int_{r_{*}}^{\infty} \frac{\Psi_{\infty}(r'_{*})I(\omega, r)}{2i \omega A_{\mathrm{in}}}
+        \, \dd r_{*}'.
+    \end{equation}
+    There are many different variables floating around. First, recall that 
+    $\dd r_{*} / \dd r = 1 / f$, so that $r_{*}$ is a function of $r$. So the solution
+    for $\Psi$ given above is a function of both $\omega$ (through the source term) and
+    the distance from the Black hole $r$. Also (even though it doesn't look like it because 
+    of the different variables) we include the source term when performing the integrals above. 
+    This must be the case if we wanted to find a response to the source $I(\omega, r)$, 
+    which is precisely what \cref{eqn:lpl-full-solution} aims to do. 
+    
+    We can find a time-domain response through the inverse Laplace transform (Bromwich integral)
+    \begin{equation}
+        \label{eqn:full-solution}
+        \Psi(t, r) = \frac{1}{2\pi} \int_{-\infty + i\beta }^{\infty + i\beta}
+            \Psi(\omega, r) e^{-i\omega t} \dd \omega
+    \end{equation}
+    for some $\beta \in \mathbb{R}$. We perform this integral by considering a 
+    contour in the lower-half of the complex plane, as shown in the figure below. 
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.6 \textwidth]{imgs/contour-integral.png}
+        \caption{The contour needed to evaluate \cref{eqn:full-solution}.
+        The x's mark the potential zeroes to the integrand. The hatched area denotes
+        the branch cut used to avoid the origin.}
+        \label{fig:contour-integral}
+    \end{figure}
+    There are three contributions to the integral: the sum over the residues, the contribution
+    due to the branch cut, and integrating around the quarter-circles. 
+
+    Jordan's Curve Lemma tells us that for a function $f(z) = e^{iaz}g(z)$ with $a > 0$,
+    has an upper bound given by 
+    $$
+        M_{R} = \max_{\theta \in [0, \pi]} \, g(Re^{i\theta}), \quad 
+        \left| \int_{C_{R}} f(z) \dd z \right| < \frac{\pi }{a} M_{R}
+    $$
+    where $C_{R}$ is a semicircular contour of radius $R$. So the integral around a 
+    semicircle of radius $R$ will be less than the maximum of $g$ along that contour times
+    some factor. In the limit that $R \rightarrow \infty$, if $M_{R} \rightarrow 0$, then 
+    $$
+        \lim_{R \rightarrow \infty} \int_{C_{R}} f(z) \dd z = 0.
+    $$
+    However, in this case, we don't know what happens to $\Psi(\omega, r)$ as 
+    $\left| \omega  \right| \rightarrow \infty$. So there might be (and there is) a 
+    contribution from the integral around the quarter circles. This contribution
+    is the flat-space analog of the prompt response to the source. This means that the
+    integral around the quarter circles denotes the response to the source $I(t, r)$
+    that travels as if it were undisturbed by the geometry of the spacetime.
+
+    Depending on the structure of the potential, there is usually a branch point
+    around $\omega = 0$, and so we place a cut in the contour integral to avoid passing
+    around the origin. Doing so, there is a non-zero contribution to the integral from 
+    traversing the branch cut. This cut represents `late-time tails'. These are responses
+    to the source that occur due to backscattering of the wave from the background spacetime.
+    Certain backgrounds, like SAdS or `Nariai' spacetimes, do not have tails.
+
+    Both of the above terms of the integral affect the outgoing behavior of the wave. However,
+    contributions from the zeroes of the Wronskian that form the residues in the complex plane
+    leads to both ingoing and outgoing solutions. This is because $W(\omega) = 0 \Longleftrightarrow
+    A_{\mathrm{in}}(\omega) = 0$, which means that 
+    \begin{align*}
+        \Psi_{r_{+}} \sim e^{-i \omega r_{*}}, & \quad r_{*} \rightarrow -\infty \\
+        \Psi_{r_{+}} \sim A_{\mathrm{out}}e^{i \omega r_{*}}, & \quad r_{*} \rightarrow \infty.
+    \end{align*}
+    So the same wavefunction $\Psi_{r_{+}}$ satisfies both the ingoing and outgoing wave
+    conditions, and thus denote the QNM contribution to the response. 
+    
+    So let's focus on the solutions where $W(\omega) = 0$. In that case,
+    \cref{eqn:lpl-full-solution} breaks down, and we look at the residues of $\Psi(\omega, r)$.
+    Call $\{\omega_{n}\}$ the set of frequencies satisfying $W(\omega) = 0$. The 
+    residue at any one of these $\omega_{n}$ values is 
+    $$
+        \operatorname*{Res}_{\omega = \omega_{n}} = \frac{I(\omega, r) \Psi}{W'(\omega_{n})},
+    $$
+    where $\Psi $ is either $\Psi_{r_{+}}$ or $\Psi_{\infty}$ depending on which 
+    integral is being considered.  $W'(\omega)$ is of the form 
+    $W'(\omega ) = 2i A_{\mathrm{in}}(\omega) + 2i\omega A_{\mathrm{in}}'(\omega)$.
+    If $W(\omega_{n}) = 0$, then $A_{\mathrm{in}}(\omega_{n}) = 0$ so that 
+    $$
+        W'(\omega_{n}) = 2i \omega A_{\mathrm{in}}'(\omega_{n}).
+    $$
+    Let's consider the outgoing solution, far from the source. When we put together 
+    $\Psi(\omega, r)$ with the exponential $e^{-i\omega t}$, it becomes clear that the 
+    term resembling an outgoing wave, which is $e^{-i\omega (t-r_{*})}$, arises from 
+    the first term of \cref{eqn:lpl-full-solution}. So the full outgoing solution 
+    is 
+    \begin{align*}
+        \Psi (t, r) &= \frac{1}{2\pi }\int_{-\infty + i\beta}^{\infty + i\beta}
+            e^{-i\omega t} [\Psi_{\infty} \int_{-\infty}^{r_{*}} \frac{I(\omega, r)
+            \Psi_{r_{+}}}{2i\omega A_{\mathrm{in}}} \dd r_{*}'] \dd \omega \\
+            &= \frac{1}{2\pi }\int_{-\infty + i\beta}^{\infty + i\beta} 
+                \int_{-\infty}^{r_{*}} e^{-i\omega (t-r_{*})} \frac{I(\omega, r)\Psi_{r_{+}}}
+                {2i\omega A_{\mathrm{in}}} \dd r_{*}' \, \dd \omega.
+    \end{align*}
+    As mentioned previously, the $\omega$ integral evaluates to residues of the integrand, 
+    which occur at the frequencies $\{\omega_{n}\}$. We've established that at these
+    frequencies, $W'(\omega_{n}) = 2i\omega A'_{\mathrm{in}}(\omega_{n})$. Thus, 
+    \begin{align*}
+        \frac{1}{2\pi } \int_{-\infty + i\beta }^{\infty + i\beta}
+            e^{-i\omega (t-r_{*})} \frac{I(\omega, r) \Psi_{r_{+}}}{2i\omega A_{in}} \, \dd \omega
+            = i \sum_{n} e^{-i \omega_{n}(t-r_{*})} \frac{I(\omega_{n}, r) \Psi_{r_{+}}}
+            {2i\omega_{n} A_{\mathrm{in}}(\omega_{n})}
+    \end{align*}
+    where we use $\omega_{n}$ in $\Psi_{r_{+}}$ wherever appropriate, and 
+    \begin{align*}
+        \Psi(t, r_{*}) &= \hc{i} \sum_{n} (\int_{-\infty}^{r_{*}}e^{-i \omega_{n}(t-r_{*})} \frac{I(\omega_{n}, r) \Psi_{r_{+}}}
+            {2\hc{i}\omega_{n} A_{\mathrm{in}}'(\omega_{n})} \, \dd r_{*}) \\
+        &= \sum_{n} e^{-i \omega_{n}(t-r_{*})} \int_{-\infty}^{r_{*}} \frac{I(\omega_{n}, r) \Psi_{r_{+}}}
+            {2\omega_{n} A_{\mathrm{in}}'(\omega_{n})} \, \dd r_{*}.
+    \end{align*}
+    This expansion resembles a sum over the eigenfunctions of a differential equation.
+    The review article then proceeds to use this integrand to define two quantities called
+    the \textit{quasinormal excitation factors} (QNEF) $B_{n}$ and 
+    \textit{quasinormal excitation coefficients} $C_{n}$.
+    They are given as 
+    \begin{equation}
+        \label{eqn:qnef-qnc}
+        B_{n} = \frac{A_{\mathrm{out}}}{2\omega A_{\mathrm{in}}'(\omega_{n})}, 
+        \quad C_{n} = B_{n} \int_{-\infty}^{\infty} \frac{I(\omega_{n}, r) \Psi_{r_{+}}}
+        {A_{\mathrm{out}}} \, \dd r_{*}'.
+    \end{equation}
+    One can verify, then, that the quasinormal mode is 
+    $$
+        \Psi = \sum_{n} C_{n} e^{i\omega(t-r_{*})}.
+    $$
+    We write the QNM contribution in asymptotically flat spacetimes as 
+    $$
+        \Psi = -\mathrm{Re} [\sum_{n} C_{n} e^{i\omega(t-r_{*})}].
+    $$
+    The indices $n$ are called \textit{overtones} or \textit{overtone numbers}. This 
+    is an integer that labels the allowed quasinormal mode frequencies, and the convention
+    is to label them by increasing $\mathrm{Im}[\omega]$, with $n=0$ being the ``fundamental
+    mode''.
+    \section{Computing Quasinormal Modes}
+    Certain spacetime potentials, such as the \textit{Pöschl-Teller Potential}, have 
+    exact solutions to the QNM spectra. Usually, however, we have to resort to numerical
+    methods to solve for the QNM spectra.
+    \subsection{Exact Solutions}
+    The difficulties in computing the QNMs of a potential arise from the slow decay
+    of the potential as $r \rightarrow \infty$. This slow decay causes branch cuts in
+    the allowed frequencies, which give rise to late-time tails and backscattered gravitational
+    waves. These difficulties can be removed if the potential were to decay exponentially
+    as $r \rightarrow \infty$. Such a potential is called a \textit{Pöschl-Teller Potential}.
+    \subsubsection{Pöschl-Teller Potentials}
+    The Pöschl-Teller potential serves as a good starting point for studying the potentials 
+    that arise from other spacetimes.
+\end{document}

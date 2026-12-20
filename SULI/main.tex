@@ -1,0 +1,176 @@
+\documentclass[11pt, letterpaper]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{multicol}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{float}
+\usepackage[colorlinks=true, citecolor=blue, linkcolor=blue, urlcolor=blue]{hyperref}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\usepackage{authblk}
+\usepackage{tikz}
+\usepackage{caption}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+
+\addbibresource{refs.bib}
+\graphicspath{{imgs/}}
+
+% \title{An Agentic data analysis workflow for Plasma Pattern transfer}
+\title{Accelerating Design and Optimization of Chip Manufacturing Processes using Agentic AI}
+
+\author[1]{Rohith Muthukumar}
+\author[2]{Jorge Quiroga}
+\author[3]{Yingheng Tang}
+\author[3]{Andrew Myers}
+\author[3]{Revathi Jambunathan}
+
+\affil[1]{University of Texas at Austin}
+\affil[2]{New Mexico Tech}
+\affil[3]{Lawrence Berkeley National Laboratory}
+
+\begin{document}
+
+\maketitle
+
+\section*{Introduction}
+\begin{multicols}{2}
+Plasma-based patterning processes are a critical step in chip nano-fabrication where patterns are ingrained on wafer substrates to produce high quality chips that are used in microelectronic devices. The wafer material is either etched (removed) or deposited (added) via ion-induced reactions and other chemical processes to create an intricate pattern. Capacitively coupled plasma (CCP) reactors are typically used for etching/deposition processes. CCP reactors consist of two electrodes 
+% In etching processes, the substrate to be modified is mounted on the powered electrode, while in deposition processes, the substrate is placed on the ground electrode. 
+placed in a chamber filled with various gases usually argon with an assortment of other compounds \cite{Rauf_2020, economou}. These gases are ionized and driven under an electric field to collide with the substrate, creating the pattern on the wafer. One of the two electrodes, called the powered electrode (PE), is connected to a radio-frequency (RF) power source (usually held at around 10-1000V and driven at 13.56 MHz) that is capacitively decoupled from the system. The gas is held at very low pressures (0.1 mTorr-100 mTorr), while the RF power source drives a current through the PE. This causes a build up of negative charge on the PE slowly forming a strong electric field within the system \cite{lieberman}.
+
+% In the process of charging the PE, the neutral gas is converted into a plasma by ionization from the electric field, and a sheath layer forms on the surfaces of the electrodes. 
+As the RF power source supplies an alternating current, a rapidly oscillating electric field is generated within the gas chamber, superheating lightweight electrons and stripping a fraction of them from their nuclei. These electrons are at much higher energies than the gas around them, and scatter away from the powered electrode, forming a small boundary of high-magnitude electric field that accelerates positively charged ions towards the electrode surface \cite{lieberman}.  % {\huge{\color{red} maybe add something about how electron-neutral collisions sustain the plasma}}
+
+% Another important aspect of the plasma system is the plasma sheath formed on the boundary of the plasma and the electrodes. The sheath forms as a result of the much higher energy electrons moving fast and away from the walls. This forms a region where positively charged ions are more prevalent. Since the PE is also negatively charged, the positive charges of the sheath accelerate with large magnitudes towards the PE, and bombard the substrate with significant energy. The bombardment that sustains the pattern transfer would not be possible without the presence of the sheath \cite{lieberman}. 
+% This enables the ions to either remove material from the substrate, or interact with the substrate through chemical reactions, neither of which would have been possible without the large electric field sustained within the sheath.
+
+In this paper, we develop a framework to find the optimum  parameters (design space) for the chip manufacturing process. Finding these parameters will greatly improve the quality of chips manufactured by industry and make devices cheaper and faster. We use a Machine-Learning (ML) enhanced Bayesian Optimization (BO) library called Optimas to perform an intelligent parameter sweep over the design space. Optimas submits simulations to the WarpX PIC code. These simulations give us data that enable us to create inferences for other parameters using regression models and pareto frontiers. Doing so, we discover a subset of the design space that optimizes the chip manufacturing process. 
+
+It is important that the initial pressure of the gas chamber and voltage of the RF power source are chosen so that the ion bombardment process does not damage the chip and the desired pattern is etched on the chip with utmost accuracy. We also automate this process with agentic AI to free up human hours for more research-intensive tasks. We demonstrate this framework by finding the optimum pressure-voltage parameters to optimize three metrics. 
+
+The conditions of the plasma etching process are judged by three metrics that measure how volatile the etching process. We ensure that all parts of the substrate are bombarded the same, otherwise there may be uneven etches or depositions on the silicon wafer by maximizing the uniformity, denoted $\Phi_{\text{rms}}$, of the experiment \cite{economou}. Uniformity is computing by dividing the wafer surface into bins and collecting the number of ions that hit each bin. We also minimize the number of ions that do not bombard the substrate normally by computing the fractional angle deviation ($f_{\text{angle}}$). Minimizing $f_{\text{angle}}$ ensures that the bombardment process does not etch vertical surfaces, which are often substrate walls, and to ensure that the etching is anisotropic and can go deep within the substrate if needed \cite{economou}. Another metric that we also use is the fractional energy of the ions, denoted $f_{\text{energy}}$, that hit the substrate with energy $50 \text{ eV} < E < 200 \text{ eV}$. We chose the 50 eV lower bound because 50 eV is the threshold activation energy for chemical interactions with the substrate while the upper bound was chosen to prevent plasma sputtering, which is when too much material is removed from the wafer surface \cite{kubota-economou-sputtering}. 
+
+% As part of our objective, we seek to maximize uniformity while minimizing $f_{\text{angle}}$ and $f_{\text{energy}}$ by adjusting the pressure of the gas chamber and the voltage of the RF power source. 
+% need to add thigns about what non-uniformity, f_angle and f_e are. explain that these are the metrics by which success is measured
+
+
+\section*{Methods}
+We used the Perlmutter supercomputer cluster to run plasma simulations and to perform our data analysis. The simulations were done over a design space of pressure and voltage, where the pressure was allowed to vary between 25 and 100 mTorr, while the voltage of the RF power source was allowed to vary from 50 to 300 V. The simulation was run with argon gas and a rectangular electrode geometry. Other device quantities were held constant over the parameter sweep. Each simulation measured collected electric field data, argon ion particles and their rate of collision with the electrode as well as other physical quantites. This data was used to compute the non-uniformity, $f_{\text{angle}}$ and $f_{\text{energy}}$ for the simulation. 
+
+The simulations were run using the WarpX particle-in-cell (PIC) code with Monte-Carlo Collision (MCC) scheme. All ion collisions and all electron collisions were tracked by WarpX. The electrode boundaries were tracked using the WarpX embedded-boundary (EB) scheme. The WarpX grid was constructed as a 2-dimensional Cartesian grid using Dirchlet boundary conditions and represented a 0.207 m x 0.1024 m chamber geometry. The simulation was run for 1000 RF cycles. This allows the simulation to reach steady-state and for the simulation to accumulate particles on the electrodes.
+
+WarpX is a PIC code that simulates plasma particles and the electric fields using a finite-differencing approach. The space is sliced into a grid, the electic field is evolved through the Gauss equation $\nabla^{2} \phi = - \rho / \epsilon_{0}$,  `macro-particles' (particles representing a collection of ions and electrons) are evolved through the potential $\phi$, and the potential $\phi$ recalculated with the updated macro-particle quantities over discrete, finite time-steps \cite{vahedi}. 
+
+As mentioned before, the parameter sweep itself was done using the Optimas library, which uses ML-enhanced Bayesian Optimization and Gaussian Processes (GP) to come up with new simulation parameters \cite{optimas, Hudson2022}. Optimas initializes a set of four simulation parameters, and launches these simulations on WarpX. Once these four simulations are complete, Optimas internally creates a Gaussian Process that models the mean and uncertainty of the flux non-uniformity $\Phi_{\text{rms}}$ over the parameter space. Once it analyzes the uncertainty, it chooses four simulation parameters where it is most uncertain of $\Phi_{\text{rms}}$. This process repeats until Optimas finishes running a certain number of simulations specified by the user.
+
+ We analyze the simulation data run by Optimas using Python. The simulation data provides all the necessary information, such as particle data at the EB and field data throughout the grid. This data can be used to recover the metrics $\Phi_{\text{rms}}, \, f_{\text{angle}}$ and $f_{\text{energy}}$. $f_{\text{angle}}$ is the fraction of particles that have incident angle less than $85^{\circ}$. The incident angle of any particle is computed as 
+\begin{align}
+    \theta_{p} = \arctan \left( \frac{u_{z}}{\sqrt{u_{x}^{2} + u_{y}^{2} + u_{z}^{2}}}\right)
+\end{align}
+so that the fractional angle deviation from normal is 
+\begin{align}
+    f_{\text{angle}} = \frac{\sum_{\theta_{p} : \theta_{p} < 85} w_p}{\sum w_{p}}
+\end{align}
+where $p$ denotes a certain `macro-particle'. Since these macro-particles are composed of many ions and electrons, we need to consider the weight of the particle, which is written in the equation as $w_{p}$. Similarly, we compute the kinetic energy of the ions using the Lorentz equation $E = (\gamma - 1)m c^{2}$ where $\gamma$ is the Lorentz factor
+$$
+    \gamma = \frac{1}{\sqrt{1 - \left | \boldsymbol{v} \right |^{2} }}.
+$$
+This gives a final equation for computing the energy of a particle as 
+\begin{align}
+    E = mc^{2} \cdot \left(\sqrt{1 + u_{x}^{2} + u_{y}^{2} + u_{z}^{2}} - 1\right). 
+\end{align}
+
+Using this energy calculation, we compute $f_{\text{energy}}$ as the fraction of particles that have energy outside of the range $50 \text{ eV} < E_{p} <  200 \text{ eV}$. Formulaically, this is 
+\begin{align}
+    f_{\text{energy}} = \frac{\sum_{p : KE_{p} < 50 \text{ eV} \, \parallel \, KE_{p} > 200 \text{ eV}} w_{p}}{\sum w_{p}}.
+\end{align}
+Lastly, $\Phi_{\text{rms}}$ is the non-uniformity in the flux of the bombarding ions. This is computed by finding the minimum of the flux in the central region of the electrode, and measuring how the flux in other regions of the electrode vary with respect to the minimal central flux. We divide the electrodes into bins with width $\Delta x$, and define the central region $\mathcal{C} = \{x: \left | x \right | < 0.01 \text{ m}\}$. The flux through bin $i$ is $\Phi_{i}$, and is computed simply as the number of particles that collided with bin $i$: if we define $p_{i} = \{p : x_{i} < x_{p} < x_{i + 1}\}$ to be the set of particles that collided with bin $i$, then 
+$$
+    \Phi_{i} = \sum_{p \in p_{i}} w_{p}.
+$$
+This allows to define the flux non-uniformity as 
+\begin{align}
+    \Phi_{\text{rms}} &= \frac{\sqrt{\frac{1}{N} \sum_{i=1}^{N}\left(\Phi_{i} - \min_{i \in \mathcal{C}} |\Phi_{i}| \right)^{2}}}{ \min_{i \in \mathcal{C}} |\Phi_{i}|}. 
+\end{align}
+We seek to minimize all three objectives. Since we want most, if not all, of the ions to bombard the subtrate normally, we minimize $f_{\text{angle}}$. Similarly, we want all particles to have energy within the range $50 \, \text{eV} < E_{p} < 200 \, \text{eV}$, we minimize $f_{\text{energy}}$. Lastly, we want the etching of the silicion substrate to be uniform, so we minimize the non-uniformity $\Phi_{\text{rms}}$.
+
+With these three metrics, we can use the simulations to gather particle data at the EB using the \verb|openpmd-api|. This package allows us to extract the particle-velocities and positions, which are necessary to compute the metrics. We write the computed metrics for each simulation into CSV files, and feed these CSV files and their data to the GP models.
+
+Simulations only populate the parmeter space a finite amount, and can't be extended to populate a finer grid without using excessive compute power and man hours. Therefore, we create inference models to find regions of the parameter space that minimize the metrics. We create these inference models using \verb|GPyTorch|, a Python library built on PyTorch that trains GPs on our data to create inferences about the metrics \cite{gpytorch}.  This approach also enables us to generalize to include more parameters and metrics if needed. These inference models can then be used to find the optimum region in the parameter space for plasma-based CCP microelectronics manufacturing.
+
+We chose to use three unique, single-task GPs with two-dimensional Automatic Relevance Determination (ARD). The first GP will be used for predicting $\Phi_{\text{rms}}$, the second for $f_{\text{energy}}$ and the third for $f_{\text{angle}}$. The $i^{\text{th}}$ dimension of the ARD measures the correlation of the $i^{\text{th}}$ input parameter on the corresponding objective. We then combine the predictions of these three GPs to create a Pareto Frontier, which shows us the optimum parameter region. 
+
+\section*{Results}
+We ran 36 simulations and computed the three different metrics for each of these simulations. These metrics were fed into the GP model and were used to identify the pareto front and the optimum region of the parameter space. Figure~\ref{fig:jorge_metrics} shows the values of the three objective metrics across the 36 simulated pressure-voltage combinations. Although the three metrics exhibit different dependencies on the operating parameters, several common trends are apparent. In particular, relatively low values of all three objectives occur in the low-pressure region at intermediate voltages near 200 V. At the lowest voltages and lowest pressures, the objective values are generally quite large. However, we see that increasing the voltage while keeping the pressure fixed decreases $\Phi_{\text{rms}}$ while increasing $f_{\text{angle}}$. We also see that increasing the voltage of the simulation generally causes the objective values to decrease, but there is no clear pattern seen in the data. This indicates that no single operating parameter monotonically improves the discharge characteristics considered here and motivates treating the problem as multi-objective optimization. We confirm using Figure~\ref{fig:iedf} that simulations with low pressure and voltage are not likely to have electrons within the desired range, while simulations with low pressure, high voltage (such as the green and blue) are more likely to have electrons within the desired energy range. High pressure, low voltage simulations (such as the red) also have some ions within the desired energy range, but not as much as the low pressure, high voltage setups. Regardless of the overall trend in the data, we can infer from Figure~\ref{fig:jorge_metrics} that there likely will be a set of parameters that minimize all three objectives simultaneously. We extend the metrics provided by the simulation to the rest of the parameter space using GPs. The GP surrogates' predictions is shown in Figure~\ref{fig:gp-predictions}. This is a definitely real change that should reflect.
+
+\end{multicols}
+\begin{figure*}
+    \includegraphics[width=\textwidth]{imgs/New_f_energy_data_verification.png}
+    \caption{{\small A color plot of 36 simulations and their resulting values for each of the metrics. We can see that there is an overlap of objectives being minimized for low pressure and voltage around 200V.}}
+    \label{fig:jorge_metrics}
+\end{figure*}
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.5\textwidth]{imgs/jorge_sims_iedf2.png}
+    \caption{Ion-energy distribution function (IEDF) for a few of the 36 simulations is shown above}
+    \label{fig:iedf}
+\end{figure*}
+\begin{figure*}
+    \centering
+    \includegraphics[width=\textwidth]{imgs/New_f_energy_Jorge_GP.png}
+    \caption{The predictions of the three SingleTask GPs on a color plot, where the purple colors represent regions of low objective predictions. We see that there appears to be significant overlap.}
+    \label{fig:gp-predictions}
+\end{figure*}
+
+\newpage
+\clearpage
+
+\printbibliography
+
+% \begin{center}
+% \begin{tikzpicture}[
+%     node distance = 1.1cm and 0.8cm,
+%     box/.style   = {rectangle, rounded corners, draw=black, thick,
+%                     minimum width=4.2cm, minimum height=1cm,
+%                     align=center, fill=blue!8},
+%     agent/.style = {rectangle, rounded corners, draw=black, very thick,
+%                     minimum width=4.6cm, minimum height=1.1cm,
+%                     align=center, fill=orange!20},
+%     io/.style    = {trapezium, trapezium left angle=70, trapezium right angle=110,
+%                     draw=black, thick, minimum width=3.4cm, minimum height=0.9cm,
+%                     align=center, fill=green!12},
+%     sim/.style   = {rectangle, draw=black, thick,
+%                     minimum width=4.2cm, minimum height=1cm,
+%                     align=center, fill=purple!10},
+%     decision/.style = {diamond, aspect=2, draw=black, thick,
+%                     minimum width=3.6cm, align=center, fill=red!12},
+%     arrow/.style = {-{Stealth[length=3mm]}, thick},
+%     label/.style = {font=\small\itshape, text=black!60}
+% ]
+
+% % Nodes (top to bottom)
+% \node[io]        (user)    {User Prompt \\ \footnotesize (goal, constraints)};
+% \node[agent, below=of user]     (llm)     {LLM Agent \\ \footnotesize (plan / reason)};
+% \node[box,   below=of llm]      (config)  {Generate Optimas \\ Config};
+% \node[sim,   below=of config]   (warpx)   {Launch WarpX \\ Ensemble};
+% \node[box,   below=of warpx]    (parse)   {Parse Simulation \\ Outputs};
+% \node[decision, below=of parse] (decide)  {Converged?};
+% \node[io,    below=of decide]   (result)  {Final Result \\ \footnotesize (optimal config)};
+
+% % Main vertical arrows
+% \draw[arrow] (user)   -- (llm);
+% \draw[arrow] (llm)    -- (config);
+% \draw[arrow] (config) -- (warpx);
+% \draw[arrow] (warpx)  -- (parse);
+% \draw[arrow] (parse)  -- (decide);
+% \draw[arrow] (decide) -- node[right, label] {yes} (result);
+
+% % Feedback loop (no -> back to agent)
+% \draw[arrow] (decide.west) -| ($(llm.west)+(-2.0cm,0)$)
+%     node[pos=0.25, below, label] {no}
+%     node[pos=0.75, left, label] {refine} -- (llm.west);
+
+% \end{tikzpicture}
+% \end{center}
+\end{document}

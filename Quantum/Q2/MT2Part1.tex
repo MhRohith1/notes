@@ -1,0 +1,400 @@
+
+\documentclass[8pt,letterpaper,landscape]{extarticle}
+\usepackage[margin=0.29in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,multicol,microtype}
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{0.16in}
+\setlength{\multicolsep}{1.3pt}
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\renewcommand{\arraystretch}{0.95}
+\tcbset{enhanced,colback=white,colframe=black,colbacktitle=black,coltitle=white,
+  fonttitle=\bfseries\footnotesize,boxrule=0.5pt,arc=0.8pt,
+  left=2.5pt,right=2.5pt,top=2pt,bottom=2pt,
+  toptitle=1pt,bottomtitle=1pt,before skip=2.5pt,after skip=2.5pt,
+  before upper={\raggedright}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1\vert #2\rangle}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bohr}{a_0}
+\newcommand{\Ry}{E_1}
+\newcommand{\hw}{\hbar}
+\begin{document}
+\begin{center}\vspace*{-3pt}{\large\bfseries Quantum Mechanics II --- Griffiths 3e, \S\S8.2--10.3}\hfill{\small\bfseries 1 / 2}\vspace*{-3pt}\end{center}
+\begin{multicols*}{3}
+
+\begin{tcolorbox}[title={8.2 Helium: screened-charge variational method}]
+Two electrons, nuclear charge $Z$ (He: $Z=2$, H$^-$: $1$, Li$^+$: $3$):
+\[
+H=\sum_{i=1}^{2}\!\left(-\frac{\hbar^2}{2m}\nabla_i^2-\frac{Ze^2}{4\pi\epsilon_0r_i}\right)
++\frac{e^2}{4\pi\epsilon_0r_{12}}.
+\]
+Take effective $\zeta$ instead of $Z$; $1s$ product (spatial symmetric, spin singlet):
+\[
+\psi_\zeta=\frac{\zeta^3}{\pi a_0^3}e^{-\zeta(r_1+r_2)/a_0},\qquad
+E_1=-13.6\,\mathrm{eV}.
+\]
+\[
+\avg{r_i^{-1}}=\frac\zeta{a_0},\quad
+\avg{r_{12}^{-1}}=\frac{5\zeta}{8a_0},\quad
+\frac{e^2}{4\pi\epsilon_0a_0}=-2E_1.
+\]
+\[
+\boxed{E(\zeta)=E_1\left[-2\zeta^2+4Z\zeta-\tfrac54\zeta\right]}
+\]
+\[
+\frac{\dd E}{\dd\zeta}=E_1(-4\zeta+4Z-\tfrac54)=0
+\ \Rightarrow\ \boxed{\zeta_*=Z-\tfrac5{16}}.
+\]
+\[
+\boxed{E_{\rm var,min}=2E_1\left(Z-\tfrac5{16}\right)^2},\qquad
+E_{\rm gs}\le E_{\rm var,min}.
+\]
+Physical idea: other electron screens the nucleus; variation optimizes shielding. Upper bound is a \emph{less negative} energy.
+\end{tcolorbox}
+
+\begin{tcolorbox}[title={8.3 $\mathrm{H}_2^+$: one electron, two protons}]
+Protons $A,B$ distance $R$ apart; $r_A,r_B$ electron distances; $C=e^2/(4\pi\epsilon_0)$:
+\[
+H=-\frac{\hbar^2}{2m}\nabla^2-C\left(\frac1{r_A}+\frac1{r_B}\right)+\frac{C}{R}.
+\]
+Hydrogen $1s$ orbitals $\phi_{A,B}=(\pi a_0^3)^{-1/2}e^{-r_{A,B}/a_0}$.
+\[
+\boxed{\psi_\pm=\frac{\phi_A\pm\phi_B}{\sqrt{2(1\pm S)}}},\qquad S=\avg{\phi_A|\phi_B}.
+\]
+Let $\rho=R/a_0$ and dimensionless \emph{direct} $D$ and \emph{exchange} $X$:
+\[
+\begin{aligned}
+S&=e^{-\rho}(1+\rho+\rho^2/3),\\
+D&=a_0\int\frac{|\phi_A|^2}{r_B}\dd^3r
+=\frac{1-(1+\rho)e^{-2\rho}}{\rho},\\
+X&=a_0\int\frac{\phi_A\phi_B}{r_B}\dd^3r
+=(1+\rho)e^{-\rho}.
+\end{aligned}
+\]
+Writing $H_{AA}=E_1+C(1/R-D/a_0)$, $H_{AB}=E_1S+C(S/R-X/a_0)$,
+\[
+\boxed{E_\pm=\frac{H_{AA}\pm H_{AB}}{1\pm S}
+=E_1+\frac C{a_0}\left[\frac1\rho-\frac{D\pm X}{1\pm S}\right].}
+\]
+$+$ bonding, $-$ antibonding (for the lowest states); optimize $R$ for equilibrium; $C/R$ is proton repulsion.
+\end{tcolorbox}
+
+% \begin{tcolorbox}[title={8.4 $\mathrm{H}_2$: two electrons, two protons}]
+% Born--Oppenheimer: nuclei fixed at separation $R$. Include two electron kinetic terms, \emph{four} electron--proton attractions, $+C/r_{12}$ and $+C/R$.
+% \[
+% \Phi_{AB}=\phi_A(1)\phi_B(2),\quad
+% \Phi_{BA}=\phi_B(1)\phi_A(2).
+% \]
+% \[
+% \boxed{\psi_\pm=\frac{\Phi_{AB}\pm\Phi_{BA}}{\sqrt{2(1\pm S^2)}}},\quad
+% E_\pm=\frac{H_D\pm H_X}{1\pm S^2}
+% \]
+% $H_D=\bra{AB}H\ket{AB}$, $H_X=\bra{AB}H\ket{BA}$. $\psi_+$ spatial symmetric pairs with \emph{antisymmetric spin singlet}; $\psi_-$ with spin triplet. Electron exchange modifies bonding.
+% \end{tcolorbox}
+
+\begin{tcolorbox}[title={Variational and integration reminders}]
+\[
+E_0\le\frac{\bra\psi H\ket\psi}{\braket\psi\psi},\qquad
+\frac{\partial E_{\rm var}}{\partial\lambda_i}=0.
+\]
+$\displaystyle\int_0^\infty x^n e^{-bx}\dd x=n!/b^{n+1}$ ($b>0$); $\int e^{-ar^2}\dd^3r=(\pi/a)^{3/2}$. Include $\dd^3r=r^2\sin\theta\dd r\dd\theta\dd\phi$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[title={Airy functions: linear potential / quantum bouncer}]
+Approximate the potential at a turning point as $V(x) \approx E + V'(x_{t})(x-x_{t})$. 
+Then we have
+$$
+    \frac{d^{2}\psi}{dx^{2}} = \alpha (x - x_{t}) \psi.
+$$
+Making the substitution $z = \alpha ^{\frac{1}{3}}(x-x_{t})$, we find 
+$$
+    \psi '' = z\psi.
+$$
+Solutions to this equation are the Airy functions. They have the following properties:
+\begin{align*}
+    z &\gg 0 \left\{\begin{array}{c}
+        \operatorname{Ai}(z) \sim \frac{1}{2\sqrt{\pi }z^{\frac{1}{4}}}e^{\left(\frac{-2}{3}z^{\frac{3}{2}}\right)} \\
+        \operatorname{Bi}(z) \sim \frac{1}{\sqrt{\pi }z^{\frac{1}{4}}}e^{\left(\frac{2}{3}z^{\frac{3}{2}}\right)}
+    \end{array}\right. \\
+    z &\ll 0 \left\{ \begin{array}{c}
+        \operatorname{Ai}(z) \sim \frac{1}{\sqrt{\pi }(-z)^{\frac{1}{4}}}\sin\left[\frac{2}{3}(-z)^{\frac{3}{2}} + \frac{\pi}{4}\right] \\
+        \operatorname{Bi}(z) \sim \frac{1}{\sqrt{\pi }(-z)^{\frac{1}{4}}}\cos\left[\frac{2}{3}(-z)^{\frac{3}{2}} + \frac{\pi}{4}\right]
+    \end{array}\right.
+\end{align*}
+ 
+
+\end{tcolorbox}
+
+\begin{tcolorbox}[title={9.1 WKB derivation: allowed region $E>V$}]
+TISE: $\psi''+p(x)^2\psi/\hbar^2=0$, $p=\sqrt{2m(E-V)}>0$. Try $\psi=Ae^{i\phi/\hbar}$. Then
+\[
+\psi''=e^{i\phi/\hbar}\!\left[A''+\frac i\hbar(2A'\phi'+A\phi'')-\frac{A(\phi')^2}{\hbar^2}\right].
+\]
+Neglect $A''$ vs. $p^2 A/\hbar^2$; match powers:
+\[
+(\phi')^2=p^2,\quad 2A'\phi'+A\phi''=0
+\ \Longleftrightarrow\ (A^2\phi')'=0.
+\]
+Thus $\phi'=\pm p$, $A\propto p^{-1/2}$:
+\[
+\boxed{\psi\simeq\frac1{\sqrt{p(x)}}\left(C_+e^{\frac i\hbar\int^xp\dd x'}+C_-e^{-\frac i\hbar\int^xp\dd x'}\right).}
+\]
+Local WKB validity: $\boxed{\hbar|p'|\ll p^2}$ (away from turning points $p=0$).
+\end{tcolorbox}
+
+\begin{tcolorbox}[title={9.2 Forbidden region and tunneling}]
+For $E<V$, define $\kappa(x)=\sqrt{2m(V-E)}=|p|$; $p=i\kappa$:
+\[
+\boxed{\psi\simeq\frac1{\sqrt\kappa}\left(D_+e^{\frac1\hbar\int^x\kappa\dd x'}+D_-e^{-\frac1\hbar\int^x\kappa\dd x'}\right).}
+\]
+For a thick smooth barrier $x_1<x<x_2$ with $E<V$,
+\[
+\boxed{T\sim\exp\left(-\frac2\hbar\int_{x_1}^{x_2}\sqrt{2m(V-E)}\dd x\right).}
+\]
+Squaring the attenuation of the amplitude gives the factor 2; the displayed $T$ is its leading exponential (flux) estimate.
+\end{tcolorbox}
+
+\begin{tcolorbox}[title={9.3 Turning-point connections and quantization}]
+At a simple turning point $x_t$ (allowed \emph{left}, forbidden \emph{right}), a right-decaying solution connects to
+\[
+\frac{C e^{-\hbar^{-1}\int_{x_t}^x\kappa\dd x'}}{\sqrt\kappa}
+\longleftrightarrow
+\frac{2C}{\sqrt p}\sin\!\left(\frac1\hbar\int_x^{x_t}p\dd x'+\frac\pi4\right).
+\]
+Reverse left/right if allowed is on the right; each smooth turning point gives phase $\pi/4$.
+\[
+\boxed{\begin{aligned}
+\int_{x_1}^{x_2}\!p\dd x&=(n+\tfrac12)\pi\hbar &&\text{(2 smooth)}\\
+\int_0^{x_t}\!p\dd x&=(n-\tfrac14)\pi\hbar&&\text{(wall + smooth)}
+\end{aligned}}
+\]
+$n=0,1,\dots$ in the first line; $n=1,2,\dots$ in the second. WKB alone fails right at $p=0$.
+\end{tcolorbox}
+
+\end{multicols*}
+
+\newpage
+
+\begin{center}\vspace*{-3pt}{\large\bfseries Quantum Mechanics II --- Scattering (Griffiths \S\S10.1--10.3)}\hfill{\small\bfseries 2 / 2}\vspace*{-3pt}\end{center}
+\begin{multicols*}{3}
+
+% \begin{tcolorbox}[title={10.1 Classical scattering: $b,\theta,\sigma$}]
+% Impact parameter $b$: perpendicular offset of incoming trajectory. A ring of width $\dd b$ has incident area $\dd\sigma=2\pi b\dd b$; scattered solid angle $\dd\Omega=2\pi\sin\theta\dd\theta$.
+% \[
+% \boxed{D(\theta)=\frac{\dd\sigma}{\dd\Omega}
+% =\frac b{\sin\theta}\left|\frac{\dd b}{\dd\theta}\right|},\qquad
+% \sigma=\int D(\theta)\dd\Omega.
+% \]
+% If azimuthally symmetric: $\dd\Omega=2\pi\sin\theta\dd\theta$.
+% Hard sphere radius $a$: $b=a\cos(\theta/2)$,
+% \[
+% D_{\rm classical}=\frac{a^2}{4},\qquad
+% \boxed{\sigma_{\rm classical}=\pi a^2}.
+% \]
+% \end{tcolorbox}
+
+\begin{tcolorbox}[title={10.1 Quantum cross-sections and flux}]
+The differential cross-section $D$ is given as
+\[
+    \boxed{D(\theta)=\frac{\dd\sigma}{\dd\Omega}}.
+\]
+At large $r$, far away from the scattering potential, the wavefunction is a sum 
+of the incident plane wave along $z$, plus outgoing spherical wave:
+\[
+\boxed{\psi(\mathbf r)\sim e^{ikz}+f(\theta)\frac{e^{ikr}}r},\qquad
+k=\frac{\sqrt{2mE}}\hbar.
+\]
+\[
+\boxed{D(\theta)=|f(\theta)|^2},\quad
+\boxed{\sigma=\int |f|^2\dd\Omega}.
+\]
+Dimensions: $[f]=\mathrm{length}$, $[D]=\mathrm{length}^2/\mathrm{sr}$, $[\sigma]=\mathrm{length}^2$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[title={10.2 Central potentials: radial equation}]
+$V=V(r)$, $\psi(r,\theta)=\sum_\ell R_\ell(r)P_\ell(\cos\theta)$ (axisymmetric incoming wave). Put $u_\ell=rR_\ell$:
+\[
+\boxed{-\frac{\hbar^{2}}{2m}\frac{\dd ^{2}u}{\dd r^{2}}
+    + \left[V(r) + \frac{\hbar^{2}\ell(\ell + 1)}{2mr^{2}}\right]u = Eu}.
+\]
+$V$ is usually localized. Outside this local region, $u_{\ell}$ obeys
+\[
+\begin{aligned}
+    R_\ell(r)=A_\ell j_\ell(kr)+B_\ell n_\ell(kr), &\quad k = -\frac{2mE}{\hbar^{2}} \\
+    j_\ell(z)\sim z^{-1}\sin(z-\ell\pi/2), &\quad n_\ell(z)\sim-z^{-1}\cos(z-\ell\pi/2).
+\end{aligned}
+\]
+$j_{\ell}$ and $n_{\ell}$ are the Bessel functions. We are interested in the 
+Hankel functions since they represent plane waves:
+$$
+    h_{\ell}^{(1)} \equiv j_{\ell}(x) + i n_{\ell}(x), 
+    \quad h_{\ell}^{(2)}(x) \equiv j_{\ell}(x) - in_{\ell}(x)
+$$
+$h_\ell^{(1)}(kr) \sim e^{ikr} / r$: outgoing; $h_\ell^{(2)}(kr) \sim e^{-ikr}/r$: incoming. Since we are modelling scattering, we 
+are interested in the outgoing waves and choose Hankel functions of the first kind. We 
+can write the full outgoing wave as 
+$$
+    \psi(r, \theta ) = A \left[e^{ikz} + k \sum_{\ell = 0}^{\infty} 
+        i^{\ell + 1}(2\ell + 1)a_{\ell} h^{(1)}_{\ell}(kr) P_{\ell}(\cos(\theta))\right].
+$$
+We want to take $r \rightarrow \infty$ to find $f(\theta )$. As $r \rightarrow \infty$, we have 
+$h^{(1)}_\ell(kr) \sim i^{-(\ell + 1)} e^{ikr} / kr$. The $\ell$ dependence of $h^{(1)}$ drops,
+and we have 
+$$
+    \boxed{f(\theta ) = \sum_{\ell=0}^{\infty} (2 \ell + 1) a_{\ell} P_{\ell}(\cos\theta )}.
+$$
+\end{tcolorbox}
+
+\begin{tcolorbox}[title={10.2 Partial-wave expansion and scattering amplitude}]
+Incident plane wave identity:
+\[
+\boxed{e^{ikz}=\sum_{\ell=0}^\infty i^\ell(2\ell+1)j_\ell(kr)P_\ell(\cos\theta).}
+\]
+\end{tcolorbox}
+\begin{tcolorbox}[title={10.3 Phase shifts}]
+    Instead of finding the partial wave amplitudes $a_{\ell}$ directly, we can find 
+    a quantity $\delta_{\ell}$ that computes the change in phase of the outgoing wave 
+    as a result of the potential. The trick is that each $\ell$ of the incoming wave is 
+    scattered independently of each other $\ell$. These are the partial waves. We can write
+    the full wave as 
+    $$
+        \psi \approx A \frac{(2 \ell + 1)}{2ikr} \left[e^{i(kr + 2\delta _{\ell})} - 
+            (-1)^{\ell}e^{-ikr} \right] P_{\ell} (\cos\theta).
+    $$
+    Comparing this to our previous solution in terms of the partial wave amplitudes, we find
+    \begin{align*}  
+        a_{\ell} &= \frac{1}{2ik} \left(e^{2i\delta_{\ell}} - 1\right) = 
+            \frac{1}{k}e^{i\delta_{\ell}} \sin(\delta_{\ell}) \\
+        f(\theta ) &= \frac{1}{k} \sum_{\ell = 0}^{\infty} 
+            (2\ell + 1) e^{i\delta_{\ell}} \sin(\delta_{\ell}) P_{\ell} (\cos \theta ) \\
+        \sigma &= \frac{4\pi }{k^{2}} \sum_{\ell = 0}^{\infty} (2 \ell + 1) 
+            \sin^{2}(\delta_{\ell}).
+    \end{align*}
+\end{tcolorbox}
+
+\begin{tcolorbox}[title={Spherical Hankel Functions}]
+% \scriptsize
+\[
+\begin{aligned}
+h_0^{(1)}&=-i\frac{e^{ix}}{x},
+&h_0^{(2)}&=i\frac{e^{-ix}}{x},\\[3pt]
+h_1^{(1)}&=\left(-\frac{i}{x^2}-\frac1x\right)e^{ix},
+&h_1^{(2)}&=\left(\frac{i}{x^2}-\frac1x\right)e^{-ix},\\
+h_2^{(1)}&=\left(-\frac{3i}{x^3}-\frac3{x^2}
++\frac{i}{x}\right)e^{ix},
+&h_2^{(2)}&=\left(\frac{3i}{x^3}-\frac3{x^2}
+-\frac{i}{x}\right)e^{-ix}.
+\end{aligned}
+\]
+
+\textbf{Asymptotic forms ($x\gg1$):}
+\[
+\boxed{
+\begin{aligned}
+h_\ell^{(1)}(x)&\sim
+\frac{(-i)^{\ell+1}}{x}e^{ix},\\
+h_\ell^{(2)}(x)&\sim
+\frac{i^{\ell+1}}{x}e^{-ix}.
+\end{aligned}
+}
+\]
+\end{tcolorbox}
+
+% For a central real potential (elastic scattering), outside the potential take
+% \[
+% R_\ell\propto\cos\delta_\ell\,j_\ell(kr)-\sin\delta_\ell\,n_\ell(kr)
+% \sim\frac{\sin(kr-\ell\pi/2+\delta_\ell)}{kr}.
+% \]
+% Compare with incoming plane + outgoing sphere:
+% \[
+% \boxed{f(\theta)=\frac1k\sum_{\ell=0}^\infty(2\ell+1)e^{i\delta_\ell}\sin\delta_\ell\,P_\ell(\cos\theta)}.
+% \]
+% Equivalently with $S_\ell=e^{2i\delta_\ell}$:
+% \[
+% \boxed{f(\theta)=\frac1{2ik}\sum_\ell(2\ell+1)(S_\ell-1)P_\ell(\cos\theta).}
+% \]
+% $\delta_\ell=0$ means no scattering for that partial wave; real phase shifts imply $|S_\ell|=1$ (elastic unitarity).
+% \end{tcolorbox}
+
+% \begin{tcolorbox}[title={10.2 Orthogonality, partial cross-sections}]
+% Legendre orthogonality:
+% \[
+% \int_{-1}^{1}P_\ell(u)P_{\ell'}(u)\dd u
+% =\frac2{2\ell+1}\delta_{\ell\ell'},\quad P_\ell(1)=1.
+% \]
+% From $\sigma=\int|f|^2\dd\Omega$, cross terms vanish:
+% \[
+% \boxed{\sigma=\frac{4\pi}{k^2}\sum_{\ell=0}^\infty
+% (2\ell+1)\sin^2\delta_\ell},\quad
+% \boxed{\sigma_\ell\le\frac{4\pi}{k^2}(2\ell+1)}.
+% \]
+% Optical theorem for elastic localized scattering:
+% \[
+% \boxed{\sigma=\frac{4\pi}{k}\operatorname{Im}f(0)}.
+% \]
+% Low $ka$: mostly $\ell=0$ ($s$-wave), so
+% \[
+% \boxed{f\simeq\frac{e^{i\delta_0}\sin\delta_0}{k}},\quad
+% D\simeq\frac{\sin^2\delta_0}{k^2},\quad
+% \sigma\simeq\frac{4\pi}{k^2}\sin^2\delta_0.
+% \]
+% At low $k$, $\delta_0\simeq-ka_s$ defines scattering length $a_s$, yielding $f\to-a_s$, $\sigma\to4\pi a_s^2$.
+% \end{tcolorbox}
+
+% \begin{tcolorbox}[title={10.3 Phase shifts: boundary matching}]
+% Solve radial $u$ inside the potential; outside $V=0$ match $R$ and $R'$ (unless delta shell, where $u'$ jumps). Outside,
+% \[
+% R_{\ell,\rm out}=C_\ell[\cos\delta_\ell\,j_\ell(kr)-\sin\delta_\ell\,n_\ell(kr)].
+% \]
+% For a finite boundary at $r=a$ let $L_\ell=R'_{\ell,\rm in}(a)/R_{\ell,\rm in}(a)$. Matching log derivatives gives
+% \[
+% \boxed{\tan\delta_\ell=
+% \frac{k j_\ell'(ka)-L_\ell j_\ell(ka)}
+% {k n_\ell'(ka)-L_\ell n_\ell(ka)}}
+% \]
+% (primes on $j,n$ differentiate their \emph{argument}). For a step in finite $V$, both $R,R'$ continuous; for a shell $V=\alpha\delta(r-a)$:
+% \[
+% \boxed{u'(a^+)-u'(a^-)=\frac{2m\alpha}{\hbar^2}u(a)}.
+% \]
+% The phase shift is defined modulo $\pi$; follow a continuous branch as energy varies.
+% \end{tcolorbox}
+
+% \begin{tcolorbox}[title={10.3 Hard-sphere scattering $V=\infty$ for $r\le a$}]
+% Boundary $\psi(a,\theta)=0\Rightarrow R_\ell(a)=0$. Thus
+% \[
+% \boxed{\tan\delta_\ell=\frac{j_\ell(ka)}{n_\ell(ka)}}.
+% \]
+% For $\ell=0$: $j_0(z)=\sin z/z$, $n_0(z)=-\cos z/z$,
+% \[
+% \tan\delta_0=-\tan(ka),\qquad
+% \boxed{\delta_0\simeq-ka}\quad(ka\ll1).
+% \]
+% Then
+% \[
+% \boxed{\sigma_{\rm low}\simeq\frac{4\pi}{k^2}\sin^2(ka)
+% \simeq4\pi a^2},
+% \]
+% four times classical geometric $\pi a^2$! For $ka\ll1$, $\delta_\ell=O((ka)^{2\ell+1})$ for $\ell\ge1$.
+% \end{tcolorbox}
+
+% \begin{tcolorbox}[title={10.3 Delta shell: useful low-$k$ result}]
+% $V(r)=\alpha\delta(r-a)$, $\beta=2m\alpha a/\hbar^2$. For $s$ wave, $u_{<}=C\sin kr$, $u_{>}=D\sin(kr+\delta_0)$, and impose $u$ continuity and derivative jump.
+% \[
+% \boxed{a_s=\frac{\beta}{1+\beta}a},\quad
+% \boxed{\delta_0\simeq-ka_s},\quad
+% \boxed{\sigma_{\rm low}\simeq4\pi a^2\frac{\beta^2}{(1+\beta)^2}}.
+% \]
+% At $\beta=-1$, zero-energy resonance: low-$k$ finite-$a_s$ expansion fails. (Note: this is \emph{exact low-energy} scattering, not Born.)
+% \end{tcolorbox}
+
+\end{multicols*}
+\end{document}

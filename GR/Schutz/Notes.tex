@@ -1,0 +1,2765 @@
+\documentclass[frame]{scrartcl}
+\usepackage{needspace}
+\usepackage{tikz}
+\usepackage{graphicx}
+% \usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{musicography}
+\usepackage{../../RM}
+\usepackage{derivative}
+\usepackage{cleveref}
+\graphicspath{{imgs/}}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{calc}
+
+\numberwithin{theorem}{subsection}
+\numberwithin{problem}{subsection}
+\numberwithin{example}{subsection}
+\numberwithin{definition}{subsection}
+\numberwithin{proposition}{subsection}
+
+\title{Notes: First Course in GR by B. Schutz}
+\author{Rohith Muthukumar}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+\section{Tensor Analysis in Special Relativity}
+\subsection{Recap and the Metric Tensor}
+\label{sec:Metric}
+We saw the definition of the scalar product when we introduced dotting two vectors with each other as follows:
+\begin{definition}
+    The scalar product of two vectors (events) $\vec{A}$ and $\vec{B}$ is given as 
+    \begin{equation}
+        \vec{A} \cdot \vec{B} = -(A^{0} \cdot B^{0}) + (A^{1} \cdot B^{1}) + (A^{2} \cdot B^{2}) + (A^{3} \cdot B^{3})
+    \end{equation}  
+    and that dotting a vector with itself did indeed give the ``length'' of a vector (its space time interval): $\vec{A} \cdot \vec{A} = -(A^{0})^{2} + (A^{1})^{2} + (A^{2})^{2} + (A^{3})^{2}.$ 
+\end{definition}
+If we write the dot product $\vec{A} \cdot \vec{B}$ in component form, we see that 
+$\vec{A} \cdot \vec{B} = (A^{\alpha} \vec{e}_{\alpha}) \cdot (B^{\beta}\vec{e}_{\beta}) = A^{\alpha}B^{\beta} (\vec{e}_{\alpha} \cdot \vec{e}_{\beta})$. Although this looks like an ordinary dot product of vectors, this is actually the definition of the metric tensor:
+\begin{definition}
+    \begin{equation}
+        \eta_{\alpha\beta}=\vec{e}_{\alpha} \cdot \vec{e}_{\beta}
+    \end{equation}   
+    where $\cdot$ here is not the usual dot product. This is pivotal later on.
+\end{definition}
+\subsection{Definition of Tensors}
+\label{sec:tensor_def}
+Let us start with $\begin{pmatrix}
+    0 \\ N
+\end{pmatrix}$ tensors, as Schutz does. This is simply a tensor that takes $N$ vectors as arguments and spits out a single real number. It also satisfies the linearity condition on each of its arguments. Formally, this is 
+\begin{definition}
+    A tensor $\boldsymbol{T}$ of rank $(0, N)$, also denoted as rank $\begin{pmatrix}
+        0 \\ N
+    \end{pmatrix}$ is a map satisfying 
+    \begin{enumerate}
+        \item $\boldsymbol{T}: \underbrace{V \times V \times V \times \ldots \times V}_{N} \rightarrow \mathbb{F}$ 
+        \item $\boldsymbol{T}$ is linear in each of its arguments. This is written as  
+        \begin{align*}
+            \boldsymbol{T}(v_{1}, v_{2}, \ldots, \alpha v_{k} + \beta v_{k}', \ldots, v_{n}) = \alpha\boldsymbol{T}(v_{1}, v_{2}, \ldots, v_{k}, \ldots, v_{n}) + \beta \boldsymbol{T}(v_{1}, v_{2}, \ldots, v_{k}', \ldots, v_{n})
+        \end{align*}
+        for some $1 \leq k \leq n$.  
+    \end{enumerate}   
+    Usually, this is compactly written as $\boldsymbol{T}: V \otimes V \otimes V \ldots \otimes V \rightarrow \mathbb{F}$. The cartesian product $\times$ is replaced by the tensor product $\otimes$, which is used to signify the linearity condition.     
+\end{definition}
+Similar to how the components of a vector under a certain basis are defined as $V^{\alpha} = \vec{V} \cdot \vec{e}_{\alpha}$, we defined the components of a tensor:
+% 10\baselineskip}
+\begin{definition}
+    The $(\alpha_{1}, \alpha_{2}, \alpha_{3}, \ldots, \alpha_{N})$ component of a tensor of rank $(0, N)$ or $\begin{pmatrix}
+        0 \\ N
+    \end{pmatrix}$ are given as 
+    $$
+    T_{\alpha_{1}\alpha_{2}\alpha_{3}\ldots \alpha_{N}} = \boldsymbol{T}(\vec{e}_{\alpha_{1}}, \vec{e}_{\alpha_{2}}, \vec{e}_{\alpha_{3}}, \ldots, \vec{e}_{\alpha_{N}}).
+    $$
+\end{definition}
+This definition is a bit abstract: for a concrete example, suppose we have the metric tensor $\boldsymbol{g}$, and we want to find its (1,2) component (since we can visualize this tensor as a matrix, it is helpful to think of this as the index at the first row, second column). We can find this as 
+$$
+\boldsymbol{g}_{(1,2)} = \eta_{(1,2)} = \boldsymbol{g}(\vec{e}_{1}, \vec{e}_{2}).
+$$   
+The tensors of a given rank satisfy the vector space axioms, so that the space of tensors (for a fixed rank) form a vector space.
+\subsection{One-Forms and Dual Vectors}
+\label{sec:Oneforms}
+Using the definition from \hyperref[sec:tensor_def]{$\S 2$}, we take a look at a special case of rank $(0, N)$ tensors: the $(0,1)$ tensors, called one-forms (also called covectors). These are functions whose inputs are vectors and outputs are a field (in this case the real numbers). They also satisfy the linearity property:
+$$
+\tilde{p}(\alpha \vec{A} + \beta \vec{B}) = \alpha \tilde{p}(\vec{A}) + \beta \tilde{p}(\vec{B}).
+$$
+Since these are functions on vectors, we must specify how they act on input vectors. For this, we can define the components of the dual vector, the same as the components of a tensor:
+\begin{definition}
+    The components of a dual vector are denoted 
+    \begin{equation}
+        p_{\alpha} := \tilde{p}(\vec{e}_{\alpha}).
+    \end{equation}
+\end{definition}
+This allows us to define how dual vectors act on vectors:
+\begin{definition}
+    The dual vector $\tilde{p}$ acts on a vector $\vec{A}$ in the following way:  
+    \begin{equation}
+        \tilde{p}(\vec{A}) = \tilde{p}(A^{\alpha}\vec{e}_{\alpha}) = A^{\alpha}\tilde{p}(\vec{e}_{\alpha}) = A^{\alpha}p_{\alpha}
+    \end{equation}
+    where Einstein Summation applies. This operation is called the \textit{contraction of} $\vec{A}$ and $\tilde{p}$.  
+\end{definition}
+Our placement of the subscript and the superscript in the dual vector and one form should be indicative of how they transform. Since the dual basis components are written ``downstairs'', we understand that the transform like bases vectors. To follow the Einstein Summation Convention, we would write dual bases vectors with superscripts:
+\begin{equation}
+    \tilde{p} = p_{\alpha}\tilde{\omega}^{\alpha}
+\end{equation}
+where $\tilde{\omega}^{\alpha}$ are the basis one forms. This indicates that dual bases vectors transform like vector components. We check that this is indeed the case. 
+\begin{proposition}
+    Dual vector components transform like basis vectors, and dual bases vectors transform like vector components.
+\end{proposition}
+\begin{proof}
+    Suppose we have a dual vector $\tilde{p} = p_{\alpha}\tilde{\omega}^{\alpha}$ in the $\mathcal{O}$ frame, and we wish to find its components in the $\mathcal{\bar{O}}$ frame, where $\mathcal{\bar{O}}$ moves with speed $\boldsymbol{v}$ with respect to $\mathcal{O}$. Then the components of $\tilde{p}$ in the $\mathcal{\bar{O}}$ frame is given as 
+    % 8\baselineskip}
+    \begin{align*}
+        p_{\bar{\beta}} &= \tilde{p}(\vec{e}_{\bar{\beta}}) \\
+        &= \tilde{p}(\boldsymbol{\Lambda}^{\alpha}_{\bar{\beta}}(-\boldsymbol{v})\vec{e}_{\alpha}) \\
+        &= \boldsymbol{\Lambda}^{\alpha}_{\bar{\beta}}(-\boldsymbol{v}) \tilde{p} (\vec{e}_{\alpha}) \\
+        &= \boldsymbol{\Lambda}^{\alpha}_{\bar{\beta}}(-\boldsymbol{v})p_{\alpha}
+    \end{align*}
+    which means the components of $\tilde{p}$ transform like basis vectors. The equation above is analagous to $\vec{e}_{\bar{\beta}} = \boldsymbol{\Lambda}^{\alpha}_{\bar{\beta}}(-\boldsymbol{v}) \vec{e}_{\alpha}$. Now for the dual bases:     
+    \begin{align*}
+        \tilde{p} = p_{\alpha}&\tilde{\omega}^{\alpha} = p_{\bar{\beta}}\tilde{\omega}^{\bar{\beta}} \\
+        p_{\alpha}\tilde{\omega}^{\alpha} &= \boldsymbol{\Lambda}^{\alpha}_{\bar{\beta}}(-\boldsymbol{v})p_{\alpha} \tilde{\omega}^{\bar{\beta}} \\
+        p_{\alpha}&(\boldsymbol{\Lambda}^{\alpha}_{\bar{\beta}}(-\boldsymbol{v}) \tilde{\omega}^{\bar{\beta}} - \tilde{\omega}^{\alpha})= 0 \\
+        &\boldsymbol{\Lambda}^{\alpha}_{\bar{\beta}}(-\boldsymbol{v}) \tilde{\omega}^{\bar{\beta}} - \tilde{\omega}^{\alpha} = 0 \\
+        \tilde{\omega}^{\alpha} &= \boldsymbol{\Lambda}^{\alpha}_{\bar{\beta}}(-\boldsymbol{v}) \tilde{\omega}^{\bar{\beta}} \\
+        &\boldsymbol{\Lambda}^{\bar{\beta}}_{\alpha} (\boldsymbol{v}) \tilde{\omega}^{\alpha} = \tilde{\omega}^{\bar{\beta}}
+    \end{align*}
+    which is analagous to $A^{\bar{\beta}} = \boldsymbol{\Lambda}^{\bar{\beta}}_{\alpha} A^{\alpha}$, so that dual bases transform analagous to vectors, as desired. 
+\end{proof}
+What exactly are these dual bases? We know that $\tilde{p}(\vec{A}) = A^{\alpha}p_{\alpha}$. Written out explicitly, this is 
+\begin{align*}
+    \tilde{p}(\vec{A}) &= (p_{\alpha}\tilde{\omega}^{\alpha})(A^{\beta}\vec{e}_{\beta}) \\
+    p_{\alpha}A^{\alpha}&= p_{\alpha}A^{\beta}(\tilde{\omega}^{\alpha} (\vec{e}_{\beta}))
+\end{align*} 
+\begin{equation*}
+    \Rightarrow \tilde{\omega}^{\alpha}(\vec{e}_{\beta}) = \delta^{\alpha}_{\beta}. \label{eq:basis-one-form}
+\end{equation*}
+\begin{proposition}[Dual Bases and Bases]
+    The dual bases vectors, when viewed as functions that have input as a vector, have the property that
+    $$
+        \tilde{\omega}^{\alpha}(\vec{e}_\beta) = \delta^{\alpha}_\beta.
+    $$
+\end{proposition}
+So for a fixed $\alpha$, we can defined the $\alpha$-th one-form by calculating the above sum for each value of $\beta$. In a Minkowski space time, the dual bases are trivial.
+\subsection{Treating the Gradient as a One-Form}
+\label{sec:gradient}
+Suppose we had a particle that was moving in an accelerated trajectory relative to a stationary observer. We can parameterize the events on the world line of this particle through the proper time $\tau$ of an event on the world line. Suppose there was some function $\phi$ that took for an input the proper time, and returned an event corresponding to the location of the particle at that proper time. What is the rate of change of $\phi$ with respect to $\tau$?
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{accelerating_path.png}
+    \caption{{\footnotesize A particle following an accelerated trajectory. The events on this world line are parameterized by the proper time $\tau$ experienced by the particle. The function $\phi$ returns the event for a given value of proper time $\tau$.}}
+    \label{fig:accelerated-path}
+\end{figure}
+As shown in the figure, we expand $\phi(\tau)$ into the different components of $\phi$: This is 
+$$
+\phi(\tau) = \phi(t(\tau), x(\tau), y(\tau), z(\tau)).
+$$
+Apply the chain rule. This gives us 
+% 8\baselineskip}
+\begin{equation}
+    \frac{d\phi}{d\tau} = \frac{\partial \phi}{\partial t}\frac{dt}{d\tau} + \frac{\partial \phi}{\partial x} \frac{d x}{d\tau} + \frac{\partial \phi}{\partial y} \frac{d y}{d\tau}  + \frac{\partial \phi}{\partial z} \frac{d z}{d\tau}.  \label{eqn:directional-derivation}
+\end{equation}
+Recall from chapter 2 that we can expand an infinitesimal line element as 
+$$
+d\vec{x} \xrightarrow[\mathcal{O}]{} (dt, dx, dy, dz)
+$$
+so that $d\vec{x} \cdot d\vec{x} = d\vec{x}\,^{2}=-dt^{2}+dx^{2}+dy^{2}+dz^{2}$. Since  $d\vec{x}$ is time like, we can define the proper time as $d\tau^{2} = -d\vec{x}\,^{2}$. In a MCRF, we will have that 
+$$
+\frac{d\vec{x}\,^{2}}{d\tau^{2}} = \frac{d\vec{x}}{d\tau} \cdot \frac{d\vec{x}}{d\tau} = -1
+$$
+(since $d\vec{x}\,^{2} = -d\tau^{2}$). The only vector with such a property is the time basis vector in the MCRF. However, being the time basis vector of the MCRF is precisely the definition of the four-velocity $\vec{U}$. 
+\begin{remark}
+    If there is a frame $\mathcal{O}$ in which a vector has norm (spacetime interval) equal to $-1$, then that vector is a four velocity, and is the time basis vector for the frame $\mathcal{O}$. 
+\end{remark} 
+This means that 
+$$
+\vec{U} = \frac{d\vec{x}}{d\tau}.
+$$ 
+We can expand $\frac{d\vec{x}}{d\tau}$ as
+$$
+\frac{d\vec{x}}{d\tau} \xrightarrow[\mathcal{O}]{} (\frac{dt}{d\tau}, \frac{dx}{d\tau}, \frac{dy}{d\tau}, \frac{dz}{d\tau})
+$$ 
+which is precisely what we have in the expression for the chain rule (see above). So, 
+$$
+\frac{d\phi}{d\tau} = \tilde{d}\phi(\vec{U})
+$$
+where 
+$$
+\tilde{d} \phi \xrightarrow[\mathcal{O}]{} (\frac{\partial \phi}{\partial t}, \frac{\partial \phi}{\partial x}, \frac{\partial \phi}{\partial y}, \frac{\partial \phi}{\partial z}).
+$$ 
+% 8\baselineskip}
+Remember that $\tilde{d}\phi (\vec{U})$ is the contraction of the vector $\vec{U}$ with the dual vector $\tilde{d}\phi$. This brings us to our definition of the gradient one-form.
+\begin{definition}
+    \label{def:gradient}
+    The gradient of a function is a one-form. If $\phi$ is the function, then the gradient of $\phi$, denoted $\tilde{d}\phi$ is
+    \begin{equation}
+        \tilde{d}\phi \xrightarrow[\mathcal{O}]{} (\frac{\partial \phi}{\partial t}, \frac{\partial \phi}{\partial x}, \frac{\partial \phi}{\partial y}, \frac{\partial \phi}{\partial z}).
+        \label{eq:gradient}
+    \end{equation}
+\end{definition}
+\begin{remark}
+    To associate a gradient to a vector (as is done in elementary vector calculus), one needs a metric. In Euclidean Space, the metric is well defined, and is simple enough to the point that we can treat the gradient not as a one form, but as a proper vector. However, this is not the case in special relativity.
+\end{remark}
+Let us ensure that the gradient does indeed behave (transform) like a one form. But first, a more fundamental question: what does it mean to transform a gradient?
+
+In Elementary vector calculus, we saw that the gradient operator $\nabla$ can be written in different coordinates. In cartesian coordinates, it is the familiar expression we know. However, we can just as well write it in spherical or polar coordinates. This is what it means to transform a gradient: to take the operators that may be written in one way in one coordinate system, and write those some operators differently in a different coordinate system. In the case of relativity, measuring a change in the $x$-component of $\phi$ relative to $\mathcal{O}$ is not the same as measuring the change in the $x$-component of $\phi$ relative to $\mathcal{\bar{O}}$. So the components of the one-form must transform in such a way that this different must be accounted for, while also ensuring that contractions with the same vectors still yield the same results.
+
+Suppose we have two frames: $\mathcal{O}$ and $\mathcal{\bar{O}}$, such that $\mathcal{\bar{O}}$ moves with speed $\boldsymbol{v}$ relative to $\mathcal{O}$. The transformation of the components of the gradient from $\mathcal{O}$ to $\mathcal{\bar{O}}$ follow the transformation of the bases vectors:
+$$
+\tilde{d}\phi_{\bar{\beta}} = \boldsymbol{\Lambda}^{\alpha}_{\bar{\beta}} (-\boldsymbol{v}) \tilde{d}\phi_{\alpha}.
+$$        
+However, by the chain rule, we have that 
+$$
+\tilde{d}\phi_{\bar{\beta}} = \frac{\partial \phi}{\partial x^{\bar{\beta}}} = \frac{\partial \phi}{\partial x^{\alpha}} \frac{\partial x^{\alpha}}{\partial x^{\bar{\beta}}},
+$$
+where $\partial x^{\bar{\beta}}$ denotes the partial derivative with respect to the $\bar{\beta}$ index. So if $\bar{\beta} = 0$, then $\frac{\partial \phi}{\partial x^{\bar{\beta}}} = \frac{\partial \phi}{\partial \overline{t}}$, and so on. So are these two equations the same? The answer is yes! The reason? We use the same Lorentz transform to transform the components $x^{\bar{\beta}}$ and $x^{\alpha}$ as well. Namely,
+$$
+x^{\bar{\beta}} = \boldsymbol{\Lambda}^{\bar{\beta}}_{\alpha}(\boldsymbol{v}) x^{\alpha} \Rightarrow x^{\alpha} = \boldsymbol{\Lambda}^{\alpha}_{\bar{\beta}}(-\boldsymbol{v}) x^{\bar{\beta}}
+$$  
+so that 
+\begin{equation}
+    \frac{x^{\alpha}}{x^{\bar{\beta}}} = \frac{\partial x^{\alpha}}{\partial x^{\bar{\beta}}} = \boldsymbol{\Lambda}^{\alpha}_{\bar{\beta}}(-\boldsymbol{v}). \label{eqn:lorentz-transform-derivative}
+\end{equation}
+The notation Schutz uses is that 
+$$
+\phi_{, \alpha} := \frac{\partial \phi}{\partial x^{\alpha}}
+$$ 
+while I prefer
+$$
+\partial_{\alpha}\phi := \frac{\partial \phi}{\partial x^{\alpha}}.
+$$
+I will (attempt to) stick to Schutz's convention for the rest of the notes. Also, observe that 
+$$
+x^{\alpha}_{, \beta} = \frac{\partial x^{\alpha}}{\partial x^{\beta}} = \delta^{\alpha}_{\beta}
+$$
+and $\tilde{d} \xrightarrow[\mathcal{O}]{} (\frac{\partial}{\partial t}, \ldots, \frac{\partial }{\partial z})$. From the relation for the \hyperref[eq:basis-one-form]{basis one-form}, we have that
+$$
+\tilde{\omega}^{\alpha}(\vec{e}_{\beta}) = \frac{\partial x^{\alpha}}{\partial x^{\beta}}.
+$$
+% 8\baselineskip}
+But $\tilde{\omega}^{\alpha}(\vec{e}_{\beta})$ is simply the $\beta$ component of $\tilde{\omega}^{\alpha}$, while $\frac{\partial x^{\alpha}}{\partial x^{\beta}} = \tilde{d}x^{\alpha}_{\beta}$, so
+$$
+\tilde{\omega}^{\alpha}_{\beta} = \tilde{d}x^{\alpha}_{\beta} \Rightarrow \tilde{\omega}^{\alpha} = \tilde{d}x^{\alpha}.
+$$ 
+This allows us to write the gradient using the \textbf{exterior derivative} notation:
+\begin{equation}
+    \tilde{d}f = \frac{\partial f}{\partial x^{\alpha}}\tilde{d}x^{\alpha}
+\end{equation}
+where $\tilde{d}x^{\alpha}$ takes the place of $\tilde{\omega}^{\alpha}$. 
+
+\subsection{Bilinear Forms and the (0,2) Tensors}
+Like how we looked at the rank $(0,1)$ or $\begin{pmatrix}
+    0 \\ 1
+\end{pmatrix}$ tensors, we look at the rank $(0,2)$ or the $\begin{pmatrix}
+    0 \\ 2
+\end{pmatrix}$ tensors. Mathematically, these form the bilinear forms on a vector space. 
+\begin{definition}
+    Two-forms are tensors $\boldsymbol{T}: V \otimes V \rightarrow \mathbb{F}$: the satisfy the bilinearity property in each of their inputs. 
+\end{definition}
+We have defined the operation $\otimes$ on a vector space $V$. This operation can also be done on individual dual vectors. 
+\begin{definition}
+    The bilinear form $\tilde{p} \otimes \tilde{q}$ is an element in the space of bilinear forms satisfying
+    \begin{equation}
+        (\tilde{p} \otimes \tilde{q})(\vec{A}, \vec{B}) = \tilde{p}(\vec{A}) \tilde{q}(\vec{B}).  
+    \end{equation}
+    The operation $\otimes$ is not commutative. 
+\end{definition}
+\begin{definition}
+    Let $\boldsymbol{f}$ be a rank $(0,2)$ tensor. Then the components of $\boldsymbol{f}$ are defined as 
+    \begin{equation}
+        f_{\alpha\beta} = \boldsymbol{f}(\vec{e}_{\alpha}, \vec{e}_{\beta}).
+    \end{equation}
+\end{definition}
+Suppose we have two vectors $\vec{A}$ and $\vec{B}$ as inputs to the tensor $\boldsymbol{f}$. Then 
+\begin{align*}
+    \boldsymbol{f}(\vec{A}, \vec{B}) &= \boldsymbol{f}(A^{\alpha}\vec{e}_{\alpha}, B^{\beta}\vec{e}_{\beta}) \\
+    &= A^{\alpha}B^{\beta}\boldsymbol{f}(\vec{e}_{\alpha}, \vec{e}_{\beta}) \\
+    &= A^{\alpha}B^{\beta}f_{\alpha\beta}.
+\end{align*}
+We use this to define the basis elements of $\boldsymbol{f}$ (the bases on the space of bilinear forms).
+\begin{align*}
+    \boldsymbol{f}(\vec{A}, \vec{B}) &= (f_{\alpha\beta}\tilde{\omega}^{\alpha\beta})(A^{\mu} \vec{e}_{\mu}, B^{\nu}\vec{e}_{\nu}) \\
+    &= f_{\alpha\beta}A^{\mu}B^{\nu} \tilde{\omega}^{\alpha\beta}(\vec{e}_{\mu}, \vec{e}_{\nu}).
+\end{align*}
+We require that the above expression equal $f_{\alpha\beta}A^{\alpha}B^{\beta}$ i.e. $A^{\alpha}B^{\beta} = A^{\mu}B^{\nu}\tilde{\omega}^{\alpha\beta}(\vec{e}_{\mu}, \vec{e}_{\nu})$. This implies $\tilde{\omega}^{\alpha\beta}(\vec{e}_{\mu}, \vec{e}_{\nu}) = \delta^{\alpha}_{\mu} \delta^{\beta}_{\nu}$. However, $\delta^{\alpha}_{\mu} = \tilde{\omega}^{\alpha}(\vec{e}_{\mu})$ and $\delta^{\beta}_{\nu} = \tilde{\omega}^{\beta}_{\nu}$. Therefore, $\tilde{\omega}^{\alpha\beta}(\vec{e}_{\mu}, \vec{e}_{\nu}) = \tilde{\omega}^{\alpha}(\vec{e}_{\mu}) \tilde{\omega}^{\beta}(\vec{e}_{\nu})$ i.e. $\tilde{\omega}^{\alpha\beta} = \tilde{\omega}^{\alpha} \otimes \tilde{\omega}^{\beta}$. 
+\begin{definition}
+    The basis vectors on the space of bilinear forms are
+    \begin{equation}
+        \tilde{\omega}^{\alpha\beta} = \tilde{\omega}^{\alpha} \otimes \tilde{\omega}^{\beta}.
+    \end{equation}
+\end{definition}
+We now go on to define symmetric and antisymmetric rank $(0,2)$ tensors.
+\begin{definition}
+    \begin{enumerate}
+        \item A symmetric rank $(0,2)$ tensor is a tensor satisfying 
+        \begin{equation}
+            \boldsymbol{f}(\vec{A}, \vec{B}) = \boldsymbol{f}(\vec{B}, \vec{A}).
+        \end{equation}
+        This implies that $f_{\alpha\beta} = f_{\beta\alpha}$.
+        \item An antisymmetric rank $(0,2)$ tensor is a tensory satisfying
+        \begin{equation}
+            \boldsymbol{f}(\vec{A}, \vec{B}) = -\boldsymbol{f}(\vec{B}, \vec{A}).
+        \end{equation}
+        This implies $f_{\alpha\beta} = -f_{\beta\alpha}$.
+    \end{enumerate}
+\end{definition} 
+From any tensor $\boldsymbol{f}$, we can define its symmetric and antisymmetric analogs. The notation Schutz uses for a symmetric tensor construced from $\boldsymbol{f}$ is to use a parantheses in the subscript, and a bracket for an antisymmetric tensor constructed from $\boldsymbol{f}$. These are defined as 
+\begin{align}
+    f_{(\alpha\beta)} = \frac{1}{2}(f_{\alpha\beta} + f_{\beta\alpha}) \\
+    f_{[\alpha\beta]} = \frac{1}{2}(f_{\alpha\beta} - f_{\beta\alpha}).
+\end{align} 
+It is important to note that the metric tensor is symmetric.
+\subsection{Metric as a mapping from Vectors to One-forms}
+Take the standard Minkowski Metric, denoted $\boldsymbol{g}$. This metric provides us a way to map vectors to one-forms. The metric is a function
+$$
+\boldsymbol{g}: V \otimes V \rightarrow \mathbb{R}.
+$$
+So when we provide this function with just one argument, then it behaves like a one-form because the resulting object will still need one more vector to output a real number. In this case, suppose we supply a vector $\vec{A}$ to the metric. Then we define 
+$$
+\tilde{A} := \boldsymbol{g}(\vec{A}, \quad).
+$$
+such that for another vector $\vec{B}$, 
+$$
+\tilde{A}(\vec{B}) = \boldsymbol{g}(\vec{A}, \vec{B}).
+$$
+\begin{definition}
+    For any vector $\vec{A}$, there exists a corresponding one-form $\tilde{A}$ given as 
+    \begin{equation}
+        \tilde{A} = \boldsymbol{g}(\vec{A}, \quad) = \boldsymbol{g}(\quad, \vec{A}).
+    \end{equation}
+    The second equality follows from symmetry of the Metric Tensor. Evaluating $\tilde{A}$ for a specific vector $\vec{B}$ is the same as 
+    \begin{equation}
+        \tilde{A}(\vec{B}) = \boldsymbol{g}(\vec{A}, \vec{B})
+    \end{equation}
+    This map, from $\vec{A}$ to $\tilde{A}$ is called the \textbf{Musical Isomorphism}. 
+\end{definition}
+\begin{extras}
+    \label{sec:musical-iso}
+    The mapping from a vector $\vec{A}$ to its corresponding co-vector $\tilde{A}$ via the metric is called the \textbf{Musical Isomorphism}:
+    \begin{definition}
+        The musical isomorphism is a map
+        \begin{equation}
+            \musFlat{}: V \rightarrow V^{*}, \quad \quad \musFlat{}(\vec{v}) = \boldsymbol{g}(\vec{v}, \quad).
+        \end{equation}
+        The symbol used here is the musical flat symbol $\musFlat{}$, because in music, seeing this symbol means a tone is to be lowered, just like how the indices are to be lowered. The musical isomorphism is actually a map from the tangent bundle to the cotangent bundle of the spacetime manifold:
+        \begin{align*}
+            \musFlat{}: \text{T}M \rightarrow \text{T}^{*}M.
+        \end{align*}
+        with the same definition as above. A (pseudo?)Riemannian metric, such as the Minkowski metric, is the canonical way of transforming from the tangent space to the cotangent space. Usually, vector spaces are isomorphic to their duals, but there is no canonical exhibition of this fact. In spaces where there exists a Riemannian Metric, the isomorphism is canonical (the musical isomorphism).
+    \end{definition}
+\end{extras}
+What are the components of $\tilde{A}$? We know that $A_{\alpha} = \tilde{A}(\vec{e}_{\alpha})$. By the definition, 
+\begin{align}
+    A_{\alpha} &= \boldsymbol{g}(\vec{A}, \vec{e}_{\alpha}) \nonumber \\
+    &= \eta_{\mu\nu}A^{\mu}(\vec{e}_{\alpha})^{\nu} \nonumber\\
+    &= \eta_{\mu\nu}A^{\mu}\delta^{\nu}_{\alpha} \nonumber \\
+    &= \eta_{\mu\alpha}A^{\mu}
+\end{align}
+so the metric $\boldsymbol{g}$ lowers the index of $A^{\mu}$ to $A_{\alpha}$. This expression even allows us to find the components of $\tilde{A}$ w.r.t the components of $\vec{A}$. Suppose we fix $\alpha=0$. Then
+\begin{align*}
+    A_{0} &= \eta_{\mu 0} A^{\mu}  \\
+    &= \begin{pmatrix}
+        -1 & 0 & 0 & 0
+    \end{pmatrix} \cdot \begin{pmatrix}
+        A^{0} \\ A^{1} \\ A^{2} \\ A^{3}
+    \end{pmatrix}   \\
+    &= -A^{0}.
+\end{align*}
+We can do the same, letting $\alpha$ vary from $0$ to $3$. Therefore, 
+\begin{equation}
+    \tilde{A} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+        -A^{0} \\A^{1} \\ A^{2} \\ A^{3}
+    \end{pmatrix}.
+\end{equation}
+In a similar fashion, we can go from dual spaces to the vectors using the inverse of the metric. 
+\begin{definition}
+    To obtain the components of the vector $\vec{A}$ from the covector $\tilde{A}$, we use the inverse of the metric, denoted $\boldsymbol{g}^{-1}$, and its components given by $\eta^{\alpha\beta}$. The inverse metric acts in such a way that 
+    \begin{equation}
+        A^{\alpha} = \eta^{\alpha\beta}A_{\beta}
+    \end{equation}
+\end{definition}
+\begin{extras}
+    The above treatment of the inverse metric is not entirely complete. The metric $\boldsymbol{g}$ is a bilinear form, and the space of bilinear forms form a vector space, and is a more refined group (the group operation here being addition). So there is an inverse bilinear form, denoted $\boldsymbol{h}$ such that 
+    $$
+    \boldsymbol{h} + \boldsymbol{g} = \boldsymbol{g} + \boldsymbol{h} = \boldsymbol{0}
+    $$ 
+    where $\boldsymbol{0}$ is the zero bilinear form: for every two input vectors, the resulting output is $0 \in \mathbb{F}$. However, this is NOT the inverse being addressed above. The inverse addressed above is the inverse of the \textbf{musical isomorphism} \hyperref[sec:musical-iso]{(see musical isomorphism)}. This is denoted
+    $$
+    \musSharp{}: \text{T}^{*}M \rightarrow \text{T}M.
+    $$
+    The inverse is well defined because the matrix representation of $\boldsymbol{g}$ is non-degenerate ($\det \not= 0$). 
+\end{extras}
+\begin{definition}
+    We define the magnitude of one-forms to be the same as the lengths of their vector counter parts:
+    \begin{equation}
+        \tilde{p}^{2} = \vec{p}\,^{2} = \eta_{\alpha\beta} p^{\alpha}p^{\beta}.
+    \end{equation}
+    Written explicitly, this is $\tilde{p}^{2} = -(p^{0})^{2} + (p^{1})^{2} + (p^{2})^{2} + (p^{3})^{2}$.
+\end{definition} 
+\begin{definition}
+    We defined the dot product of two vectors as $A \cdot B = \eta_{\alpha\beta} A^{\alpha}B^{\beta}$. Analagously, we define the inner product of one-forms:
+    \begin{equation}
+        \tilde{p} \cdot \tilde{q} = \eta^{\alpha\beta} p_{\alpha}q_{\beta}.
+    \end{equation}
+    Explicitly, this is 
+    $$
+    \tilde{p} \cdot \tilde{q} = -(p^{0} q^{0}) + (p^{1}q^{1}) + (p^{2} q^{2}) + (p^{3}q^{3}).
+    $$
+\end{definition}
+\subsection{Rank $(m, n)$ tensors}
+\label{sec:generic_tensors}
+We discussed the index lowering of a vector through the metric and the \hyperref[sec:musical-iso]{musical isomorphism}. The metric provided us a way of mapping vectors to one-forms. This is the canonical map. Likewise, the inverse metric (the inverse of the musical isomorphism) provides a way to map one-forms to vectors. With this, we can regard vectors to be functions of one-forms, like how one-forms were functions on vectors. 
+\begin{definition}
+    A rank $(1,0)$ tensor is simply a vector. It's actions on one-forms are defined as 
+    $$
+    \vec{V}(\tilde{p}) = \tilde{p}(\vec{V}) = \boldsymbol{g}(\vec{p}, \vec{V}) = p_{\alpha}V^{\alpha}.
+    $$
+    We extend this to define the \textbf{rank $\boldsymbol{(m,n)}$ tensor}:
+    A rank $(m, n)$ tensor is a linear mapping from the vector space of $m$ dual vectors and $n$ vectors that's linear in each of its arguments.
+    \begin{equation}
+        \boldsymbol{T}: \underbrace{V \otimes V \otimes V \ldots \otimes V}_{N \text{ times}} \otimes \underbrace{ V^{*} \otimes \ldots \otimes  V^{*}}_{M \text{ times}} \rightarrow \mathbb{F}
+    \end{equation}
+    There will be $m$ superscripts and $n$ subscripts to denote the components of this tensor.
+\end{definition}  
+\subsection{Index Raising and Lowering}
+The metric provided a way to convert a vector into a one-form via the musical isomorphism. Likewise, the inverse metric provided a way to convert a one-form into a vector. This can be done to arbitrary tensors. The metric serves as a way to convert a rank $(m, n)$ tensor into a rank $(m-1, n+1)$ tensor. Likewise, the inverse metric serves as a way to convert a rank $(m, n)$ tensor to a rank $(m+1, n-1)$ tensor. Let $\boldsymbol{R}$ be a rank $(1,2)$ tensor. We do index raising and lowering on $\boldsymbol{R}$:
+\begin{align}
+    R^{\alpha\beta}{}_{\gamma} &= \eta^{\beta \nu}R^{\alpha}{}_{\nu\gamma} \quad \quad \text{A rank} (2,1) \text{tensor.} \\
+    R^{\alpha}{}_{\beta}{}^{\gamma} &= \eta^{\mu\gamma}R^{\alpha}{}_{\beta\mu} \quad \quad \text{A (different!) rank} (2,1) \text{tensor} \\
+    R_{\alpha\beta\gamma} &= \eta_{\alpha\mu}R^{\mu}{}_{\beta\gamma} \quad \quad \text{A rank} (3,0) \text{tensor} \nonumber
+\end{align}
+\begin{remark}
+    The spacing on the indices of $\boldsymbol{R}$ is meant to indicate which `slot' comes first. So the two lower indices, which are spaced out after the upper index, indicate that these slots comes `after' the upper index. 
+\end{remark}
+How are equations (25) and (26) different? The tensor $\boldsymbol{R}$ is a multilinear map 
+$$
+\boldsymbol{R}: V^{*} \otimes V \otimes V \rightarrow \mathbb{F}.
+$$
+By applying the metric on the second ``slot'' of the tensor $\boldsymbol{R}$, we convert the tensor $\boldsymbol{R}: V^{*} \otimes V \otimes V \rightarrow \mathbb{F}$ to the tensor
+$$
+\boldsymbol{R}': V^{*} \otimes V^{*} \otimes V \rightarrow \mathbb{F}.
+$$
+By applying it to the third ``slot'', the tensor is converted to 
+$$
+\boldsymbol{R}^{\circ}: V^{*} \otimes V^{*} \otimes V^{*} \rightarrow \mathbb{F}.
+$$
+So there is a fundamental difference between the objects $\boldsymbol{R}'$ and the object $\boldsymbol{R}^{\circ}$ and there is no reason for them to be equal, since they are different objects.
+\subsection{Differentiation of Tensors}
+\label{sec:differentiating_tensors}
+When understanding the \hyperref[sec:gradient]{gradient} of a function, we treated a function $\phi$ as taking points on the manifold as inputs, and returning a scalar. In this way, $\phi$ was a \textit{scalar field}. Analagously, we can treat $\tau$ as some parameter that labels some point on the manifold, and a \textit{tensor field} as a function that assigns a tensor to that point. 
+\begin{definition}
+    A scalar field is a function $\phi: M \rightarrow \mathbb{R}$ that assigns to points on the manifold $M$ to some scalar $\mathbb{R}$. If we want $\phi$ to remain coordinate independent, $\phi$ would return the spacetime interval of a point on the manifold $M$.
+    
+    A tensor field of rank $(m, n)$ is a function $\boldsymbol{T}: M \rightarrow T_{p}^{*}M^{\otimes n} \otimes  T_{p}(M)^{\otimes  m}$ that assigns to each point on the manifold a tensor of rank $(m, n)$. 
+\end{definition}
+How was the function $\phi$ that we defined \hyperref[sec:gradient]{earlier} a scalar field? In our characterization of $\phi$, we treated $\phi$ as having proper time as input, and we left the output ambiguous. However, we glossed over a detail that the $\tau$ parameter \textit{characterized a worldline}. So there was a hidden function 
+$$
+\gamma: \mathbb{R} \rightarrow M
+$$
+that, for some value of proper-time, returned a point on the manifold. $\phi$ then acted on this point on the worldline to return a real number making $\phi$ a scalar field. We simply assigned coordiantes to the point $M$ on the manifold, and since these points on the manifold depended on the parameter of $\tau$, we could take a gradient. 
+
+Now, suppose that there was a function 
+$$
+\gamma: \mathbb{R} \rightarrow M
+$$
+that parameterized some world line. Take $\boldsymbol{T}$ a tensor field that assigns a rank $(1,1)$ tensor to points on the worldline:
+$$
+\boldsymbol{T} \circ \gamma: \mathbb{R} \rightarrow T_{p}^{*}M^{\otimes n} \otimes  T_{p}M^{\otimes m}.
+$$
+The points on the manifold can be assigned coordinates, so that $p = (t, x, y, z)$ in some coordinate system. Since $p$ is characterized by some worldline, we can write $p(\tau) = (t(\tau), x(\tau), y(\tau), z(\tau))$, where $\tau$ is the proper time of each event on the worldline. To this point $p$, the tensor field $\boldsymbol{T}$ assigns a rank $(m,n)$ tensor. So $\boldsymbol{T}$ depends implicitly on the parameter $\tau$, and we are allowed to take a derivative with respect to $\tau$. Suppose for example, that $\boldsymbol{T}$ is a rank $(1,1)$ tensor field. Then
+$$
+\boldsymbol{T}(\gamma(\tau)) = T^{\alpha}{}_{\beta}(\gamma(\tau))(\vec{e}_{\alpha} \otimes \tilde{\omega}^{\beta})
+$$
+where $\gamma(\tau)$ is simply a point on the manifold. Assigning some coordinates to this point, we can write
+$$
+\boldsymbol{T}(\gamma(\tau)) = T^{\alpha}{}_{\beta}(t(\tau), x(\tau), y(\tau), z(\tau)) (\vec{e}_{\alpha} \otimes \tilde{\omega}^{\beta})
+$$
+(because the bases vectors are fixed and do not have dependence on $\tau$, otherwise $\tau$ would correspond to a coordinate transformation which is not what we are doing here). So we differentiate:
+\begin{align*}
+    \frac{d \boldsymbol{T}}{d \tau} &= \frac{d T^{\alpha}{}_{\beta}}{dx ^{\mu}} \frac{dx ^{\mu}}{d\tau} (\vec{e}_{\alpha} \otimes \tilde{\omega}^{\beta}) \\
+    &= d T^{\alpha}{}_{\beta, \mu} U^{\mu}(\vec{e}_{\alpha} \otimes \tilde{\omega}^{\beta})
+\end{align*}
+where we use Schutz's notation for derivatives, while $\frac{dx ^{\mu}}{d \tau} = U^{\mu}$ is the definition of the $\mu$ component of the four-velocity $\vec{U}$. With this, we define the \textit{gradient} operator. So here, the gradient of $\boldsymbol{T}$ a rank (1,1) tensor field is a rank $(1,2)$ tensor field.
+\begin{definition}[Gradient Operator]
+    The Gradient of a tensor $\boldsymbol{T}$ of rank $(m,n)$ is a rank $(m, n + 1)$, whose components are given as
+    \begin{equation}
+        (\nabla \boldsymbol{T})^{\alpha_{1}\alpha_{2}\ldots\alpha_{m}}{}_{\beta_{1}\beta_{2}\ldots\beta_{n} \gamma} = \frac{\partial (T^{\alpha_{1}\alpha_{2}\ldots\alpha_{M}}{}_{\beta_{1}\beta_{2}\ldots\beta_{n}})}{\partial x^{\gamma}}.
+    \end{equation}
+    The differential operator $\tilde{d}$ is the gradient operator for scalar fields.
+\end{definition}
+\subsection{Problems \& Exercises}
+\begin{problem}[Schutz 3.3]
+    \begin{enumerate}[label=\alph*)]
+        \item Prove, by writing out all the terms explicitly, that
+        $$
+            \tilde{p}(A^{\alpha}\vec{e}_\alpha) = A^{\alpha} \tilde{p}(\vec{e}_\alpha)
+        $$
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Write $\tilde{p} = p_{\beta} \tilde{\omega}^{\beta}$, so that the expression becomes
+        \begin{align*}
+            \tilde{p}(\vec{A}) &= p_{\beta}\tilde{\omega}^{\beta}(A^{\alpha}\vec{e}_\alpha) \\
+            &= A^{\alpha}p_{\beta} \tilde{\omega}^{\beta}(\vec{e}_\alpha) \\
+            &= A^{\alpha} p_{\beta} \delta^{\beta}_\alpha \\
+            &= A^{\alpha} p_{\alpha} \\
+            &= A^{\alpha}\tilde{p}(\vec{e}_{\alpha})
+        \end{align*}
+        as desired
+    \end{enumerate}
+\end{solution}
+\begin{problem}[Schutz 3.5]
+    Justify each step from Eq 3.10a to Eq 3.10d
+\end{problem}
+\begin{solution}
+    The steps of the equation, as written in Schutz, are as follows:
+    \begin{align}
+        A^{\bar{\alpha}}p_{\bar{\alpha}} &= (\Lambda^{\bar{\alpha}}_{\beta}\,A^{\beta})(\Lambda^{\mu}_{\bar{\alpha}}\,p_{\mu}) \tag{3.10a} \\
+        &= \Lambda^{\mu}_{\bar{\alpha}} \Lambda^{\bar{\alpha}}_{\beta} A^{\beta} p_{\mu} \tag{3.10b} \\
+        &= \delta^{\mu}_\beta A^{\beta} p_{\mu} \tag{3.10c}\\
+        &= A^{\beta}p_{\beta}. \tag{3.10d}
+    \end{align}
+    Throughout these equations, Schutz suppresses some of the important points that need to be highlighted in this work. The placement of the index as a subscript in the component of the one-form emphasizes that the component of the one-form and the basis vectors $\vec{e}_{\nu}$ transform in the same way. So suppose we have some Lorentz transform, denoted $\Lambda^{\bar{\gamma}}_\upsilon$ that denotes a transformation of the \textit{vector components} from the unbarred frame to the barred frame. So the basis vectors follow the \textit{inverse} transform (also from the unbarred frame to the barred frame), which I will denote as $(\Lambda^{\bar{\gamma}}_\upsilon)^{-1}$. Also, the one-form components transform like basis vectors because
+    \begin{align*}
+        p_{\bar{\beta}} &= \tilde{p}(\vec{e}_{\bar{\beta}}) \\
+        &= \tilde{p}(\Lambda^{\alpha}_{\bar{\beta}} \vec{e}_\alpha) \\
+        &= \Lambda^{\alpha}_{\bar{\beta}} \, \tilde{p}(\vec{e}_\alpha) \\
+        &= \Lambda^{\alpha}_{\bar{\beta}} \, p_{\alpha}.
+    \end{align*}
+    So what equation 3.10a is really saying is written as follows
+    $$
+        A^{\bar{\alpha}}p_{\bar{\alpha}} = (\Lambda^{\bar{\alpha}}_{\beta}\, A^{\beta})(\Lambda^{\bar{\alpha}}_{\mu})^{-1} p_{\mu}
+    $$
+    The components of each of the tensors are just numbers, which we can use to rewrite 3.10a to get 3.10b:
+    $$
+        A^{\bar{\alpha}}p_{\bar{\alpha}} = \Lambda^{\bar{\alpha}}_{\beta} (\Lambda^{\bar{\alpha}}_{\mu})^{-1} A^{\beta}p_{\mu}.
+    $$
+    Now, the tensors are inverses of each other. The inverse tensor would also swap the indices, so we would get 3.10c
+    $$
+        A^{\bar{\alpha}}p_{\bar{\alpha}} = \delta^{\mu}_\beta A^{\beta}p_{\mu}.
+    $$
+    The delta tensor only ``fires" when $\mu = \beta$, so we simply substitute $\beta$ for $\mu$:
+    $$
+        A^{\bar{\alpha}}p_{\bar{\alpha}} = A^{\beta}p_{\beta}.
+    $$
+    This shows that the contraction of a vector with a one-form is coordinate independent.
+
+    (Alternatively, one can also suppose that the barred frame is travelling at a velocity $\boldsymbol{v}$ to write the Lorentz transform and its inverse as $\boldsymbol{\Lambda}^{\bar{\alpha}}_{\beta}(\boldsymbol{v})$ and $\boldsymbol{\Lambda}^{\beta}_{\bar{\alpha}}(-\boldsymbol{v})$, which yields the same result. This is probably not as general because not every Lorentz Transform can be written as simply a velocity boost. The idea, however, holds.)
+\end{solution}
+\begin{problem}[Schutz 3.6]
+    Consider the basis $\{\vec{e}_\alpha\}$ of a frame $\mathcal{O}$ and the basis 
+    $
+    \begin{pmatrix}
+        \tilde{\lambda}^{0} & \tilde{\lambda}^{1} & \tilde{\lambda}^{2} & \tilde{\lambda}^{3}
+    \end{pmatrix}
+    $
+    for the space of one-forms, given as 
+    \begin{align*}
+        \tilde{\lambda}^{0} &\xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+            1 & 1 & 0 & 0
+        \end{pmatrix} \\
+        \tilde{\lambda}^{1} &\xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+            1 & -1 & 0 & 0
+        \end{pmatrix} \\
+        \tilde{\lambda}^{2} &\xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+            0 & 0 & 1 & -1
+        \end{pmatrix} \\
+        \tilde{\lambda}^{3} & \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+            0 & 0 & 1 & 1
+        \end{pmatrix}
+    \end{align*}
+    \begin{enumerate}[label=\alph*)]
+        \item Show that $\{\tilde{\lambda}^{\alpha}\}$ is not the basis dual to $\{\vec{e}_{\alpha}\}$
+        \item Show that $\tilde{p} \not= \tilde{p}(\vec{e}_\alpha) \tilde{\lambda}^{\alpha}$
+        \item Let $\tilde{p} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+            1 & 1 & 1 & 1
+        \end{pmatrix}$. Find numbers $l_{\alpha}$ such that
+        $$
+            \tilde{p} = l_{\alpha} \tilde{\lambda}^{\alpha}.
+        $$
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item For the basis to be dual, we require that
+        $$
+            \tilde{\omega}^{\alpha}(\vec{e}_\beta) = \delta^{\alpha}_\beta.
+        $$
+        However, one can clearly see that 
+        $$
+            \tilde{\lambda}^{0}(\vec{e}_{1}) = 1 \cdot 0 + 1 \cdot 1 + 0 + 0 = 1 \not= \delta^{0}_{1}
+        $$
+        so that the basis specified in the question is not dual to $\{\vec{e}_\alpha\}$
+        \item Suppose FToC that $\tilde{p} = \tilde{p}(\vec{e}_{\alpha})\tilde{\omega}^{\alpha} = \tilde{p}(\vec{e}_\alpha)\tilde{\lambda}^{\alpha}$ so that 
+        $$
+            \tilde{p}(\vec{e}_\alpha)(\tilde{\omega}^{\alpha} - \tilde{\lambda}^{\alpha}) = 0
+        $$
+        (since both representations are equal, I subtract one expression from the other to get the above equality). Since $\tilde{p}$ is an arbitrary one-form, we must have that
+        $$
+            \tilde{\omega}^{\alpha} = \tilde{\lambda}^{\alpha}
+        $$
+        which is obviously not true. So our assumption must be false.
+        \item We look for coefficients $\alpha, \, \beta, \, \gamma, \, \varepsilon$ such that
+        $$
+            \begin{pmatrix}
+                \alpha + \beta \\ \alpha - \beta \\ \gamma + \varepsilon \\ \varepsilon - \gamma
+            \end{pmatrix} = \begin{pmatrix}
+                1 \\ 1 \\ 1 \\ 1
+            \end{pmatrix}
+        $$
+        so we see that $\alpha = 1, \, \beta = 0, \, \gamma = 0, \, \varepsilon = 1$.
+    \end{enumerate}
+\end{solution}
+\begin{problem}[Schutz 3.10]
+    \begin{enumerate}[label=\alph*)]
+        \item Given a frame $\mathcal{O}$ whose coordinates are $\{x^{\alpha}\}$, show that 
+        $$
+            \frac{\partial x^{\alpha}}{\partial x^{\beta}} = \delta^{\alpha}_{\beta}
+        $$
+        \item For any two frames, we have that 
+        $$
+            \frac{\partial x^{\beta}}{\partial x^{\bar{\alpha}}} = \boldsymbol{\Lambda}^{\beta}_{\bar{\alpha}}.
+        $$
+        Show that parts (a) and the above equation imply $\boldsymbol{\Lambda}^{\beta}_{\bar{\alpha}}\boldsymbol{\Lambda}^{\bar{\alpha}}_{\mu} = \delta^{\beta}_\mu$.
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item This is just trivial.
+        \item First, let us prove that 
+        $$
+            \frac{\partial x^{\beta}}{\partial x^{\bar{\alpha}}} = {\Lambda}^{\beta}_{\bar{\alpha}}.
+        $$
+        (I'm here after dropping the bold greek letters: the unbolded ones I have realized look better. Apologies.)
+        First, we write 
+        $$
+            x^{\beta} = {\Lambda}^{\beta}_{\bar{\alpha}}\,x^{\bar{\alpha}},
+        $$
+        which implies
+        $$
+            \frac{x^{\beta}}{x^{\bar{\alpha}}} = {\Lambda}^{\beta}_{\bar{\alpha}}.
+        $$
+        Since this is just a coordinate transform, it remains constant as you vary $x^{\bar{\alpha}}$ (not the value of $\alpha$ itself, but the coordinate of $x^{\bar{\alpha}}$), which implies that
+        $$
+            \frac{\partial x^{\beta}}{\partial x^{\bar{\alpha}}} = {\Lambda}^{\beta}_{\bar{\alpha}}\,.
+        $$
+        So in this case, placing the barred indices on the bottom (as a subscript) implies that this is the \textit{inverse} Lorentz transform: the transform that gets you the components of the vector in the lab frame given the components of a vector in the moving frame (relative to the lab frame). 
+        First, we note that, from part (a), 
+        $$
+            \frac{\partial x^{\beta}}{\partial x^{\mu}} = \delta^{\beta}_\mu.
+        $$
+        But by the chain rule,
+        $$
+            \frac{\partial x^{\beta}}{\partial x^{\mu}} = \frac{\partial x^{\beta}}{\partial x^{\bar{\alpha}}} \frac{\partial x^{\bar{\alpha}}}{\partial x^{\mu}} = {\Lambda}^{\beta}_{\bar{\alpha}} \, {\Lambda}^{\bar{\alpha}}_{\mu},
+        $$
+        which implies
+        $$
+            \delta^{\beta}_\mu = {\Lambda}^{\beta}_{\bar{\alpha}} \, {\Lambda}^{\bar{\alpha}}_{\mu}
+        $$
+        as desired (in this case, the Lorentz Transform ${\Lambda}^{\bar{\alpha}}_{\mu}$ is the forward transformation: the transformation giving you the vector components of in the moving frame from the lab frame).
+    \end{enumerate}
+\end{solution}
+\begin{problem}
+    Use the Schutz notation for derivatives to rewrite equations \hyperref[eqn:directional-derivation]{(6)}, \hyperref[def:gradient]{(7)} and \hyperref[eqn:lorentz-transform-derivative]{(8)} 
+\end{problem}
+\begin{solution}
+    For a function $\phi(\gamma(\tau)) = \phi([t(\tau), x(\tau), y(\tau), z(\tau)])$, we have that
+    $$
+        \phi_{, \tau} = \phi_{, t} \, t_{, \tau} + \phi_{,x} \, x_{, \tau} + \phi_{, y} \, y_{, \tau} + \phi_{, z} \, z_{, \tau},
+    $$
+    which, in index notation, is simply
+    $$
+        \phi_{, \tau} = \phi_{, \alpha} \, x^{\alpha}_{, \tau} = \phi_{, \alpha} \, U^{\alpha}.
+    $$
+    This is the re-expression of equation (6). We re-express equation (7) as 
+    $$
+        \tilde{d} \phi \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+            \phi_{, t} & \phi_{, x} & \phi_{, y} & \phi_{, z}
+        \end{pmatrix} = \phi_{, \alpha}
+    $$
+    and equation (8) as 
+    $$
+        (x^{\alpha})_{, \, \bar{\beta}} = \Lambda^{\alpha}_{\bar{\beta}}.
+    $$
+\end{solution}
+\begin{problem}[Schutz 3.14]
+    Let $\tilde{p} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+        1 & 1 & 0 & 0
+    \end{pmatrix}$ and let $\tilde{q} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+        -1 & 0 & 1 & 0
+    \end{pmatrix}$ be two one-forms. Prove, by taking two vectors as arguments, that $\tilde{p} \otimes \tilde{q} \not= \tilde{q} \otimes \tilde{p}$. Find the components of $\tilde{p} \otimes  \tilde{q}$. Find the symmetric and antisymmetric parts of $\tilde{p} \otimes \tilde{q}$.
+\end{problem}
+\begin{solution}
+    I omit the part that asks to show the tensor product failing to be commutative. We find the components of $\tilde{p} \otimes \tilde{q} = r_{ab} \, \tilde{\omega}^{\alpha} \otimes \tilde{\omega}^{\beta}$:
+    \begin{align*}
+        r_{00}&=(\tilde{p} \otimes \tilde{q})(\vec{e}_0, \vec{e}_0) = \tilde{p}(\vec{e}_0) \tilde{q}(\vec{e}_0) = 1 \cdot -1 = -1 \\
+        r_{10}&=(\tilde{p} \otimes \tilde{q})(\vec{e}_{1}, \vec{e}_0) = \tilde{p}(\vec{e}_{1}) \tilde{q}(\vec{e}_0) = 1 \cdot -1 = -1 \\
+        r_{20}&=(\tilde{p} \otimes \tilde{q})(\vec{e}_{2}, \vec{e}_0) = \tilde{p}(\vec{e}_{2}) \tilde{q}(\vec{e}_0) = 0 \cdot -1 = 0 \\
+        r_{30}&=(\tilde{p} \otimes \tilde{q})(\vec{e}_{3}, \vec{e}_0) = \tilde{p}(\vec{e}_{3}) \tilde{q}(\vec{e}_0) = 0 \cdot -1 = 0
+    \end{align*}
+    and we can fill out the rest of the components similarly. Since $\tilde{q}_{1} = 0$, $r_{\alpha1} = 0$ for all $\alpha$. Similarly, all $r_{2\beta}$, $r_{3\beta}$ and $r_{\alpha_{3}}$ are 0. So we can represent $\tilde{p} \otimes \tilde{q}$ as
+    $$
+        \tilde{p} \otimes \tilde{q} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+            - 1 & 0 & 1 & 0\\ -1 & 0 & 1 & 0\\ 0 & 0 & 0 & 0\\ 0 & 0 & 0 & 0
+        \end{pmatrix}.
+    $$
+    Now, we find the symmetric part of the $\tilde{p} \otimes \tilde{q}$ as
+    $$
+        (\tilde{p} \otimes \tilde{q})_{(\alpha\beta)} = \frac{1}{2}((\tilde{p} \otimes \tilde{q})_{\alpha\beta} + (\tilde{p} \otimes \tilde{q})_{\beta\alpha})
+    $$
+    which is 
+    $$
+        (\tilde{p} \otimes  \tilde{q})_{(\alpha\beta)} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+            -1 & -\frac{1}{2} & \frac{1}{2} & 0 \\
+            -\frac{1}{2} & 0 & \frac{1}{2} & 0 \\
+            \frac{1}{2} & \frac{1}{2} & 0 & 0 \\
+            0 & 0 & 0 & 0
+        \end{pmatrix}
+    $$
+\end{solution}
+\begin{problem}[Schutz 3.17]
+    \begin{enumerate}[label=\alph*)]
+        \item Suppose that $\boldsymbol{h}$ is a $(0,2)$ tensor with the property that, for \textit{any} two vectors $\vec{A}$ and $\vec{B}$ (where $\vec{B} \not= 0$), 
+        $$
+            \boldsymbol{h}( \, , \vec{A}) = \alpha \boldsymbol{h}(\, , \vec{B})    
+        $$
+        where $\alpha$ is a number which may depend on $\vec{A}$ and $\vec{B}$. Show that there exist one-forms $\tilde{p}$ and $\tilde{q}$ such that
+        $$
+        \boldsymbol{h} = \tilde{p} \otimes  \tilde{q}
+        $$
+        \item Suppose that $\boldsymbol{T}$ is a $(1,1)$ tensor, $\tilde{\omega}$ a one-form, $\vec{v}$ a vector, and $\boldsymbol{T}(\tilde{\omega}, \vec{v})$ if the value of $\boldsymbol{T}$ on $\tilde{\omega}$ and $\vec{v}$. Prove that $\boldsymbol{T}(\, ; \vec{v})$ is a vector and $\boldsymbol{T}(\tilde{\omega}; \, )$ is a one-form i.e. a $(1,1)$ tensor provides a map of vectors to vectors and one-forms to one-forms.
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Since $\alpha$ is a number that might depend on the vectors $\vec{A}$ and $\vec{B}$, we look to solve for what $\alpha$ might be. Consider the vector $\vec{x} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+            1 & 0 & 0 & 0
+        \end{pmatrix}$ as the input to the first ``slot'' of the tensor $\boldsymbol{h}$. Then
+        $$
+            \boldsymbol{h}(\vec{x}, \vec{A}) = \alpha \, \boldsymbol{h}(\vec{x}, \vec{B})
+        $$
+        for \textit{any} two vectors $\vec{A}$ and $\vec{B}$. In index notation, this sum is 
+        $$
+            h_{\mu\nu}x^{\mu}A^{\nu} = \alpha\,h_{\mu\nu} x^{\mu}B^{\nu}.
+        $$
+        Since $\vec{x} = \vec{e}_0$, we have that the sum reduces to
+        $$
+            h_{0\nu}(A^{\nu} - \alpha B^{\nu}) = 0.
+        $$
+        Call $\tilde{q} := h_{0\nu}$. So that the sum becomes 
+        $$
+            q_{\nu}(A^{\nu} - \alpha B^{\nu}) = 0.
+        $$
+        This \hr{\text{DOES NOT}} imply that 
+        $$
+            A^{\nu} - \alpha B^{\nu} = 0.
+        $$
+        as this is a vector equation (an equation component-by-component). However, since we are contracting a one-form with a vector, we actually have a scalar equation instead of a vector equation. 
+        \begin{align*}
+            q_{\nu}A^{\nu} - \alpha \, q_{\nu}B^{\nu} &= 0 \\
+            \alpha = \frac{q_{\nu}A^{\nu}}{q_{\nu}B^{\nu}} &= \frac{\tilde{q}(\vec{A})}{\tilde{q}(\vec{B})}
+        \end{align*}
+
+        Now consider the tensor $\boldsymbol{h}$ with inputs $\vec{y} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+            1 & 1 & 0 & 0
+        \end{pmatrix}$ and two arbitrary vectors $\vec{A}$ and $\vec{B}$. This would imply
+        $$
+            h_{0\nu}A^{\nu} + h_{1\nu}A^{\nu} = \alpha\,(h_{0\nu}B^{\nu} + h_{1\nu}B^{\nu}).
+        $$
+        But $\alpha = (h_{0\nu}A^{\nu}) / (h_{0\nu}B^{\nu})$, so 
+        $$
+            h_{1\nu}A^{\nu} = \alpha \, h_{1\nu}B^{\nu}
+        $$
+        \item So $\boldsymbol{T}: V^{*} \otimes V \rightarrow \mathbb{F}$. In components, this is 
+        $$
+            \boldsymbol{T} = T^{\mu}_\nu \, \vec{e}_\mu \otimes \tilde{\omega}^{\nu}.
+        $$
+        So $\boldsymbol{T}(\, ; \vec{v})$ for some arbitrary vector $\vec{v}$ can be written as
+        \begin{align*}
+            \boldsymbol{T}(\, ; \vec{v}) &= (T^{\mu}_\nu\, \vec{e}_\mu \otimes \tilde{\omega}^{\nu})(V^{\beta}\vec{e}_\beta) \\
+            &= T^{\mu}_{\nu}V^{\beta} \vec{e}_\mu \otimes \tilde{\omega}^{\nu}(\vec{e}_\beta) \\
+            &= T^{\mu}_\nu V^{\nu} \vec{e}_\mu
+        \end{align*}
+        which is a vector, as each of $T_{\nu}V^{\nu}$ is a scalar, and there are four such scalars, corresponding to the four such $\mu$ values. Similarly (where $\tilde{p}$ is the one-form as opposed to $\tilde{\omega}$), 
+        \begin{align*}
+            \boldsymbol{T}(\tilde{p}; \, ) &= T^{\mu}_\nu (\vec{e}_\mu(p_{\beta}\tilde{\omega}^{\beta})) \otimes \tilde{\omega}^{\nu} \\
+            &= T^{\mu}_\nu p_{\beta} \vec{e}_\mu(\tilde{\omega}^{\beta}) \tilde{\omega}^{\nu} \\
+            &= T^{\mu}_\nu p_{\mu} \tilde{\omega}^{\nu}
+        \end{align*}
+        which is a one-form.
+    \end{enumerate}
+\end{solution}
+\begin{problem}[Schutz 3.18]
+    \begin{enumerate}[label=\alph*)]
+        \item Find the one-forms mapped by the metric tensor from the vectors
+        \begin{align*}
+            \vec{A} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                1 & 0 & -1 & 0
+            \end{pmatrix} & \quad \vec{B} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                0 & 1 & 1 & 0
+            \end{pmatrix} \\
+            \vec{C} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                -1 & 0 & -1 & 0
+            \end{pmatrix} & \quad \vec{D} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                0 & 0 & 1 & 1
+            \end{pmatrix}
+        \end{align*}
+        \item Find the vectors mapped by the inverse of the metric tensor from the one-forms
+        \begin{align*}
+            \tilde{p} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                3 & 0 & -1 & -1
+            \end{pmatrix}, &\quad \tilde{q} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                1 & -1 & 1 & 1
+            \end{pmatrix} \\
+            \tilde{r} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                0 & -5 & -1 & 0
+            \end{pmatrix}, &\quad \tilde{s} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                -2 & 1 & 0 & 0
+            \end{pmatrix}
+        \end{align*}
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item The general mapping of vectors to their associated one-forms via the metric is given as
+        $$
+            A_{\alpha} = g_{\alpha\beta} A^{\beta}.
+        $$
+        So $A_{0}$ is 
+        \begin{align*}
+            A_{0} &= g_{0\beta}A^{\beta}  \\
+            &= \begin{pmatrix}
+                \rowcolor{red!30} 1 & & & \\ & 1 \\ & & 1 \\ & & & 1
+            \end{pmatrix}\begin{pmatrix}
+                1 \\ 0 \\ -1 \\ 0
+            \end{pmatrix} \\
+            &= \begin{pmatrix}
+                -1 & 0 & 0 & 0
+            \end{pmatrix} \begin{pmatrix}
+                1 \\ 0 \\ -1 \\ 0
+            \end{pmatrix} \\
+            &= -1
+        \end{align*}
+        So all the components remain the same, except for the 0th index, which experiences a change in sign. Therefore,
+        \begin{align*}
+            \tilde{A} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                -1 & 0 & -1 & 0
+            \end{pmatrix} &\quad \tilde{B} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                0 & 1 & 1 & 0
+            \end{pmatrix} \\
+            \tilde{C} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                1 & 0 & -1 & 0
+            \end{pmatrix} &\quad \tilde{D} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                0 & 0 & 1 & 1
+            \end{pmatrix}
+        \end{align*}
+        \item Similar to above, we write
+        $$
+            p^{\alpha} = g^{\alpha\beta}p_{\beta}
+        $$
+        where $g^{\alpha\beta}$ is the ``matrix inverse'' of the standard metric (this works atleast in Minkowski spacetime). Since the matrix is symmetric and has determinant equal to $-1$, it is its own inverse. So similar to the case of the vectors, the one-forms also pick up a sign change in the 0th components when experiencing index raising.
+    \end{enumerate}
+\end{solution}
+\begin{problem}[Schutz 3.20]
+    In Euclidean three-space in Cartesian coordinates, one does not normally distinguish
+    between vectors and one-forms, because their components transform identically. Prove this in two steps.
+    \begin{enumerate}[label=\alph*)]
+        \item Show that
+        $$
+            A^{\bar{\alpha}} = \Lambda^{\bar{\alpha}}_{\beta} \, A^{\beta}
+        $$
+        and 
+        $$
+            P_{\bar{\beta}} = \Lambda^{\alpha}_{\bar{\beta}}P_{\alpha}
+        $$
+        are the same if the matrix $\{\Lambda^{\bar{\alpha}}_{\beta}\}$ equals the transpose of its inverse. Such a matrix is said to be \textit{orthogonal }.
+        \item The metric of such a space has components $\{\delta_{ij}: i, \, j = 1, 2, 3\}$. Prove that a transformation from one Cartesian coordinate system to another must obey
+        $$
+            \delta_{\,\overline{ij}} = \Lambda^{k}_{\bar{i}} \Lambda^{\ell}_{\bar{j}} \delta_{k\ell}
+        $$
+        and that this implies that $\{\Lambda^{k}_{\bar{i}}\}$ is an orthogonal matrix. See Exercise 3.32 for the analog of this in SR.
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item We know that for a tensor / matrix $\Lambda$, a vector transforms as 
+        $$
+            \vec{A}' = \Lambda \vec{A}.
+        $$
+        Suppose we have an arbitrary dual vector / one-form $\tilde{P}$. Then the contraction of $\tilde{P}$ with $\vec{A}$ and a contraction of $\tilde{P}'$ with $\vec{A}'$ should be equal:
+        $$
+            \tilde{P}(\vec{A}) = \tilde{P}'(\vec{A}').
+        $$
+        In component form, this is
+        \begin{align*}
+            P_{\alpha}A^{\alpha} &= P_{\alpha'} A^{\alpha'} \\
+            P_{\alpha}A^{\alpha} &= (\Lambda_{\alpha'}^{\mu}P_{\mu}) \, \Lambda^{\alpha'}_\beta A^{\beta}
+        \end{align*}
+        The transformations $\Lambda^{\mu}_{\alpha'}$ and $\Lambda^{\alpha'}_\beta$ is the same if and only if $\Lambda^{-1} = \Lambda^{\text{T}}$ i.e. $\Lambda$ orthogonal. This is because if $\vec{A}' = \Lambda \vec{A}$, then the usual one-form transformation is
+        $$
+            \tilde{P}' = (\Lambda^{-1})^{\text{T}} \tilde{P}
+        $$
+        and the vector-dual vector transforms the same when $\Lambda = (\Lambda^{-1})^{\text{T}}$. 
+        \item The Kronecker delta kills one of the sums to yield
+        $$
+            \delta_{\overline{i j}} = \Lambda^{k}_{\bar{i}} \Lambda^{k}_{\bar{j}}
+        $$
+    \end{enumerate}
+\end{solution}
+\begin{problem}[Schutz 3.24]
+    \begin{enumerate}[label=\alph*)]
+        \item Suppose $M^{\alpha\beta}$ is a rank $(2,0)$ tensor given as 
+        $$
+            M = \begin{pmatrix}
+                0 & 1 & 0 & 0 \\
+                1 & -1 & 0 & 2 \\
+                2 & 0 & 0 & 1 \\
+                1 & 0 & -2 & 0
+            \end{pmatrix}.
+        $$
+        Find 
+        \begin{enumerate}[label=\roman*)]
+            \item The components of the symmetric and the antisymmetric tensor
+            \item The components of $M^{\alpha}_{ \, \, \, \beta}$ 
+            \item The components of $M_{\alpha}^{ \, \, \, \beta}$
+            \item The components of $M_{\alpha\beta}$
+        \end{enumerate}
+        \item For the $(1,1)$ tensor $M^{\alpha}_{ \, \, \, \beta}$, does it make sense to speak of its symmetric and antisymmetric parts? If so, define them. If not, say why not.
+        \item Raise an index of the metric tensor to show that
+        $$
+            \eta^{\alpha}_{\, \, \, \beta} = \delta^{\alpha}_{\, \, \, \beta}.
+        $$
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item 
+        \begin{enumerate}[label=\roman*)]
+            \item The components of the symmetric tensor are given as 
+            $$
+                M^{(\alpha\beta)} = \frac{1}{2}(M^{\alpha\beta} + M^{\beta \alpha}).
+            $$
+            Therefore, 
+            $$
+                M^{(\alpha\beta)} = \begin{pmatrix}
+                    0 & 1 & 1 & \frac{1}{2} \\
+                    1 & -1 & 0 & 1 \\ 
+                    1 & 0 & 0 & -\frac{1}{2} \\ 
+                    \frac{1}{2} & 1 & -\frac{1}{2}& 0
+                \end{pmatrix}.
+            $$
+            The components of the antisymmetric tensor are
+            $$
+                M^{[\alpha\beta]} = \frac{1}{2}(M^{\alpha\beta} - M^{\beta\alpha}).
+            $$
+            Therefore,
+            $$
+                M^{[\alpha\beta]} = \begin{pmatrix}
+                    0 & 0 & -1 & -\frac{1}{2} \\ 
+                    0 & 0 & 0 & 1\\ 
+                    1 & 0 & 0 & \frac{3}{2} \\ 
+                    \frac{1}{2} & -1 & -\frac{3}{2}& 0
+                \end{pmatrix}.
+            $$
+            \item We perform index lowering on the second index of the tensor $M$:
+            $$
+                M^{\alpha}_{ \, \, \, \beta} = \eta_{\beta \nu }M^{\alpha\nu}.
+            $$ 
+            The second index on the tensor $M$ corresponds to columns. So in the sum above, we fix the row $\alpha$ in the tensor $M$, and we also fix a row in the metric as $\beta$. So $M^{0}_{\, \, \, 0}$ is
+            \begin{align*}
+                M^{0}_{\, \, \, 0} &= \eta_{0 \nu}M^{0 \nu} \\
+                &= \begin{pmatrix}
+                    - 1 & & & \\
+                    & 1 & & \\
+                    & & 1 & \\
+                    & & & 1
+                \end{pmatrix}\begin{pmatrix}
+                    0 & 1 & 0 & 0 \\
+                    1 & -1 & 0 & 2 \\
+                    2 & 0 & 0 & 1 \\
+                    1 & 0 & -2 & 0
+                \end{pmatrix} \\
+                &= -1 \cdot 0 + 0 \cdot 1 + 0 + 0 = 0 \\
+                M^{0}_{\, \, \, 1} &= \eta_{1 \nu}M^{0 \nu}  \\
+                &=1 \\
+                M^{0}_{\, \, \, 2} &= \eta_{2 \nu}M^{0 \nu} \\
+                &= 0 \\
+                M^{0}_{\, \, \, 3} &= \eta_{3 \nu}M^{0 \nu} \\
+                &= 0
+            \end{align*}
+            And we continue for the other indices:
+            \begin{align*}
+                M^{1}_{\, \, \, 0} &= \eta_{0 \nu}M^{1 \nu} \\
+                &= -1 \\
+                M^{1}_{\, \, \, 1} &= \eta_{1 \nu}M^{1 \nu} \\
+                &= -1
+            \end{align*}
+            \begin{align*}
+                M^{1}_{\, \, \, 2} &= \eta_{2 \nu} M^{1 \nu} \\
+                &= 0 \\
+                M^{1}_{\, \, \, 3} &= \eta_{3 \nu} M^{1 \nu} \\
+                &= 2 \\
+                M^{2}_{\, \, \, 0} &= \eta_{0 \nu}M^{2 \nu} \\
+                &= -2 \\
+                M^{2}_{\, \, \, 1} &= \eta_{1 \nu}M^{2 \nu} \\
+                &= 0 \\
+                M^{2}_{\, \, \, 2} &= 0 \\
+                M^{2}_{\, \, \, 3} &= 1 \\
+                M^{3}_{\, \, \, 0} &= -1 \\
+                M^{3}_{\, \, \, 1} &= 0 \\
+                M^{3}_{\,  \, \, 2} &= -2 \\
+                M^{3}_{\, \, \, 3} &= 0
+            \end{align*}
+            So the act of lowering the index returns a rank $(1,1)$ tensor with the same components, except all the indices of the first `column' are reversed in sign:
+            $$
+                M^{\alpha}_{\, \, \, \beta} = \begin{pmatrix}
+                0 & 1 & 0 & 0 \\
+                -1 & -1 & 0 & 2 \\
+                -2 & 0 & 0 & 1 \\
+                -1 & 0 & -2 & 0
+            \end{pmatrix}
+            $$
+            \item Here, we two index lowering on the first index:
+            $$
+                M_{\alpha}^{\, \, \, \beta} = \eta_{\alpha \nu}M^{\nu\beta}.
+            $$
+            Like above, this will flip the sign on the components of the tensor. However, instead of flipping the first row, it will flip the first column:
+            $$
+                M_{\alpha}^{\, \, \, \beta} = \begin{pmatrix}
+                    0 & -1 & 0 & 0 \\
+                    1 & -1 & 0 & 2 \\
+                    2 & 0 & 0 & 1 \\
+                    1 & 0 & -2 & 0
+                \end{pmatrix}
+            $$
+            \item We can do index lowering on the answer on the matrix obtained in ii). This will swap the signs on the first row of the tensor in ii):
+            $$
+                M_{\alpha \beta} = \begin{pmatrix}
+                    0 & -1 & 0 & 0 \\
+                    -1 & -1 & 0 & 2 \\
+                    -2 & 0 & 0 & 1 \\
+                    -1 & 0 & -2 & 0
+                \end{pmatrix}
+            $$
+        \end{enumerate}
+        \item I think that it makes sense to define a symmetric and antisymmetric tensor for a tensor of rank (1,1). We would define the symmetric tensor as following
+        $$
+            (M^{\alpha}_{\, \, \, \beta}) = \frac{1}{2}(M^{\alpha}_{\, \, \, \beta} + M^{\beta}_{\, \, \, \alpha})
+        $$
+        and the antisymmetric tensor as 
+        $$
+            [M^{\alpha}_{\, \, \, \beta}] = \frac{1}{2}(M^{\alpha}_{\, \, \, \beta} - M^{\beta}_{\, \, \, \alpha}).
+        $$
+        \item The metric tensor can be raised as 
+        $$
+            \eta^{\alpha}_{\, \, \, \beta} = \eta^{\alpha \nu} \eta_{\nu \beta}.
+        $$
+        So this means
+        \begin{align*}
+            \eta^{0}_{\, \, \, 0} &= \eta^{0 \nu}\eta_{\nu 0} \\
+            &=\begin{pmatrix}
+                -1 & & &
+            \end{pmatrix} \begin{pmatrix}
+                -1 \\ \\ \\
+            \end{pmatrix}\\ 
+            &= 1
+        \end{align*}
+        We can go through the remaining computations to show that every term is 0 except for terms where $\alpha=\beta$, which have $\eta^{\alpha}_{\, \,\beta}=1$, so that
+        $$
+            \eta^{\alpha}_{\, \, \, \beta} = \delta^{\alpha}_{\, \, \, \beta}.
+        $$
+    \end{enumerate}
+\end{solution}
+\begin{problem}[Schutz 3.26]
+    \label{exercise:schutz-3.26}
+	Suppose $\boldsymbol{A}$ is an antisymmetric $(2,0)$ tensor, $\boldsymbol{B}$ is a symmetric $(0,2)$ tensor, $\boldsymbol{C}$ is an arbitrary $(0,2)$ tensor, and $\boldsymbol{D}$ is an arbitrary $(2,0)$ tensor. Prove that
+	\begin{enumerate}[label=\alph*)]
+		\item $A^{\alpha\beta}B_{\alpha\beta} = 0$
+		\item $A^{\alpha\beta}C_{\alpha\beta} = A^{\alpha\beta}C_{[\alpha\beta]}$
+		\item $B_{\alpha\beta}D^{\alpha\beta} = B_{\alpha\beta}D^{(\alpha\beta)}$
+	\end{enumerate}
+\end{problem}
+\begin{solution}
+	\begin{enumerate}[label=\alph*)]
+		\item The sums 
+		$$
+            A^{\alpha\beta}B_{\alpha\beta}
+        $$
+        and 
+        $$
+            A^{\beta\alpha}B_{\beta\alpha}
+        $$
+        are equivalent because the greek letters are just dummy indices and the overall sum remains the same. However, we note that $A^{\beta\alpha} = -A^{\alpha\beta}$ and $B^{\alpha\beta}=B^{\beta\alpha}$. This means
+        $$
+            A^{\alpha\beta}B_{\alpha\beta} = -A^{\alpha\beta}B_{\alpha\beta}
+        $$
+        which implies $A^{\alpha\beta}B_{\alpha\beta}=0$, as desired.
+        \item The tensor $C_{[\alpha\beta]}$ has the property that 
+        $$
+            C_{[\alpha\beta]} = \frac{1}{2}(C_{\alpha\beta} - C_{\beta\alpha}).
+        $$
+        We use this to our advantage. The contraction of $C_{[\alpha\beta]}$ with $A^{\alpha\beta}$ is 
+        \begin{align*}
+            A^{\alpha\beta}C_{[\alpha\beta]} &= \frac{1}{2}A^{\alpha\beta}(C_{\alpha\beta}-C_{\beta\alpha}) \\
+            &= \frac{1}{2}(A^{\alpha\beta}C_{\alpha\beta} - A^{\alpha\beta}C_{\beta\alpha}) \\
+            &= \frac{1}{2}(A^{\alpha\beta}C_{\alpha\beta} + A^{\beta\alpha}C_{\beta\alpha}) \\
+            &= \frac{1}{2}(2 A^{\alpha\beta}C_{\alpha\beta}) \\
+            &= A^{\alpha\beta}C_{\alpha\beta}
+        \end{align*}
+        as desired.
+        \item We expand the expression $B_{\alpha\beta}D^{\alpha\beta}$ as 
+        \begin{align*}
+            B_{\alpha\beta}D^{\alpha\beta} &= \frac{1}{2}(2B_{\alpha\beta}D^{\alpha \beta}) \\
+            &= \frac{1}{2}(B_{\alpha\beta}D^{\alpha\beta} + B_{\beta\alpha}D^{\beta\alpha}) \\
+            &= \frac{1}{2}(B_{\alpha\beta}D^{\alpha\beta} + B_{\alpha\beta}D^{\beta\alpha}) \\
+            &= \frac{1}{2}B_{\alpha\beta}(D^{\alpha\beta} + D^{\beta\alpha})
+        \end{align*}
+        and $\frac{1}{2}(D^{\alpha\beta} + D^{\beta\alpha})$ is the definition of $D^{(\alpha\beta)}$. So we have that
+        $$
+            B_{\alpha\beta}D^{\alpha\beta} = B_{\alpha\beta}D^{(\alpha\beta)}
+        $$
+        as desired.
+	\end{enumerate} 
+\end{solution}
+\begin{problem}[Schutz 3.29]
+    Prove that tensor differentiation obeys the Leibniz (product) rule:
+    $$
+        \nabla(\boldsymbol{A} \otimes  \boldsymbol{B}) = (\nabla \boldsymbol{A}) \otimes  \boldsymbol{B} + \boldsymbol{A} \otimes \nabla \boldsymbol{B}.
+    $$
+\end{problem}
+\begin{solution}
+    First, let's try and understand what $\boldsymbol{A} \otimes  \boldsymbol{B}$ means. Suppose $\boldsymbol{A}$ is a rank $(m, n)$ tensor while $\boldsymbol{B}$ is a rank $(r, s)$ tensor. Then $\boldsymbol{A} \otimes  \boldsymbol{B}$ is a rank $(m + r, n + s)$ tensor, defined so that
+    \begin{align*}
+        \boldsymbol{A} &\otimes \boldsymbol{B}(\vec{v}_{1}, \ldots \vec{v}_{m}, \vec{v}_{m + 1}, \ldots \vec{v}_{m + r}, \tilde{p}_{1}, \ldots \tilde{p}_{n}, \tilde{p}_{n + 1}, \ldots \tilde{p}_{n + s}) \\
+        &= \boldsymbol{A}(\vec{v}_{1}, \ldots \vec{v}_{m}, \tilde{p}_{1}, \ldots \tilde{p}_{n}) \cdot \boldsymbol{B}(\vec{v}_{m+1}, \ldots \vec{v}_{m+n}, \tilde{p}_{n+1}, \ldots \tilde{p}_{n+s}).
+    \end{align*}
+\end{solution}
+\begin{problem}
+    In some frame $\mathcal{O}$, the vector fields $\vec{U}$ and $\vec{D}$ have components
+    \begin{align*}
+        \vec{U} &\xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+            1 + t^{2} & t^{2} & \sqrt{2} t & 0
+        \end{pmatrix}, \\
+        \vec{D} & \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+            x & 5tx & \sqrt{2}t & 0
+        \end{pmatrix}
+    \end{align*}
+    and the scalar $\rho = x^{2}+t^{2}-y^{2}$. 
+    \begin{enumerate}[label=\alph*)]
+        \item Find $\vec{U} \cdot \vec{U}, \, \vec{U} \cdot \vec{D}, \, \vec{D} \cdot \vec{D}$. If $\vec{U}$ suitable as a four velocity field? is $\vec{D}$?
+        \item Find the spacial velocity of a particle $\upsilon$ of a particle whose four velocity is $\vec{U}$ for arbitrary $t$. What happens to it in the limits $t \rightarrow 0$, $t \rightarrow \infty$?
+        \item Find $U_{\alpha}$ for all $\alpha$
+        \item Find $U^{\alpha}_{, \, \beta}$ for all $\alpha, \, \beta$
+        \item Show that $U_{\alpha}U^{\alpha}_{, \, \, \beta} = 0$ for all $\beta$. Show that $U^{\alpha}U_{\alpha, \, \beta} = 0$ for all $\alpha, \, \beta$.
+        \item Find $D^{\beta}_{, \, \, \beta}$
+        \item Find $(U^{\alpha}D^{\beta})_{, \, \beta}$ for all $\alpha$.
+        \item Find $U_{\alpha}(U^{\alpha}D^{\beta})_{, \, \beta}$ and compare with (f) above. Why are the two answers similar?
+        \item Find $\rho_{, \, \alpha}$ for all $\alpha$. Find $\rho^{, \, \alpha}$ (recall that $\rho^{, \, \alpha} = \eta^{\alpha\beta}\rho_{, \, \beta}$). Of what tensor are the numbers $\{\rho^{, \, \alpha}\}$ components?
+        \item Find $\nabla_{\vec{U}}\rho$, $\nabla_{\vec{U}}\vec{D}$, $\nabla_{\vec{D}}\rho$, $\nabla_{\vec{U}}\vec{D}$.
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item \begin{align*}
+            \vec{U} \cdot \vec{U} &= -(1+t^{2})^{2} + (t^{2})^{2} + (\sqrt{2}t)^{2} \\
+            &= -(t^{4} + 2t^{2} + 1) + t^{4} + 2t^{2} = -1
+        \end{align*}
+        so that $\vec{U}$ is indeed a four-velocity field. Now,
+        \begin{align*}
+            \vec{U} \cdot \vec{D} &= -(1+t^{2})x + t^{2}(5tx) + (\sqrt{2}t)^{2} \\
+            &= -x-xt^{2} + 5t^{3}x + 2t^{2}
+        \end{align*}
+        and 
+        \begin{align*}
+            \vec{D} \cdot \vec{D} &= -(x)^{2} + (5tx)^{2} + (\sqrt{2}t)^{2} \\
+            &= -x^{2} + 25t^{2}x^{2} + 2t^{2}.
+        \end{align*}
+        \item As we have demonstrated in the exercises for chapter two, for a particle with four velocity $\vec{U} \xrightarrow[\mathcal{O}]{} (U^{\alpha})$, the associated three velocity is given as 
+        $$
+            \boldsymbol{v} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                \frac{U^{1}}{U^{0}} & \frac{U^{2}}{U^{0}} & \frac{U^{3}}{U^{0}}
+            \end{pmatrix}. 
+        $$
+        Therefore, for a particle with the four velocity given, the associated three velocity is 
+        $$
+            \boldsymbol{v} \xrightarrow[ \mathcal{O}]{} \begin{pmatrix}
+                \frac{t^{2}}{1+t^{2}} & \frac{\sqrt{2} t}{1 + t^{2}} & 0
+            \end{pmatrix}.
+        $$
+        As $t \rightarrow 0$, the four velocity tends to 0 since $t^{2}$ and $\sqrt{2} t$ tend to 0, while $1+t^{2}$ tends to 1. As $t \rightarrow \infty$, $t^{2} / (1 + t^{2})$ tends to 1, while $\sqrt{2}t / (1 + t^{2})$ tends to 0, so that the three velocity would tend to $\boldsymbol{v} \xrightarrow[ \mathcal{O}]{} \begin{pmatrix}
+            1 & 0 & 0 
+        \end{pmatrix}.$
+        \item We contract with the metric:
+        \begin{align*}
+            U_{\alpha} &= \eta_{\alpha\beta}U^{\beta} \\
+            U_{\alpha} & \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                -1 & & & \\
+                & 1 & & \\
+                & & 1 & \\
+                & & & 1
+            \end{pmatrix} \begin{pmatrix}
+                1+t^{2} \\
+                t^{2} \\
+                \sqrt{2} t \\
+                0
+            \end{pmatrix} \\
+            U_{\alpha} &\xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                -(1 + t^{2}) \\
+                t^{2} \\
+                \sqrt{2} t \\
+                0
+            \end{pmatrix}.
+        \end{align*}
+        \item Clearly, all the components of $U$ have only a $t$-dependence, so that $U^{\alpha}_{\, , \, i} = 0$ (note that I've used a latin subscript instead of a greek one). Also, $U^{\alpha}_{\, , \, 0} = \partial U^{\alpha} / \partial x^{0}$. Therefore, 
+        $$
+            U^{\alpha}_{\, , \, 0} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                2t \\ 2t \\ \sqrt{2} \\ 0
+            \end{pmatrix}.
+        $$
+        \item We recognize $U^{\alpha}_{\, , \, \beta}$ as a rank $(1,1)$ tensor. Since $\beta = 0$ is the only value for which the tensor has non-zero components, and since the downstairs index denoted column index in the case of the Lorentz transformations, we can write the tensor $U^{\alpha}_{\, , \, \beta}$ as 
+        $$
+            U^{\alpha}_{\, , \, \beta} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                2t & 0 & 0 & 0\\
+                2t & 0 & 0 & 0\\
+                \sqrt{2} & 0 & 0 & 0 \\
+                0 & 0 & 0 & 0
+            \end{pmatrix}.
+        $$
+        The expression $p_{\beta} := U_{\alpha}U^{\alpha}_{\, , \, \beta}$ will correspond to a one-form. In matrix notation,
+        \begin{align*}
+            p_{\beta} &\xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                -(1 + t^{2}) & t^{2} & \sqrt{2} t & 0
+            \end{pmatrix} \begin{pmatrix}
+                2t & 0 & 0 & 0\\
+                2t & 0 & 0 & 0\\
+                \sqrt{2} & 0 & 0 & 0 \\
+                0 & 0 & 0 & 0
+            \end{pmatrix} \\
+            &= \begin{pmatrix}
+                -2t(1 + t^{2}) + 2t \cdot t^{2} + 2t & 0 & 0 & 0
+            \end{pmatrix} \\
+            &= \begin{pmatrix}
+                0 & 0 & 0 & 0
+            \end{pmatrix}
+        \end{align*}
+        so that for all $\beta$, $p_{\beta} = U_{\alpha}U^{\alpha}_{\, , \, \beta} = 0$. We've also already found 
+        $$
+            U_{\alpha} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                -(1 + t^{2}) & t^{2} & \sqrt{2} t & 0
+            \end{pmatrix}
+        $$
+        so that, like before, $U_{\alpha, \, i} = 0$ and only $\beta = 0$ survives. So we are left with
+        \begin{align*}
+            U_{\alpha, \, 0} = \begin{pmatrix}
+                -2t & 2t & \sqrt{2} & 0
+            \end{pmatrix}
+        \end{align*}
+        and we write
+        $$
+            U_{\alpha, \, \beta} = \begin{pmatrix}
+                -2t & 2t & \sqrt{2} & 0 \\ 
+                0 & 0 & 0 & 0 \\
+                0 & 0 & 0 & 0 \\
+                0 & 0 & 0 & 0
+            \end{pmatrix}
+        $$
+        Contracting with the vector $\vec{U}$, we find that
+        \begin{align*}
+            v^{\alpha} &= U^{\alpha}U_{\alpha, \, \beta}  \\
+            v^{\alpha} &\xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                -2t & 2t & \sqrt{2} & 0 \\ 
+                0 & 0 & 0 & 0 \\
+                0 & 0 & 0 & 0 \\
+                0 & 0 & 0 & 0
+            \end{pmatrix}\begin{pmatrix}
+                1+t^{2} \\
+                t^{2} \\
+                \sqrt{2}t \\
+                0
+            \end{pmatrix} \\
+            v^{\alpha} &\xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                -2t(1+t^{2}) + 2t \cdot t^{2} + 2t \\
+                0 \\ 0 \\ 0
+            \end{pmatrix} \\
+            v^{\alpha} &\xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                0 \\ 0 \\ 0 \\ 0
+            \end{pmatrix}
+        \end{align*}
+        and $U^{\alpha}U_{\alpha, \, \beta} = 0$ for all $\beta$.
+        \item We find $D^{\beta}_{\, , \, \beta} = \partial D^{\beta} / \partial x^{\beta}$. This gives
+        $$
+            D^{\beta}_{, \, \beta} = 5t.
+        $$
+        This follows since we differentiate the first component of $\vec{D}$ (which has no time-dependence) by $t$, and differentiate the second component by $x$, and so on. So the only term that survives is the second term.
+        \item We find $(U^{\alpha}D^{\beta})_{, \, \beta}$. There's one upper free index and no lower free index (since the derivative is considered to be a lower index), so that this object is a rank $(1,0)$ tensor or a vector. Call the resultant vector $\vec{v}$ i.e. $v^{\alpha} = (U^{\alpha}D^{\beta})_{, \beta}$. This is
+        \begin{align*}
+            v^{0} &= \sum_{\beta = 0}^{3} (U^{0}D^{\beta})_{, \beta} \\
+            &= 2tx + 5t(1 + t^{2}) \\
+            v^{1} &= 2tx + 5t^{3} \\
+            v^{2} &= \sqrt{2} x + 5\sqrt{2} t^{2} \\
+            v^{3} &= 0.
+        \end{align*}
+        \item The contraction $U_{\alpha}(U^{\alpha}D^{\beta})_{, \beta}$ is 
+        \begin{align*}
+            \begin{pmatrix}
+                -(1 + t^{2}) & t^{2} & \sqrt{2} t & 0
+            \end{pmatrix} \begin{pmatrix}
+                2tx + 5t(1 + t^{2}) \\
+                2tx + 5t^{3} \\
+                \sqrt{2} x + 5\sqrt{2} t^{2} \\
+                0
+            \end{pmatrix} = -5t.
+        \end{align*}
+        As for why these two results are similar, I'm not sure.
+        \item This is a one line computation, like the ones done many times in any vector calculus class:
+        $$
+            \rho_{, \alpha} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                2t & 2x & -2y & 0
+            \end{pmatrix}.
+        $$
+        We can also raise the index. Since raising with Minkowski metric, as we have seen before, just flips the sign of the first component:
+        $$
+            \rho^{, \alpha} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                -2t & 2x & -2y & 0
+            \end{pmatrix}.
+        $$
+        As for what tensor these are the components of, I am not sure. It's not connected to any of the tensors in this question since those only depend on time or $x$-position. 
+        \item 
+        \begin{align*}
+            \nabla_{\vec{U}}\rho = \rho_{, \alpha} U^{\alpha} &= -2t (1 + t^{2}) + 2x(t^{2}) + (-2y)(\sqrt{2}t) \\
+            \nabla_{\vec{U}}\vec{D} = D^{\alpha}_{\, , \, \beta}U^{\beta} &= \begin{pmatrix}
+                0 & 1 & 0 & 0 \\
+                5x & 5t & 0 & 0 \\
+                \sqrt{2} & 0 & 0 & 0 \\
+                0 & 0 & 0 & 0
+            \end{pmatrix}\begin{pmatrix}
+                1 + t^{2} \\
+                t^{2} \\ 
+                \sqrt{2}t \\ 
+                0
+            \end{pmatrix} = \begin{pmatrix}
+                t^{2} \\
+                5x (1 + t^{2}) + 5t^{3} \\
+                \sqrt{2}(1 + t^{2}) \\
+                0
+            \end{pmatrix} \\
+            \nabla_{\vec{D}}\rho = \rho_{, \alpha} D^{\alpha} &= -2tx + 10tx^{2} + (-2y)(\sqrt{2}t) \\
+            \nabla_{\vec{D}}\vec{U} = U^{\alpha}_{\, , \beta} D^{\beta} &= \begin{pmatrix}
+                2t & 0 & 0 & 0\\
+                2t & 0 & 0 & 0\\
+                \sqrt{2} & 0 & 0 & 0 \\
+                0 & 0 & 0 & 0
+            \end{pmatrix} \begin{pmatrix}
+                x \\ 5tx \\ \sqrt{2}t \\ 0
+            \end{pmatrix} = \begin{pmatrix}
+                2tx \\ 2tx \\ \sqrt{2}x \\ 0
+            \end{pmatrix}.
+        \end{align*}
+    \end{enumerate}
+\end{solution}
+\newpage
+\section{Perfect Fluids in Special Relativity}
+\begin{center}
+    {\large \textit{The notes for this chapter were taken after the notes for `Preface to Curvature' and `Curved Manifolds' but before `Physics in Curved Spacetime'.}}
+\end{center}
+The study of fluids is the study of continuum bodies: when point-like treatments of the system become difficult to work with and we switch to dealing with bulk properties of the system. This usually means things like `pressure', `temperature', `average kinetic energy', etc. We don't consider the system at every point, but we do `divide' the system into different fluid elements that allow us to approximate homogeneity within the element. Usually, the elements are small enough that we treat the element as a point, but this is an approximation.
+
+So far, it may seem that any body that can be divided into these microscopic elements should be considered a fluid, like a rock or a rod. So, what makes a fluid a fluid? Two fluid elements can impose push-pull forces on each other, while there may be some forces between the surfaces of elements that prevent them from moving w.r.t to each other. We impose the condition that a \textit{fluid} is a bulk object such that the push-pull forces overcome the anti-slipping forces, and the fluid elements are allowed to move w.r.t each other.
+\subsection{Length Contraction}
+Before we talk about fluids, I would like to talk about length contraction: a concept that I didn't fully understand when I was studying Schutz's Special Relativity chapters. Consider the following SR diagram:
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.93\textwidth]{length_contraction.png}
+    \caption{{\footnotesize A spacetime diagram depicting the length of a rod as measured by two different observers $\mathcal{O}$ and $\bar{\mathcal{O}}$. The observers will define the length of the rod differently.}}
+    \label{fig:length-contraction}
+\end{figure}
+
+The two observers are going to measure the length of the rods based on their line of simultaneity (i.e. for the same time value in their reference frame). So the spacetime interval from $\mathcal{A}$ to $\mathcal{C}$ is given in $\bar{\mathcal{O}}$'s frame as $\Delta s^{2} = \Delta \bar{x}_{\mathcal{AC}}^{2} = \ell^{2}$, where $\ell$ is the rest length of the rod. So $\mathcal{O}$ measures the `proper length' of the rod $\ell$. However, $\mathcal{O}$ measures the length $\mathcal{AB}$ as the length of the rod. To understand the coordinates of event $\mathcal{B}$ in $\mathcal{O}$'s frame, we first need to describe the $\bar{t}$ and $\bar{x}$ axes. In $\mathcal{O}$'s frame, $\bar{t}$ can be described as the line $x=vt$, while $\bar{x}$ can be described as the line $t=vx$. These relations are crucial for us in finding the coordinates $x_{\mathcal{B}}$. First, we find the coordinate $x_{\mathcal{C}}$. We write 
+\begin{align*}
+    \Delta s^{2}_{\mathcal{AC}} = \ell^{2} &= -\Delta t_{\mathcal{AC}}^{2} + \Delta x_{\mathcal{AC}}^{2} \\
+    \ell^{2} &= \Delta x_{\mathcal{AC}}^{2}(1-\frac{\Delta t_{\mathcal{AC}}^{2}}{\Delta x_{\mathcal{AC}}^{2}}).
+\end{align*}
+Now, since $\mathcal{AC}$ lives on the line $t=vx$, we have that the expression inside the fraction is just $1-v^{2}$. Therefore, 
+$$
+    x_{\mathcal{C}} = \Delta x_{\mathcal{AC}} = \frac{\ell}{\sqrt{1-v^{2}}}.
+$$
+Now, $x_{\mathcal{C}}$ also lines on a $\bar{t}$ line, and we can use that to find $t_{\mathcal{B}}$. We know that the $\bar{t}$ line can be written as $x=vt$ i.e. $\Delta x / \Delta t = v$. So we find $t_{\mathcal{C}}$, which is $t_{\mathcal{C}} = v x_{\mathcal{C}} = \frac{v\ell}{\sqrt{1-v^{2}}}$. We use this to find $x_{\mathcal{B}}$:
+\begin{align*}
+    \frac{x_{\mathcal{C}} - x_{\mathcal{B}}}{t_{\mathcal{C}} - t_{\mathcal{B}}} &= v \\
+    x_{\mathcal{B}} &= x_{\mathcal{C}} - vt_{\mathcal{C}} \\
+    &= \frac{\ell}{\sqrt{1-v^{2}}} - v(\frac{v\ell}{\sqrt{1-v^{2}}}) \\
+    &= \ell \sqrt{1-v^{2}},
+\end{align*}
+which is the famous \textit{length contraction} principle of special relativity.
+\subsection{Dust and the number-flux vector}
+For a collection of particles within a fluid element, we can ask how many particles there are within said element. We define the quantity $n$ to be the number of particles within an element. In particular, we define $n$ as follows:
+\begin{definition}[Number Density]
+    We define the number density $n$ as 
+    $$
+        n := \text{density of particles in an MCRF of the fluid element.}
+    $$
+    Although the number of particles within a system doesn't change because of SR, the volume element \textit{does} change, so we need to be careful about how we define $n$ in reference frames that move. 
+\end{definition}
+If these $n$ particles occupy a volume given by $\Delta x \Delta y \Delta z$, then length contraction alters the volume to $\Delta x \Delta y \Delta z \sqrt{1-v^{2}}$. To ensure that the same particles occupy that volume, the number density must increase to 
+$$
+    \frac{n}{\sqrt{1-v^{2}}}.
+$$
+\subsubsection{Flux}
+Flux is defined as the number of particles moving across a surface per some unit time. This definition clearly indicates a frame-dependent nature the quantity, since time and area are frame dependent. In an MCRF, the flux is zero, because the particles have no velocity. Suppose that in some other frame $\mathcal{O}$, the particles have velocity $\bar{v}_{x}$ in the $x$-direction. Then, for a surface that is perpendicular to the $x$-axis, a small area $\Delta A$ can be written as $\Delta A = \Delta y \Delta z$. The particles with a distance $\bar{v}_{x} \Delta \bar{t}$ will pass through the surface within $\Delta \bar{t}$ of time. This distance, coupled with $\Delta A$, sweeps a volume $\Delta V = \Delta A \bar{v}_{x} \Delta \bar{t}$, and there are $n / \sqrt{1-v^{2}}$ particles within that volume. So the total outflow through the surface $\Delta A$ is 
+$$
+    \Phi = \frac{n}{\sqrt{1-v_{x}^{2}}} \bar{v}_{x} \Delta \bar{t} \Delta A.
+$$
+Since the flux is defined as the movement of particles per unit area per unit time, we must have that 
+$$
+    \text{flux}^{\bar{x}} = \frac{n}{\sqrt{1-\left | \boldsymbol{v} \right | ^{2}}} \bar{v}_{x}.
+$$
+This can be shown to hold even if there are other components of the three velocity as well. Therefore, we have the following definition for the number flux-vector.
+\begin{definition}[Number Flux Vector]
+    The number flux vector, denoted $\vec{N}$, is defined as 
+    $$
+        N \xrightarrow[\mathcal{\bar{O}}]{} n\gamma \begin{pmatrix}
+            1, -v_{x}, -v_{y}, -v_{z}
+        \end{pmatrix}
+    $$
+    where $\gamma = \frac{1}{\sqrt{1-\left | \boldsymbol{v} \right |^{2}}}$ and $n$ is the particle density in the MCRF. $\boldsymbol{v}$ is the three velocity as seen by observer $\mathcal{\bar{O}}$. This of course lends itself to the natural definition
+    $$
+        \vec{N} = n\vec{U}
+    $$
+    where $\vec{U}$ is the four-velocity of the system in some reference frame.
+\end{definition}
+In our definition of the flux-vector, we saw that $\vec{N} = n\vec{U}$, so that in an MCRF, $\vec{N} \xrightarrow[\mathcal{O}]{} n\begin{pmatrix}
+    1 & 0 & 0 & 0
+\end{pmatrix}$. This suggests that we can interpret the number density as a `timelike-flux', a concept which does not exist in 3D Euclidean space.
+\subsection{One forms and surfaces}
+Consider a surface defined by the function $\phi (t,x,y,z) = C$ for some constant $C$. Then this surface is a three dimensional hypersurface in a four dimensional spacetime. Call this hypersurface $\Sigma$. The gradient oneform $\tilde{d}\phi $ defines a one-form that is normal to $\Sigma$. In some sense, once you've defined a one-form, you can construct a surface that is normal to the one-form. Call
+$$
+    \tilde{n} = \frac{\tilde{d}\phi }{\left | \tilde{d}\phi  \right | },
+$$
+(note that $\tilde{n} \not = n$, where $n$ is the number density). Here, 
+$$
+    \left | \tilde{d}\phi  \right | = \left |  \eta ^{\alpha \beta }\phi_{, \alpha } \phi _{, \beta } \right |^{\frac{1}{2}}.
+$$
+Like how we defined the area vector on a volume element in 3D, we define the the 3D `area' element as 
+$$
+    \tilde{n} \, \mathrm{d}x^{\alpha }\mathrm{d}x^{\beta } \mathrm{d}x^{\mu }.
+$$
+Here, the greek indices are all distinct, and represent a differential `area' element in the 3D hypersurface. So if we have an $x$-like hypersurface, the differential volume element would be 
+$$
+    \tilde{n} \, \mathrm{d}t \, \mathrm{d}y \, \mathrm{d}z,
+$$
+where $\tilde{n} = \tilde{d}x$. This formulation also allows us to find the flux across a surface $\phi$ as $\left\langle {\tilde{n}, \vec{N}} \right\rangle $.
+\subsection{Developing the Stress-Energy Tensor}
+So far, we have discussed only how to count particles. We also need to be able to quantify how the particles interact and what that causes for the fluid in hand. Specifically, we need to characterize their energies and momenta.
+\begin{definition}[Energy Density]
+    The energy density (denoted $\rho$), like the number-density, is defined as the energy per unit volume.
+\end{definition}
+For `dust' particles, the energy in the MCRF is just the rest mass $m$. For the $n$ particles within the unit volume, we have that the energy density in the MCRF is just 
+$$
+    \rho  = mn.
+$$
+In a non-MCRF, the number flux density becomes $n \rightarrow \frac{n}{\sqrt{1-v^{2}}}$ However, the rest energy also becomes $m \rightarrow \frac{m}{\sqrt{1-v^{2}}}$. So the energy density in a non-MCRF is 
+$$
+    \rho \xrightarrow[\mathcal{\bar{O}}]{} \frac{mn}{1-v^{2}}.
+$$
+From this observation, we realize that the energy must be represented not as a vector, but as a tensor. Moreover, since the transformation corresponds to the $\Lambda ^{\bar{0}}{}_{0}$ component of the forward Lorentz transformation, we must have that the energy can be represented as a rank (2,0) tensor. Similarly, momentum density can also be understood as a rank (2,0) tensor. This leads us to the stress energy tensor.
+\begin{definition}[Stress-Energy Tensor]
+    The most physically motivated definition of the stress-energy tensor is given as 
+    $$
+        \boldsymbol{T}(\tilde{d}x^{\alpha }, \tilde{d}x^{\beta }) = T^{\alpha \beta }
+    $$
+    which represents the flux of $p^{\alpha}$ through surface of constant $x^{\beta}$.
+\end{definition}
+From this definition, in an MCRF, $\boldsymbol{T}$ for dust can be written as $\vec{p} \otimes \vec{N}$. This can be seen intuitively: in an MCRF, the particles have no velocity so that the three-momentum flux across any three-surface is 0. Similarly, the energy flux across any spatial surface is also 0. The only component of $\boldsymbol{T}$ that survives is the $T^{00}$ term, which is the energy flux across a time-like surface, which we already saw was the changing energy per unit volume, which is just $\rho$.
+\subsection{General Fluids}
+We extend our model from the simplified toy model of `dust' to a more sophisticated model that accounts for a) the random particle-particle movement that takes place separate from the bulk flow and b) forces that alter the potential of the system.
+
+All macroscopic quantities of a fluid, such as the number and energy density, temperature and other quantities are defined relative to an MCRF of the fluid. 
+
+We first by dealing with energy conservation in a fluid element from a thermodynamics perspective. A fluid element exchanges energy with its surroundings via heat or via volume-expansion work. So we have 
+$$
+    \Delta E = \Delta Q - p \Delta V
+$$
+where $p$ is the pressure of the fluid element in the MCRF. Let $N$ be the number of particles in the fluid element. Using $n$ as the number-flux density, we have $N = nV$ or $V = N / n$. This means $\Delta V = -N / n^{2} \Delta n$. If we now let $\rho$ be not just the rest-mass density but the \textit{total} mass density (accounting for random kinetic, chemical, and other energetic processes), then $E = \rho V$ (remember that in relativity, energy and mass are directly linked because $c=1$). Therefore, 
+$$
+    \Delta E = \rho \Delta V + V \Delta \rho.
+$$
+So we have, using $\Delta Q = \Delta E + p\Delta V$, that 
+\begin{align*}
+    \Delta Q &= (\rho \Delta V + V \Delta \rho) + p \Delta V \\
+    &= (\rho  + p) \Delta V + V \Delta \rho \\
+    &= -(\rho  + p) \frac{N}{n^{2}} \Delta n + \frac{N}{n} \Delta \rho \\
+    n \frac{\Delta Q}{N} &= -(\rho + p) \frac{1}{n} \Delta n + \Delta \rho.
+\end{align*}
+Define $q=\frac{Q}{N}$ as the heat gained by an individual fluid molecule. Converting everything to differentials and using some thermodynamics identities, we have that 
+\begin{equation}    
+    d\rho - (\rho + p) \frac{dn}{n} = nT \, \mathrm{d}S
+\end{equation}
+where $S$ is the specific entropy per particle. 
+\newpage
+\section{Preface to Curvature}
+\subsection{Limitations of SR}
+In special relativity, we supposed that there exist inertial frames. These were frames such that for any event in the frame, the clock at that event ticked at the same rate as the origin's clock, and that that event remained at rest relative to the origin. This led to the construction of a metric: a mathematical function that generates the ``distance'' between any two events in spacetime. This metric ($\eta_{\alpha\beta}$) arose through careful experimentation. However, in the presence of a non-uniform gravitational field, one finds that it \textit{is not possible} to construct a global inertial frame (a frame in which all clocks run at the same rate). So `gravity' is \textit{incompatible} with a global theory of SR. 
+\subsubsection{The Weak and Strong Equivalence Principles}
+\label{sec:local-frames}
+In inertial frames, a particle at rest stays at rest. Galileo showed that objects, regardless of their composition, follow the same trajectory in a gravitational field when given the same initial velocity. We can construct a frame that falls with a certain object subject to some gravitational field. In this frame, a freely falling object remains in constant velocity, so that this frame is a candidate for being an inertial frame. 
+
+This observation can also be reversed. Suppose that we had a rocket ship that was accelerated upwards (by, say, 9.81 m/s$^{-2}$). If we were an observer within the rocketship, and dropped an object, it would appear that the object is accelerated downwards at the same 9.81 m/s$^{-2}$. This is also independent of their internal composition (as verified experimentally)! Moreover, an object held stationary by us feels `heavy', as though there is an apparent weight caused by gravity. So there exists a similarity between objects freely falling in gravitational fields and objects accelerated in empty space. We identify this similarity as not just a similarity, but as an \textit{equivalence}. This is the \textit{principle of equivalence}, and forms a foundation for Newtonian Gravity.
+
+Einstein took this a step further. Einstein postulated that in frames `moving freely' in a gravitational field, the laws of physics are \textbf{identical} to the laws of physics in a inertial reference frame i.e. in a frame where SR applies. Therefore, any gravitational field can be treated using local inertial frames i.e. frames that move with the gravitational field through a point. These frames are local and cannot be extended globally because the trajectories of particles through various points in the gravitational field are different, implying that the local inertial frames that describe these particles must also be different. This is the \textit{strong equivalence} or \textit{Einstein equivalence} principle. 
+
+\begin{definition}[The Gravitational Equivalence Principles]
+    The Gravitational equivalence principles are fundamental principles that enable us to transition from a theory of inertial, non-accelerated frames to accelerated frames. 
+    \begin{enumerate}[label=\roman*)]
+        \item \textit{Weak Equivalence Principle}: There exists an equivalence between accelerated reference frames in vacuum and reference frames subject to a gravitational force.
+        \item \textit{Strong / Einstein Equivalence Principle}: The laws of physics in inertial reference frames are equivalent to the laws of physics in ordinary inertial reference frames of SR.
+    \end{enumerate}
+\end{definition}
+\subsubsection{Tidal Forces}
+\begin{definition}[Tidal Forces]
+    Non-uniformities in gravitational fields are called tidal forces. That is, the difference between gravitational force between two close points are called tidal forces. The difference between the gravitaional force between these points are what raise and lower tides. 
+\end{definition}
+In a spacetime with gravitational forces, trajectories of particles, and thus worldlines, are not straight. What might appear to be two parallel worldlines may intersect at a point. Therefore, one must drop Euclid's parallel axiom. However, sufficiently close to a point, the parallel axiom holds. Therefore, GR lends itself nicely to manifold theory and Riemannian spaces. So we begin by studying curvilinear coordinates in a flat space time to build up an intuition for curved spacetimes.
+\subsection{Tensor Algebra in Non-cartesian Coordinates} 
+Consider the 2D Euclidean Plane. The usual coordiantes here are Cartesian coordinates. However, we sometimes also work with more general coordiantes, denoted $\xi$ and $\eta$.
+Small changes in $\xi, \, \eta$ can be written using the chain rule:
+\begin{align*}    
+    d\xi &= \frac{\partial \xi}{\partial x} dx + \frac{\partial \xi}{\partial y} dy \\
+    d\eta &= \frac{\partial \eta}{\partial x} dx + \frac{\partial \eta}{\partial y} dy.
+\end{align*}
+In matrix-vector notation, this is
+\begin{equation*}
+    \label{eqn:jacobian}
+    \begin{bmatrix}
+        d\xi \\ d\eta
+    \end{bmatrix} = \begin{bmatrix}
+        \frac{\partial \xi}{\partial x} & \frac{\partial \xi}{\partial y} \\
+        \frac{\partial \eta}{\partial x} & \frac{\partial \eta}{\partial y}
+    \end{bmatrix} \begin{bmatrix}
+        dx \\ dy
+    \end{bmatrix}
+\end{equation*}
+where the matrix is the standard \textit{Jacobian matrix}. In order for $\xi$ and $\eta$ to be well defined, we require that $(x_{1}, y_{1}) \not= (x_{2}, y_{2}) \Rightarrow (\xi_{1}, \eta_{1}) \not =  (\xi_{2}, \eta_{2})$ where $\xi_{i} = \xi(x_{i}, y_{i})$ and same for $\eta$. This is the injectivity condition! A matrix is injective when the determinant of the matrix is zero. 
+\begin{remark}
+    A curvilinear coordinate is well defined at a Cartesian point $(x, y)$ when the Jacobian at that point has non-zero determinant. 
+\end{remark}
+Although we began by defining vectors and calling objects that transformed like vectors as vectors as well, there is a `better' approach to the subject. Suppose we have a function $\phi: M \rightarrow \mathbb{R}$ where $M = \mathbb{R}^{2}$ (as we are working with polar coordinates in $\mathbb{R}^{2}$). Then for any point $p \in M$, we can define the differential $d\phi_{p}$. We can define, using $d\phi_{p}$ for each $p \in M$ the field $d\phi$. Each $d\phi_{p}$ serves as a way of pushing vectors in $T_{p}M$ to $T_{\phi(p)}\mathbb{R} = \mathbb{R}$. So $d\phi$ is a covector field. Once we assign coordinates to $M$ and $T_{p}M$ (say the curvilinear coordinates ($\xi, \, \eta$)), we can write the components of $d\phi$ as 
+$$
+    d\phi = \begin{pmatrix}
+        \frac{\partial \phi}{\partial \xi} & \frac{\partial \phi}{\partial \eta}
+    \end{pmatrix}.
+$$
+We understand coordiante transforms from $(\xi, \eta)$ by the chain rule. So for example, we can say
+$$
+    \frac{\partial \phi}{\partial \xi} = \frac{\partial \phi}{\partial x} \frac{\partial x}{\partial \xi} + \frac{\partial \phi}{\partial y} \frac{\partial y}{\partial \xi}.
+$$
+This lends itself to matrix-vector notation using rows to denote the covector $d\phi$ in coordinate system instead of a column:
+$$
+    \begin{pmatrix}
+        \frac{\partial \phi}{\partial \xi} & \frac{\partial \phi}{\partial \eta}
+    \end{pmatrix} = \begin{pmatrix}
+        \frac{\partial \phi}{\partial x} & \frac{\partial \phi}{\partial y}
+    \end{pmatrix} \begin{pmatrix}
+        \frac{\partial x}{\partial \xi} & \frac{\partial x}{\partial \xi} \\
+        \frac{ \partial y}{\partial \xi} & \frac{\partial y}{\partial \eta}
+    \end{pmatrix}.
+$$
+If we define 
+$$
+    {\Lambda}^{\alpha}{}_{\beta'} = \begin{pmatrix}
+        \frac{\partial x}{\partial \xi} & \frac{\partial x}{\partial \xi} \\
+        \frac{ \partial y}{\partial \xi} & \frac{\partial y}{\partial \eta}
+    \end{pmatrix},
+$$
+we can write
+$$
+    (d \phi)_{\beta'} = {\Lambda}^{\alpha}{}_{\beta'}(d\phi)_{\alpha}
+$$
+as a succint representation of the previous matrix-vector formula. By an analagous construction with arbitrary displacements, one finds that the inverse of the above matrix is
+$$
+    \Lambda^{\alpha'}{}_{\beta} = \begin{pmatrix}
+        \frac{\partial \xi}{\partial x} & \frac{\partial \xi}{\partial y} \\
+        \frac{\partial \eta}{\partial x} & \frac{\partial \eta}{\partial y}
+    \end{pmatrix}.
+$$
+\begin{definition}[Jacobian Matrix]
+    The Jacobian matrix denotes a coordinate transformation from one coordinate frame $A$ to another frame $B$. The \textit{forward} Jacobian matrix describes how the gradients of scalar fields transform from $A$ to $B$ (the same as basis vectors). The \textit{reverse} or \textit{inverse} Jacobian matrix describes how vector components and dual vector bases transform from $A$ to $B$. 
+\end{definition}
+We can use the expressions that we have just developed to come up with the basis vectors and one-forms in polar coordinates. We know how bases vectors and bases one-forms transform, and so we use those rules:
+\begin{align*}
+    \vec{e}_{r} &= \Lambda_{r}^{x}\vec{e}_x + \Lambda_{r}^{y}\vec{e}_y  \\
+    &= \frac{\partial r}{\partial x} \vec{e}_x + \frac{\partial r}{\partial y} \vec{e}_y \\
+    &= \cos(\theta) \, \vec{e}_x + \sin(\theta) \, \vec{e}_y \\
+    \vec{e}_\theta &= \Lambda^{x}_{\theta} \vec{e}_x + \Lambda^{y}_\theta \vec{e}_y \\
+    &= \frac{\partial x}{\partial \theta} \vec{e}_x + \frac{\partial y}{\partial \theta} \vec{e}_{y} \\
+    &= -r \sin(\theta) \vec{e}_x + r \cos(\theta) \vec{e}_{y} \\
+    \tilde{\omega}^{r} &= \Lambda^{r}_{x} \tilde{\omega}^{x} + \Lambda^{r}_y \tilde{\omega}^{y} \\
+    &= \frac{\partial r}{\partial x} \tilde{\omega}^{x} + \frac{\partial r}{\partial y} \tilde{\omega}^{y} \\
+    &= \cos(\theta) \tilde{\omega}^{x} + \sin(\theta)\tilde{\omega}^{y} \\
+    \tilde{\omega}^{\theta} &= \Lambda^{\theta}_x \tilde{\omega}^{x} + \Lambda^{\theta}_{y} \vec{e}^{y} \\
+    &= \frac{\partial \theta}{\partial x} \tilde{\omega}^{x} + \frac{\partial \theta}{\partial y} \tilde{\omega}^{y} \\
+    &= -\frac{\sin(\theta)}{r} \tilde{\omega}^{x} + \frac{\cos(\theta)}{r} \tilde{\omega}^{y}.
+\end{align*}
+Clearly, the basis vectors and one-forms need not have length 1, atleast not per the standard way of measuring length in $\mathbb{R}^{2}$ (the Euclidean inner product). However, we can generate a polar metric, using the fact that $g_{\alpha\beta} = \boldsymbol{g}(\vec{e}_\alpha, \vec{e}_{\beta}) = \vec{e}_\alpha \cdot \vec{e}_\beta$. So
+\begin{align*}
+    g_{rr} &= \vec{e}_{r} \cdot \vec{e}_r \\ 
+    &= (\cos(\theta) \vec{e}_x + \sin(\theta) \vec{e}_y) \cdot (\cos(\theta) \vec{e}_x + \sin(\theta) \vec{e}_y) \\
+    &= \cos^{2}(\theta) + \sin^{2}(\theta) = 1 \\
+    g_{r\theta} &= \vec{e}_{r} \cdot \vec{e}_\theta \\
+    &= (\cos(\theta) \vec{e}_x + \sin(\theta) \vec{e}_y) \cdot (-r \sin(\theta) \vec{e}_x + r \cos(\theta) \vec{e}_{y}) \\
+    &= -r \cos(\theta)\sin(\theta) + r \sin(\theta)\cos(\theta) = 0 \\
+    g_{\theta r} &= 0 \\
+    g_{\theta\theta} &= \vec{e}_\theta \cdot \vec{e}_\theta \\
+    &= (-r \sin(\theta) \vec{e}_x + r \cos(\theta) \vec{e}_{y}) \cdot (-r \sin(\theta) \vec{e}_x + r \cos(\theta) \vec{e}_{y}) \\
+    &= r^{2}
+\end{align*}
+and
+$$
+    \boldsymbol{g} = \begin{pmatrix}
+        1 & 0 \\ 
+        0 & r^{2}
+    \end{pmatrix}.
+$$ 
+This metric also has an inverse:
+$$
+    \boldsymbol{g}^{-1} = \begin{pmatrix}
+        1 & 0 \\
+        0 & r^{-2}
+    \end{pmatrix},
+$$
+so that we can apply index raising and lowering.
+\subsection{Tensor Calculus in Polar Coordinates}
+\label{sec:tensor-in-polar}
+The following section is going to read like an exercise in differentiation. However, we importantly introduce the Christoffel symbols, an important stepping stone to understanding differential geometry and the physics of curved spacetime. 
+
+We start by trying to understand derivatives of basis vectors. We know that the derivative of a basis vector, say $\vec{e}_x$, should be 0 because it does not change over space. Therefore, we should have that $\partial \vec{e}_x / \partial \theta = 0$. However, if we write $\vec{e}_x$ in the $(r, \theta)$ basis, we find that
+$$
+    \vec{e}_x = \Lambda^{r}_x \vec{e}_r + \Lambda^{\theta}_x \vec{e}_\theta = (\cos(\theta), -\frac{1}{r} \sin(\theta))
+$$
+whose components have derivative over $\theta$ that is certainly not 0. So it is not sufficient to simply differentiate the components of a vector, but we must also differentiate over the bases vectors as well (the bases vectors here are changing w.r.t $\theta$). In the case of the cartesian bases, differentiation w.r.t them is easy, since they are constant over space. Therefore, for example, 
+\begin{align*}
+    \frac{\partial}{\partial \theta} \vec{e}_r &= \frac{\partial}{\partial\theta}(\cos(\theta) \vec{e}_x + \sin(\theta)\vec{e}_y) \\
+    &= -\sin(\theta) \vec{e}_x + \cos(\theta)\vec{e}_y \\
+    &= \frac{1}{r}\vec{e}_\theta.
+\end{align*}
+Technically, we should apply the product rule on the term $\cos(\theta)\vec{e}_x$, but $\cos(\theta) \frac{\partial}{ \partial \theta} \vec{e}_{x} = 0$ since $\vec{e}_x$ is a constant vector field over space. We do the same for the remaining polar basis vectors:
+\begin{align*}
+    \frac{\partial}{\partial r} \vec{e}_r &= \frac{\partial}{\partial r}(\cos \theta \vec{e}_x + \sin \theta \vec{e}_y) \\
+    &= 0 \\
+    \frac{\partial}{\partial r} \vec{e}_{\theta} &= \frac{\partial}{\partial r}(-r \sin \theta \, \vec{e}_x + r \cos \theta \, \vec{e}_y) \\
+    &= (-\sin \theta \, \vec{e}_x + \cos \theta \, \vec{e}_y) \\
+    &= \frac{1}{r} \vec{e}_\theta \\
+    \frac{\partial }{\partial \theta} \vec{e}_\theta &= \frac{\partial}{\partial \theta}(-r \sin \theta \, \vec{e}_x + r \cos \theta \, \vec{e}_y) \\
+    &= -(r \cos \theta \, \vec{e}_x + r \sin \theta \vec{e}_y) \\
+    &= -r \vec{e}_r
+\end{align*}
+We can use this to find polar derivatives like $\frac{\partial}{\partial \theta}\vec{e}_x$. We work through those below: we know that
+\begin{align*}
+    \vec{e}_x &= \Lambda^{r}_x \vec{e}_r + \Lambda^{\theta}_x \vec{e}_\theta = \cos(\theta) \, \vec{e}_r -\frac{1}{r} \sin(\theta) \, \vec{e}_\theta \\
+    \vec{e}_y &= \Lambda^{r}_{y} \, \vec{e}_r + \Lambda^{\theta}_{y} \, \vec{e}_\theta = \sin \theta \, \vec{e}_r + \cos \theta \, \vec{e}_\theta .
+\end{align*}
+So we compute the polar derivatives of the cartesian basis vectors
+\begin{align*}
+    \frac{\partial}{\partial r} \vec{e}_x &= \frac{\partial}{\partial r}( \cos \theta \, \vec{e}_r - \frac{1}{r} \sin \theta \, \vec{e}_\theta) \\
+    &= \underbrace{\cos \theta \, \frac{\partial}{\partial r}(\vec{e}_{r})}_{0} - \frac{\partial}{\partial r}( \frac{1}{r} \sin \theta \, \vec{e}_\theta) \\
+    &= \frac{1}{r^{2}} \sin \theta \, \vec{e}_\theta - \frac{1}{r} \sin \theta \, \frac{\partial}{\partial r} \vec{e}_\theta \\
+    &= \frac{1}{r^{2}} \sin \theta \, \vec{e}_\theta - \frac{1}{r^{2}} \sin \theta \, \vec{e}_\theta \\
+    &= 0.
+\end{align*}
+as expected. We can do the same for the other derivatives as well. So for a general vector, we have that
+$$
+    \frac{\partial \vec{V}}{\partial r} = \frac{\partial}{\partial r}(V^{\alpha}\vec{e}_\alpha) = \frac{\partial V^{\alpha}}{\partial r} \, \vec{e}_\alpha + V^{\alpha}\frac{\partial}{\partial r} \vec{e}_\alpha.
+$$
+We shift to more general coordinates, replacing $r$ with $x^{\beta}$, we have that a general derivative is given as
+\begin{align*}
+    \frac{\partial \vec{V}}{\partial x^{\beta}} = \frac{\partial}{\partial x^{\beta}}(V^{\alpha}\vec{e}_\alpha) = \frac{\partial V^{\alpha}}{\partial x^{\beta}} \, \vec{e}_\alpha + V^{\alpha}\frac{\partial \vec{e}_\alpha}{\partial x^{\beta}}.
+\end{align*}
+The expression $\frac{\partial \vec{e}_\alpha}{\partial x^{\beta}}$ is itself a vector, since it is the derivative of the $\alpha$'th basis vector with respect to the $\beta$ coordinate. Since this expression is itself a vector, we can expand it into vector components and the basis vectors. This is the \textit{Christoffel Symbol}. 
+\begin{definition}[The Christoffel Symbol]
+    The Christoffel Symbol is the expansion of the derivative of $\alpha$-th basis vector with respect to some arbitrary coordinate $x^{\beta}$. The components of this object are denoted as
+    $$
+        \frac{\partial \vec{e}_\alpha}{\partial x^{\beta}} = \Gamma^{\mu}{}_{\alpha\beta} \vec{e}_\mu.
+    $$
+    $\Gamma^{\mu}{}_{\alpha\beta}$ is the $\mu$-th component of the derivative of $\vec{e}_\alpha$ with respect to coordinate $x^{\beta}$. This object is not a tensor, but instead form the components of a \textit{connection}.
+\end{definition}
+So we can write the derivative of the vector field as 
+$$
+    \frac{\partial \vec{V}}{\partial x^{\beta}} = \frac{\partial V^{\alpha}}{\partial x^{\beta}}\vec{e}_\alpha + V^{\alpha}\,\Gamma^{\mu}{}_{\alpha\beta}\vec{e}_\mu.
+$$
+Relabelling the free and dummy indices on the second term, we have that
+$$
+    \frac{\partial \vec{V}}{\partial x^{\beta}} = \frac{\partial V^{\alpha}}{\partial x^{\beta}}\vec{e}_\alpha + V^{\mu}\,\Gamma^{\alpha}{}_{\mu\beta}\vec{e}_\alpha.
+$$
+Factoring out $\vec{e}_\alpha$, we find that the components of the derivative of the vector field is given as
+$$
+    \frac{\partial V^{\alpha}}{\partial x^{\beta}} + V^{\mu}\,\Gamma^{\alpha}{}_{\mu\beta},
+$$
+and we can introduce a new notation to denote this.
+\begin{definition}[The Covariant Derivative]
+\label{def:covariant-derivative}
+    We denote the vector derivative as 
+    $$
+        V^{\alpha}_{ \, \, \, \, ; \, \beta} :=  (\frac{\partial V^{\alpha}}{\partial x^{\beta}}) + V^{\mu} \, \Gamma^{\alpha}{}_{\mu\beta}.
+    $$
+    For a fixed $\beta$, $\frac{\partial \vec{V}}{\partial x^{\beta}}$ is a vector field. However, if we allow $\beta$ to vary, then the object $\frac{\partial \vec{V}}{\partial x^{\beta}}$ becomes a rank $(1,1)$ tensor field. This tensor field is called the \textit{covariant derivative} of the vector $\vec{V}$. This is also denoted as $\nabla \vec{V}$.
+\end{definition}
+The components of $\nabla \vec{V}$ are denoted as
+\begin{equation*}
+    \label{eqn:nabla-notation}
+    (\nabla \vec{V})^{\alpha}_\beta = (\nabla_{\beta}\vec{V})^{\alpha} = V^{\alpha}_{\, \, \, \, ; \, \beta}.
+\end{equation*}
+In a cartesian basis, the Christoffel symbols are 0, so that the `gradient' is just the ordinary derivative of the components. In a curvilinear basis, the Christoffel symbols aren't neccessarily zero, so that there may be cross terms.
+\begin{example*}[Components of the Christoffel Symbols in Polar coordinates]
+    \label{eg:polar-christoffel}
+    Recall that 
+    $$
+        \Gamma^{\alpha}{}_{\mu\beta} = \frac{\partial \vec{e}_\mu}{\partial x^{\beta}}.
+    $$
+    We use this to find the components of the Christoffel Symbol in Polar coordinates. We have already computed these derivative terms earlier:
+    \begin{align*}
+        \frac{\partial}{\partial \theta} \vec{e}_r &= \frac{\partial}{\partial\theta}(\cos(\theta) \vec{e}_x + \sin(\theta)\vec{e}_y) \\
+        &= -\sin(\theta) \vec{e}_x + \cos(\theta)\vec{e}_y \\
+        &= \frac{1}{r}\vec{e}_\theta \\
+        \frac{\partial}{\partial r} \vec{e}_r &= \frac{\partial}{\partial r}(\cos \theta \vec{e}_x + \sin \theta \vec{e}_y) \\
+        &= 0 \\
+        \frac{\partial}{\partial r} \vec{e}_{\theta} &= \frac{\partial}{\partial r}(-r \sin \theta \, \vec{e}_x + r \cos \theta \, \vec{e}_y) \\
+        &= (-\sin \theta \, \vec{e}_x + \cos \theta \, \vec{e}_y) \\
+        &= \frac{1}{r} \vec{e}_\theta \\
+        \frac{\partial }{\partial \theta} \vec{e}_\theta &= \frac{\partial}{\partial \theta}(-r \sin \theta \, \vec{e}_x + r \cos \theta \, \vec{e}_y) \\
+        &= -(r \cos \theta \, \vec{e}_x + r \sin \theta \vec{e}_y) \\
+        &= -r \vec{e}_r.
+    \end{align*}
+    Therefore, 
+    \begin{align*}
+        \Gamma^{\mu}{}_{rr} = 0 &\quad \quad \text{for all } \mu \\
+        \Gamma^{r}{}_{r \theta} = 0 &\quad \quad \Gamma^{\theta}{}_{r \theta} = \frac{1}{r} \\
+        \Gamma^{r}{}_{\theta\theta} = -r & \quad \quad \Gamma^{\theta}{}_{\theta\theta} = 0.
+    \end{align*}
+\end{example*}
+Based on our definition of the covariant derivative, we can define the \textit{divergence} of a vector.
+\begin{definition}[Divergence]
+    The divergence of a vector $\vec{V}$ is defined as 
+    $$
+        \text{div } \vec{V} = \div \vec{V} := (\nabla \vec{V})^{\alpha}_\alpha = (\nabla_{\alpha}\vec{V})^{\alpha}.
+    $$
+\end{definition}
+This operation is a contraction and remains coordinate invariant. We use \hyperref[def:covariant-derivative]{the covariant derivative} definition to compute this expression. We can also take the Laplacian of a scalar field. 
+\begin{definition}[Laplacian of a Scalar Field]
+    For some scalar field $\phi: M \rightarrow \mathbb{F}$ for $M$ the spacetime manifold, we define the Laplacian as the divergence of the vector gradient. We use \hyperref[sec:gradient]{the gradient} to create a one-form, convert the one-form to a vector, and use the \hyperref[def:covariant-derivative]{covariant derivative} to obtain the Laplacian.
+\end{definition}
+Analagous to the definition of the covariant derivative of a vector, we look to define the covariant derivative of a one form $\tilde{p}$. To do this, suppose we had a one-form $\tilde{p}$ and an arbitrary vector field $\vec{V}$. The contraction $\tilde{p}(\vec{V})$ forms a scalar field $\phi = \left\langle {\tilde{p}, \vec{V}} \right\rangle $. So we can find the gradient of this function $\phi$ as before:
+\begin{align*}
+    (\tilde{d} \phi)_{\beta} &= \nabla_{\beta}\phi = \nabla_{\beta}(p_{\alpha}V^{\alpha}) \\
+    \nabla_{\beta}(p_{\alpha}V^{\alpha}) &= V^{\alpha} \nabla_{\beta}p_{\alpha} + p_{\alpha} \nabla_{\beta}V^{\alpha} \\
+    \nabla_{\beta}(p_{\alpha}V^{\alpha}) &= V^{\alpha} p_{\alpha, \, \beta} + p_{\alpha}\nabla_{\beta}V^{\alpha}
+\end{align*}
+We know from \hyperref[eqn:nabla-notation]{earlier} that $(\nabla_{\beta}\vec{V})^{\alpha} = \nabla_{\beta}V^{\alpha} + \Gamma^{\alpha}{}_{\mu\beta}$, so that
+\begin{align*}
+    \nabla_{\beta}(p_{\alpha}V^{\alpha}) &= V^{\alpha} p_{\alpha, \, \beta} + p_{\alpha}(V^{\alpha}_{\, \, \, ; \, \beta} - \Gamma^{\alpha}{}_{\mu\beta}V^{\mu}) \\
+    &= (p_{\alpha, \beta} - p_{\mu}\Gamma^{\mu}{}_{\alpha\beta})V^{\alpha} + p_{\alpha}V^{\alpha}_{\, \, \, ; \beta} & \mu \rightarrow \alpha \text{ in the Christoffel symbol}
+\end{align*}
+and we define the term in the parantheses as the $(\alpha, \beta)$ component of the covariant derivative of $\tilde{p}$.
+\begin{definition}[Covariant Derivative of One-forms]
+    For a one-form field $\tilde{p}$, the covariant derivative is defined as 
+    $$
+        \nabla_{\beta}(p_{\alpha}) = (p_{\alpha, \beta} - p_{\mu}\,\Gamma^{\mu}{}_{\alpha\beta})
+    $$
+    and is also denoted as $p_{\alpha; \, \beta}$.
+\end{definition}
+From this definition, we understand that differentiating a basis one-form causes us to pick up a Christoffel Symbol with a negative sign instead of a positive sign. This highlights the fact that the two transform opposite each other. 
+\begin{proposition}[Derivatives of Arbitrary Tensors]
+    \label{eqn:covariant-arbitrary}
+    Let $A \in V \otimes V, \, B \in V^{*} \otimes  V, \, C \in V^{*} \otimes  V^{*}$. Then,
+    \begin{align}
+        (\nabla A)^{\mu\nu}_{\, \, \beta} &= A^{\mu\nu}_{\, \, , \beta} + A^{\gamma \nu} \, \Gamma^{\mu}{}_{\, \, \gamma \beta} + A^{\mu \gamma}\,\Gamma^{\nu}{}_{\, \, \gamma \beta} \\
+        (\nabla B)^{\mu}_{\, \, \nu \beta} &=  B^{\mu}_{\nu, \, \beta} - B^{\mu}_{\alpha} \, \Gamma^{\alpha}{}_{\nu \beta} + B^{\alpha}_{\nu}\,\Gamma^{\mu}{}_{\alpha \beta} \\
+        (\nabla C)_{\mu \nu \beta} &= C_{\mu \nu , \, \beta} - C_{\alpha \nu} \, \Gamma^{\alpha}{}_{\mu \beta} - C_{\mu \alpha} \, \Gamma^{\alpha}{}_{\nu \beta}. \label{eqn:two-form-derivative}
+    \end{align}
+\end{proposition}
+\begin{remark}[Gradient as contraction with four-velocity]
+    Earlier, we defined the gradient of a tensor as just differentiating each component of the tensor by the specific coordinate (see \hyperref[sec:differentiating_tensors]{differentiation of tensors}). However, we have just differentiated some tensors above and introduced the Christoffel symbols. Is this a contradiction? It is not. Earlier, we neglected to differentiate the basis vectors themselves. Differentiating them was not necessary because they remained constant over space. This caused all the Christoffel terms to vanish, leading to a correct but incomplete formula in \hyperref[sec:differentiating_tensors]{the earlier chapter}.
+\end{remark}
+\subsection{Christoffel Symbols and the Metric}
+\label{sec:christoffel-symbols}
+The metric provides a way to connect vectors and their associated one-forms. Similarly, the metric provides a way to connect the covariant derivatives of vectors to the covariant derivatives of one-forms. 
+\subsubsection{Covariant Derivative of the Metric}
+In Cartesian coordinates, we know that a vector and it's associated one-forms have the same components i.e
+$$
+    V_{\alpha} = V^{\alpha}.
+$$
+Also, the Christoffel symbols in Cartesian coordinates are zero, so that
+\begin{equation*}
+    \nabla_{\beta}\tilde{V} = \boldsymbol{g}(\nabla_{\beta}\vec{V}, \, \, ).
+\end{equation*}
+However, this is a tensor equation. So we have in Cartesian coordinates, that
+$$
+    \nabla_{\beta}\tilde{V} - \boldsymbol{g}(\nabla_{\beta}\vec{V}, \, \, \, ) = 0.
+$$
+Since the 0 tensor is the same in every coordinates, we must have that the above equation holds in every coordiante system.
+\begin{proposition}[Metric and Covariant Derivative]
+    In any arbitrary coordinate frame, we have that
+    $$
+        V_{\alpha ; \, \beta} = g_{\alpha\mu} V^{\mu}_{\, \, \, ; \, \beta }.
+    $$
+\end{proposition}
+The above proposition allows us to understand the covariant derivative of the metric tensor. We start with 
+$$
+    V_{\alpha} = g_{\alpha \mu}V^{\mu}.
+$$
+Taking the covariant derivative on both sides and applying the product rule, we have that 
+$$
+    V_{\alpha ; \, \beta} = g_{\alpha \mu; \, \beta} V^{\mu} + g_{\alpha\mu}V^{\mu}_{\, \, \, ; \, \beta}.
+$$
+The \textit{Metric and Covariant Derivative} proposition already tells us that this expression must equal $g_{\alpha \mu}V^{\mu}_{\, \, \, ; \, \beta}$. Therefore, we have the following proposition:
+\begin{proposition}[Covariant Derivative of the Metric]
+    The covariant derivative of the metric $\boldsymbol{g}$ is 
+    $$
+        g_{\alpha \mu ; \, \beta} \equiv 0
+    $$
+    for all components $\alpha, \, \mu$. 
+\end{proposition}
+\subsubsection{Calculating Christoffel Symbols from the Metric}
+From \cref{eqn:two-form-derivative}, we know that we can take the covariant derivative of an arbitrary rank $(0,2)$ tensor. In this case, we expand the covariant derivative of the metric:
+\begin{equation}
+    \label{eqn:metric-derivative}
+    g_{\alpha \mu ; \, \beta} = g_{\alpha \mu , \, \beta} - g_{\gamma \mu}\,\Gamma^{\gamma}{}_{\alpha \beta} - g_{\alpha \gamma} \, \Gamma^{\gamma}{}_{\mu \beta} = 0
+\end{equation}
+for all $\alpha, \, \mu$. Therefore, there exists a way to compute the Christoffel symbols using the derivatives of the metric, and vice versa. How do we go about doing this?
+\begin{proposition}[Symmetries in the Christoffel Symbol]
+    In any coordinate system, it is true that
+    $$
+        \Gamma^\mu{}_{\alpha \beta} = \Gamma^\mu{}_{\beta \alpha}.
+    $$
+\end{proposition}
+\begin{proof}
+    Start with some scalar field $\phi \in C^{2}(M)$ where $M$ is some arbitrary manifold or space (usually we take $\phi \in C^{\infty}(M)$). Give $M$ Cartesian coordinates and consider the expression $\nabla \nabla \phi$. This is a rank $(0,2)$ tensor. Since we are in Cartesian coordinates, the Christoffel symbols vanish so that 
+    $$
+        (\nabla \nabla \phi)_{\alpha \beta} = \frac{\partial}{\partial x^{\alpha}} \frac{\partial}{\partial x^{\beta}} \phi.
+    $$
+    Therefore,
+    $$
+        (\nabla \nabla \phi)_{\beta \alpha} = \phi_{,\beta\,  ; \, \alpha}.
+    $$
+    However, $\phi \in C^{2}(M)$, so that the mixed partials are equal and
+    $$
+        (\nabla \nabla \phi)_{\beta \alpha} = (\nabla \nabla \phi)_{\alpha \beta}.
+    $$
+    This means that
+    $$
+        \phi_{, \beta ; \alpha} = \phi_{, \alpha ; \beta}
+    $$
+    in any arbitrary coordinate system. We merely chose Cartesian coordinates so that the Christoffel terms vanish. When we switch to an arbitrary coordinate system, we reintroduce the Christoffel symbols.
+    \begin{align*}
+        \phi_{, \beta ; \alpha} &= \phi_{, \beta, \alpha} - \phi_{, \mu} \, \Gamma^{\mu}{}_{\beta\alpha} \\
+        \phi_{, \alpha ; \beta} &= \phi_{, \alpha , \beta} - \phi_{, \mu} \, \Gamma^{\mu}{}_{\alpha \beta} \\ 
+        \Rightarrow \phi_{, \beta, \alpha} - \phi_{, \mu} \, \Gamma^{\mu}{}_{\beta\alpha} &= \phi_{, \alpha , \beta} - \phi_{, \mu} \, \Gamma^{\mu}{}_{\alpha \beta}.
+    \end{align*}
+    By equality of mixed partials, the first term on either side cancels to give
+    $$
+        \Gamma^{\mu}{}_{\alpha \beta} = \Gamma^{\mu}{}_{\beta\alpha}
+    $$
+    as desired.
+\end{proof}
+We can rewrite \cref{eqn:metric-derivative} into three different equations, all involving some manipulation of indices. This will help us identifying the Christoffel symbols and their relation to the metric. 
+\begin{align*}
+    g_{\alpha \mu , \, \beta} &= g_{\gamma \mu}\,\Gamma^{\gamma}{}_{\alpha \beta} + g_{\alpha \gamma} \, \Gamma^{\gamma}{}_{\mu \beta} \\
+    g_{\alpha \beta, \mu} &= g_{\gamma \beta}\,\Gamma^{\gamma}{}_{\alpha \mu} + g_{\alpha \gamma} \, \Gamma^{\gamma}{}_{\beta \mu} \\
+    g_{\beta \mu, \alpha} &= g_{\gamma \mu}\,\Gamma^{\gamma}{}_{\beta \alpha} + g_{\beta \gamma} \, \Gamma^{\gamma}{}_{\mu \alpha}
+\end{align*}
+The three equations above are all IDENTICAL to \cref{eqn:metric-derivative}, just that the indices have been relabelled. Therefore,
+\begin{align*}
+    g_{\alpha \mu , \, \beta} &+ g_{\alpha \beta, \mu} - g_{\beta \mu, \alpha} \\
+    &= \hr{g_{\gamma \mu}\,\Gamma^{\gamma}{}_{\alpha \beta}} + g_{\alpha \gamma} \, \Gamma^{\gamma}{}_{\mu \beta} + \hc{g_{\gamma \beta}\,\Gamma^{\gamma}{}_{\alpha \mu}} + g_{\alpha \gamma} \, \Gamma^{\gamma}{}_{\beta \mu} - \hr{g_{\gamma \mu}\,\Gamma^{\gamma}{}_{\beta \alpha}} - \hc{g_{\beta \gamma} \, \Gamma^{\gamma}{}_{\mu \alpha}} \\
+    &= g_{\alpha \gamma}(\Gamma^{\gamma}{}_{\mu \beta} + \Gamma^{\gamma}{}_{\beta \mu}) \\
+    &= 2 g_{\alpha \gamma} \, \Gamma^{\gamma}{}_{\mu \beta}
+\end{align*}
+where we use the fact that $g_{\beta \nu} = g_{\nu \beta}$ and $\Gamma^{\gamma}{}_{\alpha \beta} = \Gamma^{\gamma}{}_{\beta \alpha}$ to cancel the terms in red and blue. Now, we can perform index raising on the term $g_{\alpha \gamma}$, to get
+\begin{equation}
+    \label{eqn:metric-christoffel}
+    \frac{1}{2}g^{\alpha \nu}(g_{\alpha \mu , \, \beta} + g_{\alpha \beta, \mu} - g_{\beta \mu, \alpha}) = \Gamma^{\nu}{}_{\mu \beta}
+\end{equation}
+where we use the fact that $g^{\alpha \nu}g_{\alpha \gamma} = \delta^{\nu}{}_{\gamma}$. This is an important equivalence between the Christoffel symbol and the metric, and holds in all coordinate systems.
+\subsection{Problems and Exercises}
+\begin{problem}[Schutz 5.3]
+    \begin{enumerate}[label=\alph*)]
+        \item Show that the coordinate transformation $(x, y) \rightarrow (\xi, \eta)$ with $\xi = x$ and $\eta = 1$ violates \cref{eqn:jacobian}.
+        \item  Are the following coordinate transformations good ones? Compute the Jacobian and list any points at which the transformations fail.
+        \begin{enumerate}[label=\roman*)]
+            \item $\xi = (x^{2} + y^{2})^{\frac{1}{2}}, \, \eta = \arctan(y / x)$
+            \item $\xi = \ln x, \, \eta = y$
+            \item $\xi = \arctan(y / x), \, \eta = (x^{2} + y^{2})^{-\frac{1}{2}}$
+        \end{enumerate}
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item We compute the Jacobian. For $\xi = x, \, \eta = 1$, we have 
+        $$
+            J = \begin{bmatrix}
+                1 & 0 \\
+                0 & 0
+            \end{bmatrix}
+        $$
+        which clearly has determinant 0 everywhere. Therefore, this coordinate transformation is not injective.
+        \item We compute the Jacobian to determine if the coordinate transformations are good.
+        \begin{enumerate}[label=\roman*)]
+            \item Recognize that for this question, $\xi = r$ and $\eta = \theta$ in polar coordinates. We already know that this transformation is ``good'', but we compute the Jacobian nontheless:
+            \begin{align*}
+                J &= \begin{bmatrix}
+                    \frac{x}{(x^{2} + y ^{2})^{\frac{1}{2}}} & \frac{y}{(x^{2} + y^{2})^{\frac{1}{2}}} \\
+                    -\frac{y}{x^{2} + y^{2}} & \frac{x}{x^{2} + y^{2}}
+                \end{bmatrix} \\
+                &= \begin{bmatrix}
+                    x / \xi & y / \xi \\
+                    -y / \xi^{2} & x / \xi^{2}
+                \end{bmatrix}
+            \end{align*}
+            The determinant of this Jacobian $J$ is 
+            $$
+                \det J = x^{2} / \xi^{3} + y^{2} / \xi ^{3} 
+            $$
+            which never equals 0, so that the transformation is injective except at the origin. The origin is a problem as the determinant there is undefined. This checks out since there are infinitely many ways of expressing the origin in polar coordinates (any $\theta$ with $r=0$ will do).
+            \item For this transformation, we have
+            $$
+                J = \begin{bmatrix}
+                    \frac{1}{x} & 0 \\
+                    0 & 1
+                \end{bmatrix}
+            $$
+            which has determinant $\det J = \frac{1}{x} \not = 0$ for all $x$ so that the transformation is injective. However, the origin is a trouble somepoint, as the origin (or the line with $x =0$) has determinant $\infty$. 
+            \item For this transformation,
+            $$
+                J = \begin{bmatrix}
+                    -\frac{y}{x^{2} + y^{2}} & \frac{x}{x^{2} + y^{2}} \\
+                    -\frac{x}{(x^{2} + y^{2})^{3 / 2}} &  -\frac{y}{(x^{2} + y^{2})^{3 / 2}}
+                \end{bmatrix}.
+            $$
+            This has determinant 
+            $$\det J = \frac{1}{(x^{2} + y^{2})^{5 / 2}}(y^{2} + x^{2})$$
+            which has positive, non-zero determinant and is injective everywhere except at the origin.
+        \end{enumerate}
+    \end{enumerate}
+\end{solution}
+\begin{problem}[Schutz 5.7]
+    Calculate all elements of the transformation matrices $\Lambda^{\alpha'}{}_{\beta}$ and $\Lambda^{\mu}{}_{\nu'}$ for the transformation from Cartesian coordinates $(x,y)$ -- the unprimed indices -- to polar coordinates $(r, \theta)$ -- the primed indices.
+\end{problem}
+\begin{solution}
+    Note that $x = r \cos (\theta), \, y = r \sin(\theta)$. Therefore, 
+    \begin{align*}
+        \Lambda^{\alpha'}{}_{\beta} &= \frac{\partial(r, \theta)}{\partial(x, y)} = \begin{bmatrix}
+            \frac{x}{(x^{2} + y ^{2})^{\frac{1}{2}}} & \frac{y}{(x^{2} + y^{2})^{\frac{1}{2}}} \\
+            -\frac{y}{x^{2} + y^{2}} & \frac{x}{x^{2} + y^{2}}
+        \end{bmatrix} = \begin{bmatrix}
+            x / r & y / r \\
+            -y / r^{2} & x / r^{2}
+        \end{bmatrix} \\
+        \Lambda^{\mu}{}_{\nu'} &= \frac{\partial(x, y)}{\partial(r, \theta)} = \begin{bmatrix}
+            \cos \theta & - r \sin \theta \\
+            \sin \theta & r \cos \theta
+        \end{bmatrix} = \begin{bmatrix}
+            x / r & -y \\
+            y / r & x
+        \end{bmatrix}
+    \end{align*}
+\end{solution}
+\begin{problem}[Schutz 5.8]
+    Let $f= x^{2} + y^{2} + 2xy$, and in Cartesian coordinates let $\vec{V} \rightarrow (x^{2} + 3y, y^{2} + 3x)$, $\vec{W} \rightarrow (1, 1)$.
+    \begin{enumerate}[label=\alph*)]
+        \item Compute $f$ as a function of $r$ and $\theta$, and find the components of $\vec{V}$ and $\vec{W}$ in the polar basis, expressing them as functions of $r, \, \theta$.
+        \item Find the components of $\tilde{d}f$ in Cartesian coordinates and obtain them in polar coordinates 
+        \begin{enumerate}[label=\roman*)]
+            \item by direct calculation in polar and
+            \item by transforming components from Cartesian. 
+        \end{enumerate}
+        \item \begin{enumerate}[label=\roman*)]
+            \item Use the metric tensor in polar coordinates to find the polar components of the one-forms $\tilde{V}, \, \tilde{W}$ associated with $\vec{V}, \vec{W}$.
+            \item Obtain the polar components of $\tilde{V}, \, \tilde{W}$ by transformation of their Cartesian components.
+        \end{enumerate}
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item Noting $x^{2} + y^{2} = r^{2}$ and $2xy = 2 r\cos \theta \, r \sin\theta = r^{2} \sin 2\theta$, we have
+        $$
+            f(r, \theta) = r^{2} (1 + \sin(2 \theta)).
+        $$
+        Now, we use the Jacobian transformation to get $V^{r}, \, V^{\theta}$. We have
+        \begin{align*}
+            V^{r} &= \Lambda^{r}{}_{x} V^{x} + \Lambda^{r}{}_{y}V^{y} \\
+            &= \frac{x}{(x^{2} + y^{2})^{1 / 2}}(x^{2} + 3y) + \frac{y}{(x^{2} + y^{2})^{1 / 2}}(y^{2} + 3x) \\
+            &= \frac{x^{3} + y^{3}}{(x^{2} + y^{2})^{1 / 2}} + 2\frac{3xy}{(x^{2} + y^{2})^{1 / 2}}& \text{use } \sqrt{x^{2} + y^{2}} = r\\
+            &= r^{2}(\cos^{3}(\theta) + \sin^{3}(\theta)) + 3 r \sin(2\theta) &x = r \cos\theta, \, y = r\sin\theta
+        \end{align*}
+        We repeat like above to get $V^{\theta}$:
+        \begin{align*}
+            V^{\theta} &= \Lambda^{\theta}{}_{x} V^{x} + \Lambda^{\theta}{}_{y}V^{y} \\
+            &= -\frac{y}{x^{2} + y^{2}}(x^{2} + 3y) + \frac{x}{x^{2} + y^{2}} (y^{2} + 3x) \\
+            &= \frac{1}{x^{2}+y^{2}}(-x^{2} y - 3y^{2} + xy^{2} + 3x^{2}) \\
+            &= \frac{1}{r^{2}}(-r^{3}\cos^{2}(\theta)\sin\theta - 3r^{2} \sin^{2}(\theta) + r^{3} \cos(\theta) \sin^{2}(\theta) + 3 r^{2} \cos^{2}(\theta)) \\
+            &= -r \cos^{2}\theta \sin\theta - 3 \sin^{2}\theta + r \cos\theta \sin^{2}\theta + 3 \cos^{2}\theta \\
+            &= 3\cos(2\theta) + r(\cos \theta \sin^{2}\theta - \cos^{2}\theta \sin \theta).
+        \end{align*}
+        Now to $\vec{W}$:
+        \begin{align*}
+            W^{r} &= \Lambda^{r}{}_{x} W^{x} + \Lambda^{r}{}_{y}W^{y} \\
+            &= \frac{x}{(x^{2} + y^{2})^{1 / 2}} + \frac{y}{(x^{2} + y^{2})^{1 / 2}} \\
+            &= \frac{1}{r}(r \cos \theta + r \sin\theta) \\
+            &= \cos \theta + \sin \theta \\
+            W^{\theta} &= \Lambda^{\theta}{}_{x} W^{x} + \Lambda^{\theta}{}_{y}W^{y} \\
+            &= -\frac{y}{x^{2} + y^{2}} + \frac{x}{x^{2} + y^{2}} \\
+            &= \frac{1}{r^{2}}(r \cos \theta - r \sin\theta) \\
+            &= \frac{\cos \theta}{r} - \frac{\sin \theta}{r}.
+        \end{align*}
+        \item \begin{enumerate}[label=\roman*)]
+            \item To directly calculate the gradient of $f$ in polar, we express the gradient operator in polar:
+            $$
+                \nabla \xrightarrow[\text{pol.}]{} \begin{pmatrix}
+                    \frac{\partial}{\partial r} & \frac{\partial}{\partial \theta}
+                \end{pmatrix}.
+            $$
+            Therefore, 
+            \begin{align*}
+                \nabla f &\xrightarrow[\text{pol.}]{} \begin{pmatrix}
+                    \frac{\partial f}{\partial r} & \frac{\partial f}{ \partial \theta}
+                \end{pmatrix} \\
+                &= \begin{pmatrix}
+                    2r (1 + \sin(2 \theta)) & 2r^{2} \cos 2\theta
+                \end{pmatrix}.
+            \end{align*}
+            \item We first find the gradient in carteisan:
+            \begin{align*}
+                \nabla f &\xrightarrow[\text{Cart.}]{} \begin{pmatrix}
+                    \frac{\partial f}{\partial x} & \frac{\partial f}{\partial y}
+                \end{pmatrix} \\
+                &= \begin{pmatrix}
+                    2x + 2y & 2x + 2y
+                \end{pmatrix}
+            \end{align*}
+            Now, we convert this one-form into polar coordinates:
+            \begin{align*}
+                (\nabla f)_{r} &= \Lambda^{x}{}_{r} (\nabla f)_{x} + \Lambda^{y}{}_{r} (\nabla f)_{y} \\
+                &= 2 (\cos \theta (x + y) + \sin \theta (x + y)) \\
+                &= 2r (\cos \theta (\cos \theta + \sin \theta) + \sin \theta (\cos \theta + \sin \theta)) \\
+                &= 2r (\cos^{2}(\theta) + 2 \sin \theta \cos \theta + \sin^{2} \theta) \\
+                &= 2r (1 + \sin(2\theta)) \\
+                (\nabla f)_{\theta} &= \Lambda^{x}{}_{\theta} (\nabla f)_{x} + \Lambda^{y}{}_{\theta} (\nabla f)_{y} \\
+                &= (-r \sin \theta)(2x + 2y) + (r \cos \theta)(2x + 2y) \\
+                &= (-2r \sin \theta)(r (\cos \theta + \sin \theta)) + 2r \cos \theta (r (\cos \theta + \sin \theta)) \\
+                &= 2r^{2}(\cos^{2}(\theta) - \sin ^{2}(\theta)) \\
+                &= 2r^{2} \cos (2\theta).
+            \end{align*}
+            Indeed, the two computations are consistent with each other.
+        \end{enumerate}
+        \item \begin{enumerate}[label=\roman*)]
+            \item The metric in polar coordinates is
+            $$
+                \boldsymbol{g} = \begin{pmatrix}
+                    1 & 0 \\ 
+                    0 & r^{2}
+                \end{pmatrix}.
+            $$
+            For $\vec{V} \rightarrow (x^{2} + 3y, y^{2} + 3x)$ in Cartesian and  
+            $$
+                \vec{V} \rightarrow \left(
+                    \begin{aligned}
+                        &r^{2}(\cos^{3}(\theta) + \sin^{3}(\theta)) + 3 r \sin(2\theta), \\
+                        &3 \cos 2\theta + r(\cos \theta \sin ^{2}\theta - \cos^{2}\theta \sin\theta)
+                    \end{aligned}
+                    \right)
+            $$
+            in polar. So the associated one-form has the same $r$ component, while the $\theta$ component picks up an $r^{2}$ term:
+            \[
+                \tilde V \to
+                \left(
+                    \begin{aligned}
+                    &r^2(\cos^3\theta + \sin^3\theta) + 3r\sin(2\theta),\\
+                    &3r^2\cos 2\theta + r^3(\cos\theta \sin^2\theta - \cos^2\theta \sin\theta)
+                    \end{aligned}
+                \right)
+            \]
+            (although this looks like a column vector, it really should be a row vector as it is a one-form, not a vector). Analagously:
+            $$
+                \tilde{W} \rightarrow (\cos \theta + \sin \theta, r(\cos \theta - \sin \theta)).
+            $$
+            \item In Cartesian coordinates, the one-forms and vectors have the same components, so that
+            \begin{align*}
+                \tilde{V} &\rightarrow (x^{2} + 3y, y^{2} + 3x) \\
+                \tilde{W} &\rightarrow (1, 1).
+            \end{align*}
+            We convert these to their polar counterparts:
+            \begin{align*}
+                V_{r} &= \Lambda^{x}{}_{r} V_{x} + \Lambda^{y}{}_{r} V_{y} \\
+                &= \cos \theta (x^{2} + 3y) + \sin \theta (y^{2} + 3x) \\
+                &= \cos \theta (r^{2} \cos^{2}(\theta) + 3 r \sin \theta) + \sin \theta (r^{2} \sin^{2}(\theta) + 3 r \cos \theta) \\
+                &= r^{2}(\cos^{3}(\theta) + \sin^{3}(\theta) + 2 \cdot 3 r \sin \theta \cos \theta) \\
+                &= r^{2}(\cos^{3}(\theta) + \sin^{3}(\theta) + \cdot 3 r \sin 2\theta) \\
+                V_{\theta} &= \Lambda^{x}{}_{\theta} V_{x} + \Lambda^{y}{}_{\theta} V_{y} \\
+                &= (-r \sin \theta)(x^{2} + 3y) + (r \cos \theta)(y^{2} + 3x) \\
+                &= (-r \sin \theta)(r^{2} \cos^{2}(\theta) + 3 r \sin \theta) + (r \cos \theta)(r ^{2} \sin^{2} \theta + 3 r \cos \theta) \\
+                &= 3r^{2} (\cos^{2}\theta - \sin^{2}\theta) + r^{3} (\sin^{2} (\theta) \cos(\theta) - \cos ^{2} \theta \sin \theta) \\
+                &= 3r^{2} (\cos(2\theta))+ r^{3} (\cos(\theta)\sin^{2} (\theta) - \cos ^{2} \theta \sin \theta) \\
+                W_{r} &= \cos \theta + \sin \theta \\
+                W_{\theta} &= -r \sin \theta + r \cos \theta
+            \end{align*}
+            and the two computations are in agreement.
+        \end{enumerate}
+    \end{enumerate}
+\end{solution}
+\begin{problem}[Schutz 5.11]
+    For the vector field $\vec{V}$ whose Cartesian components are $(x^{2} + 3y, y^{2} + 3x)$, compute:
+    \begin{enumerate}[label=\alph*)]
+        \item $V^{\alpha}{}_{, \beta}$ in Cartesian coordinates
+        \item The transformation $\Lambda^{\mu'}{}_{\alpha}\Lambda^{\beta}{}_{\nu'} V^{\alpha}{}_{, \beta}$ to polar coordinates 
+        \item The components $V^{\mu'}{}_{; \nu'}$ directly in polar using the Christoffel symbols
+        \item The divergence $V^{\alpha}{}_{, \alpha}$ using your results for (a)
+        \item The divergence $V^{\mu'}{}_{; \mu'}$ using your results for (b) or (c)
+        \item The divergence $V^{\mu'}{}_{; \mu'}$ using 5.56 directly
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item \begin{align*}
+            V^{x}{}_{, x} &= \frac{\partial}{\partial x}V^{x} \\
+            &= \frac{\partial}{\partial x}(x^{2} + 3y) = 2x \\
+            V^{x}{}_{, y} &= 3 \\
+            V^{y}{}_{, x} &= 3 \\
+            V^{y}{}_{, y} &= 2y.
+        \end{align*}
+        \item \begin{align*}
+            V^{r}{}_{, r} &= \left(\begin{aligned}
+                \Lambda^{r}{}_{x} & \Lambda^{x}{}_{r} V^{x}{}_{, x} + \Lambda^{r}{}_{x} \Lambda^{y}{}_{r} V^{x}{}_{, y} \\ 
+                & + \Lambda^{r}{}_{y} \Lambda^{x}{}_{r} V^{y}{}_{, x} + \Lambda^{r}{}_{y} \Lambda^{y}{}_{r}V^{y}{}_{, y}
+            \end{aligned}\right) \\
+            &= \left( \begin{aligned}
+                \frac{x}{(x^{2} + y^{2})^{1 / 2}} & \cos (\theta) (2x) + \frac{x}{(x^{2} + y^{2})^{1 / 2}}\sin (\theta) \cdot 3 \\
+                &+ \frac{y}{(x^{2} + y^{2})^{1 / 2}} \cos \theta \cdot 3 + \frac{y}{(x^{2} + y^{2})^{\frac{1}{2}}} \sin (\theta) (2y)
+            \end{aligned}\right) \\
+            &= 2r \cos^{3}(\theta) + 2 \cdot 3 \cos \theta \sin \theta + 2r \sin ^{3}(\theta) \\
+            &= 2r (\cos^{3}(\theta) + \sin^{3}(\theta)) + 3 \sin (2 \theta) \\
+            V^{r}{}_{, \theta} &= \left(\begin{aligned}
+                \Lambda^{r}{}_{x} & \Lambda^{x}{}_{\theta}V^{r}{}_{, r} + \Lambda^{r}{}_{x} \Lambda^{y}{}_{\theta}V^{x}{}_{, y}  \\
+                & + \Lambda^{r}{}_{y}\Lambda^{x}{}_{\theta} V^{y}{}_{, x} + \Lambda^{r}{}_{y} \Lambda^{y}{}_{\theta}V^{y}{}_{, y}
+            \end{aligned}\right) \\
+            &= \left(\begin{aligned}
+                \frac{x}{(x^{2} + y^{2})^{1 / 2}}&(-r \sin \theta)(2x) + \frac{x}{(x^{2} + y^{2})^{1 / 2}}(r \cos \theta)(3) \\
+                &+ \, \frac{y}{(x^{2} + y ^{2})^{1 / 2}}(-r \sin \theta)(3) + \frac{y}{(x^{2} + y^{2})^{1 / 2}}(r \cos \theta)(2y)
+            \end{aligned}\right) \\
+            &= -2 r^{2} \cos^{2}(\theta) \sin \theta + 3r \cos^{2}(\theta) - 3r \sin^{2}(\theta) + 2r^{2} \sin^{2}(\theta)\cos(\theta) \\
+            &= r^{2}\sin(2\theta)(\sin\theta - \cos\theta) + 3r \cos(2\theta)
+        \end{align*}
+        \begin{align*}
+            V^{\theta}{}_{, r} &= \left( \begin{aligned}
+                \Lambda^{\theta}{}_{x}& \Lambda^{x}{}_{r}V^{x}{}_{, x} + \Lambda^{\theta}{}_{x} \Lambda^{y}{}_{r}V^{x}{}_{,  y} \\
+                &+ \Lambda^{\theta}{}_{y}\Lambda^{x}{}_{r}V^{y}{}_{, x} + \Lambda^{\theta}_{y}\Lambda^{y}{}_{r}V^{y}{}_{, y}
+            \end{aligned} \right) \\
+            &= \left( \begin{aligned}
+                -\frac{y}{x^{2} + y^{2}}&(\cos \theta)(2x) - \frac{y}{x^{2} + y^{2}}(\sin \theta)(3) \\
+                & + \frac{x}{x^{2} + y^{2}}(\cos \theta)(3) + \frac{x}{x^{2} + y^{2}}(\sin \theta)(2y)
+            \end{aligned}\right) \\
+            &= -2 \sin\theta \cos^{2} \theta - \frac{3 \sin^{2}\theta}{r} + \frac{3 \cos^{2}\theta}{r} + 2 \sin^{2} \theta \cos \theta \\
+            &= \sin(2 \theta)(\sin \theta - \cos \theta) + \frac{3 \cos 2\theta}{r} \\
+            V^{\theta}{}_{, \theta} &= \left( \begin{aligned}
+                \Lambda^{\theta}{}_{x}& \Lambda^{x}{}_{\theta}V^{x}{}_{, x} + \Lambda^{\theta}{}_{x} \Lambda^{y}{}_{\theta}V^{x}{}_{,  y} \\
+                &+ \Lambda^{\theta}{}_{y}\Lambda^{x}{}_{\theta}V^{y}{}_{, x} + \Lambda^{\theta}_{y}\Lambda^{y}{}_{\theta}V^{y}{}_{, y}
+            \end{aligned}\right) \\
+            &= \left(\begin{aligned}
+                -\frac{y}{x^{2} + y^{2}}&(-r\sin \theta)(2x) -\frac{y}{x^{2} + y ^{2}}(r \cos \theta)(3) \\
+                &+ \frac{x}{x^{2} + y^{2}}(-r \sin\theta )(3) + \frac{x}{x^{2}+y^{2}}(r \cos \theta)(2y)
+            \end{aligned}\right) \\
+            &= 2r \sin^{2}\theta \cos \theta - 3\sin \theta \cos \theta -3 \sin \theta \cos\theta + 2r \sin \theta \cos^{2} \theta \\
+            &= r \sin 2\theta (\sin \theta + \cos \theta) - 3 \sin 2\theta
+        \end{align*}
+        \item We have already computed $\vec{V}$ in polar coordinates from the earlier question:
+        $$
+            \vec{V} \rightarrow \left(
+            \begin{aligned}
+                &r^{2}(\cos^{3}(\theta) + \sin^{3}(\theta)) + 3 r \sin(2\theta), \\
+                &3 \cos 2\theta + r(\cos \theta \sin ^{2}\theta - \cos^{2}\theta \sin\theta)
+            \end{aligned}
+            \right).
+        $$
+        In polar coordinates, the components of the covariant derivative $(\nabla \vec{V})^{\mu'}_{\nu'}$ are given as 
+        $$
+            V^{\mu'}{}_{; \nu'} = V^{\mu'}{}_{, \nu'} + V^{\alpha}\,\Gamma^{\mu'}{}_{\alpha \nu'}.
+        $$
+        Like part (b), we compute the four components of the covariant derivative of $\vec{V}$, referring to \hyperref[eg:polar-christoffel]{the polar Christoffel symbols}:
+        \begin{align*}
+            V^{r}{}_{; r} &= V^{r}{}_{, r} + V^{\alpha} \, \Gamma^{r}{}_{\alpha r} \\
+            &= \frac{\partial V^{r}}{\partial r} + V^{r} \, \Gamma^{r}{}_{r r} + V^{\theta} \, \Gamma^{r}{}_{\theta r} \\
+            &= \left(\begin{aligned}
+                2r & (\cos^{3}(\theta) + \sin^{3}(\theta)) + 3 \sin 2\theta + V^{r} \cdot 0 \\
+                & + (3 \cos 2\theta + r(\cos \theta \sin^{2}(\theta) - \cos^{2}\theta \sin\theta)) \cdot 0
+            \end{aligned}\right)
+        \end{align*}
+        where we know that $\Gamma^{r}{}_{rr} = 0$, and we computed $\Gamma^{r}{}_{r \theta} = 0$ so that $\Gamma^{r}{}_{r \theta} = \Gamma^{r}{}_{\theta r} = 0$. Therefore, 
+        $$
+            V^{r}{}_{; r} = 2r (\cos^{3}(\theta) + \sin^{3}(\theta)) + 3 \sin 2\theta. 
+        $$ 
+        We continue to the other components:
+        \begin{align*}
+            V^{r}{}_{; \theta} &= V^{r}{}_{, \theta} + V^{r} \, \Gamma^{r}{}_{r \theta} + V^{\theta} \, \Gamma^{r}{}_{\theta \theta} \\
+            &= \left( \begin{aligned}
+                3r^{2}&(\sin^{2}\theta \cos \theta - \sin \theta \cos^{2}(\theta)) + 6r \cos (2\theta) + V^{r} \cdot 0 \\
+                & + (3 \cos 2\theta + r(\cos \theta \sin ^{2}\theta - \cos^{2}\theta \sin\theta))(-r)
+            \end{aligned}\right) \\
+            &= \left(\begin{aligned}
+                    3r^{2}&(\sin^{2}\theta \cos \theta - \sin \theta \cos^{2}(\theta)) + 6r \cos (2\theta) \\ 
+                    &- r^{2}(\sin^{2} \theta \cos \theta - \sin \theta \cos^{2} \theta) - 3r \cos 2\theta
+                \end{aligned}\right) \\
+            &= r^{2} \sin(2 \theta)(\sin \theta - \cos \theta) + 3r \cos 2\theta \\
+            V^{\theta}{}_{; r} &= V^{\theta}{}_{, r} + V^{r}\,\Gamma^{\theta}{}_{r r} + V^{\theta}\, \Gamma^{\theta}{}_{\theta r} \\
+            &= \left( 
+                \begin{aligned}
+                    \cos \theta & \sin \theta (\sin \theta - \cos \theta) + V^{r} \cdot 0 \\
+                    & + (3 \cos 2\theta + r(\cos \theta \sin ^{2}\theta - \cos^{2}\theta \sin\theta))(\frac{1}{r})
+                \end{aligned}
+            \right) \\
+            &= \sin(2 \theta)(\sin \theta - \cos \theta) + \frac{3}{r} \cos 2\theta \\
+            V^{\theta}{}_{; \theta} &= V^{\theta}{}_{, \theta} + V^{r} \, \Gamma^{\theta}{}_{r \theta} + V^{\theta} \, \Gamma^{\theta}{}_{\theta \theta} \\
+            &= \left(
+                \begin{aligned}
+                    -6  \sin 2\theta &+ r (-\sin^{3}(\theta) + 2 \cos^{2} \theta \sin \theta - \cos ^{3}\theta + 2 \sin^{2} \theta \cos \theta) \\
+                    + &(r^{2}(\cos^{3}(\theta) + \sin^{3}(\theta)) + 3 r \sin(2\theta))(\frac{1}{r}) \\
+                    & +(3 \cos 2\theta + r(\cos \theta \sin ^{2}\theta - \cos^{2}\theta \sin\theta))(0)
+                \end{aligned}
+                \right) \\
+                &= -3 \sin 2\theta + r \sin 2\theta(\cos\theta+ \sin\theta).
+        \end{align*}
+        So all terms are in agreement and the formulas are consistent.
+        \item Recall $V^{x}{}_{, x} = 2x, \, V^{x}{}_{, y} = 3, \, V^{y}{}_{, x} = 3, \, V^{y}{}_{, y} = 2y$. So 
+        \begin{align*}
+            V^{\alpha}{}_{, \alpha} &= V^{x}{}_{, x} + V^{y}{}_{, y} \\
+            &= 2x + 2y
+        \end{align*}
+        \item The divergence in polar coordinates is
+        $$
+            V^{\mu'}{}_{; \mu'} = V^{r}{}_{; r} + V^{\theta}{}_{; \theta},
+        $$
+        which expands to
+        \begin{align*}
+            V^{\mu'}{}_{; \mu'} &= 2r (\cos^{3}(\theta) + \sin^{3}(\theta)) + 3 \sin 2\theta - 3 \sin 2\theta + r \sin 2\theta(\cos\theta+ \sin\theta) \\ 
+            &= 2r(\cos^{3}\theta + \sin^{3}\theta) + r \sin 2\theta(\cos \theta + \sin \theta) \\
+            &= 2r (\cos \theta + \sin \theta)(1 - \sin \theta \cos \theta) + 2r \sin \theta \cos \theta (\cos \theta + \sin \theta) \\
+            &= 2r (\sin \theta + \cos \theta) = 2x + 2y
+        \end{align*}
+        so that the divergences are equal.
+        \item Omitted because 5.56 is just the formula for the divergence as we would've learned in Vector Calculus. No new insights gained.
+    \end{enumerate}
+\end{solution}
+\begin{problem}[Schutz 5.21]
+    Consider the $x-t$ plane of an inertial observer in SR. A certain uniformly accelerated observer wishes to set up an orthonormal coordinate system. By Exercise 2.21, the observer's world line is
+    \begin{equation}
+        \label{eqn:5.21}
+        t(\lambda) = a \sinh \lambda, \quad x(\lambda) = a \cosh \lambda,
+    \end{equation}
+    where $a$ is constant and $a \lambda$ is the local proper time.
+    \begin{enumerate}[label=\alph*)]
+        \item Show that the spacelike line described by \cref{eqn:5.21} with $a$ as the variable parameter and $\lambda$ fixed is orthogonal to the observer's world line where they intersect. Changing $\lambda$ in \cref{eqn:5.21} then generates a family of such lines
+        \item Show that \cref{eqn:5.21} defines a transformation from coordinates $(t, x)$ to coordinates $(\lambda, a)$ which form an orthogonal coordinate system. Draw these coordinates and show that they cover only one half of the original $t-x$ plane. Show that the coordinates are bad on the lines $\left | x \right | = \left | t \right | $, so they really cover two disjoint quadrants.
+        \item Find the metric tensor and all the Christoffel symbols in this coordinate system. This observer will do a satisfactory job by using Christoffel symbols appropriately and sticking to events in just one quadrant. In this sense, SR admits accelerated observers. The right-hand quadrant in these coordinates is sometimes called Rindler space, and the boundary lines $x = \pm t$ bear some resemblance to the black-hole horizons we will study later
+    \end{enumerate}
+\end{problem}
+\begin{solution}
+    \begin{enumerate}[label=\alph*)]
+        \item The observer's world line is the time basis vector of that observer. In the original frame, the time basis vector has components 
+        $$
+            \vec{U} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                \gamma \\
+                \gamma v \\ 
+                0 \\
+                0
+            \end{pmatrix}
+        $$
+        where $v = \frac{dx}{dt}$. We compute $v$ so that we can find the Lorentz factor:
+        \begin{align*}
+            v &= \frac{dx}{dt} = \frac{dx / d\lambda}{dt / d\lambda} \\
+            &= \frac{a \sinh \lambda}{a \cosh \lambda} \\
+            &= \tanh \lambda.
+        \end{align*} 
+        Therefore, 
+        \begin{align*}
+            \gamma &= \frac{1}{\sqrt{1 - v^{2}}} \\
+            &= \cosh \lambda.
+        \end{align*}
+        This allows us to find the observer's world line:
+        $$
+            \vec{U} \xrightarrow[\mathcal{O}]{} \begin{pmatrix}
+                \cosh \lambda \\
+                \sinh \lambda \\
+                0 \\ 0
+            \end{pmatrix}.
+        $$
+        We need to show that this worldline is orthogonal to the worldlines we would get from \cref{eqn:5.21} if we fix $\lambda$ and vary $a$.
+    \end{enumerate}
+\end{solution}
+\newpage
+\section{Curved Manifolds}
+In this chapter, we continue what we started in the last by talking about spaces where Euclid's parallel axiom is dropped (the axiom that parallel lines never intersect). This forms a new set of interesting spaces that we can study. The measure of how curved the space is (as spaces where parallel lines intersect \textit{have} to be curved) is encoded in an object called the \textit{Riemann Tensor}. Such spaces, tensors and tensor fields form the foundation of our study of General relativity.
+
+Schutz begins by giving an introduction to manifolds. Those who are familiar with mathematics know the formal definition of a manifold. Schutz provides some intuition by saying that the number of independent parameters are what characterize the dimension of the manifold. 
+
+He then mentions that we are interested in \textit{smooth manifolds}, which again a mathematician is well aware of. He then moves on to give a recap of tensor algebra. I omit these here because they are really just recaps, and reading John Lee's \textit{Introduction to Smooth Manifolds} helps with what might seem to be a bit more technical.
+\subsection{Riemannian Manifolds}
+In SR, the metric played the role of defining what type of transformations of spacetime were allowed. Specifically, only transformations that preserve the Minkowski metric were valid transformations of spacetime. Such transformations were the \textit{Lorentz transformations}. Similarly, in GR, the metric will play a role, just like in SR, of telling us how proper time and lengths are calculated. Such a metric on a manifold is called a \textit{Riemannian Metric}, and manifolds with such metrics are called \textit{Riemannian Manifolds}. (In the case of GR, one has a \textit{pseudo}-Riemannian metric since the metric is not positive definite). 
+
+The shape of the manifold is dependent on the metric. A manifold can resemble a sphere in one choice of metric, while it can resemble an ellipsoid in another. In SR, we restricted our choice of coordinates to \textit{Lorentz Coordinates}. This is because of Einstein's postulate that the speed of light is the same is all reference frames. This meant that the metric had to retain the same form in ANY two coordinate systems, which meant that you could go back and forth between two coordinate schemes via a Lorentz transformation. So these were dubbed \textit{Lorentz frames}. In GR however, we are forced to consider any arbitrary coordinate system. This is because gravity prevents the existence of a global inertial frame, and so we should be able to use any arbitrary coordinate scheme to describe GR, so long as that coordinate frame is non-singular (injective).
+\begin{proposition}
+    In SR, we restricted our study to reference frames that preserved the metric. Such frames were \textit{Lorentz frames} and we could shift between two such frames via Lorentz transforms.
+
+    In GR, there is no global inertial (Lorentz) frame due to non-uniform gravitational forces. Therefore, we allow all injective coordinates to describe spacetime.
+\end{proposition}
+Another highly essential fact is that the metric is symmetric:
+\begin{theorem}
+    The Riemannian metric is always symmetric.
+\end{theorem}
+For a proof of this theorem, see \textit{Lee: Smooth Manifolds}.
+
+From linear algebra, we know that we can diagonalize symmetric matrices, and that we can choose a basis in which these diagonal terms are $\pm 1$. If we choose a coordinate scheme where there are 3 positive and 1 negative diagonal entries, then we can write the metric, in this specific coordinate frame, as 
+$$
+    g_{\alpha ' \beta'} = \begin{pmatrix}
+        -1 & & & \\
+        & 1 & & \\
+        & & 1 & \\
+        & & & 1
+    \end{pmatrix} = \eta_{\alpha\beta}.
+$$
+In such a coordinate scheme, the metric resembles the metric of SR, which means that this coordinate system exhibits the `local inertial frame' feature of GR as in \cref{sec:local-frames}. This coordinate scheme is a good approximation of an inertial reference frame: if $p \in M$ is a point on the spacetime manifold, then there exists a coordinate frame such that 
+$$
+    g_{\alpha\beta}(p) = \eta_{\alpha\beta} + \mathscr{O}((x^{\mu})^{2})
+$$
+where $x^{\mu}$ is the choice of coordinates that exhibit the local inertial frame property near $p$ and $\mathscr{O}((x^{\mu})^{2})$ denotes terms of order 2 or greater.  Such a coordinate system has the property that 
+$$
+    \left.\pdv{g_{\alpha\beta}}{x^{\gamma}}\right|_{p} = 0.
+$$
+The derivative(s) of the metric being 0 tell us that locally, such a metric does not change and that a world line remains constant locally (if the metric did change, then the geometry changes and a worldline will be considered curved). However, it is possible that 
+$$
+    \left.\pdv{g_{\alpha \beta}}{x^{\gamma}}{x^{\nu}}\right|_{p} \not=0.
+$$
+\begin{proposition}[Lorentz Frames]
+    \label{eqn:lorentz-frames-metric}
+    In a Lorentz Frame, metric components $g_{\alpha\beta}$ take on the form
+    $$
+        g_{\alpha\beta} = \eta_{\alpha\beta}
+    $$
+    where $(\eta)$ denotes the standard metric of SR. This frame, like in SR, also has the property that
+    $$
+        \frac{\partial g_{\alpha\beta}}{\partial x^{\gamma}} = 0.
+    $$
+\end{proposition}
+\subsubsection{Lengths and Volumes}
+As in Euclidean Geometry, the metric allows us to define lengths. For a small displacement vector denoted $\mathrm{d}\vec{x}$, the length is given as $\mathrm{d}s^{2} = g_{\alpha\beta}\, \mathrm{d}x^{\alpha}\mathrm{d}x^{\beta}$. 
+\begin{definition}[The Line Element]
+    The line element provides an infinitesimal version of lengths and is given to us by the metric. It is given as 
+    $$
+        \mathrm{d}l = \left | g_{\alpha\beta} \, \mathrm{d}x^{\alpha}\mathrm{d}x^{\beta} \right |^{\frac{1}{2}}.
+    $$
+    If the line element is parameterized by a parameter $\lambda$, then we can write 
+    $$
+        \mathrm{d}l = \left | g_{\alpha \beta} \, \frac{\mathrm{d}x^{\alpha}}{\mathrm{d}\lambda} \odv{x^{\beta}}{\lambda}\right |^{\frac{1}{2}} \mathrm{d}\lambda
+    $$
+    as the line element. The tangent vector to the curve parameterized by $\lambda$ is given as $\vec{V} = \odv{x^{\alpha}}{\lambda}$, so that
+    $$
+        \mathrm{d}l = \left | \vec{V} \cdot \vec{V} \right | ^{\frac{1}{2}}.
+    $$
+\end{definition}
+
+We now move to understanding volumes. 
+
+\begin{definition}[Volume element in a Lorentz Frame]
+    In a Local Lorentz frame at a point $p \in M$, we can write the infinitesimal volume element as just $\odif{V} = \odif{x^{0}, x^{1}, x^{2}, x^{3}}$.
+\end{definition}
+
+How are the volume elements computed in arbitrary frames? From vector calculus, we know that 
+$$
+    \odif{x^{0}, x^{1}, x^{2}, x^{3}} = \left |  \pdv{(x^{0}, x^{1}, x^{2}, x^{3})}{(x^{0'} x^{1'} x^{2'} x^{3'})} \right | \odif{x^{0'}, x^{1'}, x^{2'}, x^{3'}}.
+$$
+where $\left |  \pdv{(x^{0}, x^{1}, x^{2}, x^{3})}{(x^{0'} x^{1'} x^{2'} x^{3'})} \right |$ is the Jacobian determinant of the coordinate transform denoting how vector components transform from the primed to the unprimed coordinates. Here, the unprimed coordinates denote the coordinates of the Local Lorentz frame. We write this in our familiar notation for transformations:
+$$
+    \odif{x^{0}, x^{1}, x^{2}, x^{3}} = \det(\Lambda^{\alpha}{}_{\beta'}) \odif{x^{0'}, x^{1'}, x^{2'}, x^{3'}}.
+$$
+However, there is a faster way to compute this determinant. If we have the local Lorentz frame, the metric in this frame will simply have components $\eta_{\alpha\beta}$. We can transform this into another frame via
+$$
+    g_{\mu' \nu'} = \Lambda^{\alpha}{}_{\mu'}\Lambda^{\beta}{}_{\nu'}\eta_{\alpha\beta}.
+$$
+If we denote the components $g_{\mu' \nu'}$ as $(g)$ and the components $\eta_{\alpha\beta}$ as $(\eta)$, and similarly for $\Lambda^{\alpha}{}_{\mu'}$, we can write 
+$$
+    (g) = (\Lambda)^{T}(\eta)(\Lambda).
+$$
+This expression and the component expression above are identical. The matrix expression uses the language of linear algebra to express the index equation. Since we are after the determinant of $(\Lambda)$ and $\det (\Lambda) = \det (\Lambda)^{T}$ (the determinant of the transpose of a matrix is the same as the original matrix), we have
+\begin{align*}
+    \det (g) &= (\det (\Lambda))^{2} \det (\eta) \\
+    &= -(\det (\Lambda))^{2} \\
+    \det (\Lambda) &= \sqrt{-\det(g)}.
+\end{align*}
+\begin{proposition}[Proper Volume Element]
+    \label{eqn:vol-element}
+    The Jacobian determinant of the coordinate transformation from an arbitrary coordinate frame $\mathcal{O}'$ to a Lorentz frame $\mathcal{O}$ at a point $p \in M$ on the spacetime manifold is given as 
+    \begin{equation}
+        \det (\Lambda) = \sqrt{-\det(g)}
+    \end{equation}
+    where $(g)$ denotes the matrix form of the metric in $\mathcal{O}'$. If we let $g := \det (g)$, then
+    $$
+        \odif{x^{0}, x^{1}, x^{2}, x^{3}} = \sqrt{-g} \odif{x^{0'}, x^{1'}, x^{2'}, x^{3'}}.
+    $$
+\end{proposition}
+This proposition says (1) compute the determinant of the metric in the non-Lorentzian coordinates, (2) take the negative square root of this determinant, and (3) use the result of that computation to compute the volume element in the non-Lorentzian coordinates using the volume element in the Lorentzian coordinates.
+\subsubsection{On the relation between Flatness and Curvature}
+Suppose we have a point $p \in M$ on the space time manifold. For this point, suppose the coordinates given $\{x^{\alpha}\}$ are the coordinates that exhibit the local flatness of spacetime. Suppose we also have some other, more arbitrary coordinate system denoted $\{x^{\alpha'}\}$. Let $\Lambda^{\alpha'}{}_{\mu}$ be the Jacobian matrix of the transformation from the Lorentz coordinates to the arbitrary coordinates at $p$. Then this matrix has components 
+$$
+    \Lambda^{\alpha'}{}_{\mu} = \pdv{x^{\alpha'}}{x^{\mu}}.
+$$
+Since $\alpha', \, \mu$ are free to take on any of the four coordinates within each coordiante scheme, there are 16 independent components of this Jacobian transform. This tensor varies smoothly over the spacetime manifold. Locally, we can take a Taylor Series around the point $p$. Denote $p$ as having coordiantes $p \xrightarrow[\mathcal{O}]{} (x^{\mu'}_0)$ and a vector $\vec{x}$ as having coordinates $\vec{x} \xrightarrow[\mathcal{O}]{} (x^{\mu'})$ (we also take for granted that $\vec{x}$ is based at the point $p$). Then,
+\begin{align*}
+    &\Lambda^{\alpha}{}_{\mu'}(\vec{x}) = \Lambda^{\alpha}{}_{\mu'}(p) + (x^{\gamma'} - x^{\gamma'}_{0})\left.\pdv{\Lambda^{\alpha}{}_{\mu'}}{x^{\gamma'}}\right|_{p} + \frac{1}{2}(x^{\gamma'} - x_{0}^{\gamma'})(x^{\nu'} - x_{0}^{\nu'}) \left.\frac{\partial^{2}\Lambda^{\alpha}{}_{\mu'}}{\partial x^{\gamma'} \partial x^{\nu'}}\right|_{p} + \ldots \\
+    &= \Lambda^{\alpha}{}_{\mu'}(p) + (x^{\gamma'} - x^{\gamma'}_{0}) \left.\frac{\partial^{2}x^{\alpha}}{\partial x^{\gamma'} x^{\mu'}}\right|_p + \frac{1}{2}(x^{\gamma'} - x_{0}^{\gamma'})(x^{\nu'} - x_{0}^{\nu'}) \left.\frac{\partial^{3}x^{\alpha}}{\partial x^{\gamma'} \partial x^{\nu'} \partial x^{\mu'}}\right|_p + \ldots
+\end{align*}
+Likewise, we can expand the metric. If we stick to the non-Lorentz coordinates, then the metric, which also varies smoothly, can be expanded as
+\begin{align*}
+    g_{\alpha\beta}(\vec{x}) &= g_{\alpha\beta}(p) + (x^{\gamma'} - x^{\gamma'}_0) \left.\pdv{g_{\alpha\beta}}{x^{\gamma'}}\right|_p + \frac{1}{2}(x^{\gamma'} - x^{\gamma'}_0)(x^{\nu'} - x^{\nu'}_0)\left.\frac{\partial^{2} g_{\alpha\beta}}{\partial x^{\gamma'} \partial x^{\nu'}}\right|_{p} + \ldots
+\end{align*}
+We can perform a change of coordinates:
+$$
+    g_{\mu' \nu'} = \Lambda^{\alpha}{}_{\mu'}\Lambda^{\beta}{}_{\nu'} g_{\alpha\beta}.
+$$
+Now, even in these coordinates, the components $g_{\mu' \nu'}$ are smoothly varying, so that we can take a Taylor series with these coordinates well:
+\begin{align*}
+    g_{\mu'\nu'}(p) &= \left(
+        \begin{aligned}
+            \Lambda^{\alpha}{}_{\mu'}(p) &\Lambda^{\beta}{}_{\nu'}(p) g_{\alpha\beta}(p) + (x^{\gamma'} - x^{\gamma'}_0) \frac{\partial}{\partial x^{\gamma '}}(\Lambda^{\alpha}{}_{\mu'}\Lambda^{\beta}{}_{\nu'} g_{\alpha\beta}) \\
+            & + \frac{1}{2}(x^{\gamma'} - x^{\gamma'}_0)(x^{\lambda'} - x^{\lambda'}_0)(\ldots) 
+        \end{aligned}
+        \right) \\
+    &= \left(
+        \begin{aligned}
+            &\Lambda^{\alpha}{}_{\mu'}(p) \Lambda^{\beta}{}_{\nu'}(p) g_{\alpha\beta}(p) + (x^{\gamma'} - x^{\gamma'}_0)(\frac{\partial x^{\alpha}}{\partial x^{\gamma'} \partial x^{\mu'}} \, \Lambda^{\beta}{}_{\nu'} g_{\alpha\beta}) \\
+            & + (x^{\gamma'} - x^{\gamma'}_0)(\Lambda^{\alpha}{}_{\mu'} \frac{\partial x^{\beta}}{\partial x^{\gamma'} \partial x^{\nu'}} g_{\alpha\beta}) + (x^{\gamma'} - x^{\gamma'}_0)(\Lambda^{\alpha}{}_{\mu'} \Lambda^{\beta}{}_{\nu'} g_{\alpha\beta, \gamma}) \\
+            &+ \frac{1}{2}(x^{\gamma'} - x^{\gamma'}_0)(x^{\lambda'} - x^{\lambda'}_0)(\ldots)
+        \end{aligned}
+    \right).
+\end{align*}
+\subsection{Covariant differentiation}
+Since the Riemannian manifold is, well, a manifold, we can take what we know from sections \cref{sec:tensor-in-polar} and \cref{sec:christoffel-symbols}, and we can apply it to two vectors. Note that we must remain in the Lorentz frame of the point of interest (From here, primed indices denote \textit{non-Lorentzian} coordinates at a point).
+\begin{definition}[The Covariant Derivative on a Manifold]
+    Suppose we have a vector field $\vec{V}: M \rightarrow TM$, and we wish to take the derivative of this vector field at a point $p \in M$ of the spacetime manifold. Let $\{ x^{\alpha'} \}$ be the coordinate scheme that exhibits the Lorentzian / flat nature of the manifold at $p$. Then the covariant derivative of $\vec{V}$ at $p$ is the ordinary covariant derivative of $\vec{V}$ at $p$ if the space were flat.
+\end{definition}
+In the Lorentzian coordinate scheme, we have that 
+$$
+    V^{\alpha}{}_{; \beta} = V^{\alpha}{}_{, \beta}
+$$
+because the basis vectors remain (relatively) constant in this scheme. This is true for any other tensor as well, like the metric:
+$$
+    g_{\alpha \beta \, ; \gamma} = g_{\alpha \beta \, , \gamma} = 0
+$$
+so that 
+$$
+    g_{\alpha \beta \, ; \gamma} = 0
+$$
+in \textit{all} coordinate schemes. 
+
+\subsubsection{Divergence, Gauss' Law}
+Suppose we have the Christoffel symbols. When we compute the divergence of a vector, we are interested in the contraction of the Christoffel symbols with one of its own indices. Specifically, we are interested in the term $\Gamma^{\alpha'}{}_{\mu' \alpha'}$. If we use the definition of the Christoffel symbol that uses the derivatives of the metric, we have 
+\begin{align*}
+    \Gamma^{\alpha'}{}_{\mu' \alpha'} &= \frac{1}{2}g^{\alpha' \beta'}(g_{\beta' \mu', \, \alpha'} + g_{\beta' \alpha' \, , \mu'} - g_{\mu' \alpha', \, \beta'})  \\
+    &= \frac{1}{2}g^{\alpha' \beta'}(g_{\beta' \mu', \alpha'} - g_{\mu' \alpha', \beta'}) + \frac{1}{2}g^{\alpha'\beta'}g_{\beta' \alpha', \mu'}. \\
+\end{align*}
+Observe that 
+\begin{align*}
+    & g_{\beta' \mu', \alpha'} - g_{\mu' \alpha', \beta'} \\ 
+    &= \frac{\partial}{\partial x^{\alpha'}} g_{\beta' \mu'} - \frac{\partial}{\partial x^{\beta'}} g_{\mu' \alpha'} & \text{expand derivative}\\
+    &= - (\frac{\partial}{\partial x^{\beta'}} g_{\mu' \alpha'} - \frac{\partial}{\partial x^{\alpha'}}g_{\beta' \mu'}) & \text{mult. by} -1\\
+    &= - (\frac{\partial}{\partial x^{\beta'}} g_{\alpha' \mu'} - \frac{\partial}{\partial x^{\alpha'}}g_{\mu' \beta'}) & \text{metric is symmetric}\\
+    &= -(g_{\alpha' \mu', \beta'} - g_{\mu' \beta', \alpha'}) \\
+\end{align*}
+so that the tensor expression $(g_{\beta' \mu', \alpha'} - g_{\mu' \alpha', \beta'})$ is antisymmetric in $\alpha', \, \beta '$. However, the tensor $g^{\alpha' \beta '}$ is symmetric in $\alpha' \, , \beta '$. We established in \hyperref[exercise:schutz-3.26]{Problem 3.26} that the contraction of an antisymmetric and symmetric tensor must be 0, so that the term $g^{\alpha' \beta'}(g_{\beta' \mu', \alpha'} - g_{\mu' \alpha', \beta'}) = 0$. This leaves us with 
+$$
+    \Gamma^{\alpha'}{}_{\mu'\alpha'} = \frac{1}{2}g^{\alpha' \beta'} g_{\beta' \alpha', \mu'}.
+$$
+We use the following theorem:
+\begin{theorem}
+    Suppose that $\boldsymbol{g}$ is a symmetric, invertible matrix with components $g_{\alpha \beta}$. Write the components of the inverse of $\boldsymbol{g}$ as $g^{\alpha \beta}$. Let $g = \det \boldsymbol{g}$. Then,
+    $$
+        g_{, \mu} = g g^{\alpha \beta} g_{\alpha \beta, \mu}.
+    $$
+    In other words,
+    $$
+        \odif{(\det \boldsymbol{g})} = \det(\boldsymbol{g}) \text{ Tr}(\boldsymbol{g}^{-1} \odif{\boldsymbol{g}}).
+    $$
+\end{theorem}
+This theorem tells us 
+\begin{align*}
+    \Gamma^{\alpha}{}_{\mu \alpha} &= \frac{g_{, \mu}}{2g} \\
+    &= \frac{-(g_{, \mu})}{2(-g)} \\
+    &= \frac{-(g_{, \mu})}{2 \sqrt{-g} \sqrt{-g}} \\
+    &= \frac{1}{\sqrt{-g}} (\sqrt{-g})_{, \mu},
+\end{align*}
+so that
+$$
+    V^{\alpha}{}_{; \alpha} = V^{\alpha}{}_{, \alpha} + \frac{1}{\sqrt{-g}} (\sqrt{-g})_{, \alpha} V^{\alpha}.
+$$
+(I dropped the primes on the coordinates because it is clear that we are working in a non-Lorentzian frame. If we were in a Lorentzian frame, the metric is Minkowski and $\sqrt{-g}=1$. However, understand that these computations are of most importance in non-Lorentzian frames). We can apply the product rule to obtain
+\begin{theorem}[Covariant Derivative in terms of the Metric]
+    $$
+        V^{\alpha}{}_{; \alpha} = \frac{1}{\sqrt{-g}}(\sqrt{-g} \, V^{\alpha})_{, \alpha}.
+    $$
+\end{theorem}
+This result is useful for Gauss's Law as well. We saw earlier in \hyperref[eqn:vol-element]{chapter 3.1} that we can write the volume element as 
+$\sqrt{-g} \, \mathrm{d}^{4}x$ where $x$ here denotes a non-Lorentzian coordinate scheme. We write the integral of the divergence over a volume as 
+$$
+    \int V^{\alpha}{}_{; \alpha} \sqrt{-g} \, \mathrm{d}^{4} x.
+    $$
+    This is just rewriting what we would learning in vector calculus as $\int \div \vec{V} dV$ in index notation. Applying what we just developed for the divergence, we see that
+$$
+    \int V^{\alpha}{}_{; \alpha} \sqrt{-g} \, \mathrm{d}^{4} x = \int (V^{\alpha} \sqrt{-g})_{, \alpha} \, \mathrm{d}^{4}x = \oint V^{\alpha} \tilde{n}_{\alpha} \sqrt{-g} \, \mathrm{d}^{3}S
+$$
+where $\tilde{n}$ are the normal one-forms of the surface of the volume being integrated. 
+\begin{proposition}[Gauss Divergence Theorem on Manifolds]
+    On a smooth manifold $M$ with some enclosed volume $V$, the Gauss' Divergence theorem tells us
+    $$
+        \int (V^{\alpha} \sqrt{-g})_{, \alpha} \, \mathrm{d}^{4}x = \oint V^{\alpha} n_{\alpha} \sqrt{-g} \, \mathrm{d}^{3}S.
+    $$
+    where $\tilde{n} \xrightarrow[\mathcal{O}]{} n_{\alpha}$ denotes the components of the normal one-form to the surface of the volume.
+\end{proposition}
+\subsection{Parallel Transport and Curvature}
+What is meant by curvature on a manifold? For example, is the central surface of a cylinder a curved object? In one sense, it is, because it can be embedded in $\mathbb{R}^{3}$ and it appears curved relative to the space $\mathbb{R}^{3}$. However, two lines that are parallel to each other at two points locally will remain parallel with each other as one extends those lines past their local neighborhoods. In this sense, the cylinder is not curved. So these must denote two different kinds of curvature, which we define now.
+\begin{definition}[Extrinsic and Intrinsic Curvature]
+    \textit{Extrinsic Curvature} is used to denote the curvature of a manifold or object relative to some ambient space that it is embedded in. On the other hand, \textit{intrinsic curvature} is used to denote the curvature of an object irrespective of the space it is embedded in.
+\end{definition}
+For another example, consider a sphere, and select two points at the equator of the sphere. Draw small lines that ``appear'' parallel at these points, and extend these lines to form great circles on the sphere. These lines, despite being locally parallel at the equator, will eventually intersect at the north and south poles. So parallel lines intersect in this geometry and the sphere has \textit{intrinsic curvature}.
+
+An important result of this `intrinsic' curvature is that one cannot assert the existence of globally parallel vector fields. Instead, a vector at point A can be `parallel transported' to a vector at point B. The vector resulting from such parallel transport is dependent on the path taken from A to B, and different paths can lead to difference vectors that are still `parallel' to the vector at A.
+
+To this end, suppose there is a vector field $\vec{V}: M \rightarrow TM$ and we examine how it changes as we move through a curve defined on the sphere. If the curve is parameterized by a parameter $\lambda$, then by parallel transport we mean that 
+$$
+    \left.\odv{V^{\alpha}}{\lambda}\right|_{p} = 0.
+$$
+This is effectively saying in a Lorentz frame centered at $p$, the components of $\vec{V}$ do not change (so that $\vec{V}$ at $p$ remains parallel to $\vec{V}$ at points close to $p$ along the curve). If we consider the tangent vector $\vec{U}$ to the curve at $p$, then this expression becomes
+$$
+    \odv{V^{\alpha}}{\lambda} = U^{\beta} V^{\alpha}{}_{, \beta} = U^{\beta} V^{\alpha}{}_{; \, \beta} = 0.
+$$
+The first equality comes from the chain rule: if we consider the parametrization of $\vec{V}$ along the curve, then we have
+$$
+    \vec{V}(p) = \vec{V}(x^{0}(\lambda), x^{1}(\lambda), \, \ldots).
+$$ 
+The derivative of this with respect to $\lambda$ is clealry $U^{\beta} V^{\alpha}{}_{, \beta}$. The second equality is true because the Christoffel symbols are 0 in this frame. The third equality is a general tensor equation. This leads us to the following definiton for parallel transport:
+\begin{definition}[Parallel Transport]
+    A vector field $\vec{V}$ is parallel transported along a curve with tangent vector $\vec{U}$ if 
+    $$
+        \odv{V^{\alpha}}{\lambda}  = U^{\beta} V^{\alpha}{}_{; \, \beta} = 0.
+    $$
+    Alternatively, this is written as 
+    $$
+        \nabla_{\vec{U}}\vec{V} = 0.
+    $$
+\end{definition}
+Can a curve parallel transport its own tangent vector? The answer is yes! Such a curve is called a \textit{geodesic}.
+\begin{definition}[Geodesic]
+    A \textit{geodesic} is a curve that parallel transports a tangent vector along any  point on said curve.
+\end{definition}
+If $\vec{U}$ is the tangent vector on a geodesic, then 
+$$
+    \nabla_{\vec{U}}\vec{U} = 0.
+$$
+In index notation, this is written as 
+$$
+    U^{\beta}U^{\alpha}{}_{; \beta} = U^{\beta}U^{\alpha}{}_{, \beta} + U^{\beta}U^{\mu}\Gamma^{\alpha}{}_{\mu \beta} = 0.
+$$
+Since $\vec{U}$ is a tangent vector to a geodesic, we have that $U^{\alpha} = \odv{x^{\alpha}}{\lambda}$ and $U^{\beta} \pdv{}{x^{\beta}} = \odv{}{\lambda}$, and we can rewrite the above equation as 
+$$
+    \odv{}{\lambda}(\odv{x^{\alpha}}{\lambda}) + \Gamma^{\alpha}{}_{\mu\beta}\odv{x^{\beta}}{\lambda}\odv{x^{\mu}}{\lambda} = 0.
+$$
+\subsection{The Curvature Tensor}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{curved_loop.png}
+    \caption{{\footnotesize A closed loop on a curved manifold with two dimensions. We treat the first dimension with the superscript 1 instead of 0.}}
+    \label{fig:looped-path}
+\end{figure}
+Consider a curved 2-dimensional manifold with points $A, \, B, \, C, \, D$ as shown in the figure. Since this manifold is curved, the Christoffel symbols do not vanish. Suppose we have some vector $\vec{V}$ that is `centered' at the point $A$, and we parallel transport this vector back to $A$ by going $A \rightarrow B \rightarrow C \rightarrow D \rightarrow A$. Consider just the first strip from $A$ to $B$, and suppose we parallel transport $\vec{V}$ along this strip. This corresponds to solving for $\nabla_{\vec{e}_{1}} \vec{V} = 0$. This is
+\begin{align*}
+    \nabla_{\vec{e}_{1}}\vec{V} &= U^{\beta} V^{\alpha}{}_{; \, \beta} \\ 
+    &= (\vec{e}_1)^{1} V^{\alpha }{}_{; \, 1} + (\vec{e}_1)^{2} V^{\alpha }{}_{; 2} & \text{replace } \vec{U} \text{ with } \vec{e}_1 \\
+    &= \pdv{V^{\alpha }}{x^{1}} + \Gamma ^{\alpha }{}_{\mu 1} V^{\mu} \\
+    &= 0.
+\end{align*}
+This implies that the parallel transport condition is 
+$$
+    \pdv{V^{\alpha }}{x^{1}} = -\Gamma ^{\alpha }{}_{\mu 1} V^{\mu}.
+$$
+We can take the integral of this equation on both sides, which tells us the relation between how $\vec{V}$ changes along this path. Since we have fixed the second coordinate (both $A$ and $B$ have $x^{2}=b$), we integrate only over $x^{1}$. We know that 
+$$
+    \int_{A}^{B} \pdv{V^{\alpha }}{x^{1}} \mathrm{d}x^{1} = V^{\alpha }(B) - V^{\alpha }(A).
+$$
+This means that 
+$$
+    -\int_{x^{2}=b} \Gamma ^{\alpha }{}_{\mu 1} V^{\mu } \mathrm{d}x^{1} + V^{\alpha }(A) = V^{\alpha }(B).
+$$
+Now suppose we are parallel transporting from $B$ to $C$. Here, the $x^{1}$ coordinate is fixed while $x^{2}$ varies from $b$ to $b + \delta  b$. The parallel transport condition for this part of the loop is $\nabla_{\vec{e}_2} \vec{V} = 0$. Like before, this is
+\begin{align*}
+    \pdv{V^{\alpha }}{x^{2}} &+ \Gamma ^{\alpha }{}_{\mu 2} V^{\mu } = 0 \\
+    \pdv{V^{\alpha }}{x^{2}} &= - \Gamma ^{\alpha }{}_{\mu 2} V^{\mu } \\
+    V^{\alpha }(B) &- \int_{x^{1}=a+ \delta a} \Gamma ^{\alpha }{}_{\mu 2} V^{\mu } \mathrm{d}x^{2} = V^{\alpha }(C).
+\end{align*}
+Now, we consider the path from $C$ to $D$. This has a fixed $x^{2}$, but $x^{1}$ reduces from $x^{1} = a + \delta a$ to $x^{1} = a$. So parallel transport along this path corresponds to solving for $\nabla_{-\vec{e}_1}\vec{V} = 0$. This is 
+$$
+    \pdv{V^{\alpha }}{x^{1}} = \Gamma ^{\alpha }{}_{\mu 1} V^{\mu }.
+$$
+Then the value of the vector $V^{\alpha }$ at $D$ is 
+$$
+    V^{\alpha }(C) + \int_{x^{2}=b + \delta b} \Gamma ^{\alpha }{}_{\mu 1} V^{\mu } \mathrm{d}x^{1} = V^{\alpha }(D).
+$$
+Likewise, 
+$$
+    V^{\alpha }(A_{\text{after loop}}) = V^{\alpha }(D) + \int_{x^{1}=a} \Gamma ^{\alpha }{}_{\mu 2} V^{\mu } \mathrm{d}x^{2}.
+$$
+So now we find the change in the vector field as it was parallel transported through the loop. This is 
+\begin{align*}
+    \delta  V^{\alpha } &= V^{\alpha }(A_{\text{after loop}}) - V^{\alpha }(A_{\text{before loop}}) \\
+    &= \left(\begin{aligned}
+       -\int_{x^{2}=b} \Gamma ^{\alpha }{}_{\mu 1} V^{\mu } \mathrm{d}x^{1} &- \int_{x^{1}=a+ \delta a} \Gamma ^{\alpha }{}_{\mu 2} V^{\mu } \mathrm{d}x^{2} \\
+        + \int_{x^{2}=b + \delta b} \Gamma ^{\alpha }{}_{\mu 1} V^{\mu } \mathrm{d}x^{1} &+ \int_{x^{1}=a} \Gamma ^{\alpha }{}_{\mu 2} V^{\mu } \mathrm{d}x^{2}
+    \end{aligned}\right)
+\end{align*}
+where we substituted in for $V^{\alpha }(D)$ the formula that uses $V^{\alpha }(C)$, and to $V^{\alpha }(C)$ we substituted the formula that uses $V^{\alpha }(B)$ and so on to get the above expression. Notice that the terms in the integrand are equal and would cancel if they weren't being evaluated on different loops (or, alternatively, if the manifold was not curved). By Taylor Series (I am skipping over the details), this tells us that (to first order), 
+$$
+    \delta V^{\alpha } \approx \delta a \, \delta b (-\pdv{}{x^{1}} \Gamma ^{\alpha }{}_{\beta 2} V^{\beta } + \pdv{}{x^{2}} \Gamma ^{\alpha }{}_{\beta 1}V^{\beta }).
+$$
+We use the fact that $\pdv{V^{\alpha }}{x^{1}} = - \Gamma ^{\alpha }{}_{\mu 1} V^{\mu }$ to substitute for the derivatives of $V^{\alpha }$ to get 
+$$
+    \delta V^{\alpha } = \delta a \, \delta b (\Gamma ^{\alpha }{}_{\beta \nu , \mu } - \Gamma ^{\alpha }{}_{\beta  \mu , \nu } + \Gamma ^{\alpha }{}_{\sigma \mu }\Gamma ^{\sigma }{}_{\beta  \nu } - \Gamma ^{\alpha }{}_{\sigma \nu }\Gamma ^{\sigma }{}_{\beta \mu }) V^{\beta }
+$$
+(this is a slight abuse of notation: by $\delta a$ we mean $\delta a \vec{e}_\mu $ and we mean $\delta b \vec{e}_\nu $ when we say $\delta b$). So this tells us that the change in the vector $V^{\alpha }$ as a result of parallel transport depends on the area of the loop and on the vector itself (and this dependence is linear). This leads to define the Riemann Tensor:
+\begin{definition}[Riemann Tensor]
+    The Riemann Tensor is a tensor that ``measures'' the curvature of a manifold. Its components are given as
+    \begin{equation}
+        \label{def:riemann-tensor}
+        R^{\alpha }{}_{\beta \mu \nu} = \Gamma ^{\alpha }{}_{\beta \nu , \mu } - \Gamma ^{\alpha }{}_{\beta  \mu , \nu } + \Gamma ^{\alpha }{}_{\sigma \mu }\Gamma ^{\sigma }{}_{\beta  \nu } - \Gamma ^{\alpha }{}_{\sigma \nu }\Gamma ^{\sigma }{}_{\beta \mu }.
+    \end{equation}
+\end{definition}
+Since we can define the Christoffel Symbols using the metric by \cref{eqn:metric-christoffel}, we can define the Riemann Tensor with the same metric as well. Move into a Lorentz coordinate frame at some point $p \in M$ on the manifold. Using \cref{eqn:metric-christoffel}, we have 
+$$
+    \Gamma ^{\alpha }{}_{\beta \nu , \mu} = \frac{1}{2}g^{\alpha \sigma }(g_{\sigma \beta, \nu \mu }) + g_{\sigma \nu , \beta  \mu } - g_{\beta \nu, \sigma \mu }.
+$$
+The second derivatives of the metric need not vanish, even in Lorentzian coordinate frames, so that 
+$$
+    R^{\alpha }{}_{\beta \mu \nu } = \frac{1}{2}g^{\alpha \sigma }(g_{\sigma \beta, \nu \mu } + g_{\sigma \nu, \beta \mu } - g_{\beta \nu, \sigma \mu } - g_{\sigma \beta, \mu \nu } - g_{\sigma \nu, \beta  \nu } + g_{\beta\mu , \sigma \nu }).
+$$
+The partial derivatives always commute since the metric is a smooth tensor field (i.e. $g_{\alpha \beta , \nu \mu } = g_{\alpha \beta , \mu \nu}$). We apply this to the above equation (along with the symmety of the metric tensor) to get
+$$
+    R^{\alpha }{}_{\beta \mu \nu} = \frac{1}{2} g^{\alpha \sigma }(g_{\sigma \nu, \beta \mu } - g_{\sigma  \mu , \beta  \nu} + g_{\beta\mu, \beta  \nu } - g_{\beta \nu , \sigma \mu }).
+$$
+We can contract the upper index on the above expression to get 
+\begin{equation}
+    \label{eqn:lower-riemann}
+    R_{\alpha \beta \mu \nu } := g_{\alpha \lambda }R^{\lambda }{}_{\beta \mu \nu } = \frac{1}{2} (g_{\alpha  \nu , \beta \mu } - g_{\alpha \mu , \beta \nu } + g_{\beta  \mu , \beta  \nu } - g_{\beta  \nu , \alpha \mu }).
+\end{equation}
+This equation is valid only in the local Lorentz frame since we are working with direct derivatives and not covariant derivatives (i.e. the expression $g_{\alpha \beta , \mu \nu }$ is not a tensor). However, we can use the Local Lorentz frame to come up with general tensor equations that are valid in every coordinate frame. Specifically, we use \cref{eqn:lower-riemann} to write the following tensor equations:
+\begin{equation}
+    \label{eqn:riemann-identities}
+    \begin{aligned}
+        R_{\alpha \beta \mu \nu } = -R_{\beta \alpha \mu \nu } &= -R_{\alpha \beta \nu \mu } = R_{\mu \nu \alpha \beta } \\
+        R_{\alpha \beta \mu \nu } + R_{\alpha \nu \beta \mu } &+ R_{\alpha \mu \nu \beta } = 0.
+    \end{aligned}
+\end{equation}
+These are valid tensor equations (each $R_{\alpha \beta \mu \sigma }$ is a tensor, and so are the sums and differences with the index slots relabeled) and are true in every coordinate frame.
+\subsubsection{Covariant Derivatives do not Commute}
+We know that ordinary partial derivatives commute (provided that the object is of class $C^{\geq 2}$). However, it is an important result that covariant derivatives do not commute. Consider a vector $\vec{V}$ with components $V^{\mu }$. Call the components of the first covariant derivative $\nabla \vec{V}$ as $B^{\mu  }{}_{\beta  } = V^{\mu }{}_{; \beta }$. Then the second order covariant derivative of $\vec{V}$ is $\nabla \boldsymbol{B}$, which is
+\begin{align*}
+    \nabla_{\alpha  }B^{\mu }{}_{\beta } &= B^{\mu }{}_{\beta, \alpha } + \Gamma ^{\mu }{}_{\sigma \alpha }B^{\sigma }{}_{\beta } - \Gamma ^{\sigma }{}_{\alpha \beta } B^{\mu }{}_{\sigma }.
+\end{align*}
+If we move into a coordinate system where $g_{\mu \nu } = \eta _{\mu \nu }$ to first order, then the Christoffel symbols vanish, and we are left with
+$$
+    \nabla_{\alpha }B^{\mu }{}_{\beta} = B^{\mu }{}_{\beta, \, \alpha }.
+$$
+Now, let's expand $B^{\mu }{}_{\beta }$. This is 
+\begin{align*}
+     \nabla_{\alpha }B^{\mu }{}_{\beta} &= (V^{\mu }{}_{; \beta})_{, \alpha } \\
+     &= (V^{\mu }{}_{, \beta } + \Gamma ^{\mu }{}_{\sigma \beta }V^{\sigma })_{, \alpha } \\
+     &= V^{\mu }{}_{, \beta \alpha } + \Gamma ^{\mu }{}_{\sigma  \beta , \alpha } V^{\sigma } + \Gamma ^{\mu }{}_{\sigma \beta } V^{\sigma }{}_{, \alpha } \\
+     &=  V^{\mu }{}_{, \beta \alpha } + \Gamma ^{\mu }{}_{\sigma  \beta , \alpha } V^{\sigma }.
+\end{align*}
+The last step follows since we are working in a locally Minkowski frame. 
+
+If we now switch the indices $\beta $ and $\alpha $, we have that 
+$$
+    \nabla_{\beta  }V^{\mu }{}_{; \alpha } = V^{\mu }{}_{, \alpha \beta} + \Gamma ^{\mu }{}_{\sigma  \alpha  , \beta} V^{\sigma }.
+$$
+Now consider the commutator, which just measures if the two operations do or do not commute. This is 
+\begin{align*}
+    [\nabla_{\alpha }, \nabla_{\beta }]V^{\mu } &= \nabla_{\alpha }\nabla_{\beta }V^{\mu } - \nabla_{\beta } \nabla_{\alpha } V^{\mu } \\
+    &= (\Gamma ^{\mu }{}_{\sigma  \beta , \alpha } - \Gamma ^{\mu }{}_{\sigma  \alpha  , \beta}) V^{\sigma}.
+\end{align*}
+The ordniary derivatives of $\vec{V}$ drop because the ordinary derivatives do commute. Referring to \cref{def:riemann-tensor}, we see that since we are in a locally Minkowski coordinate system, the squared Christoffel symbol terms drop in the Riemann tensor to yield that 
+\begin{equation}
+    [\nabla_{\alpha }, \nabla_{\beta }]V^{\mu } = R^{\mu }{}_{\nu \alpha \beta } V^{\nu }.
+\end{equation}
+This is a general tensor equation as well! in fact, this can be done for tensors of arbitrary rank as well. If we have $\boldsymbol{F}$ a rank (1,1) tensor with components ${F}^{\mu}{}_{\sigma }$, then we can write 
+\begin{align*}
+    [\nabla_{\alpha }, \nabla_{\beta }] {F}^{\mu }{}_{\sigma } &= {R}^{\mu }{}_{\nu \alpha \beta }{F}^{\nu }{}_{\sigma } - {R}^{\nu }{}_{\sigma \alpha \beta }{F}^{\mu }{}_{\nu } \\
+    &= {R}^{\mu }{}_{\nu \alpha \beta } F^{\nu }{}_{\sigma } + {R}_{\nu }{}^{\sigma }{}_{\alpha \beta }{F}^{\mu }{}_{\sigma },
+\end{align*}
+where we use the identity ${R}^{}{}_{\nu \sigma \alpha \beta } = - {R}^{}{}_{\sigma \nu \alpha \beta }$ and apply index raising. 
+\subsubsection{Geodesic Deviation}
+\subsection{Bianchi Identites; Ricci \& Einstein Tensor}
+Consider \cref{eqn:riemann-identities}, and take its derivative in a locally Lorentz coordinate frame. Doing so, we find that 
+$$
+    {R}^{}{}_{\alpha \beta \mu \nu , \lambda } + {R}^{}{}_{\alpha \beta \lambda \mu, \nu} + {R}^{}{}_{\alpha \beta \lambda \nu, \mu } = 0.
+$$
+Since this identity holds in the Lorentz / Minkowski coordinate system, it must hold true in \textit{all} coordinate systems. These form the Bianchi Identities:
+\begin{theorem}[Bianchi Identities]
+    The Bianchi Identities state that 
+    \begin{equation}
+        \label{eqn:bianchi-identities}
+        {R}^{}{}_{\alpha \beta \mu \nu ; \lambda } + {R}^{}{}_{\alpha \beta \lambda \mu; \nu } + {R}^{}{}_{\alpha \beta \lambda \nu; \mu } = 0.
+    \end{equation}
+\end{theorem}
+We also define the Ricci Tensor.
+\begin{definition}[The Ricci Tensor]
+    The Ricci tensor is defined using the Riemann Tensor:
+    \begin{equation}
+        \label{def:ricci-tensor}
+        {R}^{}{}_{\alpha \beta } = {R}^{\mu}{}_{\alpha \mu \beta } = {R}^{}{}_{\beta \alpha }.
+    \end{equation}
+    This says that the Ricci tensor is the contraction of the Riemann tensor with itself on its first and third indices. The other contractions either vanish or are equal to the Ricci tensor (up to a sign difference) because of the symmetry and antisymmetry that the Riemann tensor has on its indices.
+\end{definition}
+\begin{definition}[Ricci Scalar]
+    The Ricci scalar is defined as 
+    \begin{equation}
+        \label{def:ricci-scalar}
+        R := {g}^{\mu \nu }{}_{} {R}_{\mu \nu }{}_{} = {g}^{\mu \nu }{}_{}{g}^{\alpha \beta }{}_{} {R}^{}{}_{\alpha \mu \beta \nu }.
+    \end{equation}
+\end{definition}
+We also define the Einstein Tensor from the Bianchi Identities. After some derivations, we arrive at the following definition.
+\begin{definition}[The Einstein Tensor]
+    The Einstein Tensor, denoted $\boldsymbol{G}$, has components defined as 
+    $$
+        G^{\alpha \beta } = R^{\alpha \beta } - \frac{1}{2} g^{\alpha \beta }R.
+    $$
+    The Einstein Tensor is thus symmetric, and also has the property that 
+    $$
+        G^{\alpha \beta }{}_{; \beta } = 0.
+    $$
+\end{definition}
+\newpage
+\section{Physics in a Curved Spactime}
+The previous chapter was building the `mathematical foundations' for the study of physics in a curved spacetime. We use our foundations to reformulate the physics set by Newton and others to study more sophisticated physical situations.
+
+Any good mathematical theory of physics should allow us to associate each (or most) mathematical quantity to a corresponding physical observable or variable. To that end, our realization that gravity does not have a global inertial frame, but does have local inertial frames, suggests that 
+\begin{enumerate}
+    \item Spacetime can be represented as a 4D manifold with a metric.
+    \item The metric allows us to measure events. To measure distances between events that are nearby, we use the expression $\left | \mathrm{d}\vec{x} \cdot \mathrm{d}\vec{x} \right |^{\frac{1}{2}}$. To measure the reading of a clock that passes between two nearby events, we use $\left | -\mathrm{d}\vec{x} \cdot \mathrm{d}\vec{x} \right |^{\frac{1}{2}}$.
+    \item The locally `Euclidean' (Minkowski) nature of the manifold allows us to find some coordinates (not necessarily all the same) at \textit{every} point on the manifold, such that the metric in those coordinates resembles $\eta _{\alpha \beta }$.
+\end{enumerate}
+In Newton's physical theory, the universe could be modeled as $\mathbb{R}^{3} \times \mathbb{R}$, where the $\mathbb{R}^{3}$ denotes the Euclidean space of points, while the extra $\mathbb{R}$ denotes the time between two Euclidean slices. There was no to combine and take invariant distances between events that were on different time slices. In this physical model of the universe, Newton came up with $\boldsymbol{F} = m \boldsymbol{a}$ as the way to account for motion of an object, where $\boldsymbol{F} = -m \nabla \phi$. $\phi $ was itself $\phi = 4\pi G\rho$. We seek the manifold-analog of these equations. This chapter will focus on how the metric affects bodies in spacetime.
+
+We saw earlier that particles that are freely-falling in a gravitational frame can be considered to be locally inertial. This is because if we move to the frame of the freely-falling particle, nearby particles appear to have no acceleration, so that gravity is impossible to distinguish in this frame and we can treat gravity is a non-factor. Freely-falling particles follow (locally) straight lines. This leads us to our 4th conclusion
+\begin{enumerate}[resume]
+    \item \textit{Weak Equivalence Principle:} Freely-falling particles (particles that \textit{measure} no acceleration in their own reference frame) move on time-like geodesics of the curved spacetime, independent of the composition of the particles.
+    \item \textit{Strong Equivalence Principle: } Any experiment that is performed in a special relativistic system will have the same results as an experiment that is performed in a system that is locally inertial in a gravitational field.
+\end{enumerate}
+Both of these statements say that gravity induces nothing locally. The notion of geodesics allows us to dispose of Newtonian forces when dealing with gravity.
+\end{document}

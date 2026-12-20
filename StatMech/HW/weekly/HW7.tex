@@ -1,0 +1,147 @@
+\documentclass[../HW]{subfiles}
+
+\begin{document}
+    \section{HW7}
+    \begin{problem}[3.16]
+        A bit of computer memory is some physical object that can be in two different states, often interpreted as 0 and 1. A byte is eight bits, a kilobyte is 1024 ($=2^{10}$) bytes, a megabyte is 1024 kilobytes, and a gigabyte is 1024 megabytes.
+        \begin{enumerate}[label=\alph*)]
+            \item Suppose that your computer erases or overwrites one gigabyte of memory, keeping no record of the information that was stored. Explain why this process must create a certain minimum amount of entropy, and calculate how much.
+            \item If this entropy is dumped into an environment at room temperature, how much heat must come along with it? Is this amount of heat significant?
+        \end{enumerate}
+    \end{problem}
+    \begin{solution}
+        \begin{enumerate}[label=\alph*)]
+            \item In one gigabyte, there are 
+            \begin{align*}
+                \qty{1}{\giga\byte} \cdot \frac{\qty{1024}{\mega\byte}}{\qty{1}{\giga\byte}} \cdot \frac{\qty{1024}{\kilo\byte}}{\qty{1}{\mega\byte}} \cdot \frac{\qty{1024}{\byte}}{\qty{1}{\kilo\byte}} \cdot \frac{\qty{8}{\bit}}{\qty{1}{\byte}} = \qty{8.59e9}{\bit}.
+            \end{align*}
+            One gigabyte of memory stored by the computer means that all of the bits have to be arranged in one specific way for the computer to have `stored' it. This means that the entropy of these bits is 0 ($\ln 1 = 0$). Once the memory has been erased, each of the $8.59 \times 10^{9}$ bits are free to take on either 0 or 1, which means that there are $2^{8.59 \times 10^{9}}$ possible states. The entropy of this state is 
+            $$
+                k_{B} \ln \Omega = k_{B} \cdot \ln (2^{8.59 \times 10^{9}}) = k_{B} \cdot 8.59 \times 10^{9} \cdot \ln 2 = \qty{8.22e-14}{\joule\per\kelvin}.
+            $$
+            \item If the overall temperature of the room doesn't change, then this change in entropy causes heat to be added to the system and can be computed as 
+            $$
+                \Delta S \cdot T = Q \Rightarrow Q = \qty{8.22e-14}{\joule\per\kelvin} \cdot \qty{300}{\kelvin} = \qty{2.46e-11}{\joule}.
+            $$
+            This is not a significant amount of heat.
+        \end{enumerate}
+    \end{solution}
+    \begin{problem}[3.28]
+        A liter of air, initially at room temperature and atmospheric pressure, is heated at constant pressure until it doubles in volume. Calculate the increase in its entropy during this process.
+    \end{problem}
+    \begin{solution}
+        Since this is a constant pressure, quasistatic process, we can compute $Q$ as 
+        $$
+            dQ = C_{P}\, dT. 
+        $$
+        We can compute $C_{P}$ explicitly:
+        \begin{align*}
+            C_{P} &= (\frac{\partial U}{\partial T})_{P} + P(\frac{\partial V}{\partial T})_{P} \\
+            &= (\frac{\partial}{\partial T} (N \cdot \frac{f}{2} \cdot k_{B} \cdot T)) + P(\frac{\partial }{\partial T} (\frac{1}{P} N k_{B} T))_{P} \\
+            &= \frac{N f k_{B}}{2} + N k_{B} = Nk_{B}(\frac{f}{2} + 1).
+        \end{align*} 
+        Air is mostly composed of diatromic nitrogen and oxygen, so that we can say $f=5$. Therefore, we have 
+        $$
+            C_{P} = \frac{7Nk_{B}}{2}.
+        $$
+       The entropy is thus 
+       $$
+           dS = \frac{dQ}{T} = \frac{C_{P} \, dT}{T}.
+       $$
+       Since the volume of the room doubled, the temperature of the room must have also doubled to ensure that the ideal gas law holds. So we have 
+       $$
+           \Delta S = \int_{T_{i}}^{2T_{i}} \frac{7 N k_{B}}{2T} \, dT.
+       $$
+       Using the initial data presented and the ideal gas law, we have that 
+       $$
+           \frac{P_{i}V_{i}}{T_{i}} = N k_{B} \Rightarrow S = \frac{7 P_{i}V_{i}}{2T_{i}} \int_{T_{i}}^{2T_{i}} \frac{1}{T} \, dT.
+       $$
+       Plugging in the appropriate values, we find 
+       \begin{align*}
+           \Delta S &= \frac{7 \cdot \qty{101325}{\pascal} \cdot \qty{0.001}{\cubic\meter}}{2 \cdot \qty{300}{\kelvin}} \ln (\frac{2 \cdot \qty{300}{\kelvin}}{\qty{300}{\kelvin}}) \\
+           &= \qty{0.819}{\joule\per\kelvin}.
+       \end{align*}
+    \end{solution}
+    \begin{problem}[3.31]
+        Experimental measurements of heat capacities are often represented in reference works as empirical formulas. For graphite, a formula that works well over a fairly wide range of temperatures is (for one mole)
+        $$
+            C_{P} = a + bT - \frac{c}{T^{2}},
+        $$
+        where $a=\qty{16.86}{\joule\per\kelvin}$, $b=\qty{4.77e-3}{\joule\per\kelvin\squared}$ and $c=\qty{8.54e 5}{\joule\kelvin}$. Suppose, then, that a mole of graphite is heated at constant pressure from $\qty{298}{\kelvin}$ to $\qty{500}{\kelvin}$. Calculate the increase in its entropy during this process. Add on the tabulated value of $S(\qty{298}{\kelvin})$(from the back of this book) to obtain $S(500 \mathrm{K})$.
+    \end{problem}
+    \begin{solution}
+        We are told that that the pressure is maintained constant as the graphite is heated. So we can use the quasistatic relation
+        $$
+            T \, dS = Q \Rightarrow dS = \frac{Q}{T},
+        $$
+        where $dQ = C_{P} \, dT$. Integrating, we have
+        \begin{align*}
+            \Delta S &= \int_{298}^{500} \frac{C_{P}}{T} \, dT \\
+            &= \int_{298}^{500} (\frac{a}{T} + b - \frac{c}{T^{3}}) \, dT \\
+            &= (a \ln \left| T \right| + bT + \frac{c}{2T^{2}})_{298}^{500} \\
+            &= \qty{6.59}{\joule\per\kelvin}. 
+        \end{align*}
+        From the back of the book, we are told that $S(\qty{298}{\kelvin}) = \qty{5.74}{\joule\per\kelvin}$, so that $S(500) = \qty{12.33}{\joule\per\kelvin}$.
+    \end{solution}
+    \begin{problem}[3.32]
+        A cylinder contains one liter of air at room temperature (300 K) and atmospheric pressure ($\qty{1e{5}}{\newton\per\meter\squared}$). At one end of the cylinder is a massless piston, whose surface area is 0.01m$^{2}$. Suppose that you push the piston in very suddenly, exerting a force of 2000 N. The piston moves only one millimeter, before it is stopped by an immovable barrier of some sort.
+        \begin{enumerate}[label=\alph*)]
+            \item How much work have you done on this system?
+            \item How much heat has been added to the gas?
+            \item Assuming that all the energy added goes into the gas (not the piston or cylinder walls), by how much does the internal energy of the gas increase?
+            \item Use the thermodynamic identity to calculate the change in the entropy of the gas (once it has reached equilibrium)
+        \end{enumerate}
+    \end{problem}
+    \begin{solution}
+        \begin{enumerate}[label=\alph*)]
+            \item Since the piston is compressed along the direction of my force, the work that I did is
+            $$
+                \qty{2000}{\newton} \cdot \qty{0.001}{\meter} = \qty{2}{\joule}.
+            $$
+            \item Since the compression happened rapidly, there is no time for heat to enter or leave the system (heat is defined as energy change due to temperature gradients). Therefore, we have that $Q \approx 0$.
+            \item Since we did $\qty{2}{\joule}$ of work on the gas, the gas' internal energy increases by $\qty{2}{\joule}$. 
+            \item Once the gas has reached equlibrium, the ideal gas law will hold, and so does the equipartition theorem. So we have 
+            $$
+                U = \frac{5N k_{B}T}{2}.
+            $$
+            Since the gas underwent a change in it's internal energy, we can compute the change in its temperature as well:
+            $$
+                \frac{2\Delta U}{5Nk_{B}} = \Delta T.
+            $$
+            We can find $Nk_{B}$ using the initial data:
+            $$
+                Nk_{B} = \frac{P_{i}V_{i}}{T_{i}}.
+            $$
+            Plugging this into the relation for $\Delta T$, we have 
+            $$
+                T_{f} = T_{i} + \frac{2\cdot\Delta U \cdot T_{i}}{5P_{i} \cdot V_{i}} = \qty{302.4}{\kelvin}.
+            $$
+            We use this to find the final pressure:
+            $$
+                P_{f} \cdot V_{f} = Nk_{B} \cdot T_{f} \Rightarrow P_{f} = \frac{P_{i}V_{i}T_{f}}{T_{i}V_{f}}.
+            $$
+            Here, $V_{f} = V_{i} - (\qty{0.01}{\meter\squared} \cdot \qty{0.001}{\meter}) = \qty{9.9e-4}{\cubic\meter}$. This implies 
+            $$
+                P_{f} = \qty{101818}{\pascal}.
+            $$
+            We now use the thermodynamic identity:
+            $$
+                \frac{1}{T} dU + \frac{P}{T} dV = dS.
+            $$
+            This means we have 
+            $$
+                \Delta S = \int_{300}^{302.4} \frac{1}{T} \cdot \frac{5}{2} Nk_{B} \, dT + \int_{0.001}^{9.9\times 10^{-4}} \frac{Nk_{B}}{V} \, dV.
+            $$
+            Using the fact that 
+            $$
+                Nk_{B} = \frac{P_{i}V_{i}}{T_{i}},
+            $$
+            we have 
+            \begin{align*}
+                \Delta S &= \frac{P_{i}V_{i}}{T_{i}} \left[\frac{5}{2} (\ln T)^{302.4}_{300} + (\ln V)_{0.001}^{9.9 \times 10^{-4}}\right]  \\
+                &= \qty{3.28e-3}{\joule\per\kelvin}.
+            \end{align*}
+        \end{enumerate}
+    \end{solution}
+    \newpage
+\end{document}
